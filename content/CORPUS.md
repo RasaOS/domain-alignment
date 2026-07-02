@@ -49,8 +49,8 @@ Each domain spans 60° of the cycle:
 
 | Domain (arc) | Theme | Chapters | Brain location |
 |---|---|---|---|
-| **I. Foundation: The Law of Alignment** (0°–60°) | The substrate — lattice of cycles, resonance, divisors | 1 The Search for Harmony (Pythagoras → Plato → Atlanteans → QFT) · 2 The Cycle and the Substrate (base-60, D₃₆₀) · 3 The Alignment Formula (Ψ) · 4 Observation and Disturbance · 5 Energy as Alignment · 6 The Substrate Memory | [framework/harmonic-law.md](framework/harmonic-law.md), [framework/measurement.md](framework/measurement.md), [framework/the-cycle.md](framework/the-cycle.md) |
-| **II. Geometry: The Harmonic Mirror** (60°–120°) | Geometry as the visible language of resonance | 7 Sacred Geometry & Harmonic Mathematics (Flower of Life, Metatron's Cube, π/φ/√2/√3 as harmonic ratios) · 8 The Platonic Resonators · 9 The Vortex and the Spiral · 10 Geometric Cavities (pyramid, Merkaba, Casimir-like nodes) · 11 The Geometry of Spin · 12 The Atlantean Grid | [framework/spirals-vortices.md](framework/spirals-vortices.md), [framework/symmetry.md](framework/symmetry.md), [framework/spin.md](framework/spin.md), [framework/civilization-grid.md](framework/civilization-grid.md) |
+| **I. Foundation: The Law of Alignment** (0°–60°) | The substrate — lattice of cycles, resonance, divisors | 1 The Search for Harmony (Pythagoras → Plato → Atlanteans → QFT) · 2 The Cycle and the Substrate (base-60, D₃₆₀) · 3 The Alignment Formula (Ψ) · 4 Observation and Disturbance · 5 Energy as Alignment · 6 The Substrate Memory | [framework/harmonic-law.md](framework/harmonic-law.md), [framework/selection-rule.md](framework/selection-rule.md), [framework/measurement.md](framework/measurement.md), [framework/the-cycle.md](framework/the-cycle.md) |
+| **II. Geometry: The Harmonic Mirror** (60°–120°) | Geometry as the visible language of resonance | 7 Sacred Geometry & Harmonic Mathematics (Flower of Life, Metatron's Cube, π/φ/√2/√3 as harmonic ratios) · 8 The Platonic Resonators · 9 The Vortex and the Spiral · 10 Geometric Cavities (pyramid, Merkaba, Casimir-like nodes) · 11 The Geometry of Spin · 12 The Atlantean Grid | [framework/sacred-geometry.md](framework/sacred-geometry.md), [framework/spirals-vortices.md](framework/spirals-vortices.md), [framework/symmetry.md](framework/symmetry.md), [framework/spin.md](framework/spin.md), [framework/civilization-grid.md](framework/civilization-grid.md) |
 | **III. Resonance: Dynamics of the Field** (120°–180°) | How phase, coherence, vibration generate form and energy | 13 The Resonance Tensor (R_μν) · 14 Phase Arrays and Harmonic Devices (Utron arrays, Casimir cavities) · 15 Cross-Domain Coupling (EM ↔ acoustic ↔ optical ↔ fluidic ↔ quantum — the five harmonic pillars) · 16 Contextual Selection Rules (N_context(t), Dₙ₍ₜ₎) · 17 Resonance Collapse and Emergence · 18 Harmonic Stability | [framework/phase-mechanics.md](framework/phase-mechanics.md), [framework/resonant-energy.md](framework/resonant-energy.md) |
 | **IV. The Living Substrate: Water and Consciousness** (180°–240°) | The bridge between physics and life | 19 Water as Resonant Medium · 20 Living Water vs. Dead Water · 21 The Biofield · 22 Resonant Healing · 23 Hemi-Sync and Brain Harmonics (D₆₀ sets, 1–30 Hz, Schumann coupling) · 24 Consciousness as Coherence Field | [framework/living-substrate.md](framework/living-substrate.md) |
 | **V. Civilization and the Grid** (240°–300°) | Resonance principles in society, architecture, governance | 25 Atlantean Resonant Governance · 26 Architecture as Resonance Technology · 27 Social Coherence · 28 The Alignment Network · 29 Entropic Civilizations · 30 Restoring the Grid | [framework/civilization-grid.md](framework/civilization-grid.md) |
@@ -73,6 +73,15 @@ The outline cites companion papers that exist in the corpus but have
 not yet been registered here: **"Phase Array Overview"**, **"Harmonic
 Array Framework"**, **"Alignment Equations"**. When they arrive they
 follow the standard ingestion protocol (D360/A360 tracks).
+
+*Partial coverage note:* the Appendix-A "Alignment Equations" material
+(A₃₆₀ projector, action, conserved tensor, contextual rule) arrived
+via **Selection Rule Expanded** (`selection-rule-2026-07-02` →
+[framework/selection-rule.md](framework/selection-rule.md)); the
+Appendix-C sacred-geometry grammar arrived via **Sacred Shapes**
+(`sacred-shapes-2026-07-02` →
+[framework/sacred-geometry.md](framework/sacred-geometry.md)). The
+named papers themselves remain unregistered.
 
 ---
 

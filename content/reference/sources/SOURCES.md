@@ -80,6 +80,39 @@ ingestion protocol in the repo `CLAUDE.md`).
   `framework/phase-mechanics.md` §2 (the Phase Gradient Law /
   "Atla-Tane Force").
 
+### `selection-rule-2026-07-02` — Selection Rule Expanded
+
+- **Title:** Selection Rule Expanded
+- **Track:** A360/B360 (the A₃₆₀ formal treatment)
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-02 (registration date; document undated)
+- **File:** [Selection-Rule-Expanded.docx](Selection-Rule-Expanded.docx)
+- **Status:** **Dialogue-format working notes** (an AI-assistant voice
+  is present in the text; the second half repeats the field-theory
+  section in plaintext + LaTeX forms). Ingested as the corpus's
+  "Alignment Equations" material — the mathematical hardening of A₃₆₀
+  the book outline anticipates as Appendix A.
+- **Anchors:** `framework/selection-rule.md` (the whole formal
+  apparatus: the 24-divisor enumeration, projector/mask, worked
+  example, 360-sample FFT recipe, internal phase fiber, action +
+  penalty λ, defect sources, conserved T_μν, BI saturation, the
+  12-site ring experiment); `framework/harmonic-law.md` §3 addendum;
+  `framework/resonant-energy.md` §6 conserved-formulation pointer.
+
+### `sacred-shapes-2026-07-02` — Sacred Shapes
+
+- **Title:** Sacred Shapes
+- **Track:** A360 (geometry curriculum — outline Domain II ch. 7–8)
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-02 (registration date; document undated)
+- **File:** [Sacred-Shapes.docx](Sacred-Shapes.docx)
+- **Status:** The generative grammar of sacred geometry — minimal
+  atoms, 2D/3D compounds, the growth hierarchy, and the
+  symbol→minimal-set decomposition table.
+- **Anchors:** `framework/sacred-geometry.md` (the whole grammar);
+  `framework/civilization-grid.md` §2 cross-link; 8 vocabulary
+  entries.
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

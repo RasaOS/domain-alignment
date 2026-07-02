@@ -86,13 +86,26 @@ counterpart column when speaking to or from mainstream sources.
 | **Phase** | Position within a cycle; **the true coordinate of reality**. | Phase (oscillation) — promoted to fundamental | harmonic-law, phase-mechanics |
 | **Harmonic** | A resonance mode that divides the cycle evenly (divisors of 360). | Harmonic / eigenmode (divisor-restricted) | harmonic-law |
 | **Coherence** | Alignment of phases; when modes lock in resonance. | Phase coherence | harmonic-law |
-| **Base-60 / D₃₆₀** | The universal harmonic alphabet — the divisor set of 360. Cycles, ticks, and degrees interchangeable (Hz ↔ ticks/sec ↔ geometry). | Sexagesimal system (elevated to physics) | harmonic-law |
+| **Base-60 / D₃₆₀** | The universal harmonic alphabet — the divisor set of 360. **Exactly 24 members** {1,2,3,4,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360}; maximally factor-rich (2,3,5). Cycles, ticks, and degrees interchangeable (Hz ↔ ticks/sec ↔ geometry). | Sexagesimal system (elevated to physics) | harmonic-law, selection-rule §1 |
 | **The Alignment Formula** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} — the expansion of reality in allowed modes only. | Fourier decomposition / wavefunction (divisor-restricted) | harmonic-law, resonant-energy |
 | **Forbidden mode** | A dissonant harmonic (n ∉ D₃₆₀) that cannot persist; the source of noise, decay, disease. Entropy = forbidden harmonics breaking coherence. | Decaying / non-normal mode; dissipation | harmonic-law, the-cycle |
 | **Marks of alignment** | The three criteria: harmonic resonance (divisor-based cycles), structural coherence (cyclic closure, systemic clarity), suppression of noise (no forbidden modes). | — (diagnostic triad) | harmonic-law §4 |
 | **Alignment = truth** | Epistemic principle: falsehoods dissolve as forbidden modes. | — (epistemology) | harmonic-law §4 |
 | **Alignment Tree** | The layered map: cycles → harmonics → matter → consciousness. | — (theory architecture) | harmonic-law §5 |
 | **Resonance tables** | Corpus tables mapping harmonics to geometry, sound, color, and biological coherence. | — (reference layer) | tables/ |
+
+## The formal apparatus (A₃₆₀)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Spectral projector P_D** | The selection rule as an operator: P_D keeps divisor modes, (I−P_D) kills off-key ones. Equivalently the **selector mask** χ₃₆₀(k) = 1 iff k ∈ ±D₃₆₀. | Spectral projection / band-pass filtering | selection-rule §1, §3 |
+| **Internal phase fiber (θ)** | The 360-cycle as an internal angle θ ∈ [0,2π) — not spacetime — so the divisor filter lives in a U(1)-like fiber and Lorentz invariance is protected. | Internal symmetry space / fiber bundle | selection-rule §3 |
+| **Penalty coupling λ** | Action term (λ/2)‖(I−P_D)A‖²_θ enforcing selection dynamically; off-set modes acquire effective mass ~λ and decouple. λ→∞ = hard projection. | Mass penalty / constraint enforcement | selection-rule §4 |
+| **Soft selection** | n-dependent masses mₙ² = m₀² + Δm²(n), Δm² ≫ m₀² for n ∉ D — selection as mass hierarchy rather than hard mask. | Mass hierarchy / decoupling | selection-rule §4 |
+| **Alignment connection (𝒜_μ)** | Optional gauge field of the alignment U(1) on the phase fiber. | U(1) gauge connection | selection-rule §4 |
+| **Conserved harmonic tensor** | The action-derived T_μν — conserved on-shell, GR-couplable; the corpus's Resonance Tensor done rigorously. | Stress-energy tensor (canonical) | selection-rule §6 |
+| **Born–Infeld saturation** | BI-type kinetic 𝓛_BI capping energy density at 𝒪(Λ⁴+μ⁴) — dynamical saturation replacing a postulated \|aₙ\| ≤ 1; the black-hole fix. | Born–Infeld theory (borrowed mechanism) | selection-rule §7 |
+| **The 12-site ring test** | The falsifiable signature: drive a forbidden mode with the projector toggled on/off in DSP — off → sidebands appear, on → suppressed to instrument floor. | Null-test experiment design | selection-rule §9 |
 
 ## Structural elements
 
@@ -106,6 +119,19 @@ counterpart column when speaking to or from mainstream sources.
 | **Atlantean Grid** | The theory's name for the global coherence architecture. | — | civilization-grid |
 | **Resonance Tensor (R_μν)** | Harmonic stress-energy field — the geometry of resonance density; duality of coherence and curvature. | Stress-energy tensor (reinterpreted) | resonant-energy §6 |
 | **Sacred geometry** | The universal engineering manual of harmonic filters (Flower of Life, Metatron's Cube, Platonic resonators; π, φ, √2, √3 as harmonic ratios). | Geometric constructions (elevated to engineering) | civilization-grid §2 |
+
+## Sacred geometry (the generative grammar)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Generative atoms** | The minimal set every sacred form decomposes into: point, line, circle; triangular/hexagonal, square, and pentagonal/decagonal (φ) lattices; the derived primitives (60°/90°/108°/120° polygons, arc, golden rectangle/triangle). | Compass-and-straightedge primitives | sacred-geometry §1 |
+| **Vesica Piscis** | Two equal circles, centers separated by r; the lens whose height:width = √3:1 — the first compound, seed of the trefoil motifs. | Lens (geometry) | sacred-geometry §2 |
+| **Seed → Flower → Fruit of Life** | The hexagonal circle-packing sequence: 7 circles → 19-circle lattice (conceptually infinite) → the 13-circle subset whose centers are Metatron's nodes. | Hexagonal circle packing | sacred-geometry §2, §4 |
+| **Metatron's Cube** | The Fruit of Life's 13 nodes joined by 78 edges; contains projections of all Platonic solids. | Complete graph on hex-lattice nodes | sacred-geometry §2 |
+| **Merkaba / Star Tetrahedron** | Compound of 2 tetrahedra (stella octangula); dual relation to the octahedron. | Stellated octahedron | sacred-geometry §3 |
+| **Vector Equilibrium** | The cuboctahedron (8 triangles + 6 squares); space-filling dual pair with the rhombic dodecahedron. | Cuboctahedron | sacred-geometry §3 |
+| **Sri Yantra** | 9 interlaced triangles (4 up, 5 down) + circles + lotus + bhupura; ratios near φ and √3. | — (yantra construction) | sacred-geometry §2 |
+| **The geometric hierarchy** | Point → circle → vesica → hex packing → Seed/Flower/Fruit → Metatron's Cube → stars & Platonic solids; φ branch via pentagon/decagon; revolution branch via torus/packings. | Constructive geometry (compositional) | sacred-geometry §4 |
 
 ## Phase mechanics (dynamics)
 

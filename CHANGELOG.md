@@ -4,6 +4,56 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.4.0 — 2026-07-02
+
+### The formal apparatus + the geometry grammar
+
+Two sources registered: **`selection-rule-2026-07-02`** (Selection
+Rule Expanded — dialogue-format working notes, recorded as such in the
+ledger; the corpus's "Alignment Equations" / outline-Appendix-A
+material) and **`sacred-shapes-2026-07-02`** (Sacred Shapes — the
+generative grammar of sacred geometry; outline ch. 7–8 material).
+
+- `framework/selection-rule.md` — **NEW (Foundation, formal)**: the
+  A₃₆₀ selection rule hardened — **D₃₆₀ enumerated (24 divisors)**;
+  spectral projector P_D / selector mask χ₃₆₀; real-field form; the
+  worked raw→aligned example (forbidden 7-mode projected out);
+  360-sample FFT recipe; the internal phase fiber θ (Lorentz
+  protected); the action principle with penalty coupling λ (off-key
+  modes decouple with mass ~λ); nonlinear closure U_int[P_D A];
+  defects as conserved sources (worldline + topological 2-form);
+  the **conserved harmonic tensor** T_μν (action-derived; fixes the
+  hand-authored R_μν — cross-linked from resonant-energy §6);
+  soft selection via n-dependent masses; **Born–Infeld saturation**
+  (energy density capped — the black-hole fix); the three boxed
+  publishable equations; units/symmetry notes; the **falsifiable
+  12-site ring experiment** (projector on/off DSP signature); the
+  derivation checklist.
+- `framework/sacred-geometry.md` — **NEW (Geometry)**: the generative
+  grammar — minimal atoms (point/line/circle; hex/square/φ lattices;
+  60°/90°/108°/120° primitives); 23 2D compounds (Vesica Piscis √3:1,
+  Seed→Flower→Fruit of Life, Metatron's Cube 13-nodes/78-edges
+  containing all Platonic projections, pentagram/decagram φ stars,
+  Sri Yantra, labyrinth, Borromean rings, golden spiral…); 12 3D
+  compounds (Merkaba/stella octangula, Platonic set, Kepler–Poinsot,
+  vector equilibrium + rhombic-dodeca dual, 5-tetrahedra compound,
+  torus, FCC packings, 64-tetra grid); the growth hierarchy; the
+  symbol→minimal-set table.
+- Framework 13 → **15 concept files**; harmonic-law.md §3 addendum
+  (the 24 divisors + formal-treatment pointer); resonant-energy.md §6
+  conserved-formulation pointer; civilization-grid.md §2 grammar
+  link; PHILOSOPHY + CORPUS + framework/README tables updated (CORPUS
+  notes partial coverage of the cited-not-yet-ingested companion
+  papers).
+- `vocabulary.md` — +16 terms in two new sections: **the formal
+  apparatus** (projector, phase fiber, penalty λ, soft selection,
+  alignment connection, conserved tensor, BI saturation, 12-site ring
+  test) and **sacred geometry** (generative atoms, vesica,
+  Seed/Flower/Fruit, Metatron's Cube, Merkaba, vector equilibrium,
+  Sri Yantra, the hierarchy); D₃₆₀ entry now enumerates 24 members.
+- `rasa.json` 0.4.0 (6 sources in `rasa.sources[]`); `check-manifest`
+  GREEN (40 files).
+
 ## 0.3.0 — 2026-07-01
 
 ### The six-track corpus: definitions + book outline + B360 index ingested

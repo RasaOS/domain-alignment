@@ -3,7 +3,7 @@ title: "The Harmonic Law: Cycle, Phase, and the Divisors of 360"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Foundation
-sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, b360-evi-2026-07-01]
+sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, b360-evi-2026-07-01, selection-rule-2026-07-02]
 ---
 
 # The Harmonic Law
@@ -63,13 +63,18 @@ The formal statement of allowed modes:
 
 - Only modes whose index n is a divisor of 360 appear in the sum —
   these are the **allowed modes**. Everything that persists is built
-  from them.
+  from them. **D₃₆₀ has exactly 24 members:**
+  {1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45,
+  60, 72, 90, 120, 180, 360} — a maximally factor-rich set (2, 3, 5).
 - Relation to standard machinery: quantum wavefunctions, Fourier
   decomposition, and geometric standing waves are all views of this
   same harmonic expansion.
 - **Forbidden mode** — a dissonant harmonic (n ∉ D₃₆₀) that cannot
   persist; the source of noise, decay, disease. Non-divisors decay as
   entropy.
+- **The formal treatment** — the rule as a spectral projector, its
+  action principle, the conserved tensor, and the experiment that can
+  falsify it — is [selection-rule.md](selection-rule.md).
 
 ## 4. The marks of alignment
 

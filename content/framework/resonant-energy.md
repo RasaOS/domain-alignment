@@ -140,6 +140,12 @@ R_μν(x,t) = Σ_{n,m ∈ D₃₆₀} aₙ a*ₘ e^{i(φₙ−φₘ)} h_μν(n,m
 (**Tensor** — harmonic stress-energy field: the geometry of resonance
 density.)
 
+**Conserved formulation:** the action-derived version of this tensor —
+conserved on-shell, dimensionally consistent, GR-couplable, with
+per-mode weights moved into n-dependent masses — is
+[selection-rule.md](selection-rule.md) §6. That file is the formal
+hardening of this section.
+
 ## 7. The energy-domain hierarchy
 
 | Domain | Classical variable | Resonance variable | Harmonic law |

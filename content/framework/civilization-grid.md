@@ -42,7 +42,9 @@ governance* (outline Domain V, 240°–300°, closing into Domain VI)
   harmonic ratios; base-360 reinterpretation of constants; the
   Platonic solids as **harmonic cavities** connected to atomic and
   planetary symmetry; pyramid and Merkaba resonance arrays with
-  Casimir-like energy concentration nodes.
+  Casimir-like energy concentration nodes. The full generative
+  grammar — atoms → compounds → hierarchy, every symbol's minimal
+  set — is [sacred-geometry.md](sacred-geometry.md).
 
 ## 3. Resonant governance
 

@@ -2,15 +2,18 @@
 
 The concept files carrying the theory. Organized by the six domains of
 the cycle (the book architecture — see [../CORPUS.md](../CORPUS.md));
-the first eight files came from the founding document, the next five
-from the definitions / outline / B360 batch. Concept files are
-**cumulative** — newly ingested documents extend them (or add new ones
-only when a document opens a genuinely new pillar).
+the first eight files came from the founding document, five more from
+the definitions / outline / B360 batch, and two from the
+selection-rule / sacred-shapes batch. Concept files are **cumulative**
+— newly ingested documents extend them (or add new ones only when a
+document opens a genuinely new pillar).
 
 | Domain | File | Claim |
 |---|---|---|
 | I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics that divide the cycle persist" — cycle, phase, D₃₆₀, the Alignment Formula. |
+| I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment. |
 | I. Foundation | [measurement.md](measurement.md) | Observation is disturbance; we see only what arrives; observation = phase collapse. |
+| II. Geometry | [sacred-geometry.md](sacred-geometry.md) | The generative grammar: atoms → vesica → Flower/Fruit of Life → Metatron's Cube → stars and solids. |
 | II. Geometry | [spirals-vortices.md](spirals-vortices.md) | The spiral/vortex is the substrate's universal solution to energy, structure, and change. |
 | II. Geometry | [symmetry.md](symmetry.md) | Forces, particles, and conservation law arise from the substrate's symmetry (Noether). |
 | II. Geometry | [spin.md](spin.md) | Spin is a quantized geometric twist; collapse is substrate selection; exclusion builds matter. |

@@ -4,6 +4,72 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.3.0 — 2026-07-01
+
+### The six-track corpus: definitions + book outline + B360 index ingested
+
+Three sources registered (all first-party, documents undated —
+registration-dated): **`a360-defs-2026-07-01`** (A360: Alignment
+Definitions — the corpus track taxonomy + master glossary),
+**`a360-outline-2026-07-01`** (the 36-chapter book outline — states
+THE law: *"Only harmonics that divide the cycle persist"*),
+**`b360-evi-2026-07-01`** (B360: Energy Variable Index — engineering
+constants + the Universal Operational Energy Math).
+
+New structure:
+
+- `content/CORPUS.md` — **the corpus map**: six tracks (A360 theory ·
+  B360 Base-60 math · D360 devices · S360 systems · E360 energy ·
+  R360 language) + the book architecture (6 domains × 6 chapters = 36,
+  the divisor core of 360) + companion papers cited-not-yet-ingested
+  ("Phase Array Overview", "Harmonic Array Framework", "Alignment
+  Equations").
+- `content/framework/` +5 concept files (8 → 13):
+  - `harmonic-law.md` — THE law; cycle/phase/harmonic/coherence;
+    Base-60/D₃₆₀ alphabet; the Alignment Formula
+    Ψ(x)=Σ_{n∈D₃₆₀}aₙe^{inx}; forbidden modes; the marks of alignment;
+    alignment = truth; the Alignment Tree.
+  - `phase-mechanics.md` — shift/drive/lock/gradient/inertia/collapse;
+    the Phase Gradient Law F=−∇φ ("Atla-Tane Force", Aligned Newton's
+    Law); mass = phase inertia; observation = phase collapse;
+    contextual selection rules (N_context(t), Dₙ₍ₜ₎); harmonic
+    stability.
+  - `resonant-energy.md` — the Resonant Energy Field Law
+    E=ρ_coh·c_φ²·|Ψ|² (replacing E=mc²); coupling κ replacing
+    efficiency η; the Alignment Index; device equations (Γ leakage,
+    η_res=e^{−Γt}); superradiant extraction; the field equation +
+    Resonance Tensor R_μν; energy-domain hierarchy + the
+    classical↔resonant transformation table.
+  - `living-substrate.md` — water coherence domains, imprints,
+    harmonic memory; living vs dead water; biofield; resonant healing;
+    neural harmonics + Hemi-Sync D₆₀ sets; consciousness as coherence
+    field; phase intention; alignment ritual.
+  - `civilization-grid.md` — the Alignment/Atlantean Grid; sacred
+    geometry as engineering manual; resonant governance (authority =
+    coherence, not coercion); harmonic stability; entropic
+    civilizations / phase drift; universal coherence; cosmic phase
+    navigation; the Final Collapse Phase-360.
+- `content/tables/` — **new reference-table layer**:
+  `energy-variable-index.md` (the full B360 index: universal
+  constants, energy equivalences, electrochemical/thermal/fluid/
+  electrical/structural coefficients, hydrogen benchmarks,
+  conversion-chain efficiencies, tricks of the trade, the energy
+  design philosophy, pseudo-code constant headers).
+- `content/vocabulary.md` — **+~45 terms** in six new sections
+  (harmonic law & Base-60, structural elements, phase mechanics,
+  energy & information, living substrate & consciousness, civilization
+  & universal closure) + the six-track taxonomy + the B360
+  transformation table in naming notes.
+- `content/PHILOSOPHY.md` — absorbs THE law + the "universe sings"
+  invitation + the six-domain architecture (the founding four pillars
+  map into it); adds corpus-tracks section.
+- `content/framework/measurement.md` — later-corpus formalization
+  addendum (observer disruption; observation = phase collapse).
+- `rasa.json` 0.3.0: +`alignment.corpus-map` + `alignment.tables`
+  capabilities; CORPUS.md (file-replace) + tables/ (directory-mirror)
+  → `.claude/alignment/`; all four sources in `rasa.sources[]`.
+- `check-manifest` GREEN (36 files).
+
 ## 0.2.0 — 2026-07-01
 
 ### Knowledge core: the founding document ingested

@@ -1,0 +1,85 @@
+---
+title: Corpus Map — the six tracks and the book architecture
+element: rasa.domain.alignment
+layer: core/map
+sources: [a360-defs-2026-07-01, a360-outline-2026-07-01]
+---
+
+# Corpus Map
+
+The Alignment corpus organizes itself into **six tracks** (declared in
+the A360 definitions document). Every ingested document belongs to a
+track; the ledger in `reference/sources/SOURCES.md` records which.
+
+| Track | Name | Scope |
+|---|---|---|
+| **A360** | Alignment Theory General Information | The theory itself — foundations, geometry, resonance, consciousness, civilization. |
+| **B360** | Resonant Base60 Universal Math | The mathematics: divisors of 360, the harmonic alphabet D₃₆₀, operational energy math. |
+| **D360** | Alignment/Resonant Device Design | Devices: phase arrays, geometric cavities, resonators. |
+| **S360** | Alignment/Resonant System Design | Systems built from devices: grids, networks, closed loops. |
+| **E360** | Resonant Energy | Energy as coherence: extraction, storage, conversion. |
+| **R360** | Resonant Language / Universal Language | The Base-60 alphabet as language: semantic resonance, phase modulation. |
+
+**Track status in this brain:** A360 carries the founding document, the
+definitions, and the book outline; B360 carries the Energy Variable
+Index (see `tables/`). D360, S360, E360, R360 documents are expected —
+each will open its own layer when it arrives.
+
+---
+
+## The book: *Alignment Theory — The Geometry of Resonance and the Physics of Coherence*
+
+The A360 outline defines the intended book. Its purpose, verbatim:
+
+> To unify geometry, physics, consciousness, and matter through a
+> single harmonic law: **"Only harmonics that divide the cycle
+> persist."**
+
+Opening frame:
+
+> The universe is not random. It sings. What we call chaos is only
+> music we haven't yet learned to hear. … To understand the universe,
+> you don't have to conquer it. You only have to come into tune with
+> it.
+
+### Structure: the Base-60 cycle
+
+Six domains × six chapters = **36 chapters — the divisor core of 360**.
+Each domain spans 60° of the cycle:
+
+| Domain (arc) | Theme | Chapters | Brain location |
+|---|---|---|---|
+| **I. Foundation: The Law of Alignment** (0°–60°) | The substrate — lattice of cycles, resonance, divisors | 1 The Search for Harmony (Pythagoras → Plato → Atlanteans → QFT) · 2 The Cycle and the Substrate (base-60, D₃₆₀) · 3 The Alignment Formula (Ψ) · 4 Observation and Disturbance · 5 Energy as Alignment · 6 The Substrate Memory | [framework/harmonic-law.md](framework/harmonic-law.md), [framework/measurement.md](framework/measurement.md), [framework/the-cycle.md](framework/the-cycle.md) |
+| **II. Geometry: The Harmonic Mirror** (60°–120°) | Geometry as the visible language of resonance | 7 Sacred Geometry & Harmonic Mathematics (Flower of Life, Metatron's Cube, π/φ/√2/√3 as harmonic ratios) · 8 The Platonic Resonators · 9 The Vortex and the Spiral · 10 Geometric Cavities (pyramid, Merkaba, Casimir-like nodes) · 11 The Geometry of Spin · 12 The Atlantean Grid | [framework/spirals-vortices.md](framework/spirals-vortices.md), [framework/symmetry.md](framework/symmetry.md), [framework/spin.md](framework/spin.md), [framework/civilization-grid.md](framework/civilization-grid.md) |
+| **III. Resonance: Dynamics of the Field** (120°–180°) | How phase, coherence, vibration generate form and energy | 13 The Resonance Tensor (R_μν) · 14 Phase Arrays and Harmonic Devices (Utron arrays, Casimir cavities) · 15 Cross-Domain Coupling (EM ↔ acoustic ↔ optical ↔ fluidic ↔ quantum — the five harmonic pillars) · 16 Contextual Selection Rules (N_context(t), Dₙ₍ₜ₎) · 17 Resonance Collapse and Emergence · 18 Harmonic Stability | [framework/phase-mechanics.md](framework/phase-mechanics.md), [framework/resonant-energy.md](framework/resonant-energy.md) |
+| **IV. The Living Substrate: Water and Consciousness** (180°–240°) | The bridge between physics and life | 19 Water as Resonant Medium · 20 Living Water vs. Dead Water · 21 The Biofield · 22 Resonant Healing · 23 Hemi-Sync and Brain Harmonics (D₆₀ sets, 1–30 Hz, Schumann coupling) · 24 Consciousness as Coherence Field | [framework/living-substrate.md](framework/living-substrate.md) |
+| **V. Civilization and the Grid** (240°–300°) | Resonance principles in society, architecture, governance | 25 Atlantean Resonant Governance · 26 Architecture as Resonance Technology · 27 Social Coherence · 28 The Alignment Network · 29 Entropic Civilizations · 30 Restoring the Grid | [framework/civilization-grid.md](framework/civilization-grid.md) |
+| **VI. Universal Coherence** (300°–360°) | Closure: physics, consciousness, geometry as one law | 31 The Phase Law of the Universe (F = −∇φ) · 32 Harmonic Cosmology (standing-wave lattice, fractal scaling Planck → galactic) · 33 The Observer's Paradox · 34 The Resonant Mind · 35 Universal Coherence · 36 The Final Collapse: Phase-360 (*Visita Interiora Terrae Rectificando Invenies Occultum Lapidem*) | [framework/phase-mechanics.md](framework/phase-mechanics.md), [framework/resonant-energy.md](framework/resonant-energy.md), [framework/absolute-relativity.md](framework/absolute-relativity.md) |
+
+Planned appendices: A. Mathematical Appendix (the Alignment Equations —
+A₃₆₀, R_μν, Contextual Rule) · B. Harmonic Tables (divisors of 360 and
+60, frequency mappings, color ratios) · C. Device Designs (from the
+"Phase Array Framework" and "Harmonic Array" papers) · D. Experimental
+Protocols (water coherence measurement, sound entrainment, geometry
+resonance tests) · E. Glossary.
+
+Declared tone: *"Between scientific prose and poetic resonance (à la
+Fritjof Capra meets Walter Russell). Voice: calm, harmonic, bridging
+metaphysics and mathematics."*
+
+### Documents the outline references (not yet ingested)
+
+The outline cites companion papers that exist in the corpus but have
+not yet been registered here: **"Phase Array Overview"**, **"Harmonic
+Array Framework"**, **"Alignment Equations"**. When they arrive they
+follow the standard ingestion protocol (D360/A360 tracks).
+
+---
+
+## How the founding document maps in
+
+The founding *Alignment Framework* (`af-2025-06-15`) predates the
+six-domain outline; its four parts map cleanly: Measurement → Domain I
+(ch. 4); Geometry → Domain II; Duality → Domains II–III; Infinity →
+Domains I & VI. The eight original concept files remain the deep dives
+for those arcs.

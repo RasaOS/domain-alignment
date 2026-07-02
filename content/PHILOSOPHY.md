@@ -2,17 +2,35 @@
 title: Domain Philosophy — Alignment Theory
 element: rasa.domain.alignment
 layer: core/manifesto
-sources: [af-2025-06-15]
+sources: [af-2025-06-15, a360-defs-2026-07-01, a360-outline-2026-07-01]
 ---
 
 # Alignment Theory
 
 *A Crystalline Foundation for Individuality and Emergence.*
+*The Geometry of Resonance and the Physics of Coherence.*
 
-This is the manifesto. Everything in this Element — the eight framework
-files under `framework/` and the [glossary](vocabulary.md) — is an
+This is the manifesto. Everything in this Element — the framework
+files under `framework/`, the [corpus map](CORPUS.md), the reference
+[tables](tables/), and the [glossary](vocabulary.md) — is an
 expression of the picture laid out here. When a question about the
 theory is unclear, return to this page.
+
+---
+
+## The law
+
+The whole theory unifies under a single harmonic law:
+
+> **"Only harmonics that divide the cycle persist."**
+
+And its invitation:
+
+> The universe is not random. **It sings.** What we call chaos is only
+> music we haven't yet learned to hear. Every atom, every thought,
+> every star — each is a note in a vast, resonant field seeking
+> harmony with itself. … To understand the universe, you don't have to
+> conquer it. You only have to come into tune with it.
 
 ---
 
@@ -58,17 +76,33 @@ absolutes.
 
 ---
 
-## The four pillars
+## The six domains of the cycle
 
-The framework is organized in four parts. Each pillar has its own
-framework file(s):
+The theory's architecture (per the A360 book outline) is itself a
+Base-60 cycle: six domains × six chapters = 36 — the divisor core of
+360. Each domain spans 60°. Full chapter map: [CORPUS.md](CORPUS.md).
 
-| Pillar | Claim | Framework files |
+| Domain (arc) | Claim | Framework files |
 |---|---|---|
-| **Measurement** | Every act of observation is an interaction that changes what is seen — we see only the echo of reality arriving at our senses. | [measurement.md](framework/measurement.md) |
-| **Geometry** | The spiral/vortex is nature's universal solution for stability and self-organization; forces and particles arise from the deep symmetry of the cosmic substrate. | [spirals-vortices.md](framework/spirals-vortices.md), [symmetry.md](framework/symmetry.md) |
-| **Duality → Individuality** | Particles are not fundamental objects but persistent misalignments in the lattice; spin is a quantized geometric twist; the neutrino exposes the substrate's one broken mirror. | [particles-duality.md](framework/particles-duality.md), [spin.md](framework/spin.md), [parity-violation.md](framework/parity-violation.md) |
-| **Infinity** | Time is a spiral of cycles shaped by resonance, entropy, and return; scale is forever relative, looping back on itself. | [the-cycle.md](framework/the-cycle.md), [absolute-relativity.md](framework/absolute-relativity.md) |
+| **I. Foundation** (0°–60°) | The substrate is a lattice of cycles; phase is the true coordinate; only divisor harmonics (D₃₆₀) persist; observation is disturbance. | [harmonic-law.md](framework/harmonic-law.md), [measurement.md](framework/measurement.md), [the-cycle.md](framework/the-cycle.md) |
+| **II. Geometry** (60°–120°) | Geometry is the visible language of resonance — spirals/vortices, sacred geometry, Platonic resonators; forces and particles arise from the substrate's symmetry. | [spirals-vortices.md](framework/spirals-vortices.md), [symmetry.md](framework/symmetry.md), [spin.md](framework/spin.md) |
+| **III. Resonance dynamics** (120°–180°) | Phase generates force (F = −∇φ), mass (phase inertia), and measurement (phase collapse); energy is coherence (E = ρc_φ²Ψ²); particles are locked misalignments. | [phase-mechanics.md](framework/phase-mechanics.md), [resonant-energy.md](framework/resonant-energy.md), [particles-duality.md](framework/particles-duality.md), [parity-violation.md](framework/parity-violation.md) |
+| **IV. The living substrate** (180°–240°) | Water stores phase-aligned resonance; the biofield is its biological carrier; consciousness is a coherence field phase-locked to the substrate. | [living-substrate.md](framework/living-substrate.md) |
+| **V. Civilization and the grid** (240°–300°) | Resonance principles extend to society: grids as phase arrays, architecture as harmonic filters, governance as coherence stewardship. | [civilization-grid.md](framework/civilization-grid.md) |
+| **VI. Universal coherence** (300°–360°) | Time is a spiral of cycles; scale is forever relative; the cycle closes and begins again (Phase-360). | [the-cycle.md](framework/the-cycle.md), [absolute-relativity.md](framework/absolute-relativity.md), [civilization-grid.md](framework/civilization-grid.md) §5 |
+
+*(The founding document's four pillars — Measurement / Geometry /
+Duality → Individuality / Infinity — map into these six domains; the
+original eight concept files remain the deep dives for their arcs.)*
+
+---
+
+## The corpus
+
+The document corpus organizes into **six tracks** — A360 (theory),
+B360 (Base-60 math), D360 (devices), S360 (systems), E360 (energy),
+R360 (language). See [CORPUS.md](CORPUS.md) for the track map and the
+36-chapter book architecture.
 
 ---
 
@@ -81,6 +115,8 @@ framework file(s):
   for each term, the mainstream-physics concept the term reinterprets —
   the translation table between Alignment vocabulary and standard
   vocabulary.
+- The [tables](tables/) carry the operational numbers (constants,
+  coefficients, benchmarks — the B360 index).
 - Provenance lives in `reference/sources/SOURCES.md`. This domain is
   first-party: the source documents are authored by CKR, and the corpus
   grows as new documents are ingested.

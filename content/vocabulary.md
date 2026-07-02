@@ -77,6 +77,95 @@ counterpart column when speaking to or from mainstream sources.
 | **Möbius spiral of becoming / Möbius strip of scale** | The chase for the infinitely large or small: always moving forward, always returning, never arriving. | Infinity (reinterpreted) | absolute-relativity §2, §5 |
 | **We are made inside the defect** | Bodies, minds, and measurements are built of defects; the universe-as-known is the experience of alignment from our own scale. "Scale is a story, not a fact." | Anthropic situatedness | absolute-relativity §3 |
 
+## The harmonic law & Base-60 (foundation)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **The Harmonic Law** | *"Only harmonics that divide the cycle persist."* The single law unifying geometry, physics, consciousness, and matter. | Mode selection / boundary conditions (loosely) | harmonic-law, CORPUS |
+| **Cycle** | The closed loop; parent symmetry (360). | Period / closed phase space | harmonic-law |
+| **Phase** | Position within a cycle; **the true coordinate of reality**. | Phase (oscillation) — promoted to fundamental | harmonic-law, phase-mechanics |
+| **Harmonic** | A resonance mode that divides the cycle evenly (divisors of 360). | Harmonic / eigenmode (divisor-restricted) | harmonic-law |
+| **Coherence** | Alignment of phases; when modes lock in resonance. | Phase coherence | harmonic-law |
+| **Base-60 / D₃₆₀** | The universal harmonic alphabet — the divisor set of 360. Cycles, ticks, and degrees interchangeable (Hz ↔ ticks/sec ↔ geometry). | Sexagesimal system (elevated to physics) | harmonic-law |
+| **The Alignment Formula** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} — the expansion of reality in allowed modes only. | Fourier decomposition / wavefunction (divisor-restricted) | harmonic-law, resonant-energy |
+| **Forbidden mode** | A dissonant harmonic (n ∉ D₃₆₀) that cannot persist; the source of noise, decay, disease. Entropy = forbidden harmonics breaking coherence. | Decaying / non-normal mode; dissipation | harmonic-law, the-cycle |
+| **Marks of alignment** | The three criteria: harmonic resonance (divisor-based cycles), structural coherence (cyclic closure, systemic clarity), suppression of noise (no forbidden modes). | — (diagnostic triad) | harmonic-law §4 |
+| **Alignment = truth** | Epistemic principle: falsehoods dissolve as forbidden modes. | — (epistemology) | harmonic-law §4 |
+| **Alignment Tree** | The layered map: cycles → harmonics → matter → consciousness. | — (theory architecture) | harmonic-law §5 |
+| **Resonance tables** | Corpus tables mapping harmonics to geometry, sound, color, and biological coherence. | — (reference layer) | tables/ |
+
+## Structural elements
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Phase array** | A set of resonant elements arranged to amplify or cancel waves. | Phased array (generalized) | civilization-grid, CORPUS |
+| **Geometric cavity** | A harmonic container (pyramid, dodecahedron) that selects allowed modes. | Resonant cavity | civilization-grid |
+| **Harmonic filter** | Geometry or structure that only passes divisor-based modes. | Mode filter | civilization-grid |
+| **Resonant node** | The focal point where aligned modes converge. | Antinode / focal point | civilization-grid |
+| **Alignment Grid** | A network of nodes (pyramids, stone circles, sacred sites, aquifers, crystals) forming a coherent global array. | — (ley-line / sacred-site network) | civilization-grid |
+| **Atlantean Grid** | The theory's name for the global coherence architecture. | — | civilization-grid |
+| **Resonance Tensor (R_μν)** | Harmonic stress-energy field — the geometry of resonance density; duality of coherence and curvature. | Stress-energy tensor (reinterpreted) | resonant-energy §6 |
+| **Sacred geometry** | The universal engineering manual of harmonic filters (Flower of Life, Metatron's Cube, Platonic resonators; π, φ, √2, √3 as harmonic ratios). | Geometric constructions (elevated to engineering) | civilization-grid §2 |
+
+## Phase mechanics (dynamics)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Phase shift** | Change in position within the cycle (alignment or misalignment). | Phase shift | phase-mechanics |
+| **Phase drive** | Active input of energy to lock or shift phases (chant, sound, light, ritual). | Driving force / entrainment input | phase-mechanics |
+| **Phase lock** | Stable synchronization of oscillators (brainwaves, devices, grids). | Phase-locking / synchronization | phase-mechanics |
+| **Phase gradient (Aligned Newton's Law / "Atla-Tane Force")** | Spatial difference in phase; **produces force**: F = −∇φ. Power flux P = Ψ²∇φ. | F = −∇V (potential identified with phase) | phase-mechanics §2 |
+| **Phase inertia** | Resistance to phase change — **mass**. | Mass (reinterpreted) | phase-mechanics §3 |
+| **Phase collapse** | Sudden re-alignment of forbidden to allowed modes (quantum jump, measurement). Observation = phase collapse. | Wavefunction collapse / quantum jump | phase-mechanics §4 |
+| **Observer disruption** | Measurement collapses perfect symmetry (the definitions-doc name for "seeing is touching"). | Observer effect | phase-mechanics, measurement |
+| **Resonance window** | Context where certain harmonics are allowed (day/night, cosmic cycle). | Time-dependent boundary conditions | phase-mechanics |
+| **Contextual selection rules** | N_context(t), Dₙ₍ₜ₎ — the allowed divisor set varies with context; conscious influence enters as a time-varying term. | Selection rules (context-dependent) | phase-mechanics §4 |
+| **Phase modulation** | Encoding information by altering phase — the language of resonance. | Phase modulation (PM) | phase-mechanics, R360 track |
+| **Phase drift** | Gradual loss of divisor-lock; diagnostic of decay in systems and societies. | Drift / decoherence | civilization-grid §4 |
+
+## Energy & information
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Alignment energy** | Quantized harmonic order stored in the substrate; energy = quantized coherence, not chaos. | Potential energy (as phase storage) | resonant-energy |
+| **Resonant Energy Field Law** | E = ρ_coh·c_φ²·\|Ψ\|² — coherence density × phase velocity² × amplitude². Replaces E = mc². Full law: dE/dt = P_in − ΓE + κ\|Ψ\|²∇φ. | Mass-energy equivalence (reinterpreted) | resonant-energy §2 |
+| **Energy as resonance density** | E = \|Ψ\|² = Σ\|aₙ\|²; only divisor harmonics contribute. | Energy density / Parseval's theorem | resonant-energy §1 |
+| **Coupling coefficient κ** | Harmonic coupling replacing efficiency η: κ_{n→m} = resonance overlap; n·m ∈ D₃₆₀ → κ≈1 (perfect conversion), else κ→0. | Conversion efficiency η (reinterpreted) | resonant-energy §3 |
+| **Alignment Index (A)** | A = Σ(κ\|aₙ\|²)/Σ\|aₙ\|² — proportion of coherent transfer; A=1 → perfect resonance, no entropy export. Equivalently: useful exergy recycled / total input exergy. | Exergy efficiency (reinterpreted) | resonant-energy §4, tables §22 |
+| **Phase leakage (Γ)** | Coherence loss per cycle in a resonant device; η_res = e^{−Γt}. | Damping / Q-factor loss | resonant-energy §5 |
+| **Superradiant extraction** | E_burst = \|Σaₙe^{iφₙ}\|² — energy amplification via synchronized phase resonance; nonlinear coherence gain λ sets the threshold. | Superradiance (generalized) | resonant-energy §5 |
+| **The five harmonic pillars** | Cross-domain coupling: EM ↔ acoustic ↔ optical ↔ fluidic ↔ quantum. | Multi-physics coupling | resonant-energy §7 |
+| **Coherence domain** | A region of water or medium storing phase-aligned resonance. | Coherent domain (water-structure hypothesis) | living-substrate §1 |
+| **Imprint** | Information encoded into a medium by resonance (sound, intention, light). | — (information encoding) | living-substrate §1 |
+| **Harmonic memory** | Persistence of encoded resonance in substrate/water. | — (medium memory) | living-substrate §1 |
+| **Semantic resonance** | Meaning carried by harmonic sequences — Base-60 "words" (the R360 track). | Semantics (as physics) | R360 track |
+
+## Living substrate & consciousness
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Living / dead water** | High-coherence vs. low-coherence water states; maps to vitality vs. entropy. | Structured-water hypothesis | living-substrate §1 |
+| **Biofield** | The water lattice carrying resonance through biological tissues; heart–brain synchronization. | Biofield (as used in that literature) | living-substrate §2 |
+| **Neural harmonics** | Brainwaves as divisor-based modes (theta, alpha, gamma). | EEG bands (divisor-interpreted) | living-substrate §2 |
+| **Hemi-Sync / D₆₀ sets** | Coherence entrainment via D₆₀ frequency sets; practical band 1–30 Hz with Schumann coupling. | Brainwave entrainment | living-substrate §2 |
+| **Alignment healing** | Restoring coherence in biological water domains; alignment = health, misalignment = disease; sound/light/geometry as phase-lock tools. | — (therapeutic claim) | living-substrate §3 |
+| **Resonant consciousness** | Awareness phase-locked to substrate harmonics. | — (consciousness model) | living-substrate §4 |
+| **Phase intention** | Conscious driving of phase through will/focus. | — | living-substrate §4 |
+| **Coherence field** | Collective resonance of minds/hearts in alignment. | — | living-substrate §4 |
+| **Alignment ritual** | Structured act to lock human cycles to cosmic cycles (chant, dance, geometry). | Ritual (as synchronization tech) | living-substrate §4 |
+| **The resonant mind** | The mind as a phase-array interface with the substrate; consciousness as the final alignment filter. | — | living-substrate §4, CORPUS ch. 33–34 |
+
+## Civilization & the universal closure
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Resonant governance** | Stewardship of coherence instead of rule by force; authority = coherence, not coercion; harmonic councils. | Governance (reconceived) | civilization-grid §3 |
+| **Harmonic stability** | Society locked into divisor-based resonance → no war, no collapse. | Social stability (reconceived) | civilization-grid §4 |
+| **Entropic civilization** | A civilization whose harmonic coherence has collapsed; decay predictable through phase drift. | Civilizational decline (diagnostic) | civilization-grid §4 |
+| **Universal coherence** | Consciousness field aligned across humanity → new abilities; all harmonic domains synchronized. | — | civilization-grid §5 |
+| **Cosmic phase navigation** | Travel/time-shift via resonance windows. | — | civilization-grid §5 |
+| **The Final Collapse: Phase-360** | All modes converge; the cycle closes; a new cycle begins (V.I.T.R.I.O.L.). | — (eschatology of the cycle) | civilization-grid §5, CORPUS ch. 36 |
+
 ## Naming notes
 
 - **Alignment Theory** and **Alignment Framework** name the theory and
@@ -84,6 +173,17 @@ counterpart column when speaking to or from mainstream sources.
   in the founding document as a name for the theory's
   duality-replacement claim (see `the-cycle.md` §1 where it names the
   framework itself).
+- **The six tracks** (declared in the A360 definitions document; see
+  [CORPUS.md](CORPUS.md)): **A360** Alignment Theory General
+  Information · **B360** Resonant Base60 Universal Math · **D360**
+  Alignment/Resonant Device Design · **S360** Alignment/Resonant
+  System Design · **E360** Resonant Energy · **R360** Resonant
+  Language/Universal Language.
+- **B360 transformation table** (classical ↔ resonant): power ↔ phase
+  flux Ψ²∇φ · efficiency η ↔ coupling κ · work ↔ phase displacement ·
+  entropy ↔ forbidden modes · temperature ↔ phase velocity · mass ↔
+  stored phase inertia. (Full table:
+  [framework/resonant-energy.md](framework/resonant-energy.md) §8.)
 - **Not AI alignment.** In this domain "alignment" always means the
   substrate's orientational order — never the AI-safety sense
   (RLHF, evals, interpretability).

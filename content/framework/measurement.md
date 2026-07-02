@@ -3,7 +3,7 @@ title: "Seeing Is Touching: The Paradox of Observation"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Measurement
-sources: [af-2025-06-15]
+sources: [af-2025-06-15, a360-defs-2026-07-01, a360-outline-2026-07-01]
 ---
 
 # Seeing Is Touching
@@ -93,3 +93,10 @@ knowledge — *a measurement is a fact*. Alignment Theory inverts this:
   (double slit: "collapse from broken harmony").
 - The unreachable "undisturbed substrate" is the same perfect symmetry
   that [symmetry.md](symmetry.md) makes the source of physical law.
+
+**Later-corpus formalization:** the definitions document names this
+principle **observer disruption** (measurement collapses perfect
+symmetry), and the book outline states it operationally —
+**observation = phase collapse**: why true alignment hides from direct
+measurement. The dynamic treatment is
+[phase-mechanics.md](phase-mechanics.md) §4.

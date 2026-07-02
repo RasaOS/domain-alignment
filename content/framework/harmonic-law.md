@@ -1,0 +1,114 @@
+---
+title: "The Harmonic Law: Cycle, Phase, and the Divisors of 360"
+element: rasa.domain.alignment
+layer: core/framework
+pillar: Foundation
+sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, b360-evi-2026-07-01]
+---
+
+# The Harmonic Law
+
+*Cycle, Phase, and the Divisors of 360*
+
+The single law the whole theory unifies under:
+
+> **"Only harmonics that divide the cycle persist."**
+
+This law becomes the backbone for understanding energy, structure,
+consciousness, and civilization.
+
+---
+
+## 1. The base concepts
+
+The foundational vocabulary (definitions carried verbatim from the
+A360 definitions document):
+
+- **Cycle** — the closed loop; parent symmetry (360).
+- **Phase** — position within a cycle; **the true coordinate of
+  reality**.
+- **Harmonic** — a resonance mode that divides the cycle evenly
+  (divisors of 360).
+- **Coherence** — alignment of phases; when modes lock in resonance.
+- **Defect** — a persistent misalignment; a knot in phase (matter,
+  particle, scar).
+- **Resonance** — reinforcement of aligned waves; energy stored in
+  coherence.
+- **Entropy (Misalignment)** — forbidden harmonics/noise breaking
+  coherence.
+- **Substrate** — the universal harmonic lattice (base fabric of
+  cycles).
+
+## 2. Base-60 and the harmonic alphabet D₃₆₀
+
+- **Base-60 / D₃₆₀** — the universal harmonic alphabet: the divisor
+  set of 360.
+- The universe is a closed loop, not a line; base-60 symmetry gives
+  360° its meaning.
+- **Base-60 cycles, ticks, and degrees are interchangeable units**
+  (Hz ↔ ticks/sec ↔ geometry).
+- **Resonance tables** map harmonics to geometry, sound, color, and
+  biological coherence.
+- Historical lineage (per the book outline, ch. 1): Pythagoras →
+  Plato → Atlanteans → modern quantum field theory. From chaos to
+  resonance: the universe as a **phase engine seeking coherence**.
+
+## 3. The Alignment Formula
+
+The formal statement of allowed modes:
+
+```
+Ψ(x) = Σ_{n ∈ D₃₆₀} aₙ e^{inx}
+```
+
+- Only modes whose index n is a divisor of 360 appear in the sum —
+  these are the **allowed modes**. Everything that persists is built
+  from them.
+- Relation to standard machinery: quantum wavefunctions, Fourier
+  decomposition, and geometric standing waves are all views of this
+  same harmonic expansion.
+- **Forbidden mode** — a dissonant harmonic (n ∉ D₃₆₀) that cannot
+  persist; the source of noise, decay, disease. Non-divisors decay as
+  entropy.
+
+## 4. The marks of alignment
+
+Three criteria listed in the definitions document:
+
+- **Harmonic resonance** — aligned with divisor-based cycles.
+- **Structural coherence** — organized, cyclic closure, and systemic
+  clarity.
+- **Suppression of noise** — no forbidden/disruptive modes.
+
+And the epistemic-social principles stated alongside them:
+
+- **Alignment = truth; falsehoods dissolve as forbidden modes.**
+- **Authority = coherence, not coercion.**
+- Social stability emerges from resonance, ritual, and harmonic
+  councils. (Developed in
+  [civilization-grid.md](civilization-grid.md).)
+
+## 5. The Alignment Tree
+
+**Alignment Tree** — the layered map of the theory: cycles → harmonics
+→ matter → consciousness. Each layer is the previous layer's resonance
+made persistent: divisor harmonics lock into defects (matter), defects
+organize into living coherence domains, coherence domains phase-lock
+into consciousness.
+
+---
+
+## Synthesis
+
+The founding document's "1 is 360" principle
+([spirals-vortices.md](spirals-vortices.md) §5,
+[the-cycle.md](the-cycle.md)) here receives its formal engine: the
+cycle is the parent symmetry, phase is the true coordinate, and the
+divisors of 360 are the alphabet of everything that endures. What the
+founding document called "the substrate's allowed harmonics" is now
+explicit — **D₃₆₀**. Sacred geometry, the platonic resonators, and the
+resonance tables are this law expressed as structure
+([civilization-grid.md](civilization-grid.md),
+[CORPUS.md](../CORPUS.md) Domain II); the operational energy math is
+this law expressed as engineering
+([resonant-energy.md](resonant-energy.md)).

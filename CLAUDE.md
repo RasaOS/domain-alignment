@@ -19,28 +19,44 @@ orientational order — Alignment Theory. It is NOT the AI-safety sense
 (RLHF, evals, interpretability). Never drift the content that way.
 
 The theory in one paragraph: underneath everything is a substrate — a
-universal lattice whose natural state is perfect symmetry. Bosons are
-its resonant waves; fermions are its topological defects; observation
-is disturbance ("seeing is touching"); physical law is what the
+universal lattice whose natural state is perfect symmetry. The single
+law: **"Only harmonics that divide the cycle persist"** (the divisors
+of 360, D₃₆₀). Bosons are its resonant waves; fermions are its
+topological defects; observation is disturbance ("seeing is touching"
+= phase collapse); force is phase gradient, mass is phase inertia;
+energy is coherence (E = ρc_φ²|Ψ|²); physical law is what the
 substrate's symmetry permits (the weak force / neutrino being the one
 cracked mirror); time is a spiral of cycles (entropy = brute-force
-search for resonance); and scale is forever relative. Full statement:
-`content/PHILOSOPHY.md`.
+search for resonance); scale is forever relative; and the same
+harmonic law extends through water and consciousness to civilization.
+Full statement: `content/PHILOSOPHY.md`.
+
+**The corpus has six tracks** (see `content/CORPUS.md`): A360 theory ·
+B360 Base-60 math · D360 device design · S360 system design · E360
+resonant energy · R360 resonant language. Each ingested document
+belongs to a track; D360/S360/E360/R360 documents are expected and
+will open their own layers when they arrive.
 
 ## Layout
 
-- `content/PHILOSOPHY.md` — manifesto (five tenets + four pillars)
+- `content/PHILOSOPHY.md` — manifesto (the law + five tenets + the six
+  domains of the cycle)
+- `content/CORPUS.md` — corpus map (six tracks + the 36-chapter book
+  architecture)
 - `content/vocabulary.md` — locked lexicon + Alignment ↔ mainstream
   translation table
-- `content/framework/` — eight cumulative concept files (measurement,
-  spirals-vortices, symmetry, particles-duality, spin,
-  parity-violation, the-cycle, absolute-relativity)
-- `content/reference/sources/` — SOURCES.md ledger + first-party PDFs
+- `content/framework/` — thirteen cumulative concept files (see
+  `content/framework/README.md` for the domain-organized table)
+- `content/tables/` — operational reference tables (B360 Energy
+  Variable Index)
+- `content/reference/sources/` — SOURCES.md ledger + first-party
+  source documents
 - `content/skills|rules|agents/` — empty toolkit scaffold; a future
   toolkit layer sits on top of the knowledge core
 
-Install shape: PHILOSOPHY, vocabulary, and framework/ install to
-`.claude/alignment/` in consumers; reference/ stays repo-side.
+Install shape: PHILOSOPHY, CORPUS, vocabulary, framework/, and tables/
+install to `.claude/alignment/` in consumers; reference/ stays
+repo-side.
 
 ## The ingestion protocol (how documents become brain)
 

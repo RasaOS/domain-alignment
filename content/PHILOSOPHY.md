@@ -111,6 +111,10 @@ R360 (language). See [CORPUS.md](CORPUS.md) for the track map and the
 - The framework files carry the theory **on its own terms** — the
   claims, the reasoning, the reinterpretations of standard experiments
   (double slit, Stern–Gerlach, Wu).
+- The corpus runs in **two registers** — interpretive (the A360
+  narrative) and rigorous (the operator system, the spectral triple,
+  the flavor paper). Both are canon; neither flattens into the other.
+  See [CORPUS.md](CORPUS.md).
 - The [vocabulary](vocabulary.md) is the locked lexicon. It includes,
   for each term, the mainstream-physics concept the term reinterprets —
   the translation table between Alignment vocabulary and standard

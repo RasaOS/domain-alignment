@@ -113,6 +113,63 @@ ingestion protocol in the repo `CLAUDE.md`).
   `framework/civilization-grid.md` §2 cross-link; 8 vocabulary
   entries.
 
+### `alignment-math-prompt-2026-07-02` — Alignment-Math GPT Prompt v2
+
+- **Title:** Alignment-Math GPT Prompt v2
+- **Track:** B360 (the operator axiomatization — Alignment-Math v2)
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-02 (registration date; document undated)
+- **File:** [Alignment-Math-GPT-Prompt-v2.docx](Alignment-Math-GPT-Prompt-v2.docx)
+- **Status:** **An AI-session system prompt in form; the operator
+  axioms in content.** Declares the six core operators {G,M,A,L,D,B},
+  the alignment/reality functionals, the Triadic Closure Law, and the
+  Master Law (Truth = argmin 𝓕). **Explicitly revises earlier corpus
+  math**: D₃₆₀ vortex harmonics → spectral modes σ(H); "absorbs"
+  vortex/polarity, 3n closure, harmonic triads, φ-phase recursion into
+  operator theory; meta-rule "never mysticism or numerology."
+- **Anchors:** `framework/operator-system.md` (the whole system);
+  succession notes in `framework/harmonic-law.md` §3 and
+  `framework/selection-rule.md`; the two-register note in `CORPUS.md`.
+
+### `flavor-mixing-2026-07-02` — On the Limits of Spectral Geometry in Determining Flavor Mixing
+
+- **Title:** On the Limits of Spectral Geometry in Determining Flavor
+  Mixing — Geometric Resolution of the Residual Flavor Orientation in
+  the Noncommutative Standard Model
+- **Track:** B360 (research mathematics — publication-grade)
+- **Author:** CKR (Chazz K Romeo)
+- **Date:** 2026-07-02 (registration date; document undated)
+- **File:** [On-the-Limits-of-Spectral-Geometry-Flavor-Mixing.docx](On-the-Limits-of-Spectral-Geometry-Flavor-Mixing.docx)
+- **Status:** **Formal research paper** (abstract, 9 sections,
+  Theorems 1–3 with proofs, numerical checks against NuFIT 5.2,
+  literature engagement: Connes, Chamseddine, Barrett,
+  Devastato–Lizzi–Martinetti, van Suijlekom). Companion repo:
+  `github.com/ChazzCoin/Yukawa-Emergence`. Some equation objects
+  dropped in the docx→text conversion (formulas restored in
+  distillation from context; the .docx here is the source of record).
+- **Anchors:** `framework/flavor-alignment.md` (the whole paper).
+
+### `spectral-triple-notebook-2026-07-02` — The Complete Spectral Triple Notebook
+
+- **Title:** The Complete Spectral Triple Notebook
+- **Track:** B360 (research mathematics — working notebook)
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-02 (registration date; document undated)
+- **File:** [Complete-Spectral-Triple-Notebook.docx](Complete-Spectral-Triple-Notebook.docx)
+- **Status:** **Dialogue-format working notebook** (AI-assisted;
+  recorded as such). The full NCG construction: the Alignment Spectral
+  Triple (divisor projectors ⊗ finite flavor space, κ ≈ 0.24, flavor
+  points {1,2,5}), the ten-axiom Connes checklist (KO-dim 1), inner
+  fluctuations → gauge + Higgs, the A-SM Lagrangian + extended
+  spectral action, emergent SU(3)×SU(2)×U(1) from the 2-3-5 divisor
+  lattice, Higgs potential/VEV in closed κ-form, mass/mixing/CP
+  results, RG analysis, the chiral ℂ⊕ℍ⊕M₃(ℂ) extension, and the
+  **publication strategy** (prove a new class of spectral triples;
+  keep metaphysics in a separate interpretive appendix — the
+  two-register rule).
+- **Anchors:** `framework/spectral-triple.md` (the whole
+  construction); `CORPUS.md` two-register section.
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

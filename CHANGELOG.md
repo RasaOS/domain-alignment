@@ -4,6 +4,64 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.5.0 — 2026-07-02
+
+### The research-mathematics layer (B360): operator system + spectral triple + flavor paper
+
+Three sources registered — the corpus's rigorous math arriving:
+**`alignment-math-prompt-2026-07-02`** (Alignment-Math GPT Prompt v2 —
+an AI-session system prompt in form, the operator axioms in content),
+**`flavor-mixing-2026-07-02`** (*On the Limits of Spectral Geometry in
+Determining Flavor Mixing* — a formal research paper; repo
+`ChazzCoin/Yukawa-Emergence`), **`spectral-triple-notebook-2026-07-02`**
+(The Complete Spectral Triple Notebook — dialogue-format working
+notebook, recorded as such).
+
+- `framework/operator-system.md` — **NEW**: the Universal Alignment
+  System (Alignment-Math v2) — six core operators
+  𝒪_univ = {G,M,A,L,D,B}; admissibility (Alignment − Loss − Boundary
+  Coherence = Stable Manifestation); the alignment functionals
+  (Procrustes/commutator forms) + the Reality Functional
+  𝓕 = 𝓔 + λL; the Triadic Closure Law "made mathematically correct"
+  (n-sector → n-simplex); the embedding orientation search algorithm;
+  spectral selection Ψ = Σ_{n∈σ(H)}aₙe^{iλₙx} with triadic closure
+  {λ,2λ,3λ} ⊂ σ(H); **the Master Law: Truth = argmin_R 𝓕(R)** and the
+  meta-rule "never mysticism or numerology."
+- `framework/spectral-triple.md` — **NEW**: the Alignment Spectral
+  Triple — A_geom = Alg(Ĉ₃₆₀,B̂_N,P̂_φ) ⊗ ℂ³, D = Φ̂⊗1 + γ⊗D_F with
+  (D_F)_ij = κ^{|nᵢ−nⱼ|}, κ ≈ 0.24, flavor points {1,2,5}; **all ten
+  Connes axioms verified (KO-dimension 1)**; inner fluctuations →
+  gauge + Higgs ([D_F,A_F]); **emergent SU(3)_A×SU(2)_A×U(1)_A from
+  the 2-3-5 divisor lattice** with geometric couplings (g ≈ 0.204;
+  divisor-class unification 12:1:6); the complete A-SM Lagrangian +
+  extended spectral action; Higgs potential/VEV in closed κ-form;
+  hierarchical masses + mixing (θ₁₂ ≈ κ/2, θ₂₃ ~ κ³, θ₁₃ ~ κ⁴) + CP
+  phase; RG stability (κ geometric; λ > 0 at UV; Λ ∝ 360/R); the
+  chiral ℂ⊕ℍ⊕M₃(ℂ) extension (H_F dim 18); the honest SM-NCG
+  comparison table; the publication strategy.
+- `framework/flavor-alignment.md` — **NEW**: the flavor-mixing paper —
+  Theorem 1 (residual SO(2) orientation obstruction = the geometric
+  origin of undetermined θ₂₃), Theorem 2 (A = αH_e + βH_ν is the
+  unique minimal NCG-admissible resolver), Theorem 3 (the commutator
+  alignment-energy functional has a unique global minimum fixing θ₂₃ —
+  near-maximal, within 1σ of NuFIT 5.2); stability results (masses,
+  θ₁₂/θ₁₃, CKM, Jarlskog untouched); masses-from-spectra /
+  mixing-from-orientation; completion-not-extension of NCG.
+- **The two-register rule codified** (CORPUS.md + PHILOSOPHY): the
+  corpus itself declares rigorous vs interpretive registers ("a
+  reviewer will reject… metaphysical alignment language — these go in
+  a separate interpretive appendix, not the main math"). Both canon;
+  sessions must not flatten one into the other. Succession notes added
+  to `harmonic-law.md` §3 and `selection-rule.md` (D₃₆₀ → σ(H) in v2;
+  D₃₆₀ kept load-bearing in the spectral triple).
+- `vocabulary.md` — +16 research-math terms (six operators, alignment/
+  reality functionals, Master Law, spectral selection, Alignment
+  Spectral Triple, divisor projectors, flavor points/κ, A-SM,
+  divisor-class unification, orientation obstruction,
+  spectra-vs-orientation, two-register rule…). Framework 15 → **18**
+  concept files.
+- `rasa.json` 0.5.0 (9 sources). `check-manifest` GREEN (46 files).
+
 ## 0.4.0 — 2026-07-02
 
 ### The formal apparatus + the geometry grammar

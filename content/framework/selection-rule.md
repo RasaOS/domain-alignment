@@ -232,3 +232,11 @@ mechanism that caps singularities, and one experiment that can say
 [harmonic-law.md](harmonic-law.md) and
 [resonant-energy.md](resonant-energy.md) each have their formal
 counterpart in this file.
+
+**Where the math went next:** the projector machinery here matured in
+two directions — the operator axiomatization
+([operator-system.md](operator-system.md)), which generalizes the
+allowed set from D₃₆₀ to operator spectra σ(H), and the full NCG
+construction ([spectral-triple.md](spectral-triple.md)), which builds
+the divisor projectors into a Connes spectral triple and derives an
+entire field theory from it.

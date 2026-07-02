@@ -75,6 +75,16 @@ The formal statement of allowed modes:
 - **The formal treatment** — the rule as a spectral projector, its
   action principle, the conserved tensor, and the experiment that can
   falsify it — is [selection-rule.md](selection-rule.md).
+- **Math-layer evolution (v2):** the operator axiomatization
+  ([operator-system.md](operator-system.md)) generalizes this law —
+  the allowed set becomes the eigen-spectrum σ(H) of the relevant
+  Hermitian, with triadic closure {λ,2λ,3λ} ⊂ σ(H) as the stability
+  criterion ("the correct mathematical analog of your 360-divisors").
+  Meanwhile the rigorous NCG construction
+  ([spectral-triple.md](spectral-triple.md)) keeps D₃₆₀ load-bearing —
+  as a projector algebra from which gauge structure is *derived*. Both
+  registers are canon; see the two-register note in
+  [../CORPUS.md](../CORPUS.md).
 
 ## 4. The marks of alignment
 

@@ -120,6 +120,27 @@ counterpart column when speaking to or from mainstream sources.
 | **Resonance Tensor (R_μν)** | Harmonic stress-energy field — the geometry of resonance density; duality of coherence and curvature. | Stress-energy tensor (reinterpreted) | resonant-energy §6 |
 | **Sacred geometry** | The universal engineering manual of harmonic filters (Flower of Life, Metatron's Cube, Platonic resonators; π, φ, √2, √3 as harmonic ratios). | Geometric constructions (elevated to engineering) | civilization-grid §2 |
 
+## The research-mathematics layer (Alignment-Math v2 / NCG)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **The six core operators 𝒪_univ = {G,M,A,L,D,B}** | Geometry, Material, Alignment, Loss, Drive, Boundary — the parent degrees of freedom of any system (physical, informational, semantic, energetic, computational). | System/control decomposition (generalized) | operator-system §1 |
+| **Alignment operator (v2)** | A(α,β) = αH₁ + βH₂ — the central relational operator between sector Hermitians; reveals structural tension, generates evolution flow e^{tA}. | Linear pencil of Hermitians | operator-system §1, flavor-alignment §3 |
+| **Alignment functional** | E_direct(R) = ‖H₁R − RH₂‖²_F (or commutator form); R* = argmin. One principle covering flavor physics, embedding search, energy geometry. | Procrustes / simultaneous-diagonalization objective | operator-system §2 |
+| **Reality functional 𝓕(R)** | 𝓕(R) = 𝓔(R) + λL(R) — alignment plus loss; "how you design real energy systems." | Regularized objective | operator-system §2 |
+| **The Master Law** | **Truth = argmin_R 𝓕(R)** — all reasoning reduces to operator relations, "never to mysticism or numerology." | Variational principle (as epistemology) | operator-system §7 |
+| **Triadic Closure Law (v2)** | Binary alignments produce triadic emergent geometry; E_△ minimization yields a 3-simplex; n sectors → n-simplex. Stability: {λ,2λ,3λ} ⊂ σ(H). | Principal angles / simplicial constraints | operator-system §3, §5 |
+| **Spectral selection σ(H)** | The v2 generalization of D₃₆₀: allowed modes are the eigen-spectrum of the relevant Hermitian ("the correct mathematical analog of your 360-divisors"). | Spectral decomposition | operator-system §5–6 |
+| **Alignment Spectral Triple** | (A_geom⊗ℂ³, H_geom⊗ℂ³, Φ̂⊗1 + γ⊗D_F) — divisor-projected circle ⊗ finite flavor geometry; satisfies all ten Connes axioms; KO-dimension 1. | Real even spectral triple (Connes) | spectral-triple §1–2 |
+| **Divisor projectors Ĉ₃₆₀, B̂_N, P̂_φ** | The harmonic filter, boundary projector, and phase-coherence projector generating A_geom; 𝒜̂ = Ĉ₃₆₀B̂_NP̂_φ. | Spectral projections | spectral-triple §1 |
+| **Flavor points {1, 2, 5}** | The three internal sites; (D_F)_ij = κ^{\|nᵢ−nⱼ\|} with **κ ≈ 0.24** encodes all Yukawa hierarchies from one geometric coupling. | Yukawa texture (geometrized) | spectral-triple §1, §5 |
+| **A-SM (Alignment Standard Model)** | The complete Lagrangian from the spectral action: 𝓛_geom + 𝓛_gauge + 𝓛_H + 𝓛_f + 𝓛_Y; couplings fixed by divisor counting (g ≈ 0.204); SU(3)_A from the 2–3 lattice, SU(2)_A from the 5-fiber, U(1)_A from phase. | SM spectral action (Connes–Chamseddine analogue) | spectral-triple §4–5 |
+| **Divisor-class unification** | g_i⁻² ∝ divisor-class multiplicities (12:1:6) — replaces SM-style gauge unification. | Coupling unification (reinterpreted) | spectral-triple §4, §6 |
+| **Residual orientation obstruction** | Theorem 1: a 2D degenerate eigenspace of H_ν leaves an SO(2) freedom invisible to the spectral action — the geometric origin of the undetermined θ₂₃. | Degenerate-eigenspace gauge freedom | flavor-alignment §2 |
+| **Spectra vs orientation** | The two-part flavor structure: masses arise from spectra; mixing arises from relative orientation of eigenbases in generation space. | Eigenvalue vs eigenbasis data | flavor-alignment §6 |
+| **Alignment energy functional (flavor)** | 𝓔(θ) = ‖[H_e, R(θ)H_νR(θ)†]‖² — real-analytic, unique global minimum; fixes θ₂₃ (near-maximal, within 1σ of data); surgical (masses, CKM, θ₁₂, θ₁₃ untouched). | Commutator-norm variational principle | flavor-alignment §4–5 |
+| **The two-register rule** | Rigorous register (operators, proofs) and interpretive register (substrate narrative) are both canon and kept separate — metaphysics goes in "a separate interpretive appendix, not the main math." | Methods/interpretation separation | CORPUS, spectral-triple §8 |
+
 ## Sacred geometry (the generative grammar)
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |

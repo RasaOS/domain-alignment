@@ -22,8 +22,37 @@ track; the ledger in `reference/sources/SOURCES.md` records which.
 
 **Track status in this brain:** A360 carries the founding document, the
 definitions, and the book outline; B360 carries the Energy Variable
-Index (see `tables/`). D360, S360, E360, R360 documents are expected —
-each will open its own layer when it arrives.
+Index (see `tables/`) plus the **research-mathematics layer** — the
+operator axiomatization (Alignment-Math v2), the Alignment Spectral
+Triple / A-SM construction, and the flavor-mixing paper. D360, S360,
+E360, R360 documents are expected — each will open its own layer when
+it arrives.
+
+## The two registers
+
+The corpus operates in two registers, and declares this itself (the
+spectral-triple notebook's publication strategy):
+
+- **The rigorous register** — operator geometry, spectral triples,
+  proofs, falsifiable claims
+  ([framework/operator-system.md](framework/operator-system.md),
+  [framework/spectral-triple.md](framework/spectral-triple.md),
+  [framework/flavor-alignment.md](framework/flavor-alignment.md),
+  [framework/selection-rule.md](framework/selection-rule.md)). Its
+  meta-rule: *"all reasoning must reduce to operator relations, never
+  to mysticism or numerology"* — and metaphysical language is kept out
+  of publishable math ("a separate interpretive appendix, not the main
+  math").
+- **The interpretive register** — the A360 narrative: substrate
+  poetry, consciousness, civilization, the divisor law as postulate
+  (the founding document and the definitions/outline layer).
+
+Both are canon. The registers disagree in places by design — e.g. the
+D₃₆₀ divisor law is a postulate in the interpretive register,
+generalized to operator spectra σ(H) in Alignment-Math v2, and
+simultaneously kept load-bearing (as a projector algebra) in the
+spectral-triple construction. Sessions must not flatten one register
+into the other.
 
 ---
 

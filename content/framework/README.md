@@ -1,12 +1,16 @@
 # framework/ — the Alignment Theory core
 
 The concept files carrying the theory. Organized by the six domains of
-the cycle (the book architecture — see [../CORPUS.md](../CORPUS.md));
-the first eight files came from the founding document, five more from
-the definitions / outline / B360 batch, and two from the
-selection-rule / sacred-shapes batch. Concept files are **cumulative**
-— newly ingested documents extend them (or add new ones only when a
-document opens a genuinely new pillar).
+the cycle (the book architecture — see [../CORPUS.md](../CORPUS.md))
+plus the **research-mathematics layer** (B360): the first eight files
+came from the founding document, five from the definitions / outline /
+B360-index batch, two from the selection-rule / sacred-shapes batch,
+and three from the research-math batch (operator system, spectral
+triple, flavor paper). Concept files are **cumulative** — newly
+ingested documents extend them (or add new ones only when a document
+opens a genuinely new pillar). Note the **two-register rule**
+([../CORPUS.md](../CORPUS.md)): rigorous files and interpretive files
+are both canon and must not be flattened into each other.
 
 | Domain | File | Claim |
 |---|---|---|
@@ -25,6 +29,9 @@ document opens a genuinely new pillar).
 | V. Civilization | [civilization-grid.md](civilization-grid.md) | Grids are phase arrays; architecture is harmonic filtering; governance is coherence stewardship. |
 | VI. Universal coherence | [the-cycle.md](the-cycle.md) | Time is a spiral of cycles; entropy is the brute-force search for resonance; time is emergent. |
 | VI. Universal coherence | [absolute-relativity.md](absolute-relativity.md) | Scale is cyclical and forever relative; physics maps relationships, not absolutes. |
+| Research math (B360) | [operator-system.md](operator-system.md) | Alignment-Math v2: the six operators {G,M,A,L,D,B}, alignment functionals, triadic closure, Truth = argmin 𝓕(R). |
+| Research math (B360) | [spectral-triple.md](spectral-triple.md) | The Alignment Spectral Triple: divisor projectors ⊗ finite flavor space; all ten Connes axioms; emergent SU(3)×SU(2)×U(1); the A-SM Lagrangian. |
+| Research math (B360) | [flavor-alignment.md](flavor-alignment.md) | The flavor-mixing paper: A = αH_e + βH_ν uniquely resolves the residual SO(2) and fixes θ₂₃ (Theorems 1–3). |
 
 Start at [../PHILOSOPHY.md](../PHILOSOPHY.md); resolve terms at
 [../vocabulary.md](../vocabulary.md); operational numbers at

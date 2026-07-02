@@ -4,6 +4,22 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.5.1 — 2026-07-02
+
+### Doc-sync housekeeping (patch)
+
+No content changes. Brought the repo-level docs current to the
+18-file / 9-source state they had lagged behind:
+
+- `README.md` — version/status header (was still describing v0.2.0);
+  core table now lists CORPUS.md, the full 18-file framework
+  (founding + corpus + formal + research-math layers), `tables/`, the
+  two-register rule, and 9 sources.
+- `CLAUDE.md` — layout section (thirteen → eighteen concept files;
+  research-math layer + two-register pointer); version-discipline
+  section now records the full v0.1.0 → v0.5.0 arc.
+- `content/README.md` — framework count (thirteen → eighteen).
+
 ## 0.5.0 — 2026-07-02
 
 ### The research-mathematics layer (B360): operator system + spectral triple + flavor paper

@@ -42,11 +42,14 @@ will open their own layers when they arrive.
 - `content/PHILOSOPHY.md` — manifesto (the law + five tenets + the six
   domains of the cycle)
 - `content/CORPUS.md` — corpus map (six tracks + the 36-chapter book
-  architecture)
+  architecture + the **two-register rule**: rigorous vs interpretive,
+  both canon, never flattened into each other)
 - `content/vocabulary.md` — locked lexicon + Alignment ↔ mainstream
   translation table
-- `content/framework/` — thirteen cumulative concept files (see
-  `content/framework/README.md` for the domain-organized table)
+- `content/framework/` — eighteen cumulative concept files (see
+  `content/framework/README.md` for the domain-organized table),
+  including the research-mathematics layer (operator-system,
+  spectral-triple, flavor-alignment)
 - `content/tables/` — operational reference tables (B360 Energy
   Variable Index)
 - `content/reference/sources/` — SOURCES.md ledger + first-party
@@ -112,5 +115,9 @@ When Chazz brings a new Alignment document:
 ## Version discipline
 
 Forked from `domain-core` v1.1.0 (contract 1.3.0). v0.1.0 = shell;
-v0.2.0 = knowledge core from the founding document. Additive
-ingestions bump minor. Follows domain-core minors opportunistically.
+v0.2.0 = knowledge core from the founding document; v0.3.0 = the
+six-track corpus (definitions + book outline + B360 index); v0.4.0 =
+the A₃₆₀ formal apparatus + sacred-geometry grammar; v0.5.0 = the
+research-mathematics layer (operator system + spectral triple + flavor
+paper). Additive ingestions bump minor; doc-sync fixes bump patch.
+Follows domain-core minors opportunistically.

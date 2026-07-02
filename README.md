@@ -4,8 +4,8 @@
 **Repo / folder:** `domain-alignment`
 **Kind:** `domain` (canon Spec §6) — structural shape
 **Contract:** Element Contract v1.3.0
-**Version:** 0.2.0 (knowledge core authored from the founding document)
-**Status:** Live — core carries the Alignment Framework founding document; corpus grows by ingestion.
+**Version:** 0.5.1
+**Status:** Live — 9 sources ingested across the interpretive + rigorous registers; corpus grows by ingestion.
 
 ## What this is
 
@@ -24,14 +24,16 @@ core per the ingestion protocol in `CLAUDE.md`.
 (RLHF, evals, interpretability). It is Alignment Theory — the physics
 framework.
 
-## The core (v0.2.0)
+## The core (as of v0.5.x)
 
 | Piece | What | Installs to |
 |---|---|---|
-| `content/PHILOSOPHY.md` | Manifesto — the five tenets, the picture in one paragraph, the four pillars | `.claude/alignment/` |
-| `content/framework/` | Eight concept files: measurement, spirals-vortices, symmetry, particles-duality, spin, parity-violation, the-cycle, absolute-relativity | `.claude/alignment/framework/` |
-| `content/vocabulary.md` | Locked lexicon + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
-| `content/reference/` | Provenance — SOURCES.md ledger + first-party source PDFs | repo-side only |
+| `content/PHILOSOPHY.md` | Manifesto — the harmonic law, the five tenets, the six domains of the cycle | `.claude/alignment/` |
+| `content/CORPUS.md` | Corpus map — the six tracks (A360…R360), the 36-chapter book architecture, the **two-register rule** | `.claude/alignment/` |
+| `content/framework/` | Eighteen concept files: the founding eight (measurement, spirals-vortices, symmetry, particles-duality, spin, parity-violation, the-cycle, absolute-relativity) + the corpus layer (harmonic-law, phase-mechanics, resonant-energy, living-substrate, civilization-grid) + the formal layer (selection-rule, sacred-geometry) + the research-math layer (operator-system, spectral-triple, flavor-alignment) | `.claude/alignment/framework/` |
+| `content/tables/` | Operational reference tables — the B360 Energy Variable Index | `.claude/alignment/tables/` |
+| `content/vocabulary.md` | Locked lexicon (~110 terms) + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
+| `content/reference/` | Provenance — SOURCES.md ledger + the 9 first-party source documents | repo-side only |
 
 Sources are **first-party** (CKR-authored), so original PDFs are
 committed as provenance — unlike third-party-sourced domains (cf.

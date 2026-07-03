@@ -21,8 +21,11 @@ track; the ledger in `reference/sources/SOURCES.md` records which.
 | **R360** | Resonant Language / Universal Language | The Base-60 alphabet as language: semantic resonance, phase modulation. |
 
 **Track status in this brain:** A360 carries the founding document, the
-definitions, and the book outline; B360 carries the Energy Variable
-Index (see `tables/`) plus the **research-mathematics layer** — the
+definitions, the book outline, and now its **first hands-on/practical
+document** — the Hemi-Sync entrainment protocol (Domain IV ch. 23 →
+[framework/living-substrate.md](framework/living-substrate.md)); B360
+carries the Energy Variable Index and the **Base-60 Harmonic Table**
+(both in `tables/`) plus the **research-mathematics layer** — the
 operator axiomatization (Alignment-Math v2), the Alignment Spectral
 Triple / A-SM construction, and the flavor-mixing paper. D360, S360,
 E360, R360 documents are expected — each will open its own layer when
@@ -109,8 +112,14 @@ via **Selection Rule Expanded** (`selection-rule-2026-07-02` →
 [framework/selection-rule.md](framework/selection-rule.md)); the
 Appendix-C sacred-geometry grammar arrived via **Sacred Shapes**
 (`sacred-shapes-2026-07-02` →
-[framework/sacred-geometry.md](framework/sacred-geometry.md)). The
-named papers themselves remain unregistered.
+[framework/sacred-geometry.md](framework/sacred-geometry.md)); the
+Appendix-B harmonic-table core (divisors of 360/60) arrived via the
+**Base-60 Harmonic Table** (`base60-table-2026-07-03` →
+[tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md));
+and Domain IV ch. 23 + the Appendix-D sound-entrainment protocol
+arrived via **Hemi-Sync Frequencies** (`hemi-sync-2026-07-03` →
+[framework/living-substrate.md](framework/living-substrate.md) §2, §5).
+The named papers themselves remain unregistered.
 
 ---
 

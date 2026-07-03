@@ -4,6 +4,62 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.6.0 — 2026-07-03
+
+### Two sources ingested: Base-60 Harmonic Table (B360) + Hemi-Sync Frequencies (A360 Domain IV)
+
+Two documents brought in per the ingestion protocol — both **already
+anticipated** by the corpus map (Appendix B and Domain IV ch. 23).
+
+**`base60-table-2026-07-03` — Base-60 Harmonic Table** (B360; the
+book's Appendix B, in literal form):
+
+- `tables/base-60-harmonic-table.md` — **NEW**: the selection rule
+  enumerated across one base-60 cycle. All 60 digits, each at angle
+  6°×digit, marked allowed (⟺ digit divides 360) or forbidden, with
+  symbolic meaning, resonance grade, and generated `n`-gon. Verified:
+  the 18 allowed digits = D₃₆₀ ∩ [1,59] (the other six divisors of 360,
+  60…360, live beyond one base-60 digit). Primary {1,2,3,4,6,12,24,36}
+  / Secondary {5,8,9,10,15,18,20,30,40,45} grades recorded verbatim —
+  **the grading criterion is unstated in the source** (flagged, not
+  invented; the "5-free" hypothesis fails since 8,9,18 are 5-free yet
+  Secondary).
+- `tables/README.md` — row added; Appendix-B divisor core marked
+  covered. `framework/harmonic-law.md` §2 — cross-link to the table.
+
+**`hemi-sync-2026-07-03` — Hemi-Sync Frequencies** (A360 Domain IV
+ch. 23 + Appendix D; the corpus's **first hands-on protocol
+document** — AI-assisted working material):
+
+- `framework/living-substrate.md` — §2 expanded into "The biofield and
+  brain harmonics": the **D₆₀ menu** (divisors of 60; in-band 1–30 Hz)
+  with EEG-band mapping, the **7.83 Hz Schumann Earth-lock** channel
+  (+ 3.915/15.66 sub·multiples), and the **γ(w) = A_coh/A_total**
+  water-coherence meter (the biological face of the Alignment Index).
+  New §5 "Entrainment protocols and the field method": D₆₀-ladder
+  protocols + a room/group field method (candidate set = D₃₆₀∩[1,30] +
+  7.83; scan → z-score → geometry-lock; cavity-fit f_n ~ n·v/L;
+  external forcing S(x)). The document's own wellness guardrails are
+  carried verbatim in spirit ("coherence hygiene, not medicine").
+- `framework/phase-mechanics.md` §4 — N_context(t) now cites the
+  entrainment worked example.
+
+**Corpus + manifest:**
+
+- `CORPUS.md` — track status (A360 gains its first practical document;
+  B360 gains the harmonic table) + the Appendix-B/D coverage note.
+- `vocabulary.md` — +5 terms (D₆₀; Base-60 Harmonic Table;
+  Primary/Secondary resonance; Schumann/Earth-lock; γ(w)); **Neural
+  harmonics** and **Hemi-Sync/D₆₀** deepened. ~110 → ~116.
+- Source documents committed to `content/reference/sources/`
+  (first-party working material): `Base-60-Harmonic-Table.xlsx`,
+  `Hemi-Sync-Frequencies.docx`. SOURCES.md +2 entries; rasa.json
+  0.5.1 → 0.6.0, +2 `rasa.sources`.
+- `bin/check-manifest` GREEN.
+
+Note: "Hemi-Sync" is used colloquially for binaural beats (the mark is
+The Monroe Institute's); no third-party content is reproduced.
+
 ## 0.5.1 — 2026-07-02
 
 ### Doc-sync housekeeping (patch)

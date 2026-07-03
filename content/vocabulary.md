@@ -87,12 +87,15 @@ counterpart column when speaking to or from mainstream sources.
 | **Harmonic** | A resonance mode that divides the cycle evenly (divisors of 360). | Harmonic / eigenmode (divisor-restricted) | harmonic-law |
 | **Coherence** | Alignment of phases; when modes lock in resonance. | Phase coherence | harmonic-law |
 | **Base-60 / D₃₆₀** | The universal harmonic alphabet — the divisor set of 360. **Exactly 24 members** {1,2,3,4,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360}; maximally factor-rich (2,3,5). Cycles, ticks, and degrees interchangeable (Hz ↔ ticks/sec ↔ geometry). | Sexagesimal system (elevated to physics) | harmonic-law, selection-rule §1 |
+| **D₆₀** | The **divisors of 60**: {1,2,3,4,5,6,10,12,15,20,30,60} — the biological/frequency sub-lattice of D₃₆₀. Its in-band slice (1–30 Hz) is the entrainment menu that lands on brain rhythms. | Divisors of 60 (as a mode set) | living-substrate §2, base-60-harmonic-table |
 | **The Alignment Formula** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} — the expansion of reality in allowed modes only. | Fourier decomposition / wavefunction (divisor-restricted) | harmonic-law, resonant-energy |
 | **Forbidden mode** | A dissonant harmonic (n ∉ D₃₆₀) that cannot persist; the source of noise, decay, disease. Entropy = forbidden harmonics breaking coherence. | Decaying / non-normal mode; dissipation | harmonic-law, the-cycle |
 | **Marks of alignment** | The three criteria: harmonic resonance (divisor-based cycles), structural coherence (cyclic closure, systemic clarity), suppression of noise (no forbidden modes). | — (diagnostic triad) | harmonic-law §4 |
 | **Alignment = truth** | Epistemic principle: falsehoods dissolve as forbidden modes. | — (epistemology) | harmonic-law §4 |
 | **Alignment Tree** | The layered map: cycles → harmonics → matter → consciousness. | — (theory architecture) | harmonic-law §5 |
 | **Resonance tables** | Corpus tables mapping harmonics to geometry, sound, color, and biological coherence. | — (reference layer) | tables/ |
+| **Base-60 Harmonic Table** | The selection rule enumerated across one base-60 cycle: 60 digits, each at angle 6°×digit, marked allowed (digit \| 360) or forbidden, with symbolic meaning and generated `n`-gon. The one-cycle window onto D₃₆₀. | Lookup table (harmonic index) | base-60-harmonic-table |
+| **Primary / Secondary resonance** | The table's two grades of allowed digit — Primary {1,2,3,4,6,12,24,36} = "core alignment tone"; Secondary {5,8,9,10,15,18,20,30,40,45} = "harmonic accent." *(The grading criterion is unstated in the source — recorded, not inferred.)* | — (author's grading) | base-60-harmonic-table §2 |
 
 ## The formal apparatus (A₃₆₀)
 
@@ -193,8 +196,10 @@ counterpart column when speaking to or from mainstream sources.
 |---|---|---|---|
 | **Living / dead water** | High-coherence vs. low-coherence water states; maps to vitality vs. entropy. | Structured-water hypothesis | living-substrate §1 |
 | **Biofield** | The water lattice carrying resonance through biological tissues; heart–brain synchronization. | Biofield (as used in that literature) | living-substrate §2 |
-| **Neural harmonics** | Brainwaves as divisor-based modes (theta, alpha, gamma). | EEG bands (divisor-interpreted) | living-substrate §2 |
-| **Hemi-Sync / D₆₀ sets** | Coherence entrainment via D₆₀ frequency sets; practical band 1–30 Hz with Schumann coupling. | Brainwave entrainment | living-substrate §2 |
+| **Neural harmonics** | Brainwaves as divisor-based modes (delta, theta, alpha, SMR, beta, gamma) — the D₆₀ rungs read as brain rhythms. | EEG bands (divisor-interpreted) | living-substrate §2 |
+| **Hemi-Sync / D₆₀ sets** | Binaural-beat entrainment on the allowed set: pick beats from the D₆₀ menu (1–30 Hz), Earth-lock at 7.83 Hz, let context (N_context(t)) choose the slice. Beats on divisor rungs bias the biofield toward persistence, not decay. | Brainwave entrainment (binaural beats) | living-substrate §2, §5 |
+| **Schumann lock / Earth-lock** | Entraining to 7.83 Hz (the Earth–ionosphere cavity fundamental) or its sub/multiples (3.915 / 7.83 / 15.66 Hz) to couple body-water and local space to the environment — a special coupling channel, not just a low-band tone. | Schumann resonance coupling | living-substrate §2.2, §5 |
+| **γ(w) (water coherence readout)** | γ(w) = A_coh / A_total — coherent amplitude over total in structured water; a quantitative yes/no for whether a frequency is coherent in a given environment. The biological face of the Alignment Index. | Coherence ratio / order parameter (water) | living-substrate §2.3, §5 |
 | **Alignment healing** | Restoring coherence in biological water domains; alignment = health, misalignment = disease; sound/light/geometry as phase-lock tools. | — (therapeutic claim) | living-substrate §3 |
 | **Resonant consciousness** | Awareness phase-locked to substrate harmonics. | — (consciousness model) | living-substrate §4 |
 | **Phase intention** | Conscious driving of phase through will/focus. | — | living-substrate §4 |

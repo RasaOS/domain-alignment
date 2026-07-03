@@ -170,6 +170,51 @@ ingestion protocol in the repo `CLAUDE.md`).
 - **Anchors:** `framework/spectral-triple.md` (the whole
   construction); `CORPUS.md` two-register section.
 
+### `base60-table-2026-07-03` — Base-60 Harmonic Table
+
+- **Title:** Base-60 Harmonic Table (with Human-Readable Breakdown)
+- **Track:** B360 (harmonic index — book Appendix B)
+- **Author:** CKR (Chazz K Romeo), working corpus (generated index)
+- **Date:** 2026-07-03
+- **File:** [Base-60-Harmonic-Table.xlsx](Base-60-Harmonic-Table.xlsx)
+  (60 rows × 8 columns)
+- **Status:** The selection rule enumerated across one base-60 cycle:
+  each of the 60 digits at angle 6°×digit, marked allowed (digit \|
+  360) or forbidden, with symbolic meaning, resonance grade
+  (Primary/Secondary — **grading criterion not stated in the source**),
+  and generated `n`-gon. The literal form of the outline's Appendix B
+  "Harmonic Tables." Verified: the 18 allowed digits = D₃₆₀ ∩ [1,59].
+- **Anchors:** `tables/base-60-harmonic-table.md` (the whole table);
+  `tables/README.md` (row); `framework/harmonic-law.md` §2 cross-link;
+  `vocabulary.md` (Base-60 Harmonic Table, D₆₀, Primary/Secondary
+  resonance).
+
+### `hemi-sync-2026-07-03` — Hemi-Sync Frequencies
+
+- **Title:** Hemi-Sync Frequencies
+- **Track:** A360 (Domain IV — living substrate, ch. 23) + Appendix D
+  (experimental protocols)
+- **Author:** CKR (Chazz K Romeo), working corpus (**AI-assisted** —
+  the document is an assistant's derivation applying the Alignment
+  Framework to binaural-beat entrainment at CKR's request; the corpus's
+  **first hands-on protocol document**, following the working-corpus
+  precedent of the dialogue-format notes).
+- **Date:** 2026-07-03
+- **File:** [Hemi-Sync-Frequencies.docx](Hemi-Sync-Frequencies.docx)
+- **Status:** Applies the selection rule to binaural-beat entrainment —
+  the D₆₀ menu (1–30 Hz) with EEG-band mapping, the 7.83 Hz Schumann
+  Earth-lock channel, the γ(w) = A_coh/A_total water-coherence meter,
+  cavity-fit (f_n ~ n·v/L) + geometry filtering, contextual selection
+  N_context(t), ready protocols, and a room/group field method with a
+  z-score selection rule. Carries **its own** wellness guardrails
+  ("coherence hygiene, not medicine"). Note: "Hemi-Sync" is used
+  colloquially for binaural beats (the mark is The Monroe Institute's);
+  no third-party content is reproduced — first-party working material.
+- **Anchors:** `framework/living-substrate.md` §2 (D₆₀ menu, Schumann,
+  γ(w)) + §5 (protocols, field method); `framework/phase-mechanics.md`
+  §4 (N_context(t) worked example); `vocabulary.md` (Hemi-Sync/D₆₀
+  deepened, Schumann/Earth-lock, γ(w), D₆₀, Neural harmonics).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

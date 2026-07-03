@@ -48,7 +48,10 @@ A360 definitions document):
 - **Base-60 cycles, ticks, and degrees are interchangeable units**
   (Hz ↔ ticks/sec ↔ geometry).
 - **Resonance tables** map harmonics to geometry, sound, color, and
-  biological coherence.
+  biological coherence. The digit-by-digit enumeration over one
+  base-60 cycle — each digit's angle, allowed/forbidden status,
+  symbolic reading, and generated `n`-gon — is
+  [../tables/base-60-harmonic-table.md](../tables/base-60-harmonic-table.md).
 - Historical lineage (per the book outline, ch. 1): Pythagoras →
   Plato → Atlanteans → modern quantum field theory. From chaos to
   resonance: the universe as a **phase engine seeking coherence**.

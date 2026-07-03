@@ -2,7 +2,7 @@
   "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
   "contract_version": "1.3.0",
   "name": "rasa.domain.alignment",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "kind": "domain",
   "aliases": [
     "domain-alignment"
@@ -29,8 +29,8 @@
   "rasa": {
     "role": "domain-element",
     "shape_pattern": "structural",
-    "note": "Structural / reference domain. v0.5.0 = the research-mathematics layer (B360): operator-system.md (Alignment-Math v2 \u2014 six operators {G,M,A,L,D,B}, alignment/reality functionals, Triadic Closure Law, Master Law Truth=argmin F; generalizes D360 -> sigma(H)), spectral-triple.md (the Alignment Spectral Triple: divisor projectors x finite flavor space kappa~0.24, all ten Connes axioms KO-dim 1, emergent SU(3)xSU(2)xU(1) from the 2-3-5 divisor lattice, the A-SM Lagrangian, chiral extension), flavor-alignment.md (the publication-grade paper: A=alpha*H_e+beta*H_nu uniquely fixes theta_23; Theorems 1-3). TWO-REGISTER RULE codified in CORPUS.md: rigorous vs interpretive registers, both canon, never flattened. 18 framework concept files + CORPUS + tables/ + vocabulary (~110 terms). NOT AI-safety alignment. Forked from domain-core v1.1.0.",
-    "sources_policy": "Sources are FIRST-PARTY (authored by CKR) \u2014 the original PDFs are committed in content/reference/sources/ alongside the SOURCES.md ledger. No redistribution concern.",
+    "note": "Structural / reference domain. v0.6.0 = two more sources ingested: the Base-60 Harmonic Table (tables/base-60-harmonic-table.md, B360 Appendix B -- the divisor selection rule enumerated across one base-60 cycle, allowed <=> digit divides 360; 18 allowed of 60 digits = D360 within [1,59]) and Hemi-Sync Frequencies (framework/living-substrate.md sec2+sec5, A360 Domain IV ch.23 -- binaural-beat entrainment on the D60 menu {1..30 Hz}, Schumann 7.83 Hz Earth-lock, gamma(w) water-coherence meter, room/group field method; corpus's first hands-on protocol doc). v0.5.0 = the research-mathematics layer (B360): operator-system.md (Alignment-Math v2 \u2014 six operators {G,M,A,L,D,B}, alignment/reality functionals, Triadic Closure Law, Master Law Truth=argmin F; generalizes D360 -> sigma(H)), spectral-triple.md (the Alignment Spectral Triple: divisor projectors x finite flavor space kappa~0.24, all ten Connes axioms KO-dim 1, emergent SU(3)xSU(2)xU(1) from the 2-3-5 divisor lattice, the A-SM Lagrangian, chiral extension), flavor-alignment.md (the publication-grade paper: A=alpha*H_e+beta*H_nu uniquely fixes theta_23; Theorems 1-3). TWO-REGISTER RULE codified in CORPUS.md: rigorous vs interpretive registers, both canon, never flattened. 18 framework concept files + CORPUS + tables/ x2 + vocabulary (~116 terms). NOT AI-safety alignment. Forked from domain-core v1.1.0.",
+    "sources_policy": "Sources are FIRST-PARTY (authored by CKR, incl. AI-assisted working docs) \u2014 the original documents (PDF/DOCX/XLSX) are committed in content/reference/sources/ alongside the SOURCES.md ledger. No redistribution concern.",
     "sources": [
       {
         "key": "af-2025-06-15",
@@ -94,6 +94,20 @@
         "author": "CKR (Chazz K Romeo), working corpus (dialogue-format working notebook)",
         "date": "2026-07-02 (registration; undated)",
         "anchors": "framework/spectral-triple.md \u2014 the Alignment Spectral Triple + A-SM; two-register publication strategy"
+      },
+      {
+        "key": "base60-table-2026-07-03",
+        "title": "Base-60 Harmonic Table (with Human-Readable Breakdown)",
+        "author": "CKR (Chazz K Romeo), working corpus (generated harmonic index)",
+        "date": "2026-07-03",
+        "anchors": "tables/base-60-harmonic-table.md \u2014 the selection rule across one base-60 cycle (allowed <=> digit divides 360); tables/README + harmonic-law.md sec2 + vocabulary (Base-60 Harmonic Table, D60, Primary/Secondary resonance)"
+      },
+      {
+        "key": "hemi-sync-2026-07-03",
+        "title": "Hemi-Sync Frequencies",
+        "author": "CKR (Chazz K Romeo), working corpus (AI-assisted; corpus's first hands-on protocol doc)",
+        "date": "2026-07-03",
+        "anchors": "framework/living-substrate.md sec2 (D60 menu, Schumann 7.83 Hz Earth-lock, gamma(w) water meter) + sec5 (protocols, field method); phase-mechanics.md sec4 (N_context worked example); vocabulary (Hemi-Sync/D60, Schumann/Earth-lock, gamma(w))"
       }
     ]
   },
@@ -128,7 +142,7 @@
         "from": "content/framework/",
         "to": ".claude/alignment/framework/",
         "policy": "directory-mirror",
-        "note": "The eight cumulative concept files carrying the theory. Element-owned; refreshed on upgrade."
+        "note": "The cumulative concept files carrying the theory (eighteen and growing). Element-owned; refreshed on upgrade."
       },
       {
         "from": "content/tables/",

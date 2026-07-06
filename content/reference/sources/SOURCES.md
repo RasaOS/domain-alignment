@@ -307,6 +307,33 @@ ingestion protocol in the repo `CLAUDE.md`).
   `CORPUS.md` (D360 track — second device); `framework/README.md`
   (second Device-design row); ~10 `vocabulary.md` entries.
 
+### `quartz-phase-array-2026-07-06` — Metatron Cube Quartz Phase Array Engine (Full Platonic Array)
+
+- **Title:** Metatron Cube Quartz Phase Array Engine (Full Platonic
+  Array)
+- **Track:** D360 (Alignment/Resonant Device Design) — the **third D360
+  device**; the synthesis of the two prior engines.
+- **Author:** CKR (Chazz K Romeo)
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [Metatron-Cube-Quartz-Phase-Array-Engine.docx](Metatron-Cube-Quartz-Phase-Array-Engine.docx)
+- **Status:** Scales the Harmonic Resonant Engine's single quartz core
+  (Stage B) into a **6–12-rod double-terminated quartz phase array** at
+  the vertices of the nested Platonic solids (Metatron's Cube 3D),
+  wrapped in a toroidal shell, and terminated in a **passive
+  energy-harvesting circuit** (Schottky diode bridge → supercapacitor
+  1–10 F → DC-DC boost → 5 V USB). The most product-shaped device in the
+  corpus: costed BOM ($600–900), series/parallel wiring (ΣV/ΣI),
+  per-solid harmonic assignments (tetra 3/6/12 … icosa 10/20/30), a
+  Merkaba-vs-Full-Array comparison, and a stated trickle-charge / USB
+  output. **Documents an energy-output circuit but specifies no energy
+  input / drive source** (logged in the framework §4 design surface).
+  Text-only (no figures).
+- **Anchors:** `framework/quartz-phase-array.md` (the whole device);
+  forward-link added to `framework/harmonic-resonant-engine.md` §4 (the
+  single core it scales up); `CORPUS.md` (D360 — third device);
+  `framework/README.md` (third Device-design row); ~7 `vocabulary.md`
+  entries.
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

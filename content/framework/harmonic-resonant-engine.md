@@ -158,7 +158,10 @@ resonance"*).
 loops); soft mounts only; *"coil windings can be added around the
 quartz → direct piezoelectric pickup of resonance."* **Cost:** DT
 crystal $100–200 + cradle/suspension $20–40 + optional endcaps/bias
-$60 ≈ +$200, keeping the build under the $1200 target.
+$60 ≈ +$200, keeping the build under the $1200 target. This single core
+is scaled to a **6–12-cell quartz phase array** with an energy-harvesting
+output circuit in [quartz-phase-array.md](quartz-phase-array.md) (the
+Full Platonic Array engine).
 
 ---
 

@@ -197,6 +197,13 @@ counterpart column when speaking to or from mainstream sources.
 | **Counter-rotating phase channels** | The merkaba's role: two interlocked tetrahedra set 4-fold/6-edge phase locks and dual counter-rotating channels (Tetra B = −A). | Dual counter-rotating modes | resonant-cavity §1 |
 | **Pentagonal harmonic filter** | The dodecahedron's role: pentagon faces (φ-spacer jig holds planarity) favour divisor modes 5, 10, 20 and map to 36/60/72/120 — "closing the resonance loop." | Pentagonal mode filter | resonant-cavity §1–2 |
 | **Alignment-Closure ladder** | The build/operation run as phases of the cycle: Phase 60 (φ growth) → 120 (π transport / dual-tetra lock) → 180 (Fibonacci / pentagon filter seated) → 240 (τ closure) → 360 (recursive emission). | Staged commissioning sequence | resonant-cavity §2 |
+| **Quartz Phase Array Engine** | The third D360 device (Full Platonic Array) — the quartz core scaled to a 6–12-rod array on the nested Platonic set, wrapped in a toroid and wired to an energy-harvesting output circuit. | Piezoelectric harvester array | quartz-phase-array §1 |
+| **Quartz phase array** | 6–12 double-terminated quartz rods at Platonic vertices, each a piezoelectric source, summed in series (ΣV) or parallel (ΣI). | Piezoelectric transducer array | quartz-phase-array §1 |
+| **Passive output circuit** | The harvesting chain the array feeds: central junction → Schottky diode bridge (Vf ≤ 0.2 V) → supercapacitor (1–10 F) → DC-DC boost → 5 V USB. | Energy-harvesting front-end | quartz-phase-array §1 |
+| **Toroidal pickup shell** | The outer torus, dual-function: field reinforcer (reflecting resonance inward) + pickup coil (induced EMF ∝ −dΦ/dt). | Pickup/reflector coil | quartz-phase-array §2 |
+| **Per-solid harmonic assignment** | The Metatron's-Cube-3D reading in which each Platonic solid carries a harmonic role (tetra 3/6/12, cube 4/8/12, octa 8/12, dodeca 12/30/60, icosa 10/20/30). | Modal role assignment (asserted) | quartz-phase-array §2 |
+| **Merkaba vs Full Platonic Array** | The device's own comparison: the merkaba (n = 3,6,12) is efficient but limited; the full five-solid array covers the 60 divisors and (per the source) is "more efficient for stateless energy generation." | Partial vs full modal basis | quartz-phase-array §2 |
+| **Stateless energy generation** | The source's term for the array's claimed continuous output (trickle-charge / USB). The document specifies no energy input/drive source for it (framework §4). | Energy harvesting (source term; input unspecified) | quartz-phase-array §2, §4 |
 
 ## Phase mechanics (dynamics)
 

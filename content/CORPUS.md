@@ -31,15 +31,20 @@ Triple / A-SM construction, and the flavor-mixing paper. **S360 has
 opened** with its first system: the Harmonic Beacon/Receiver — a
 Wardenclyffe-style two-node resonant tower system
 ([framework/beacon-receiver.md](framework/beacon-receiver.md)).
-**D360 has opened** with two devices: the Harmonic Resonant Engine — a
-geometric-cavity resonator of nested Platonic shells + torus +
+**D360 has opened** with three devices: the Harmonic Resonant Engine —
+a geometric-cavity resonator of nested Platonic shells + torus +
 12-emitter ring, with a water→quartz core path
-([framework/harmonic-resonant-engine.md](framework/harmonic-resonant-engine.md)) —
-and the Resonant Cavity Engine, the sphere·merkaba·dodecahedron cavity
-that is the S360 Beacon's sacred shell given a full falsifiable-QA build
+([framework/harmonic-resonant-engine.md](framework/harmonic-resonant-engine.md));
+the Resonant Cavity Engine, the sphere·merkaba·dodecahedron cavity that
+is the S360 Beacon's sacred shell given a full falsifiable-QA build
 package ([framework/resonant-cavity.md](framework/resonant-cavity.md);
-the D360↔S360 cross-track bridge). E360, R360 documents are expected —
-each will open its own layer when it arrives.
+the D360↔S360 cross-track bridge); and the Quartz Phase Array Engine,
+which scales the quartz core into a 6–12-cell array on the full Platonic
+set with an energy-harvesting output circuit
+([framework/quartz-phase-array.md](framework/quartz-phase-array.md); the
+first device to carry an energy-output claim — an **E360**-adjacent
+step). E360, R360 documents are expected — each will open its own layer
+when it arrives.
 
 ## The two registers
 

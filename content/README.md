@@ -11,7 +11,7 @@ the choice locked — this README replaces it).
 | `PHILOSOPHY.md` | The manifesto — the harmonic law, five tenets, the six domains of the cycle. | `.claude/alignment/PHILOSOPHY.md` |
 | `CORPUS.md` | The corpus map — the six tracks (A360…R360) + the 36-chapter book architecture. | `.claude/alignment/CORPUS.md` |
 | `vocabulary.md` | The locked lexicon + the Alignment ↔ mainstream translation table. | `.claude/alignment/vocabulary.md` |
-| `framework/` | The twenty-one concept files carrying the theory (see `framework/README.md`). | `.claude/alignment/framework/` |
+| `framework/` | The twenty-two concept files carrying the theory (see `framework/README.md`). | `.claude/alignment/framework/` |
 | `tables/` | Operational reference tables — the B360 Energy Variable Index + the Base-60 Harmonic Table (the divisor selection rule enumerated across one base-60 cycle). | `.claude/alignment/tables/` |
 | `reference/` | Provenance: `sources/SOURCES.md` ledger + the first-party source documents. | *(repo-side only, opt-in)* |
 | `skills/`, `rules/`, `agents/` | Empty toolkit scaffold — a future toolkit layer (e.g. an explain-through-Alignment skill, a document-ingestion skill) sits here. | *(opt-in until populated)* |

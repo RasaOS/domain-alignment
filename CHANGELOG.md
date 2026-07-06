@@ -4,6 +4,50 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.10.0 — 2026-07-06
+
+### D360 third device: the Quartz Phase Array Engine (Full Platonic Array)
+
+One source registered — **`quartz-phase-array-2026-07-06`** (*Metatron
+Cube Quartz Phase Array Engine (Full Platonic Array)*, CKR) — the third
+D360 device and the first to carry an explicit **energy-output**
+circuit. The `.docx` is committed to `content/reference/sources/`
+(first-party; text-only, no figures).
+
+- `framework/quartz-phase-array.md` — **NEW (Device design, D360)**: the
+  synthesis device — the [Harmonic Resonant Engine](content/framework/harmonic-resonant-engine.md)'s
+  single quartz core scaled to a **6–12-rod double-terminated quartz
+  phase array** at the vertices of the nested Platonic solids
+  (Metatron's Cube 3D), wrapped in a toroidal shell, feeding a **passive
+  harvesting circuit** (Schottky bridge → supercapacitor → DC-DC boost →
+  5 V USB). Both registers:
+  - *Interpretive* — the per-solid harmonic assignments (tetra 3/6/12 …
+    icosa 10/20/30), Ψ(x) standing waves filtering to divisor harmonics,
+    the toroid as field-reinforcer + pickup, and the source's
+    Merkaba-vs-Full-Array comparison.
+  - *Rigorous* — the array (electrodes, mounting, series/parallel
+    ΣV/ΣI, the piezo model V ∝ d33·F/A), the output circuit, and the
+    costed BOM ($600–900).
+  - A **§4 "design surface"** recording the load-bearing factual gap:
+    the document **specifies an output circuit but no energy input /
+    drive source**, while claiming continuous trickle-charge (USB)
+    output — logged neutrally, per the corpus's no-editorializing rule
+    (the physics assessment lives outside the core).
+- `framework/harmonic-resonant-engine.md` §4 — **forward-link added**:
+  the single quartz core points to its scaled-up array here.
+- `CORPUS.md` — D360 now lists **three devices**; the array flagged as
+  the first energy-output / **E360-adjacent** step. `framework/README.md`
+  — third Device-design row + intro (21 → **22** concept files).
+- `vocabulary.md` — +7 terms (Quartz Phase Array Engine, quartz phase
+  array, passive output circuit, toroidal pickup shell, per-solid
+  harmonic assignment, Merkaba-vs-Full-Array, stateless energy
+  generation). Lexicon ~148 → ~155 terms.
+- `rasa.json` 0.10.0 (15 sources in `rasa.sources[]`; note updated).
+  New framework + source files are covered by the existing
+  `content/framework/` and `content/reference/` manifest entries —
+  `check-manifest` GREEN (57 files). READMEs re-synced. PHILOSOPHY
+  unchanged.
+
 ## 0.9.0 — 2026-07-06
 
 ### D360 second device: the Resonant Cavity Engine (the Beacon's shell, detailed)

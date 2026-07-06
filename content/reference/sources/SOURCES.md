@@ -215,6 +215,36 @@ ingestion protocol in the repo `CLAUDE.md`).
   §4 (N_context(t) worked example); `vocabulary.md` (Hemi-Sync/D₆₀
   deepened, Schumann/Earth-lock, γ(w), D₆₀, Neural harmonics).
 
+### `s360-beacon-receiver-2025-09-09` — S360: Harmonic Beacon/Receiver — Specs
+
+- **Title:** S360: Harmonic Beacon/Receiver — *Beacon + Receiver (A360),
+  Hardware Device Build* (Engineering Requirements Specification)
+- **Track:** S360 (Alignment/Resonant System Design) — **the first
+  S360-track document; opens the S360 layer.**
+- **Author:** CKR (Chazz K Romeo)
+- **Revision / Date:** v2.0 (hardware specification draft) · 2025-09-09
+- **File:** [S360-Harmonic-Beacon-Receiver-Specs.docx](S360-Harmonic-Beacon-Receiver-Specs.docx)
+- **Status:** Two-node hardware system — a Wardenclyffe-style harmonic
+  **Beacon (TX)** (18 m mast: helix, cone, 12-toroid crown, sacred-
+  geometry shell / merkaba / dodecahedron, context torus, subterranean
+  cavity, radial ground) and a **Receiver node (RX)** (3 m mast: helix,
+  crowned top loop, load enclosure, radial ground), sited 20 m apart.
+  Full ERS spine (purpose/scope → FR/PR → mechanical → electrical →
+  materials → assembly → V&V → compliance → deliverables → change
+  control). Carries two accompanying 3D renders whose annotations are
+  the **Link Calculator** output (the `.docx` here is the source of
+  record — the figures live inside it): f = 50 kHz (λ ≈ 5995.85 m) on
+  the RX calculator and λ = 750.00 m (λ/4 = 187.50 m) as the design
+  wavelength on both; helix pitch angles α_h ≈ 62.7° / α_v ≈ 27.3°;
+  L1 = 7.34 µH, L2 = 5.44 µH; R2 = 0.030 Ω, Q2 = 57.5; axial ratio
+  A_ax = 0.858; coupling **k ≈ 0.00002**; **η_max ≈ 0.00%**;
+  P_tx = 100 W. RF energization is explicitly out of scope.
+- **Anchors:** `framework/beacon-receiver.md` (the whole system —
+  interpretive harmonic grammar + rigorous engineering spec + the
+  Link-Calculator link characterization); `CORPUS.md` (S360 track
+  status); `framework/README.md` (System-design row); ~12
+  `vocabulary.md` entries (new System-design §).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

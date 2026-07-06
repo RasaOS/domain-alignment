@@ -4,6 +4,59 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.7.0 — 2026-07-06
+
+### The S360 system-design layer opens: the Harmonic Beacon/Receiver
+
+One source registered — **`s360-beacon-receiver-2025-09-09`** (*S360:
+Harmonic Beacon/Receiver — Specs*, CKR, v2.0 hardware draft,
+2025-09-09) — the **first S360-track document**. The `.docx` is
+committed to `content/reference/sources/` (first-party; the two 3D
+Link-Calculator renders live inside it, the source of record).
+
+- `framework/beacon-receiver.md` — **NEW (System design, S360)**: the
+  Harmonic Beacon (TX) / Receiver (RX) — a Wardenclyffe-style two-node
+  resonant tower system (TX 18 m mast + RX 3 m mast, sited 20 m apart).
+  Carried in **both registers** per the two-register rule:
+  - *Interpretive* — the geometry as harmonic grammar: the **divisor-12
+    motif** (12-toroid crown, 12 helix turns, 12 radials = 360/12), the
+    slow-wave helix as spiral, the sacred shell (merkaba + dodecahedron)
+    and buried mesh cavity as geometric cavities / Platonic resonators,
+    the context torus as revolution form — cross-linked to
+    `sacred-geometry.md`, `spirals-vortices.md`, `civilization-grid.md`.
+  - *Rigorous* — the full ERS: TX/RX mechanical dimension tables,
+    electrical/materials/grounding, requirements (FR/PR), V&V,
+    deliverables, change control; plus the **Link-Calculator
+    characterization** recorded as source data (λ = 750 m /
+    λ/4 = 187.5 m; f = 50 kHz → λ ≈ 5995.85 m; L1 = 7.34 µH,
+    L2 = 5.44 µH; R2 = 0.030 Ω, Q2 = 57.5; A_ax = 0.858; **k ≈ 2×10⁻⁵**;
+    **η_max ≈ 0.00%**; P_tx = 100 W), connected to the corpus's
+    coupling-κ / Alignment-Index framing (`resonant-energy.md` §3, §8).
+  - A **§8 "design surface"** records what the ERS leaves open
+    (operating frequency not fixed in the body; resonance behaviour
+    unspecified/untested; the near-zero reported link coupling; the
+    sacred-metal ↔ RF register interaction at the crown) — factual
+    design-open items, not a verdict.
+- `CORPUS.md` — S360 track status flipped from "expected" to **opened**
+  (its first system). `framework/README.md` — new System-design row +
+  intro (18 → **19** concept files; new S360 batch).
+- `vocabulary.md` — +12 terms in a new **System design (S360)** section
+  (Harmonic Beacon/Receiver, Wardenclyffe lineage, crown ring, context
+  torus, sacred shell, slow-wave helix, radial ground array,
+  subterranean cavity, link coupling k, η_max, axial ratio A_ax).
+  Lexicon ~116 → ~128 terms.
+- `rasa.json` 0.7.0 (12 sources in `rasa.sources[]`; note updated).
+  New framework + source files are covered by the existing
+  `content/framework/` and `content/reference/` manifest entries —
+  `check-manifest` GREEN (51 files). Root `README.md` re-synced to the
+  combined tree (had lagged at 9 sources / eighteen files). PHILOSOPHY
+  unchanged (the document is a system-design application, not new
+  founding theory).
+
+*(Rebased onto v0.6.0 — the Base-60 Harmonic Table + Hemi-Sync
+Frequencies release from a parallel session — so this lands as a clean
+v0.5.1 → v0.6.0 → v0.7.0 line.)*
+
 ## 0.6.0 — 2026-07-03
 
 ### Two sources ingested: Base-60 Harmonic Table (B360) + Hemi-Sync Frequencies (A360 Domain IV)

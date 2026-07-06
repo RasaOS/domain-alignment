@@ -27,7 +27,10 @@ document** — the Hemi-Sync entrainment protocol (Domain IV ch. 23 →
 carries the Energy Variable Index and the **Base-60 Harmonic Table**
 (both in `tables/`) plus the **research-mathematics layer** — the
 operator axiomatization (Alignment-Math v2), the Alignment Spectral
-Triple / A-SM construction, and the flavor-mixing paper. D360, S360,
+Triple / A-SM construction, and the flavor-mixing paper. **S360 has
+opened** with its first system: the Harmonic Beacon/Receiver — a
+Wardenclyffe-style two-node resonant tower system
+([framework/beacon-receiver.md](framework/beacon-receiver.md)). D360,
 E360, R360 documents are expected — each will open its own layer when
 it arrives.
 

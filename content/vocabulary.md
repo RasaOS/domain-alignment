@@ -157,6 +157,23 @@ counterpart column when speaking to or from mainstream sources.
 | **Sri Yantra** | 9 interlaced triangles (4 up, 5 down) + circles + lotus + bhupura; ratios near φ and √3. | — (yantra construction) | sacred-geometry §2 |
 | **The geometric hierarchy** | Point → circle → vesica → hex packing → Seed/Flower/Fruit → Metatron's Cube → stars & Platonic solids; φ branch via pentagon/decagon; revolution branch via torus/packings. | Constructive geometry (compositional) | sacred-geometry §4 |
 
+## System design (S360)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Harmonic Beacon (TX)** | The transmitting node of the first S360 system — a Wardenclyffe-style 18 m mast (helix, cone, 12-toroid crown, sacred shell, context torus, buried cavity, radial ground) built as a vertical phase array to bring a site "into tune" with the substrate. | Transmitter / electrically-small vertical antenna tower | beacon-receiver §1–2 |
+| **Receiver (RX)** | The receiving node — a 3 m mast with helix, a crowned top loop, a load enclosure for experimental circuits, and a radial ground plane; the counterpart that closes the beacon's link. | Receiver node / loop antenna | beacon-receiver §1, §4 |
+| **Wardenclyffe (lineage)** | The named ancestry of the beacon: a masted harmonic transmitter with an elevated capacitive top and an earthed base. In the theory, a harmonic beacon — a tuned vertical resonator, not a conventional radiator. | Tesla's Wardenclyffe Tower | beacon-receiver §1 |
+| **Crown ring** | A ring of **12 toroidal conductors** on the top structure (TX: 1.4 m circle; RX: on the top loop) — a twelve-fold (360/12 = 30°) phase array; the resonant-node ring rendered in copper. | Toroidal top-load / capacitive crown | beacon-receiver §2–4 |
+| **Context torus** | A large structural tubular ring (R = 6.0 m, r = 1.2 m) at mid-mast — the torus of the sacred grammar (a circle revolved about an axis) built as a structural feature. | Toroidal structural ring | beacon-receiver §2–3 |
+| **Sacred shell** | A wireframe sphere (R = 2.2 m) carrying a rigid-rod **merkaba** and **dodecahedron** at the mast top — geometric cavities / Platonic resonators, harmonic filters made of steel. | Geometric antenna superstructure | beacon-receiver §2–3 |
+| **Slow-wave helix** | The continuous copper helix wound up the mast (TX: 12 turns; RX: 5 turns) — the substrate's spiral form as a slow-wave conductor; twelve turns echoing the twelve-fold crown. | Helical resonator / slow-wave structure | beacon-receiver §2–3 |
+| **Radial ground array** | Twelve radials + rods per node — a twelve-fold ground plane bonding the resonator to the earthed base; the divisor-12 motif repeated at the base. | Radial ground plane / counterpoise | beacon-receiver §2, §5 |
+| **Subterranean cavity** | A buried concrete-lined chamber with a metallic-mesh top — the grounded resonant floor of the structure; a geometric cavity below grade. | Earthed cavity / ground chamber | beacon-receiver §2–3 |
+| **Link coupling k** | The coil-to-coil coupling coefficient between TX and RX reported by the source's Link Calculator (k ≈ 2×10⁻⁵ for the beacon/receiver as drawn) — the system-scale instance of the corpus's coupling κ; a low value = low Alignment Index for the configuration. | Mutual-inductance coupling coefficient k | beacon-receiver §6 |
+| **η_max (link efficiency)** | The maximum power-transfer efficiency of the TX→RX link the calculator computes (η_max ≈ 0.00% as drawn) — in corpus terms the efficiency η that coupling κ replaces. | Max power-transfer efficiency | beacon-receiver §6 |
+| **Axial ratio A_ax** | A geometric ratio of the receiver's resonant elements reported by the calculator (A_ax = 0.858). | Antenna axial ratio | beacon-receiver §6 |
+
 ## Phase mechanics (dynamics)
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |

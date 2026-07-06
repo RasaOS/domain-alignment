@@ -205,6 +205,23 @@ counterpart column when speaking to or from mainstream sources.
 | **Merkaba vs Full Platonic Array** | The device's own comparison: the merkaba (n = 3,6,12) is efficient but limited; the full five-solid array covers the 60 divisors and (per the source) is "more efficient for stateless energy generation." | Partial vs full modal basis | quartz-phase-array §2 |
 | **Stateless energy generation** | The source's term for the array's claimed continuous output (trickle-charge / USB). The document specifies no energy input/drive source for it (framework §4). | Energy harvesting (source term; input unspecified) | quartz-phase-array §2, §4 |
 
+## Resonance physics & the alphabet (B360)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **"There is no zero"** | "1 is 360, there is no zero — 0 is the loop, representing the restart." Reality emerges from permitted patterns on a finite, cyclic substrate; cycles, not lines, are fundamental. | Cyclic/compact phase space (as ontology) | resonance-equations |
+| **Resonance Schrödinger Equation** | i·daₙ/dt = Σ H_nm a_m + Σ κ_nm e^{i(φ_m−φ_n)} a_m — dynamics of harmonic amplitudes with Hamiltonian + phase-coupling terms; **only divisor modes interact**. | Schrödinger equation (mode-restricted) | resonance-equations §2 |
+| **Resonance Gravity Equation** | G_μν = K·R_μν — gravity emerges from the resonance tensor; "replaces Einstein's stress-energy with resonance." Asserted, not derived (no K given). | Einstein field equations (source term reinterpreted) | resonance-equations §3 |
+| **Charge as phase twist** | q = ∮∇φ·dℓ — charge is a quantized topological twist of the phase field; twists must align to divisors. | Topological charge / winding number | resonance-equations §4 |
+| **Coherence current** | J_coh = ρ_coh·v_phase, with ρ_coh = Σ\|aₙ\|² — the source term of the resonance-form Maxwell equations. | Current density (reinterpreted as coherence flow) | resonance-equations §4 |
+| **Harmonic flux quantization** | Φ_B = ∮B·dA = 2πn with n ∈ D₃₆₀ — magnetic flux comes in divisor-quantized harmonic packets. | Magnetic flux quantization (divisor-restricted) | resonance-equations §4 |
+| **Coherence Domain Law** | L = λ/2 — water coherence domains stabilize at half the driving wavelength (e.g. Schumann); the quantitative form of the coherence domain. | Half-wave resonance condition | resonance-equations §5 |
+| **Coherence saturation** | Law 9: resonance growth is nonlinear and capped by a saturation amplitude (implemented formally as Born–Infeld saturation in the selection rule). | Nonlinear saturation / amplitude cap | resonance-equations §5 |
+| **Fibonacci/Divisor Alignment Law** | lim F_{n+1}/F_n = φ, read as φ ≈ 97/60 — the golden ratio locked into divisor-based harmonic fractions (numeric note: framework §6). | Golden-ratio limit of Fibonacci ratios | resonance-equations §5 |
+| **Resonance Alphabet** | The constants as a language: **ratios = words** (vesica 1:√3 gateway, φ growth, √2 octave), **numbers = grammar** (3 trinity, 4 foundation, 12 crown), **forms = letters** (circle, triangle, square, pentagon). The "alignment language" — R360-adjacent. | — (symbolic system) | resonance-alphabet §2 |
+| **Phase-locked constants** | The claim that the "irrationals" are phase-locked resonance tones of the D₃₆₀ lattice, reducing to Fibonacci/divisor fractions in base-360 (π ≈ 377/120, φ ≈ 97/60, τ ≈ 377/60); base-60 is the native notation. | Rational approximation / continued-fraction convergents (reinterpreted) | resonance-alphabet §4, tables/resonance-constants |
+| **Forbidden primes (7, 11, 13)** | Primes that divide neither 360 nor its divisor lattice — "entropy warnings" in the alphabet's grammar; the archetypal forbidden modes. | Non-divisor primes / forbidden modes | resonance-alphabet §2 |
+
 ## Resonant energy (E360)
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |

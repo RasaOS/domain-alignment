@@ -1,0 +1,119 @@
+---
+title: "The Resonance Alphabet: constants as phase-locked harmonic fractions"
+element: rasa.domain.alignment
+layer: core/framework
+pillar: Base-60 math (B360) — R360-adjacent
+sources: [b360-resonance-geometry-2026-07-06]
+---
+
+# The Resonance Alphabet
+
+*Resonance Geometry — the constants of nature read in base-60/base-360*
+
+The claim: the so-called "irrationals" are **not irrational at all** —
+they are *"phase-locked resonance tones in the universal D₃₆₀ lattice.
+Base-10 hides this truth; base-360 reveals it."* The Atlanteans *"lived
+by harmonic numbers, not decimals: their math was not arithmetic, but
+resonance alignment."*
+
+This is the constants programme of B360 — and the closest thing yet to
+an **R360 preview**: constants as an *alphabet*, ratios as *words*,
+numbers as *grammar* (the "alignment language"). The full numeric table
+is [../tables/resonance-constants.md](../tables/resonance-constants.md).
+
+---
+
+## 1. The lineage map
+
+The source names its tradition — one resonance mathematics under many
+names:
+
+- **Harmonic proportion** — Pythagoras, Plato: numbers as musical
+  resonance.
+- **Atlantean / Atla-Tane math** — the base-360 resonance law, divisor
+  harmonics (this corpus).
+- **Daoist resonance (Li, Qi)** — cycles of balance in hexagrams;
+  **Hermetic / Kabbalistic geometry** — the Tree of Life as a harmonic
+  ratio map.
+- **Modern counterparts** — Fourier analysis (decomposition into
+  cycles), spectral/harmonic analysis, fractal geometry (φ, √2, √3
+  scaling), chaos/iterative maps, **group theory & symmetry** (divisor
+  sets, Platonic solids, SU(2)/SU(3)), crystallography/quasicrystals,
+  wave mechanics, control theory (feedback, closure, stability).
+
+## 2. The alphabet
+
+- **Ratios = Words.** Vesica piscis (1:√3) = gateway/transition; φ =
+  organic growth/balance; √2 = doubling, the octave law.
+- **Numbers = Grammar.** 3 = trinity/balance; 4 = foundation/quadrature;
+  12 = closure/crown; **forbidden primes (7, 11, 13) = entropy
+  warnings**.
+- **Forms = Letters.** Circle = unity/eternal return; triangle =
+  balance; square = foundation; pentagon = golden growth.
+
+*"Together, these constants are not mathematical curiosities, but the
+cosmic alphabet that structures cycles, growth, geometry, and energy."*
+(The construction-side of this grammar is
+[sacred-geometry.md](sacred-geometry.md); the semantic side is the R360
+track's promised territory.)
+
+## 3. The five operator-constants
+
+The working set ("Resonance Mathematics, or Universal Harmonic
+Mathematics"):
+
+| Constant | Law | Role |
+|---|---|---|
+| **π** | spiral law | circulation, closure |
+| **φ** | golden law | recursive growth |
+| **√2** | square | doubling, octave |
+| **√3** | triangle | gateway, vesica |
+| **(n, 2n, 3n)** | triadic closure | stability |
+| **D₃₆₀** | divisor law | only harmonics that divide the cycle persist |
+
+## 4. Phase Lock — the law of coherence
+
+The base-360 readings (full table + derivations:
+[../tables/resonance-constants.md](../tables/resonance-constants.md)):
+
+- **π × 360 ≈ 1131 → π ≈ 377/120** — 377 a Fibonacci number, 120 a
+  divisor of 360: *"the circle inscribed in growth, not chaos."*
+- **φ × 360 ≈ 582 → φ ≈ 97/60** — growth fraction on the Atlantean
+  base divisor (see the numeric note in
+  [resonance-equations.md](resonance-equations.md) §6).
+- **√3 × 360 ≈ 624 → √3 ≈ 26/15** — the vesica gateway as a clean
+  fraction; **√2 ≈ 509/360** — the doubling gateway; **τ ≈ 377/60** —
+  Fibonacci cycle closure; **e ≈ 979/360** — near-perfect growth
+  alignment; **√5** — the pentagonal seed, foundation of φ.
+
+**Phase Lock**, verbatim: *"Only divisor harmonics of 360 persist. All
+constants of nature reduce to Fibonacci / divisor fractions. These
+fractions are the stable notes of the universe's song."*
+
+## 5. Design surface — factual notes
+
+- **The sexagesimal expansions are exact classical values** — √2 =
+  1;24,51,10… is the value on the Babylonian tablet YBC 7289; π =
+  3;8,29,44… underlies Ptolemy's π ≈ 377/120. The historical base-60
+  lineage is real.
+- **The constants remain non-terminating in base 60** as in base 10
+  (the source itself frames the base-60 digits as approximating "more
+  cleanly at each step," and calls 29-in-π "a small distortion
+  reminder" — the readings are *harmonic interpretations of the
+  leading fractions*, not claims of exact termination).
+- The Fibonacci attributions for 97 and 509 carry the numeric note
+  recorded at [resonance-equations.md](resonance-equations.md) §6.
+
+---
+
+## Synthesis
+
+The Resonance Alphabet reads the constants of nature as the stable
+notes of the D₃₆₀ lattice: π the spiral's closure, φ its growth, √2
+its octave, √3 its gateway, √5 its pentagonal seed — words in an
+alignment language whose grammar is the divisor law and whose letters
+are the forms of [sacred-geometry.md](sacred-geometry.md). Base-60 is
+its native notation ([../tables/resonance-constants.md](../tables/resonance-constants.md));
+[resonance-equations.md](resonance-equations.md) is its physics; and
+its "ratios = words" program is the corpus's first step toward the
+**R360** resonant-language track.

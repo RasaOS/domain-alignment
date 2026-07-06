@@ -10,9 +10,11 @@ batch, three from the research-math batch (operator system, spectral
 triple, flavor paper), one from the S360 batch (the Harmonic
 Beacon/Receiver — the first S360 system), three from the D360 batch
 (the Harmonic Resonant Engine, the Resonant Cavity Engine, and the
-Quartz Phase Array Engine), and one from the E360 batch (the Universal
+Quartz Phase Array Engine), one from the E360 batch (the Universal
 Harmonic Phase Array — three documents opening the resonant-energy
-layer). Concept files are **cumulative** — newly
+layer), and two from the B360 resonance-physics batch (the equation
+compendium and the resonance alphabet). Concept files are
+**cumulative** — newly
 ingested documents extend them (or add new ones only when a document
 opens a genuinely new pillar). Note the **two-register rule**
 ([../CORPUS.md](../CORPUS.md)): rigorous files and interpretive files
@@ -38,6 +40,8 @@ are both canon and must not be flattened into each other.
 | Research math (B360) | [operator-system.md](operator-system.md) | Alignment-Math v2: the six operators {G,M,A,L,D,B}, alignment functionals, triadic closure, Truth = argmin 𝓕(R). |
 | Research math (B360) | [spectral-triple.md](spectral-triple.md) | The Alignment Spectral Triple: divisor projectors ⊗ finite flavor space; all ten Connes axioms; emergent SU(3)×SU(2)×U(1); the A-SM Lagrangian. |
 | Research math (B360) | [flavor-alignment.md](flavor-alignment.md) | The flavor-mixing paper: A = αH_e + βH_ν uniquely resolves the residual SO(2) and fixes θ₂₃ (Theorems 1–3). |
+| Resonance physics (B360) | [resonance-equations.md](resonance-equations.md) | The field-equation compendium: Resonance Schrödinger dynamics, Resonance Gravity (G_μν = K·R_μν), EM in resonance form (charge as phase twist, flux quantized on D₃₆₀), coherence-domain and saturation laws. |
+| Resonance physics (B360) | [resonance-alphabet.md](resonance-alphabet.md) | The Resonance Alphabet: constants as phase-locked harmonic fractions (π ≈ 377/120, φ ≈ 97/60); ratios = words, numbers = grammar, forms = letters — R360-adjacent. |
 | System design (S360) | [beacon-receiver.md](beacon-receiver.md) | The Harmonic Beacon (TX) / Receiver (RX): the first S360 system — a Wardenclyffe-style two-node resonant tower; geometry as harmonic grammar, the link characterized by coupling κ. |
 | Device design (D360) | [harmonic-resonant-engine.md](harmonic-resonant-engine.md) | The Harmonic Resonant Engine: the first D360 device — nested Platonic shells + torus + 12-emitter ring around a resonant core; the water→quartz core path toward a piezoelectric prototype. |
 | Device design (D360) | [resonant-cavity.md](resonant-cavity.md) | The Resonant Cavity Engine: the sphere·merkaba·dodecahedron cavity — the Beacon's sacred shell as a build-ready, falsifiable-QA resonator; the D360↔S360 bridge. |

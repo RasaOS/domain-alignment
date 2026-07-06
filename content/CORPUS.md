@@ -24,10 +24,18 @@ track; the ledger in `reference/sources/SOURCES.md` records which.
 definitions, the book outline, and now its **first hands-on/practical
 document** — the Hemi-Sync entrainment protocol (Domain IV ch. 23 →
 [framework/living-substrate.md](framework/living-substrate.md)); B360
-carries the Energy Variable Index and the **Base-60 Harmonic Table**
-(both in `tables/`) plus the **research-mathematics layer** — the
-operator axiomatization (Alignment-Math v2), the Alignment Spectral
-Triple / A-SM construction, and the flavor-mixing paper. **S360 has
+carries the Energy Variable Index, the **Base-60 Harmonic Table**, and
+the **Resonance Constants** table (all in `tables/`) plus the
+**research-mathematics layer** — the operator axiomatization
+(Alignment-Math v2), the Alignment Spectral Triple / A-SM construction,
+and the flavor-mixing paper — plus the **resonance-physics layer**: the
+field-equation compendium
+([framework/resonance-equations.md](framework/resonance-equations.md) —
+Resonance Schrödinger + Gravity + EM reformulation) and the constants
+programme
+([framework/resonance-alphabet.md](framework/resonance-alphabet.md) —
+"irrationals" as phase-locked harmonic fractions; **R360-adjacent**:
+its ratios-as-words alphabet previews the resonant-language track). **S360 has
 opened** with its first system: the Harmonic Beacon/Receiver — a
 Wardenclyffe-style two-node resonant tower system
 ([framework/beacon-receiver.md](framework/beacon-receiver.md)).

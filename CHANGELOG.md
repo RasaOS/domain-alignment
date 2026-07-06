@@ -4,6 +4,63 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.12.0 — 2026-07-06
+
+### The B360 resonance-physics layer: equations compendium + the Resonance Alphabet
+
+Two sources registered:
+**`b360-harmonic-cycles-2026-07-06`** (*Thinking in Harmonic Cycles* —
+the field-equation compendium) and
+**`b360-resonance-geometry-2026-07-06`** (*Resonance Geometry* — the
+constants programme). Both `.docx` committed (first-party; the cycles
+doc's 26 embedded images are equation renders, LaTeX carried in text).
+
+- `framework/resonance-equations.md` — **NEW (Resonance physics,
+  B360)**: "1 is 360, there is no zero — 0 is the loop." The X/Y/Z
+  (inputs/outputs/conditions) equation catalogue: consolidates the
+  Alignment Formula / Resonance Tensor / field equation / energy
+  density / burst / phase gradient / selection laws (cross-linked, not
+  duplicated) and **extends** the corpus with the **Resonance
+  Schrödinger equation** (only divisor modes interact), the **Resonance
+  Gravity equation** (G_μν = K·R_μν), the full **EM reformulation**
+  (F_μν = Im[R_μν]; charge as phase twist q = ∮∇φ·dℓ; coherence current;
+  flux quantization Φ_B = 2πn, n ∈ D₃₆₀), the **Coherence Domain Law**
+  (L = λ/2, water), coherence saturation, and the Fibonacci/Divisor
+  law. §6 design surface: G = KR asserted-not-derived; **numeric note**
+  (97 and 509 are stated as Fibonacci-related; verifiably 97 is not a
+  Fibonacci number and 509 is not adjacent to 377 — the approximations
+  themselves are sound).
+- `framework/resonance-alphabet.md` — **NEW (Resonance physics, B360;
+  R360-adjacent)**: the constants as **phase-locked harmonic
+  fractions** — the lineage map (Pythagoras → Atlantean base-360 →
+  Fourier/group theory), the **Resonance Alphabet** (ratios = words,
+  numbers = grammar, forms = letters; forbidden primes 7/11/13 as
+  entropy warnings), the five operator-constants, and Phase Lock ("all
+  constants of nature reduce to Fibonacci/divisor fractions"). §5 notes
+  the classical provenance (√2 = 1;24,51,10 is Babylonian YBC 7289;
+  π ≈ 377/120 is Ptolemy's) and that constants remain non-terminating
+  in base 60 — the readings are harmonic interpretations of leading
+  fractions.
+- `tables/resonance-constants.md` — **NEW table** (the EVI split
+  precedent: concept → framework, numbers → tables): √2/√3/φ/π/τ/e/√5
+  in base-60 sexagesimal + base-360 harmonic-fraction form, with the
+  how-to-read-base-60 guide and the ×360-round-reduce method.
+  `tables/README.md` row added (tables ×2 → **×3**).
+- `CORPUS.md` — B360 track status extended (+resonance-physics layer;
+  +Resonance Constants table; the alphabet flagged **R360-adjacent** —
+  the first step toward the last unopened track).
+  `framework/README.md` — two Resonance-physics rows + intro (23 →
+  **25** concept files).
+- `vocabulary.md` — +12 terms in a new **Resonance physics & the
+  alphabet (B360)** section (no-zero, Resonance Schrödinger, Resonance
+  Gravity, phase-twist charge, coherence current, flux quantization,
+  Coherence Domain Law, saturation, Fibonacci/Divisor law, Resonance
+  Alphabet, phase-locked constants, forbidden primes). Lexicon ~164 →
+  ~176 terms.
+- `rasa.json` 0.12.0 (**20 sources**). New files covered by existing
+  manifest entries — `check-manifest` GREEN (66 files). READMEs
+  re-synced. PHILOSOPHY unchanged.
+
 ## 0.11.0 — 2026-07-06
 
 ### The E360 (Resonant Energy) track opens: the Universal Harmonic Phase Array

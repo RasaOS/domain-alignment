@@ -398,6 +398,59 @@ ingestion protocol in the repo `CLAUDE.md`).
   `beacon-receiver.md`, `resonant-cavity.md`, `quartz-phase-array.md`,
   `living-substrate.md`, `harmonic-law.md`; vocabulary (E360 §).
 
+### `b360-harmonic-cycles-2026-07-06` — B360: Thinking in Harmonic Cycles
+
+- **Title:** B360: Thinking in Harmonic Cycles
+- **Track:** B360 (Resonant Base60 Universal Math) — the **field-equation
+  compendium**.
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [B360-Thinking-in-Harmonic-Cycles.docx](B360-Thinking-in-Harmonic-Cycles.docx)
+- **Status:** "1 is 360, there is no zero — 0 is the loop." The B360
+  physics catalogue in X/Y/Z (inputs/outputs/conditions) spec-sheet
+  form: consolidates the Alignment Formula, Resonance Tensor, field
+  equation, energy density/burst/storage, phase gradient, and selection
+  laws, and **extends** the corpus with the **Resonance Schrödinger
+  equation** (only divisor modes interact), the **Resonance Gravity
+  equation** (G_μν = K·R_μν, "replaces Einstein's stress-energy with
+  resonance"), the full **EM reformulation** (F_μν = Im[R_μν]; charge as
+  phase twist q = ∮∇φ·dℓ; coherence current; **flux quantization**
+  Φ_B = 2πn, n ∈ D₃₆₀), the **Coherence Domain Law** (L = λ/2, water),
+  coherence saturation, and the Fibonacci/Divisor Alignment Law
+  (φ ≈ 97/60). Equations doubled as embedded renders (26 images) + LaTeX
+  text; the `.docx` is the source of record.
+- **Anchors:** `framework/resonance-equations.md` (the whole
+  compendium; §6 carries the numeric note — 97 and 509 are stated as
+  Fibonacci-related but are not, verifiably); cross-links into
+  harmonic-law, resonant-energy, selection-rule, phase-mechanics,
+  particles-duality, living-substrate; vocabulary (B360 equations §).
+
+### `b360-resonance-geometry-2026-07-06` — B360: Resonance Geometry
+
+- **Title:** B360: Resonance Geometry — Geometric Harmonics
+- **Track:** B360 (Resonant Base60 Universal Math) — the **constants
+  programme**; R360-adjacent (the "alignment language").
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [B360-Resonance-Geometry.docx](B360-Resonance-Geometry.docx)
+- **Status:** The constants of nature as **phase-locked harmonic
+  fractions**: the lineage map (Pythagoras/Plato → Atlantean base-360 →
+  Daoist/Hermetic → Fourier/spectral/fractal/group theory); the
+  **Resonance Alphabet** (ratios = words, numbers = grammar, forms =
+  letters; forbidden primes 7/11/13 as "entropy warnings"); the five
+  operator-constants (π spiral, φ growth, √2 octave, √3 vesica + triadic
+  closure + divisor law); **base-60 sexagesimal expansions** of
+  √2/√3/φ/π/τ/e/√5 (exact classical values — √2 = 1;24,51,10 is the
+  Babylonian YBC 7289 value) and the **base-360 method** (×360, round,
+  reduce: π ≈ 377/120 — Ptolemy's value; φ ≈ 97/60; τ ≈ 377/60;
+  √3 ≈ 26/15); **Phase Lock** — "all constants of nature reduce to
+  Fibonacci/divisor fractions… base-10 hides this truth; base-360
+  reveals it."
+- **Anchors:** `framework/resonance-alphabet.md` (the concept layer) +
+  `tables/resonance-constants.md` (the numeric table — the EVI split
+  precedent); cross-links to sacred-geometry + the R360 track note in
+  CORPUS; vocabulary (B360 §).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

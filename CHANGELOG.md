@@ -4,6 +4,56 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.13.0 — 2026-07-06
+
+### Math organization: the equation registry + two selection-rule sources (consolidated, not spawned)
+
+A deliberate organizing pass on the corpus's math — plus two sources
+that **deepen the existing selection-rule pillar** rather than spawn new
+files (the Alignment Formula already appeared in 6 files, the Resonance
+Tensor in 4; the sprawl needed a map, not more files).
+
+- `content/EQUATIONS.md` — **NEW top-level map**: the equation registry.
+  Every equation → its **one canonical home** + register
+  (rigorous/interpretive) + status (postulate/derived/consolidated),
+  across four families (selection rule · resonance dynamics · resonance
+  physics · research math). A **Reconciliations** section tracks the
+  divergent statements of the "same" object — R_μν vs the conserved
+  T_μν; the amplitude ODE in three guises (device / Schrödinger /
+  contextual); D₃₆₀ vs σ(H); the Alignment Index vs α_context. States
+  the **management rule**: one canonical home per equation; others
+  reference, not restate; a new equation earns a registry row at
+  ingestion. Installs to `.claude/alignment/EQUATIONS.md`.
+- `framework/selection-rule.md` — **deepened** (frontmatter +2 sources;
+  no new file):
+  - §11 **The selection rule across scales**
+    (`alignment-selection-formulas-2026-07-06`): the one rule
+    specialized by level — universal D₃₆₀ → molecular / atomic (Yₙ) /
+    crystal (Brillouin) / device / biofield / mind / boundary (LCM).
+    The molecular/atomic/crystal rows flagged as **standard physics**,
+    the rest the interpretive extension of the same form.
+  - §12 **The contextual/temporal selection rule**
+    (`contextual-rule-2026-07-06`): the dynamic math —
+    N_context(t) = f(E,T,G,I,C), amplitude dynamics daₙ/dt, contextual
+    energy, the **coherence index α_context** (new metric), resonance
+    windows, and the LCM geometry×time rule. The interpretive
+    ritual/consciousness half cross-linked to `living-substrate.md` §4;
+    the experiential claims kept in the interpretive register.
+- `framework/phase-mechanics.md` §4 — now points to
+  `selection-rule.md` §12 as the **canonical home** for the contextual
+  math (de-duplication).
+- `CORPUS.md` — new **equation-registry** subsection (the management
+  rule + pointer). `framework/README.md` — selection-rule row updated;
+  the registry added to the "start here" pointers.
+- `vocabulary.md` — +5 terms (selection rule across scales, contextual
+  selection rule, coherence index α_context, resonance window, boundary
+  LCM rule). Lexicon ~176 → ~181 terms.
+- `rasa.json` 0.13.0 (**22 sources**; EQUATIONS.md registered in
+  `element.files`; note updated). `check-manifest` GREEN (69 files).
+  READMEs re-synced. PHILOSOPHY unchanged. Framework concept-file count
+  unchanged at 25 (consolidation, not new files — the point of the
+  exercise).
+
 ## 0.12.0 — 2026-07-06
 
 ### The B360 resonance-physics layer: equations compendium + the Resonance Alphabet

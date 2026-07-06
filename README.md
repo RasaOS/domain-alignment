@@ -4,8 +4,8 @@
 **Repo / folder:** `domain-alignment`
 **Kind:** `domain` (canon Spec §6) — structural shape
 **Contract:** Element Contract v1.3.0
-**Version:** 0.12.0
-**Status:** Live — 20 sources ingested across the interpretive + rigorous registers; corpus grows by ingestion.
+**Version:** 0.13.0
+**Status:** Live — 22 sources ingested across the interpretive + rigorous registers; corpus grows by ingestion.
 
 ## What this is
 
@@ -24,16 +24,17 @@ core per the ingestion protocol in `CLAUDE.md`.
 (RLHF, evals, interpretability). It is Alignment Theory — the physics
 framework.
 
-## The core (as of v0.12.x)
+## The core (as of v0.13.x)
 
 | Piece | What | Installs to |
 |---|---|---|
 | `content/PHILOSOPHY.md` | Manifesto — the harmonic law, the five tenets, the six domains of the cycle | `.claude/alignment/` |
 | `content/CORPUS.md` | Corpus map — the six tracks (A360…R360), the 36-chapter book architecture, the **two-register rule** | `.claude/alignment/` |
+| `content/EQUATIONS.md` | The **equation registry** — every equation → its one canonical home + register + status, with a Reconciliations section (the corpus's math index) | `.claude/alignment/` |
 | `content/framework/` | Twenty-five concept files: the founding eight (measurement, spirals-vortices, symmetry, particles-duality, spin, parity-violation, the-cycle, absolute-relativity) + the corpus layer (harmonic-law, phase-mechanics, resonant-energy, living-substrate, civilization-grid) + the formal layer (selection-rule, sacred-geometry) + the research-math layer (operator-system, spectral-triple, flavor-alignment) + the resonance-physics layer (resonance-equations, resonance-alphabet) + the S360 system-design layer (beacon-receiver) + the D360 device-design layer (harmonic-resonant-engine, resonant-cavity, quartz-phase-array) + the E360 resonant-energy layer (harmonic-array) | `.claude/alignment/framework/` |
 | `content/tables/` | Operational reference tables — the B360 Energy Variable Index, the Base-60 Harmonic Table, the Resonance Constants | `.claude/alignment/tables/` |
-| `content/vocabulary.md` | Locked lexicon (~176 terms) + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
-| `content/reference/` | Provenance — SOURCES.md ledger + the 20 first-party source documents | repo-side only |
+| `content/vocabulary.md` | Locked lexicon (~181 terms) + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
+| `content/reference/` | Provenance — SOURCES.md ledger + the 22 first-party source documents | repo-side only |
 
 Sources are **first-party** (CKR-authored), so original PDFs are
 committed as provenance — unlike third-party-sourced domains (cf.

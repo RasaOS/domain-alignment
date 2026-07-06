@@ -87,6 +87,22 @@ into the other.
 
 ---
 
+## The equation registry
+
+The corpus's math is indexed in **[EQUATIONS.md](EQUATIONS.md)** — the
+canonical map of every equation to its **one canonical home**, with its
+register (rigorous/interpretive) and status (postulate/derived/
+consolidated) marked, plus a Reconciliations section tracking where the
+"same" object has divergent statements (R_μν vs the conserved T_μν; the
+amplitude ODE in three guises; D₃₆₀ vs σ(H); the Alignment Index vs
+α_context). **The management rule:** every equation has exactly one
+canonical home; other files reference it rather than restating it, and
+a genuinely new equation gets a registry row at ingestion. Use it to
+answer "where is the authoritative statement of X, and is this new or a
+restatement?"
+
+---
+
 ## The book: *Alignment Theory — The Geometry of Resonance and the Physics of Coherence*
 
 The A360 outline defines the intended book. Its purpose, verbatim:

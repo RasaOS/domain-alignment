@@ -3,7 +3,7 @@ title: "The Selection Rule: Formal Treatment of A₃₆₀"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Foundation (formal)
-sources: [selection-rule-2026-07-02, a360-outline-2026-07-01]
+sources: [selection-rule-2026-07-02, a360-outline-2026-07-01, alignment-selection-formulas-2026-07-06, contextual-rule-2026-07-06]
 ---
 
 # The Selection Rule
@@ -217,7 +217,92 @@ State the domain (x a phase on [0,2π)) · list D₃₆₀ explicitly once ·
 define the inner product (normalization matters) · show the
 projector/mask, noting real-field symmetry · give one raw→aligned
 example · note the contextual replacement D₃₆₀ → D_{N_context(t)} if
-dynamic windows apply.
+dynamic windows apply (§12).
+
+## 11. The selection rule across scales
+
+The one rule, specialized by the symmetry/geometry/boundary of each
+level — the divisor set D generalizes from the universal D₃₆₀ to a
+level-specific D_N (*Alignment-Selection-Formulas*):
+
+| Level | Rule | Allowed set fixed by |
+|---|---|---|
+| **Universal** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} | the cosmic 360-cycle (the postulate) |
+| **Molecular** | Ψ_mol = Σ_{n∈D_Nmol} aₙe^{inx} | divisors of the molecule's symmetry order (e.g. D₆₀) |
+| **Atomic** | Ψ_atom = Σ_{n∈D_Natom} aₙ Yₙ^group(x) | the electron-shell symmetry group (Yₙ its eigenfunctions) |
+| **Crystal** | Ψ_crystal(r) = Σ_{k∈BZ} a_k e^{ik·r} | the Brillouin zone (periodic lattice) |
+| **Biological** | Ψ_bio = Σ_{n∈D_Nbio} aₙ(t) φₙ(x) | developmental geometry / fractal dimension |
+| **Device** | Ψ_device = Σ_{n∈D_Ndevice} aₙe^{inx} | array elements / cavity nodes (the D360 devices) |
+| **Contextual** | Ψ_context(x,t) = Σ_{n∈D_{N(t)}} aₙ(t)e^{inx} | time / field / environment (§12) |
+| **Interpretive levels** | biofield (chakras N=7/9), mind, emotion, intention, memory | awareness / practice / history |
+| **Boundary/interface** | Ψ_bdy = Σ_{n∈D_{LCM(N₁,N₂)}} aₙe^{inx} | least common multiple of both sides' orders |
+
+**Two registers meet here.** The molecular, atomic, and crystal rows
+are **standard physics** — molecular-symmetry selection rules,
+atomic-term selection rules, and Brillouin-zone / crystal-momentum
+conservation are textbook (they are the mainstream counterparts in the
+[vocabulary](../vocabulary.md) translation table). The universal-D₃₆₀
+postulate and the biofield/mind/emotion/intention rows are the
+**interpretive** extension of that same pattern to consciousness and
+field. The claim is the *unifying form*, not that every row is
+established. **General principle:** at every level of organization a
+selection rule emerges from that level's symmetry; only patterns that
+fit persist.
+
+## 12. The contextual/temporal selection rule
+
+The allowed set is **not fixed** — it is shaped moment to moment by
+field, boundary, time, intention, and history (*Contextual Rule
+Overview*; the dynamic windows of
+[phase-mechanics.md](phase-mechanics.md) §4, formalized). Canonical
+home for the contextual math:
+
+```
+Ψ_context(x,t) = Σ_{n∈D_{N_context(t)}} aₙ(t) e^{inx}
+
+N_context(t) = f( E(t), T(t), G(x), I(t), C(t) )
+   E environmental fields · T temporal cycles · G geometry/boundary
+   · I intention/consciousness · C collective/social field
+
+D_{N_context(t)} = divisors of N_context(t)   — the real-time "menu"
+```
+
+**Amplitude dynamics** — each mode driven, context-damped, and
+alignment-sourced:
+
+```
+daₙ/dt = F_drive(n,t) − γₙ(t) aₙ(t) + S_align(n,t)
+   γₙ large when n ∉ D_{N_context(t)}  (context suppresses off-menu modes)
+```
+
+(the same nonlinear amplitude equation as the device dynamics of
+[resonant-energy.md](resonant-energy.md) §5 and the Resonance
+Schrödinger equation of
+[resonance-equations.md](resonance-equations.md) §2 — one law, three
+guises; see [../EQUATIONS.md](../EQUATIONS.md)).
+
+**Derived quantities:**
+
+```
+E_context(t) = Σ_{n∈D_{N(t)}} |aₙ(t)|² Eₙ            contextual energy
+α_context(t) = (1/|D_{N(t)}|) Σ_{n∈D_{N(t)}} |aₙ(t)|²  coherence index
+N_context(x,t) = LCM( N_geom(x), N_field(t) )        geometry × time
+```
+
+The **coherence index α_context ∈ [0,1]** measures how much of the
+currently-allowed resonance space is "lit up" — a context-scoped cousin
+of the Alignment Index ([resonant-energy.md](resonant-energy.md) §4).
+α ≈ 1: all allowed modes active (maximal coherence); α ≈ 0:
+disconnection. A **resonance window** is an interval where N_context
+jumps to a larger set, temporarily permitting more harmonics.
+
+**Interpretive application.** The source develops this as the physics
+of resonance windows — sacred sites, ritual, meditation, and geometry
+as ways to *tune* N_context(t) and open access to otherwise-filtered
+modes ([living-substrate.md](living-substrate.md) §4,
+[civilization-grid.md](civilization-grid.md)). Those experiential
+claims live in the interpretive register; the formal content here is
+the time-varying projector P_{D(N(x,t))} of §3 with a coherence metric.
 
 ---
 
@@ -232,6 +317,12 @@ mechanism that caps singularities, and one experiment that can say
 [harmonic-law.md](harmonic-law.md) and
 [resonant-energy.md](resonant-energy.md) each have their formal
 counterpart in this file.
+
+**The one rule, many scales:** the same projector specializes by level
+(§11 — molecular/atomic/crystal are standard physics; the universal and
+consciousness rows are the interpretive extension) and by context (§12 —
+a time-varying divisor menu N_context(t) with a coherence index
+α_context), the formal core of the dynamic resonance windows.
 
 **Where the math went next:** the projector machinery here matured in
 two directions — the operator axiomatization

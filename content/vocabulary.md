@@ -109,6 +109,11 @@ counterpart column when speaking to or from mainstream sources.
 | **Conserved harmonic tensor** | The action-derived T_μν — conserved on-shell, GR-couplable; the corpus's Resonance Tensor done rigorously. | Stress-energy tensor (canonical) | selection-rule §6 |
 | **Born–Infeld saturation** | BI-type kinetic 𝓛_BI capping energy density at 𝒪(Λ⁴+μ⁴) — dynamical saturation replacing a postulated \|aₙ\| ≤ 1; the black-hole fix. | Born–Infeld theory (borrowed mechanism) | selection-rule §7 |
 | **The 12-site ring test** | The falsifiable signature: drive a forbidden mode with the projector toggled on/off in DSP — off → sidebands appear, on → suppressed to instrument floor. | Null-test experiment design | selection-rule §9 |
+| **Selection rule across scales** | The one rule specialized by level — D generalized from universal D₃₆₀ to D_N of molecule/atom/crystal(Brillouin)/device/biofield/mind; the molecular/atomic/crystal rows are standard selection-rule physics, the rest the interpretive extension. | Selection rules (group theory / solid state) generalized | selection-rule §11 |
+| **Contextual selection rule** | The dynamic law Ψ_context = Σ_{n∈D_{N(t)}}aₙ(t)e^{inx}; the allowed set is time-varying, N_context(t) = f(E,T,G,I,C) (environment, time, geometry, intention, collective field). | Time-dependent selection rules / mode gating | selection-rule §12, phase-mechanics §4 |
+| **Coherence index (α_context)** | α = (1/\|D_{N(t)}\|)Σ_{n∈D_{N(t)}}\|aₙ\|² ∈ [0,1] — how much of the currently-allowed resonance space is active; the context-scoped cousin of the Alignment Index. | Normalized spectral occupancy | selection-rule §12 |
+| **Resonance window** | An interval where N_context jumps to a larger divisor set, temporarily permitting more harmonics — the "opening" a ritual/site/time is said to tune. | Transient resonance / passband window | selection-rule §12 |
+| **Boundary (LCM) rule** | At an interface only patterns matching both sides persist: D_{LCM(N₁,N₂)}; geometry×time as N_context(x,t) = LCM(N_geom, N_field). | Interface mode matching (least common multiple) | selection-rule §11–12 |
 
 ## Structural elements
 

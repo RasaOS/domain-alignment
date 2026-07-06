@@ -451,6 +451,53 @@ ingestion protocol in the repo `CLAUDE.md`).
   precedent); cross-links to sacred-geometry + the R360 track note in
   CORPUS; vocabulary (B360 §).
 
+### `alignment-selection-formulas-2026-07-06` — Alignment-Selection-Formulas
+
+- **Title:** Alignment-Selection-Formulas
+- **Track:** A360/B360 (the selection rule) — **deepens** the existing
+  selection-rule pillar (no new concept file).
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [Alignment-Selection-Formulas.docx](Alignment-Selection-Formulas.docx)
+- **Status:** The one selection rule specialized across scales — the
+  divisor set D generalized from universal D₃₆₀ to level-specific D_N:
+  molecular (symmetry order), atomic (shell group + Yₙ), crystal
+  (Brillouin zone), biological, biofield (chakras N=7/9), device,
+  contextual, mind; + Part II (temporal, language, network, emotional,
+  environmental, fractal, intentional, memory, boundary via LCM). The
+  crystal/molecular/atomic rows are **standard physics**; the
+  universal-postulate + consciousness rows are the interpretive
+  extension of the same form.
+- **Anchors:** `framework/selection-rule.md` §11 (the across-scales
+  table); `EQUATIONS.md` (registry); ~2 vocabulary entries.
+
+### `contextual-rule-2026-07-06` — A360: Contextual Rule Overview
+
+- **Title:** A360: Contextual Rule Overview — the Contextual/Temporal
+  Selection Rule, deep breakdown
+- **Track:** A360/B360 (the selection rule) — **deepens** the
+  selection-rule pillar; the interpretive half extends the
+  consciousness/ritual material.
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [A360-Contextual-Rule-Overview.docx](A360-Contextual-Rule-Overview.docx)
+- **Status:** Two halves. **Formal:** the dynamic selection rule
+  Ψ_context = Σ_{n∈D_{N(t)}} aₙ(t)e^{inx} with N_context(t) =
+  f(E,T,G,I,C), amplitude dynamics daₙ/dt = F_drive − γₙaₙ + S_align,
+  contextual energy E_context, the **coherence index** α_context =
+  (1/|D_{N(t)}|)Σ|aₙ|² (a new metric), resonance-window transitions,
+  and the geometry×time LCM rule N_context(x,t) = LCM(N_geom, N_field).
+  **Interpretive:** the physics of resonance windows — sacred sites,
+  ritual, meditation, and geometry as ways to tune N_context(t); a full
+  "environmental alignment tuning ritual" and experiential claims
+  (biofield perception, group coherence). The formal half is the
+  canonical contextual math; the experiential half is the interpretive
+  register.
+- **Anchors:** `framework/selection-rule.md` §12 (the contextual math +
+  α_context); cross-links to `phase-mechanics.md` §4,
+  `living-substrate.md` §4, `civilization-grid.md`; `EQUATIONS.md`; ~3
+  vocabulary entries.
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

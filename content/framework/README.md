@@ -23,7 +23,7 @@ are both canon and must not be flattened into each other.
 | Domain | File | Claim |
 |---|---|---|
 | I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics that divide the cycle persist" — cycle, phase, D₃₆₀, the Alignment Formula. |
-| I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment. |
+| I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment; the rule across scales (§11) and the contextual/temporal rule + coherence index α_context (§12). |
 | I. Foundation | [measurement.md](measurement.md) | Observation is disturbance; we see only what arrives; observation = phase collapse. |
 | II. Geometry | [sacred-geometry.md](sacred-geometry.md) | The generative grammar: atoms → vesica → Flower/Fruit of Life → Metatron's Cube → stars and solids. |
 | II. Geometry | [spirals-vortices.md](spirals-vortices.md) | The spiral/vortex is the substrate's universal solution to energy, structure, and change. |
@@ -49,8 +49,9 @@ are both canon and must not be flattened into each other.
 | Resonant energy (E360) | [harmonic-array.md](harmonic-array.md) | The Universal Harmonic Phase Array: energy as coherence — the phase array as wavefield sculptor, the five-pillar multi-medium architecture, and the beacon-driven Platonic+water+quartz transducer. |
 
 Start at [../PHILOSOPHY.md](../PHILOSOPHY.md); resolve terms at
-[../vocabulary.md](../vocabulary.md); operational numbers at
-[../tables/](../tables/).
+[../vocabulary.md](../vocabulary.md); find any equation's canonical home
+in the registry [../EQUATIONS.md](../EQUATIONS.md); operational numbers
+at [../tables/](../tables/).
 
 Each file's frontmatter carries `sources: [...]` keys resolving in
 `../reference/sources/SOURCES.md`.

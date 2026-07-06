@@ -82,9 +82,12 @@ Alignment Theory identifies the potential with *phase itself*.
   time-dependent — N_context(t) and Dₙ₍ₜ₎ define **dynamic resonance
   windows**. Which harmonics are permitted depends on context
   (day/night, cosmic cycle), and conscious influence enters as a
-  time-varying selection term. A worked biological instance —
-  reshaping N_context(t) by Earth-lock (7.83 Hz) and group intention so
-  theta/alpha entrainment is favored — is
+  time-varying selection term. The **formal treatment** — N_context(t) =
+  f(E,T,G,I,C), the amplitude dynamics, and the coherence index
+  α_context — is the canonical home
+  [selection-rule.md](selection-rule.md) §12. A worked biological
+  instance — reshaping N_context(t) by Earth-lock (7.83 Hz) and group
+  intention so theta/alpha entrainment is favored — is
   [living-substrate.md](living-substrate.md) §2.3.
 - **Resonance collapse and emergence** (outline ch. 17): phase
   collapse is quantum measurement; **matter forms as locked

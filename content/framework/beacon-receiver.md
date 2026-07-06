@@ -87,7 +87,11 @@ physical:
   set) ([sacred-geometry.md](sacred-geometry.md) §3). In the theory
   these are **geometric cavities / Platonic resonators** — harmonic
   filters that "only pass divisor-based modes"
-  ([vocabulary](../vocabulary.md) → *geometric cavity*).
+  ([vocabulary](../vocabulary.md) → *geometric cavity*). This shell has
+  its own full D360 build package — coordinates, drive protocol, and a
+  falsifiable QA acceptance test — in
+  [resonant-cavity.md](resonant-cavity.md) (the Resonant Cavity Engine,
+  Release RCEv1.0; same R = 2.2 / merkaba 1.6 / dodeca 1.9 / Z = 17.5 m).
 - **The context torus.** A structural tubular ring (R = 6.0 m,
   r = 1.2 m) at mid-mast — the **torus** of the grammar (a circle
   revolved about an axis), the revolution-branch form

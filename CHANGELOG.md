@@ -4,6 +4,56 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.9.0 — 2026-07-06
+
+### D360 second device: the Resonant Cavity Engine (the Beacon's shell, detailed)
+
+One source registered — **`d360-resonant-cavity-2026-07-06`** (*D360:
+Resonant Cavity Engine — Specs*, CKR, Release RCEv1.0) — the second
+D360 device and the corpus's first document with a **falsifiable
+pass/fail acceptance protocol**. The `.docx` is committed to
+`content/reference/sources/` (first-party; two 3D renders inside).
+
+- `framework/resonant-cavity.md` — **NEW (Device design, D360)**: the
+  Resonant Cavity Engine — a **sphere·merkaba·dodecahedron** open-lattice
+  harmonic filter that **is the S360 Beacon's sacred shell**
+  ([beacon-receiver.md](content/framework/beacon-receiver.md) §6) given a
+  full build package (identical R = 2.2 / merkaba 1.6 / dodeca 1.9 /
+  Z = 17.5 m — the **D360↔S360 cross-track bridge**). Both registers:
+  - *Interpretive* — the φ→π→Fibonacci→τ→emission harmonic-engine
+    pathway mapped onto dodeca/sphere/merkaba; great-circle phase
+    equalization, counter-rotating channels, pentagonal filters; the
+    Alignment-Closure phase ladder (60→120→180→240→360).
+  - *Rigorous* — the corpus math instantiated (Ψ(x) = Σ aₙe^{inx} the
+    Alignment Formula, E_burst superradiant extraction, the (n,2n,3n)
+    triad = triadic closure); the retrofit **extraction kit** (dodeca
+    edge-coil groups G₁/G₂/G₃, sphere piezo sensing); the drive
+    protocol; the **QA acceptance protocol** (divisor peaks ≥ 15 dB over
+    non-divisor; triad ~120°; Fibonacci RMS ≤ 5%; repeatability CV
+    ≤ 10%; acoustic sweep 30–720 Hz); geometry data (merkaba + dodeca
+    vertex coordinates, cut lists), tolerances, 3 BOM material paths,
+    1:1 + 1:20 scales.
+  - A **§6 "design surface"** records factual open items (frequency→n
+    mapping given as "scaled frequency space"; the §4.2 dodeca
+    coordinate table implies edge ≈ 1.236 m vs the cut-list Lᴰ ≈ 1.356 m,
+    unscaled by ≈ 1.9/√3; drive-medium vs coil-extraction; emission-as-
+    extraction with no energy budget) — factual, not a verdict.
+- `framework/beacon-receiver.md` §2 — **back-link added**: the sacred
+  shell now points to its full D360 build package.
+- `CORPUS.md` — D360 now lists **two devices** (engine + cavity), the
+  cavity flagged as the D360↔S360 bridge. `framework/README.md` —
+  second Device-design row + intro (20 → **21** concept files).
+- `vocabulary.md` — +10 terms (Resonant Cavity Engine, harmonic-engine
+  pathway, Metatron Subset Driver, (n,2n,3n) extraction triad,
+  divisor-dominance test, great-circle phase equalization,
+  counter-rotating phase channels, pentagonal harmonic filter,
+  Alignment-Closure ladder). Lexicon ~138 → ~148 terms.
+- `rasa.json` 0.9.0 (14 sources in `rasa.sources[]`; note updated).
+  New framework + source files are covered by the existing
+  `content/framework/` and `content/reference/` manifest entries —
+  `check-manifest` GREEN (55 files). READMEs re-synced. PHILOSOPHY
+  unchanged.
+
 ## 0.8.0 — 2026-07-06
 
 ### The D360 device-design layer opens: the Harmonic Resonant Engine

@@ -275,6 +275,38 @@ ingestion protocol in the repo `CLAUDE.md`).
   `framework/README.md` (Device-design row); ~10 `vocabulary.md`
   entries (new Device-design §).
 
+### `d360-resonant-cavity-2026-07-06` — D360: Resonant Cavity Engine — Specs
+
+- **Title:** A360 / D360: Resonant Cavity Engine — *Blueprint /
+  Schematic Package* (Release RCEv1.0)
+- **Track:** D360 (Alignment/Resonant Device Design) — the **second
+  D360 device**; also a **cross-track** document (it is the sacred shell
+  of the S360 Beacon, given a full build package).
+- **Author:** CKR (Chazz K Romeo)
+- **Release / Date:** RCEv1.0 · 2026-07-06 (registration; document
+  undated)
+- **File:** [D360-Resonant-Cavity-Engine-Specs.docx](D360-Resonant-Cavity-Engine-Specs.docx)
+- **Status:** The **sphere · merkaba · dodecahedron** top resonant
+  cavity of the A360 Beacon (identical params: R = 2.2 m, merkaba
+  scale 1.6, dodeca scale 1.9, centre Z = 17.5 m), as a build-ready
+  blueprint. The **strongest-specified device in the corpus**: the
+  φ→π→Fibonacci→τ→emission harmonic-engine pathway; operational
+  equations (Ψ(x) = Σ aₙe^{inx}, the Metatron subset {2,3,4,5,6,8,10,12,20},
+  E_burst); a retrofit **extraction kit** (dodeca edge coils G₁/G₂/G₃ =
+  n/2n/3n triads, sphere piezo sensing, optional plasma/EM viz); a
+  phase-locked drive protocol; and — uniquely — a **falsifiable QA
+  acceptance protocol** (divisor peaks ≥ 15 dB above non-divisor; triad
+  ~120° spacing; Fibonacci RMS ≤ 5%; repeatability CV ≤ 10%; acoustic
+  mode sweep 30–720 Hz). Full geometry data (merkaba + dodeca vertex
+  coordinates, cut lists), tolerances, 3 BOM material paths, 1:1 + 1:20
+  scales. Two figures (merkaba-in-dodeca-in-sphere; the same centred at
+  Z ≈ 17.5 m in the Beacon stack); the `.docx` is the source of record.
+- **Anchors:** `framework/resonant-cavity.md` (the whole device — the
+  pathway + equations + extraction + QA + build); back-link added to
+  `framework/beacon-receiver.md` §2 (the shell it details);
+  `CORPUS.md` (D360 track — second device); `framework/README.md`
+  (second Device-design row); ~10 `vocabulary.md` entries.
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

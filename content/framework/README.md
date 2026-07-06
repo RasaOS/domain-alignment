@@ -8,9 +8,10 @@ files came from the founding document, five from the definitions /
 outline / B360-index batch, two from the selection-rule / sacred-shapes
 batch, three from the research-math batch (operator system, spectral
 triple, flavor paper), one from the S360 batch (the Harmonic
-Beacon/Receiver — the first S360 system), and one from the D360 batch
-(the Harmonic Resonant Engine — the first D360 device). Concept files
-are **cumulative** — newly
+Beacon/Receiver — the first S360 system), and two from the D360 batch
+(the Harmonic Resonant Engine and the Resonant Cavity Engine — the
+Beacon's shell as a falsifiable resonator). Concept files are
+**cumulative** — newly
 ingested documents extend them (or add new ones only when a document
 opens a genuinely new pillar). Note the **two-register rule**
 ([../CORPUS.md](../CORPUS.md)): rigorous files and interpretive files
@@ -38,6 +39,7 @@ are both canon and must not be flattened into each other.
 | Research math (B360) | [flavor-alignment.md](flavor-alignment.md) | The flavor-mixing paper: A = αH_e + βH_ν uniquely resolves the residual SO(2) and fixes θ₂₃ (Theorems 1–3). |
 | System design (S360) | [beacon-receiver.md](beacon-receiver.md) | The Harmonic Beacon (TX) / Receiver (RX): the first S360 system — a Wardenclyffe-style two-node resonant tower; geometry as harmonic grammar, the link characterized by coupling κ. |
 | Device design (D360) | [harmonic-resonant-engine.md](harmonic-resonant-engine.md) | The Harmonic Resonant Engine: the first D360 device — nested Platonic shells + torus + 12-emitter ring around a resonant core; the water→quartz core path toward a piezoelectric prototype. |
+| Device design (D360) | [resonant-cavity.md](resonant-cavity.md) | The Resonant Cavity Engine: the sphere·merkaba·dodecahedron cavity — the Beacon's sacred shell as a build-ready, falsifiable-QA resonator; the D360↔S360 bridge. |
 
 Start at [../PHILOSOPHY.md](../PHILOSOPHY.md); resolve terms at
 [../vocabulary.md](../vocabulary.md); operational numbers at

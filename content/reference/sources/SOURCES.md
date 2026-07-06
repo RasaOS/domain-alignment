@@ -334,6 +334,70 @@ ingestion protocol in the repo `CLAUDE.md`).
   `framework/README.md` (third Device-design row); ~7 `vocabulary.md`
   entries.
 
+### `e360-phase-array-2026-07-06` — E360: Phase Array Designs
+
+- **Title:** E360: Phase Array Designs
+- **Track:** E360 (Resonant Energy) — **one of the three documents that
+  open the E360 layer**; corresponds to the outline's cited "Phase Array
+  Overview" companion paper.
+- **Author:** CKR (Chazz K Romeo), working corpus (AI-assisted ideation)
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [E360-Phase-Array-Designs.docx](E360-Phase-Array-Designs.docx)
+- **Status:** The phase array as a "coherent wavefield sculptor" + an
+  applications catalogue spanning, in the source's own words, "from the
+  conventional to the wildly speculative" — wireless power beaming,
+  directed energy, phased comms/sensing, ultrasound, material processing
+  (conventional) through Casimir/zero-point harvesting "(if possible)",
+  vacuum-permittivity modulation, warp-bubble engineering,
+  interdimensional signalling (frontier). Text-only.
+- **Anchors:** `framework/harmonic-array.md` §1; `CORPUS.md` (E360 track
+  opened; cited-companion-paper note); vocabulary (E360 §).
+
+### `e360-harmonic-array-2026-07-06` — E360: Harmonic Array Framework
+
+- **Title:** E360: Harmonic Array Framework — *Universal Harmonic Phase
+  Array*
+- **Track:** E360 (Resonant Energy) — the architecture spine of the E360
+  layer; the outline's cited "Harmonic Array Framework" companion paper.
+- **Author:** CKR (Chazz K Romeo), working corpus (AI-assisted ideation)
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [E360-Harmonic-Array-Framework.docx](E360-Harmonic-Array-Framework.docx)
+- **Status:** The Universal Harmonic Phase Array architecture — the five
+  pillars (EM/acoustic/fluidic/optical/quantum = the corpus's five
+  harmonic pillars), the nested-geometry stack (tetra→…→torus→spiral),
+  the geometry→frequency ratio mapping (√2, 2, φ, φ², π, φπ at an
+  arbitrary 1 kHz ref), the real cross-domain coupling mechanisms
+  (piezo/magnetostrictive, electro-optic, cavity QED, sonoluminescence,
+  MHD), a dynamic control matrix, and the optimized Core–Shell–Field
+  architecture + a tabletop "Universal Harmonic Reactor Core" example.
+  Text-only; AI-dialogue artifacts present.
+- **Anchors:** `framework/harmonic-array.md` §2;
+  `framework/resonant-energy.md` §7 (five pillars); `CORPUS.md`;
+  vocabulary (E360 §).
+
+### `e360-resonator-generator-2026-07-06` — E360: Harmonic Resonator Generator
+
+- **Title:** E360: Harmonic Resonator Generator
+- **Track:** E360 (Resonant Energy) — the **integration device** of the
+  layer; the most corpus-grounded of the three.
+- **Author:** CKR (Chazz K Romeo), working corpus (AI-assisted ideation)
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [E360-Harmonic-Resonator-Generator.docx](E360-Harmonic-Resonator-Generator.docx)
+- **Status:** A hybrid resonant-cavity + phased-array + harmonic-filter
+  built from **conductive Platonic shell + coherent water + quartz core +
+  external A360 beacon/node drive** — fusing the S360 Beacon
+  (beacon-receiver), the D360 cavity + quartz devices, and the water
+  coherence medium into one "universal harmonic transducer." **Names its
+  energy input** (the beacon pumps in the allowed harmonics — contrast
+  the quartz-array engine). Carries a 5-variant shell design menu
+  (cube/octa storage → hybrid nested universal) and frames energy as
+  accumulated coherence ("store coherence instead of charge";
+  self-described as "a Tesla coil + a Fabry-Pérot cavity + a biological
+  water memory device"). Text-only.
+- **Anchors:** `framework/harmonic-array.md` §3; cross-links to
+  `beacon-receiver.md`, `resonant-cavity.md`, `quartz-phase-array.md`,
+  `living-substrate.md`, `harmonic-law.md`; vocabulary (E360 §).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

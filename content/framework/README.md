@@ -8,9 +8,11 @@ files came from the founding document, five from the definitions /
 outline / B360-index batch, two from the selection-rule / sacred-shapes
 batch, three from the research-math batch (operator system, spectral
 triple, flavor paper), one from the S360 batch (the Harmonic
-Beacon/Receiver — the first S360 system), and three from the D360 batch
+Beacon/Receiver — the first S360 system), three from the D360 batch
 (the Harmonic Resonant Engine, the Resonant Cavity Engine, and the
-Quartz Phase Array Engine). Concept files are **cumulative** — newly
+Quartz Phase Array Engine), and one from the E360 batch (the Universal
+Harmonic Phase Array — three documents opening the resonant-energy
+layer). Concept files are **cumulative** — newly
 ingested documents extend them (or add new ones only when a document
 opens a genuinely new pillar). Note the **two-register rule**
 ([../CORPUS.md](../CORPUS.md)): rigorous files and interpretive files
@@ -40,6 +42,7 @@ are both canon and must not be flattened into each other.
 | Device design (D360) | [harmonic-resonant-engine.md](harmonic-resonant-engine.md) | The Harmonic Resonant Engine: the first D360 device — nested Platonic shells + torus + 12-emitter ring around a resonant core; the water→quartz core path toward a piezoelectric prototype. |
 | Device design (D360) | [resonant-cavity.md](resonant-cavity.md) | The Resonant Cavity Engine: the sphere·merkaba·dodecahedron cavity — the Beacon's sacred shell as a build-ready, falsifiable-QA resonator; the D360↔S360 bridge. |
 | Device design (D360) | [quartz-phase-array.md](quartz-phase-array.md) | The Quartz Phase Array Engine (Full Platonic Array): the quartz core scaled to a 6–12-cell array on the Platonic set + toroid + an energy-harvesting output circuit; the most product-shaped device. |
+| Resonant energy (E360) | [harmonic-array.md](harmonic-array.md) | The Universal Harmonic Phase Array: energy as coherence — the phase array as wavefield sculptor, the five-pillar multi-medium architecture, and the beacon-driven Platonic+water+quartz transducer. |
 
 Start at [../PHILOSOPHY.md](../PHILOSOPHY.md); resolve terms at
 [../vocabulary.md](../vocabulary.md); operational numbers at

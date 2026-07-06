@@ -4,6 +4,57 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.11.0 — 2026-07-06
+
+### The E360 (Resonant Energy) track opens: the Universal Harmonic Phase Array
+
+Three sources registered — the E360 layer arriving at once (two of them
+the outline's long-cited companion papers):
+**`e360-phase-array-2026-07-06`** (*Phase Array Designs* — the phase
+array as universal wavefield sculptor + applications),
+**`e360-harmonic-array-2026-07-06`** (*Harmonic Array Framework* — the
+Universal Harmonic Phase Array architecture),
+**`e360-resonator-generator-2026-07-06`** (*Harmonic Resonator
+Generator* — the beacon-driven integration device). All three `.docx`
+committed to `content/reference/sources/` (first-party; text-only).
+
+- `framework/harmonic-array.md` — **NEW (Resonant energy, E360)**: the
+  E360 track opener, carrying all three documents as the
+  energy-as-coherence layer. Both registers:
+  - *Interpretive* — the phase array as wavefield sculptor; the five
+    pillars (= the corpus's five harmonic pillars); the nested-geometry
+    stack + geometry→frequency dial; the beacon+water+quartz transducer
+    "accumulating coherence itself, which can then manifest as energy."
+  - *Rigorous* — the real cross-domain coupling backbone (piezo/
+    magnetostrictive, electro-optic, cavity QED, sonoluminescence, MHD);
+    the Core–Shell–Field architecture; and — key — the Resonator
+    Generator **names its energy input** (the A360 beacon drive), the
+    piece the earlier device docs left unspecified.
+  - A **§4 "design surface"** records the factual open items: these are
+    conceptual / AI-assisted ideation (not build specs); the feasibility
+    spectrum is **undemarcated** (standard engineering listed beside
+    net-zero-point / warp / vacuum-constant claims — in the source's own
+    "conventional to wildly speculative" words); the net-extraction
+    claims state no conservation budget (except the beacon-driven
+    device, which does name a drive); the geometry→frequency ratios are
+    a labeling convention. Carried in the sources' words; the physics
+    assessment lives outside the core.
+- `CORPUS.md` — **E360 flipped "expected" → "opened"**; the
+  cited-companion-papers note updated (Phase Array Overview + Harmonic
+  Array Framework now registered on E360; only "Alignment Equations"
+  remains covered-by-substitute). Only **R360** now still expected.
+- `framework/README.md` — new Resonant-energy (E360) row + intro (22 →
+  **23** concept files).
+- `vocabulary.md` — +9 terms in a new **Resonant energy (E360)** section
+  (Universal Harmonic Phase Array, wavefield sculptor, Harmonic
+  Resonator Generator, coherence accumulator, beacon-driven cavity,
+  nested-geometry stack, geometry-to-frequency mapping, Core–Shell–Field,
+  zero-point/vacuum harvesting). Lexicon ~155 → ~164 terms.
+- `rasa.json` 0.11.0 (**18 sources** in `rasa.sources[]`; note updated).
+  New framework + source files covered by existing `content/framework/`
+  and `content/reference/` manifest entries — `check-manifest` GREEN
+  (61 files). READMEs re-synced. PHILOSOPHY unchanged.
+
 ## 0.10.0 — 2026-07-06
 
 ### D360 third device: the Quartz Phase Array Engine (Full Platonic Array)

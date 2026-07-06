@@ -205,6 +205,20 @@ counterpart column when speaking to or from mainstream sources.
 | **Merkaba vs Full Platonic Array** | The device's own comparison: the merkaba (n = 3,6,12) is efficient but limited; the full five-solid array covers the 60 divisors and (per the source) is "more efficient for stateless energy generation." | Partial vs full modal basis | quartz-phase-array §2 |
 | **Stateless energy generation** | The source's term for the array's claimed continuous output (trickle-charge / USB). The document specifies no energy input/drive source for it (framework §4). | Energy harvesting (source term; input unspecified) | quartz-phase-array §2, §4 |
 
+## Resonant energy (E360)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Universal Harmonic Phase Array** | The E360 architecture: a multi-medium, multi-band phase array built on five pillars and a nested-geometry core — "every geometry is a frequency lens; every phase array is a conductor's baton for the medium of the moment." | Reconfigurable multiphysics phased array (as architecture) | harmonic-array §2 |
+| **Wavefield sculptor** | What a phase array fundamentally is — a coherent shaper of any wavefield (EM, acoustic, optical, plasma, vacuum), hence applicable across domains. | Phased array (generalized) | harmonic-array §1 |
+| **Harmonic Resonator Generator** | The E360 integration device: conductive Platonic shell + coherent water + quartz core + external beacon/node drive → a "universal harmonic transducer" locking to D₃₆₀ modes. | Hybrid resonant-cavity / phased-array transducer | harmonic-array §3 |
+| **Coherence accumulator ("phase battery")** | An energy element that "stores coherence instead of charge" — buffering phase-aligned modes for later release, per the Alignment Index / resonant-energy law. | Energy-storage cavity / resonator (reinterpreted) | harmonic-array §3 |
+| **Beacon-driven cavity** | The Resonator Generator's specified energy input: the A360 beacon/node array (Tx-12/Rx-12) "pumps in the allowed harmonics" — the drive the earlier device docs left unspecified. | External RF/acoustic drive source | harmonic-array §3 |
+| **Nested-geometry stack** | The fractal core (tetra→merkaba→cube→octa→dodeca→icosa→sphere→torus→spiral), each layer a distinct resonance function; stacking gives scaling ("cascaded") resonance. | Nested resonator hierarchy | harmonic-array §2–3 |
+| **Geometry-to-frequency mapping** | Assigning each form a ratio constant (tetra √2, cube 2, dodeca φ, sphere π, torus φπ) as a "master dial" — a labeling convention at an arbitrary reference, scaled to any spectrum by medium. | Modal ratio assignment (convention, not size-derived) | harmonic-array §2, §4 |
+| **Core–Shell–Field architecture** | The optimized universal form: a seed-geometry core, a medium-interface shell (plasma/acoustic/fluid/optical), and an active phase-control field layer. | Core / interface / control-loop stack | harmonic-array §2 |
+| **Zero-point / vacuum harvesting** | The layer's frontier claim — net energy extraction from Casimir / zero-point modes via vacuum phase-array selection; carried from the source and flagged speculative ("if possible"), with no conservation budget stated. | Zero-point energy extraction (speculative; not established physics) | harmonic-array §1, §4 |
+
 ## Phase mechanics (dynamics)
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |

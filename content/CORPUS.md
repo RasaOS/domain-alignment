@@ -43,8 +43,13 @@ which scales the quartz core into a 6–12-cell array on the full Platonic
 set with an energy-harvesting output circuit
 ([framework/quartz-phase-array.md](framework/quartz-phase-array.md); the
 first device to carry an energy-output claim — an **E360**-adjacent
-step). E360, R360 documents are expected — each will open its own layer
-when it arrives.
+step). **E360 has opened** with three documents — the phase array as a
+universal wavefield sculptor, the Universal Harmonic Phase Array
+architecture (five pillars), and the beacon-driven Platonic+water+quartz
+transducer — as the energy-as-coherence layer
+([framework/harmonic-array.md](framework/harmonic-array.md)). R360
+documents are expected — the last track will open its own layer when it
+arrives.
 
 ## The two registers
 
@@ -114,12 +119,15 @@ Declared tone: *"Between scientific prose and poetic resonance (à la
 Fritjof Capra meets Walter Russell). Voice: calm, harmonic, bridging
 metaphysics and mathematics."*
 
-### Documents the outline references (not yet ingested)
+### Documents the outline references (ingestion status)
 
-The outline cites companion papers that exist in the corpus but have
-not yet been registered here: **"Phase Array Overview"**, **"Harmonic
-Array Framework"**, **"Alignment Equations"**. When they arrive they
-follow the standard ingestion protocol (D360/A360 tracks).
+The outline cites companion papers: **"Phase Array Overview"**,
+**"Harmonic Array Framework"**, **"Alignment Equations"**. The first two
+**arrived on the E360 track** as *Phase Array Designs*
+(`e360-phase-array-2026-07-06`) and *Harmonic Array Framework*
+(`e360-harmonic-array-2026-07-06`) → [framework/harmonic-array.md](framework/harmonic-array.md)
+(title variance noted). The "Alignment Equations" material is covered
+via Selection Rule Expanded (below).
 
 *Partial coverage note:* the Appendix-A "Alignment Equations" material
 (A₃₆₀ projector, action, conserved tensor, contextual rule) arrived
@@ -134,7 +142,10 @@ Appendix-B harmonic-table core (divisors of 360/60) arrived via the
 and Domain IV ch. 23 + the Appendix-D sound-entrainment protocol
 arrived via **Hemi-Sync Frequencies** (`hemi-sync-2026-07-03` →
 [framework/living-substrate.md](framework/living-substrate.md) §2, §5).
-The named papers themselves remain unregistered.
+Of the three named companion papers, "Phase Array Overview" and
+"Harmonic Array Framework" are now registered (E360, above); only
+"Alignment Equations" remains covered-by-substitute rather than
+registered under its own title.
 
 ---
 

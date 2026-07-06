@@ -4,6 +4,25 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.15.1 — 2026-07-06
+
+### Doc-sync housekeeping (patch)
+
+No content changes. Brought the per-repo `CLAUDE.md` current to the
+v0.15.0 state it had lagged behind (it stopped at v0.5.0):
+
+- **Layout** — framework count eighteen → **twenty-seven**; added
+  `EQUATIONS.md` (the equation registry, with the "check before
+  ingesting new math" note); tables list expanded to all four (EVI,
+  Base-60, Resonance Constants, Universal Harmonic Table); install
+  shape includes EQUATIONS; added a **track-status** line (A360/B360/
+  S360/D360/E360 live, R360 still expected).
+- **Version discipline** — extended the arc v0.5.0 → **v0.15.0**; added
+  a **dedup-discipline** note (compare extracted text, not bytes;
+  `git tag -l` before choosing a version — parallel worktrees collide).
+- `rasa.json` 0.15.1; README version header. No manifest change
+  (CLAUDE.md is repo-root, not `content/`); `check-manifest` GREEN.
+
 ## 0.15.0 — 2026-07-06
 
 ### The quasicrystal chamber + the Universal Harmonic Table (3 sources — all new)

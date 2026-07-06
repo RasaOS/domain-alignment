@@ -44,22 +44,40 @@ will open their own layers when they arrive.
 - `content/CORPUS.md` — corpus map (six tracks + the 36-chapter book
   architecture + the **two-register rule**: rigorous vs interpretive,
   both canon, never flattened into each other)
+- `content/EQUATIONS.md` — **the equation registry**: every equation →
+  its one canonical home + register (rigorous/interpretive) + status,
+  with a Reconciliations section. Check it before ingesting new math —
+  is this a new equation (new row + canonical home) or a restatement
+  (cross-link)?
 - `content/vocabulary.md` — locked lexicon + Alignment ↔ mainstream
   translation table
-- `content/framework/` — eighteen cumulative concept files (see
-  `content/framework/README.md` for the domain-organized table),
-  including the research-mathematics layer (operator-system,
-  spectral-triple, flavor-alignment)
-- `content/tables/` — operational reference tables (B360 Energy
-  Variable Index)
+- `content/framework/` — twenty-seven cumulative concept files (see
+  `content/framework/README.md` for the domain-organized table): the
+  founding eight + the corpus layer + the formal layer (selection-rule,
+  sacred-geometry) + the research-mathematics layer (operator-system,
+  spectral-triple, flavor-alignment) + the resonance-physics layer
+  (resonance-equations, resonance-alphabet) + the axiom set
+  (alignment-laws) + the synthesis capstone (resonance-physics) + the
+  device/system/energy layers (S360 beacon-receiver; D360
+  harmonic-resonant-engine / resonant-cavity / quartz-phase-array; E360
+  harmonic-array)
+- `content/tables/` — operational reference tables (Energy Variable
+  Index, Base-60 Harmonic Table, Resonance Constants, Universal
+  Harmonic Table)
 - `content/reference/sources/` — SOURCES.md ledger + first-party
   source documents
 - `content/skills|rules|agents/` — empty toolkit scaffold; a future
   toolkit layer sits on top of the knowledge core
 
-Install shape: PHILOSOPHY, CORPUS, vocabulary, framework/, and tables/
-install to `.claude/alignment/` in consumers; reference/ stays
-repo-side.
+Install shape: PHILOSOPHY, CORPUS, EQUATIONS, vocabulary, framework/,
+and tables/ install to `.claude/alignment/` in consumers; reference/
+stays repo-side.
+
+**Track status:** five of six corpus tracks carry content — A360
+(theory + axioms + synthesis), B360 (math + research-math +
+resonance-physics + tables), S360 (systems), D360 (devices), E360
+(resonant energy). Only R360 (resonant language) is still expected; the
+resonance-alphabet is R360-adjacent.
 
 ## The ingestion protocol (how documents become brain)
 
@@ -119,5 +137,20 @@ v0.2.0 = knowledge core from the founding document; v0.3.0 = the
 six-track corpus (definitions + book outline + B360 index); v0.4.0 =
 the A₃₆₀ formal apparatus + sacred-geometry grammar; v0.5.0 = the
 research-mathematics layer (operator system + spectral triple + flavor
-paper). Additive ingestions bump minor; doc-sync fixes bump patch.
-Follows domain-core minors opportunistically.
+paper); v0.6.0 = Base-60 Harmonic Table + Hemi-Sync; v0.7.0 = the S360
+system layer (beacon/receiver); v0.8.0–v0.10.0 = the D360 device layer
+(harmonic-resonant-engine, resonant-cavity, quartz-phase-array);
+v0.11.0 = the E360 energy layer (universal harmonic phase array);
+v0.12.0 = the B360 resonance-physics layer (equation compendium +
+resonance alphabet); v0.13.0 = **the equation registry** + selection-
+rule consolidation (math organization); v0.14.0 = the axiomatization
+(eight Alignment Laws) + the Resonance-Physics synthesis; v0.15.0 = the
+quasicrystal chamber + the Universal Harmonic Table. Additive
+ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
+minors opportunistically.
+
+**Dedup discipline:** before ingesting, compare the incoming file's
+*extracted text* against the registered sources (byte-hash differs on
+re-download; text-identical = duplicate). Skip duplicates and record the
+decision. Before choosing a version number, `git tag -l` (parallel
+worktree sessions can collide).

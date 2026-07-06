@@ -549,6 +549,57 @@ ingestion protocol in the repo `CLAUDE.md`).
   sacred-geometry, harmonic-law, selection-rule §11, civilization-grid,
   alignment-laws; vocabulary.
 
+### `quasicrystal-golden-2026-07-06` — Quasicrystal Golden Protocol
+
+- **Title:** Quasicrystal Golden Resonance Chamber: Advanced Protocol
+- **Track:** A360 (Domain IV — living substrate / consciousness) — an
+  **application/protocol**; deepens `living-substrate.md` (no new file).
+- **Author:** CKR (Chazz K Romeo), working corpus (AI-assisted)
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [Quasicrystal-Golden-Protocol.docx](Quasicrystal-Golden-Protocol.docx)
+- **Status:** A group-coherence chamber on **Penrose-tiling / golden-
+  ratio geometry** — φ/Fibonacci light + sound (432→528→864→1397→2225
+  Hz) + optional plasma/PEMF/Tesla, central water "resonance collector,"
+  and a full group ritual (Fibonacci breath/timing, dynamic context
+  tuning, peak alignment window). Explicitly framed on the **contextual
+  rule**: patterned drives reinforce D_{N_context}(t) and group
+  intention amplifies **α_context(t)** to reach *"post-Icosahedron
+  harmonics."* Interpretive-register outcomes (group telepathy, biofield
+  sensitivity, manifestation) carried as the source's.
+- **Anchors:** `framework/living-substrate.md` §5.1; cross-links to
+  `selection-rule.md` §12 (α_context), `sacred-geometry.md` (Penrose/
+  quasicrystal φ/√5); ~3 vocabulary entries.
+
+### `universal-harmonic-table-2026-07-06` — Universal Harmonic Table
+
+- **Title:** Universal Harmonic Table
+- **Track:** B360 (a reference table) — the Appendix-B frequency/color
+  mapping.
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; spreadsheet undated)
+- **File:** [Universal-Harmonic-Table.xlsx](Universal-Harmonic-Table.xlsx)
+- **Status:** Spreadsheet mapping frequency → base-60 ticks (Hz×60) →
+  Geom_degrees ((Hz×60) mod 360) → Shape_resonance (polygon) →
+  color/sound band, across brainwave / audio / light rows (Delta…Gamma,
+  Schumann, 528/440/432, Middle C, RGB light 400/540/650 THz).
+- **Anchors:** `tables/universal-harmonic-table.md` (with the
+  Hz-conversion chart); `tables/README.md`; cross-links to
+  harmonic-array §2, resonance-physics §3.
+
+### `hz-base60-chart-2026-07-06` — Hz → Base-60 Conversion Chart
+
+- **Title:** Hz to Base-60 Conversion Chart
+- **Track:** B360 (a reference table) — the focused conversion + D60
+  alignment column.
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; spreadsheet undated)
+- **File:** [Hz-to-Base-60-Conversion-Chart.xlsx](Hz-to-Base-60-Conversion-Chart.xlsx)
+- **Status:** Frequency → base-60 ticks/sec (Hz×60) + an **Alignment
+  (D60)** verdict — "Aligned" when Hz×60 is a whole tick count, "Off-Key"
+  when fractional (Schumann 7.83 and Middle C 261.63 flagged off-key).
+  Merged into the combined table with the Universal Harmonic Table.
+- **Anchors:** `tables/universal-harmonic-table.md` (D60 column + method).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

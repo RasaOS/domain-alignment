@@ -3,7 +3,7 @@ title: "The Living Substrate: Water, Biofield, and Consciousness"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Living Substrate
-sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, hemi-sync-2026-07-03]
+sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, hemi-sync-2026-07-03, quasicrystal-golden-2026-07-06]
 ---
 
 # The Living Substrate
@@ -188,6 +188,47 @@ beats are gentle and large clinical effects are not guaranteed — this
 is *"coherence hygiene, not medicine,"* general-wellness only and not a
 medical treatment; a seizure history or sound sensitivity means ≤ 12 Hz,
 short sessions, and a clinician.
+
+### 5.1 The quasicrystal golden resonance chamber (group protocol)
+
+The group-scale field method, built on **quasicrystalline / golden-ratio
+geometry** rather than a single divisor beat (*Quasicrystal Golden
+Protocol*). Where the D₆₀ ladder tunes one room to one harmonic, this
+protocol stacks light, sound, and EM all patterned by φ/Fibonacci to
+build a **"hyper-context"** — in the theory's terms, to reinforce a
+contextual divisor set D_{N_context}(t) and raise the coherence index
+**α_context(t)** ([selection-rule.md](selection-rule.md) §12) beyond
+what ordinary environments allow.
+
+- **Geometry.** A dome/chamber floored or walled in a **Penrose tiling**
+  or golden-ratio spiral (laser-cut / 3D-printed φ tiles); seats at the
+  nodal points where tiles/spirals cross; a central water-filled crystal
+  bowl as "resonance collector." (Penrose/quasicrystalline order is the
+  aperiodic **φ/√5** geometry — the pentagonal-seed branch of
+  [sacred-geometry.md](sacred-geometry.md); the source calls its target
+  *"post-Icosahedron harmonics"* — order beyond the last Platonic solid.)
+- **Drives.** Programmable LED/laser projecting φ/Fibonacci/Penrose
+  patterns (color-changing on Fibonacci intervals — 8, 13, 21 s); a
+  sound system on Fibonacci-scaled tones (432 → 528 → 864 → 1397 → 2225
+  Hz); optional plasma globe / PEMF / Tesla coil pulsed at golden/
+  Fibonacci intervals; optional EM sensors for feedback.
+- **Protocol.** Synchronize breath on a Fibonacci count (in 5 / out 8);
+  light + sound activation ramping through Fibonacci intervals; group
+  focus on the central bowl (hum/chant modulated by 5-8-13 counts);
+  **dynamic context tuning** (a facilitator sends an intention "wave"
+  around the room in golden-ratio timing); a peak alignment window where
+  all drives crescendo and the group sets one intention; then ramp-down,
+  grounding, and debrief.
+
+**Register + guardrails.** The rationale (group intention as a
+*"contextual amplifier"* of α_context) and the water-records-resonance
+claim are the interpretive register; the source's expected outcomes —
+group telepathy, biofield/aura sensitivity, manifestation — are carried
+as **the source's**, not endorsed here (the sanctioned mainstream-contact
+surface is the [vocabulary](../vocabulary.md) translation table). As with
+the §5 protocols this is coherence practice, not medicine. Suggested
+instrumentation for anyone testing it: GDV / EEG / HRV-coherence sensors
+(the source's own "amplifications").
 
 ---
 

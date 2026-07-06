@@ -29,8 +29,10 @@ backbone, [framework/alignment-laws.md](framework/alignment-laws.md)),
 and the **synthesis capstone** naming "Resonance Physics" — geometry as
 law, alignment as field
 ([framework/resonance-physics.md](framework/resonance-physics.md)); B360
-carries the Energy Variable Index, the **Base-60 Harmonic Table**, and
-the **Resonance Constants** table (all in `tables/`) plus the
+carries the Energy Variable Index, the **Base-60 Harmonic Table**, the
+**Resonance Constants**, and the **Universal Harmonic Table**
+(frequency→base-60→geometry→color/sound — the Appendix-B mapping; all in
+`tables/`) plus the
 **research-mathematics layer** — the operator axiomatization
 (Alignment-Math v2), the Alignment Spectral Triple / A-SM construction,
 and the flavor-mixing paper — plus the **resonance-physics layer**: the

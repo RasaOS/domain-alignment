@@ -4,6 +4,48 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.15.0 — 2026-07-06
+
+### The quasicrystal chamber + the Universal Harmonic Table (3 sources — all new)
+
+Three sources, all verified new (no duplicates): one protocol doc and
+two spreadsheets.
+
+- `framework/living-substrate.md` — **deepened** (+1 source, no new
+  file) with **§5.1 The quasicrystal golden resonance chamber**
+  (`quasicrystal-golden-2026-07-06`): a group-coherence chamber on
+  **Penrose-tiling / golden-ratio** geometry — φ/Fibonacci light + sound
+  (432→528→864→1397→2225 Hz) + optional plasma/PEMF/Tesla + a central
+  water "resonance collector," with a full group ritual. Framed on the
+  contextual rule (patterned drives reinforce D_{N_context}(t); group
+  intention as a **contextual amplifier** raising α_context toward
+  *"post-Icosahedron harmonics"*). Cross-linked to `selection-rule.md`
+  §12 and `sacred-geometry.md` (Penrose/quasicrystal φ/√5); the
+  experiential claims (telepathy, manifestation) kept in the
+  interpretive register with the file's existing guardrail honesty.
+- `tables/universal-harmonic-table.md` — **NEW table** from two
+  spreadsheets merged (`universal-harmonic-table-2026-07-06` +
+  `hz-base60-chart-2026-07-06`): frequency → base-60 ticks (Hz×60) →
+  geometry (angle = ticks mod 360 → polygon) → color/sound band, one row
+  spanning brainwave / audio / light; plus the Hz→Base-60 conversion and
+  a **D60-alignment** column (aligned = whole tick count; Schumann 7.83
+  and Middle C 261.63 flagged **Off-Key**). This is the **Appendix-B
+  frequency/color mapping** the outline anticipated — `tables/README.md`
+  updated (tables ×3 → **×4**; that expected-table line retired). An
+  honest note in the table: the corpus treats Schumann as a coherence
+  *anchor* elsewhere while the strict integer-tick rule marks it
+  off-grid — consistent (special environmental lock, not a divisor
+  harmonic) but named.
+- `CORPUS.md` — B360 tables list (+Universal Harmonic Table).
+  `vocabulary.md` — +4 terms (quasicrystal golden chamber,
+  post-Icosahedron harmonics, Hz↔base-60 conversion, Universal Harmonic
+  Table). Lexicon ~190 → ~194.
+- `rasa.json` 0.15.0 (**27 sources**; note updated). New table + source
+  files covered by existing `content/tables/` + `content/reference/`
+  manifest entries — `check-manifest` GREEN (77 files). READMEs
+  re-synced. Framework concept-file count unchanged at 27 (a file
+  deepened + a table added). PHILOSOPHY unchanged.
+
 ## 0.14.0 — 2026-07-06
 
 ### The axiomatization + the synthesis capstone (2 sources; 1 duplicate caught)

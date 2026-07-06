@@ -4,6 +4,51 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.8.0 — 2026-07-06
+
+### The D360 device-design layer opens: the Harmonic Resonant Engine
+
+One source registered — **`d360-resonant-engine-2026-07-06`** (*D360:
+Harmonic Resonant Engine — Specs*, CKR, Rev A1) — the **first
+D360-track document**, opening the device-design layer (sibling to the
+v0.7.0 S360 system layer). The `.docx` is committed to
+`content/reference/sources/` (first-party; the 3D render lives inside).
+
+- `framework/harmonic-resonant-engine.md` — **NEW (Device design,
+  D360)**: the Harmonic Resonant Engine — a single geometric-cavity
+  resonator (five nested Platonic shells + toroidal loop R = 4.6 m +
+  12-emitter ring about a central core). Carried in **both registers**:
+  - *Interpretive* — the nested Platonic set as harmonic-filter
+    cavities (triadic-closure "D₃₆₀ filtering"), the torus (revolution
+    form), the divisor-12 emitter ring, "Atla-Tane" = the phase-gradient
+    force (F = −∇φ) — cross-linked to `sacred-geometry.md`,
+    `phase-mechanics.md`, `operator-system.md`.
+  - *Rigorous* — the Rev A1 BOM/mechanical spec (Stage A, honestly
+    scoped as an inert display: LED demo lighting only, no RF,
+    non-pressurized water cell) + the **Stage B "The Cell"** analysis:
+    the water→**quartz** core upgrade (double-terminated crystal,
+    piezoelectric transduction, mounting options A/B/C, ≈ +$200 under a
+    $1200 target) toward a testable prototype — the corpus's first
+    device element with a directly measurable output.
+  - A **§5 "design surface"** records what the source leaves open
+    (Stage A inert by design; the Stage-B drive→resonance→pickup loop
+    not closed in the text; shell edge-scale rationale unstated; quartz
+    still a proposal, not yet in the BOM) — factual, not a verdict.
+- `CORPUS.md` — D360 track status flipped from "expected" to **opened**
+  (its first device). `framework/README.md` — new Device-design row +
+  intro (19 → **20** concept files; new D360 batch).
+- `vocabulary.md` — +10 terms in a new **Device design (D360)** section
+  (Harmonic Resonant Engine, Atla-Tane engine, nested Platonic shells,
+  geometric-cavity resonator, core/water cell, quartz core,
+  double-terminated crystal, piezoelectric transduction, conductive
+  mount/bias excitation, 12-emitter ring). Lexicon ~128 → ~138 terms.
+- `rasa.json` 0.8.0 (13 sources in `rasa.sources[]`; note updated).
+  New framework + source files are covered by the existing
+  `content/framework/` and `content/reference/` manifest entries —
+  `check-manifest` GREEN (53 files). READMEs re-synced. PHILOSOPHY
+  unchanged (the document is a device-design application, not new
+  founding theory).
+
 ## 0.7.0 — 2026-07-06
 
 ### The S360 system-design layer opens: the Harmonic Beacon/Receiver

@@ -245,6 +245,36 @@ ingestion protocol in the repo `CLAUDE.md`).
   status); `framework/README.md` (System-design row); ~12
   `vocabulary.md` entries (new System-design §).
 
+### `d360-resonant-engine-2026-07-06` — D360: Harmonic Resonant Engine — Specs
+
+- **Title:** D360: Harmonic Resonant Engine — *Specs* (bill of
+  materials + detailed specification; the "Atla-Tane Harmonic Resonant
+  Engine")
+- **Track:** D360 (Alignment/Resonant Device Design) — **the first
+  D360-track document; opens the D360 layer.**
+- **Author:** CKR (Chazz K Romeo)
+- **Revision / Date:** Rev A1 · 2026-07-06 (registration; document
+  undated)
+- **File:** [D360-Harmonic-Resonant-Engine-Specs.docx](D360-Harmonic-Resonant-Engine-Specs.docx)
+- **Status:** A single geometric-cavity resonator, in two build stages.
+  **Stage A** (BOM/ERS) — a fabricated sculpture: a 1.00 m OD core cell
+  (water), **five nested Platonic shells** (tetra→icosa, edge scales
+  1.00/1.50/2.00/2.80/3.50), a **toroidal loop** (R = 4.60 m,
+  r = 0.60 m), and a **12-emitter LED ring** (radius 4.60 m); indoor
+  lab demo, honestly scoped ("No RF/high-voltage; demo lighting only";
+  core "display only"). **Stage B** ("The Cell") — a costed upgrade
+  analysis replacing the water core with a **double-terminated quartz
+  crystal** (~10–15 cm, piezoelectric transduction; mounting options
+  A acrylic cradle / B nylon suspension / C copper-endcap electrodes
+  with bias drive) toward a testable prototype, ≈ +$200 (under the
+  $1200 target). Carries one 3D render (nested shells + torus +
+  12-emitter ring; the `.docx` is the source of record).
+- **Anchors:** `framework/harmonic-resonant-engine.md` (the whole
+  device — the sacred-geometry grammar as resonant cavity + the BOM +
+  the quartz-core analysis); `CORPUS.md` (D360 track status);
+  `framework/README.md` (Device-design row); ~10 `vocabulary.md`
+  entries (new Device-design §).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

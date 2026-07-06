@@ -30,7 +30,11 @@ operator axiomatization (Alignment-Math v2), the Alignment Spectral
 Triple / A-SM construction, and the flavor-mixing paper. **S360 has
 opened** with its first system: the Harmonic Beacon/Receiver — a
 Wardenclyffe-style two-node resonant tower system
-([framework/beacon-receiver.md](framework/beacon-receiver.md)). D360,
+([framework/beacon-receiver.md](framework/beacon-receiver.md)).
+**D360 has opened** with its first device: the Harmonic Resonant
+Engine — a geometric-cavity resonator of nested Platonic shells + torus
++ 12-emitter ring, with a water→quartz core path
+([framework/harmonic-resonant-engine.md](framework/harmonic-resonant-engine.md)).
 E360, R360 documents are expected — each will open its own layer when
 it arrives.
 

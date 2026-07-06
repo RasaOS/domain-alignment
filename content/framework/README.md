@@ -2,13 +2,15 @@
 
 The concept files carrying the theory. Organized by the six domains of
 the cycle (the book architecture — see [../CORPUS.md](../CORPUS.md))
-plus the **research-mathematics layer** (B360) and the **system-design
-layer** (S360): the first eight files came from the founding document,
-five from the definitions / outline / B360-index batch, two from the
-selection-rule / sacred-shapes batch, three from the research-math
-batch (operator system, spectral triple, flavor paper), and one from
-the S360 batch (the Harmonic Beacon/Receiver — the first S360 system).
-Concept files are **cumulative** — newly
+plus the **research-mathematics layer** (B360), the **system-design
+layer** (S360), and the **device-design layer** (D360): the first eight
+files came from the founding document, five from the definitions /
+outline / B360-index batch, two from the selection-rule / sacred-shapes
+batch, three from the research-math batch (operator system, spectral
+triple, flavor paper), one from the S360 batch (the Harmonic
+Beacon/Receiver — the first S360 system), and one from the D360 batch
+(the Harmonic Resonant Engine — the first D360 device). Concept files
+are **cumulative** — newly
 ingested documents extend them (or add new ones only when a document
 opens a genuinely new pillar). Note the **two-register rule**
 ([../CORPUS.md](../CORPUS.md)): rigorous files and interpretive files
@@ -35,6 +37,7 @@ are both canon and must not be flattened into each other.
 | Research math (B360) | [spectral-triple.md](spectral-triple.md) | The Alignment Spectral Triple: divisor projectors ⊗ finite flavor space; all ten Connes axioms; emergent SU(3)×SU(2)×U(1); the A-SM Lagrangian. |
 | Research math (B360) | [flavor-alignment.md](flavor-alignment.md) | The flavor-mixing paper: A = αH_e + βH_ν uniquely resolves the residual SO(2) and fixes θ₂₃ (Theorems 1–3). |
 | System design (S360) | [beacon-receiver.md](beacon-receiver.md) | The Harmonic Beacon (TX) / Receiver (RX): the first S360 system — a Wardenclyffe-style two-node resonant tower; geometry as harmonic grammar, the link characterized by coupling κ. |
+| Device design (D360) | [harmonic-resonant-engine.md](harmonic-resonant-engine.md) | The Harmonic Resonant Engine: the first D360 device — nested Platonic shells + torus + 12-emitter ring around a resonant core; the water→quartz core path toward a piezoelectric prototype. |
 
 Start at [../PHILOSOPHY.md](../PHILOSOPHY.md); resolve terms at
 [../vocabulary.md](../vocabulary.md); operational numbers at

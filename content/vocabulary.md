@@ -174,6 +174,21 @@ counterpart column when speaking to or from mainstream sources.
 | **η_max (link efficiency)** | The maximum power-transfer efficiency of the TX→RX link the calculator computes (η_max ≈ 0.00% as drawn) — in corpus terms the efficiency η that coupling κ replaces. | Max power-transfer efficiency | beacon-receiver §6 |
 | **Axial ratio A_ax** | A geometric ratio of the receiver's resonant elements reported by the calculator (A_ax = 0.858). | Antenna axial ratio | beacon-receiver §6 |
 
+## Device design (D360)
+
+| Term | Meaning in Alignment Theory | Standard counterpart | Where |
+|---|---|---|---|
+| **Harmonic Resonant Engine** | The first D360 device — a single geometric-cavity resonator: five nested Platonic shells + a toroidal loop + a 12-emitter ring about a central resonant core. Named the "Atla-Tane Harmonic Resonant Engine." | Resonant cavity assembly (as art/experiment) | harmonic-resonant-engine §1 |
+| **Atla-Tane engine** | The engine named for the **Atla-Tane Force** (the phase-gradient law F = −∇φ) — the device built to organize that force. | — (device named for the force) | harmonic-resonant-engine §2 |
+| **Nested Platonic shells** | All five Platonic solids (tetra→icosa) nested as concentric wireframe strut sets — the complete solid inventory of the sacred grammar built as harmonic-filter cavities; the source frames the nesting as enforcing "D₃₆₀ filtering" (triadic closure). | Nested polyhedral frames | harmonic-resonant-engine §2–3 |
+| **Geometric-cavity resonator** | A device whose resonance is set by harmonic-filtering geometry (the Platonic shells + torus) rather than by a tuned circuit — the D360 device class. | Resonant cavity | harmonic-resonant-engine §1, CORPUS |
+| **Core cell / water cell** | The central "coherence node" of the engine — Stage A a 1 m water display cell (dynamic coherence memory), the seed the shells scale outward from. | Central display core | harmonic-resonant-engine §2, §4 |
+| **Quartz core (crystal core)** | The Stage-B upgrade: a solid-state phase-lock medium replacing the water cell — "self-coherent + energy-converting," the crystal defining the central coherence node. | Piezoelectric crystal element | harmonic-resonant-engine §4 |
+| **Double-terminated (DT) crystal** | A quartz rod terminated at both ends, read as "a waveguide, coupling toroidal flow through its axis"; mounted c-axis vertical along the torus axis. | Double-terminated quartz crystal | harmonic-resonant-engine §4 |
+| **Piezoelectric transduction** | Quartz's direct conversion of vibrational energy into electricity — the corpus's first directly measurable device output; picked up via electrodes (copper end-caps). | Piezoelectricity | harmonic-resonant-engine §4 |
+| **Conductive mount / bias excitation** | Mounting the crystal between two copper end-cap electrodes so a bias voltage can "tune / piezo-excite" it — inverse-piezo drive to "actively amplify resonance" (Mounting Option C). | Piezo electrode drive / inverse piezoelectric effect | harmonic-resonant-engine §4 |
+| **12-emitter ring** | Twelve equi-spaced emitter pods on the torus (LED indicators in the demo build) — the divisor-12 motif (360/12 = 30°) recurring, a twelve-fold ring analogous to the beacon's crown. | Indicator/emitter array | harmonic-resonant-engine §2 |
+
 ## Phase mechanics (dynamics)
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |

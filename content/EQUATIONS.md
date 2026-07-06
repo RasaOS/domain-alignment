@@ -34,6 +34,8 @@ statements of the "same" object are logged in
 | **Aligned field equation** | D_μD^μA + m²A + δU/δA* + λ(I−P_D)A = J | [selection-rule.md](framework/selection-rule.md) §4,§8 | rigorous · derived |
 | **Born–Infeld saturation** | 𝓛_BI = Λ⁴(1−√(1−|D_μA|²/Λ⁴)) + V_sat | [selection-rule.md](framework/selection-rule.md) §7 | rigorous · derived |
 | **Selection across scales** | Ψ_mol, Ψ_atom, Ψ_crystal(BZ), Ψ_device … | [selection-rule.md](framework/selection-rule.md) §11 | mixed · standard (crystal/molecular) + interpretive |
+| **Geometric harmonic selector** | G[Ψ] = Σ_{n∈D} aₙφₙ(geometry); Ĝ^Shape[Ψ] = allowed modes for shape | [resonance-physics.md](framework/resonance-physics.md) §3 | interpretive · postulate |
+| **Harmonic projector Ŝ₃₆₀** | Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx} (filter to permitted) | [alignment-laws.md](framework/alignment-laws.md) Law 1 | rigorous · derived (= P_D) |
 | **Contextual rule** | Ψ_context = Σ_{n∈D_{N(t)}} aₙ(t)e^{inx}; N(t)=f(E,T,G,I,C) | [selection-rule.md](framework/selection-rule.md) §12 | rigorous form / interpretive application |
 | **Coherence index** | α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
 | **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · postulate |
@@ -76,6 +78,23 @@ statements of the "same" object are logged in
 | **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived |
 | **Flavor alignment** | A=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² → θ₂₃ | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · **theorems 1–3** |
 
+## V. The Alignment Laws (axioms + falsifiable experiments)
+
+Canonical home [alignment-laws.md](framework/alignment-laws.md) — each
+law paired with a device and a pass/fail line.
+
+| Law | Minimal equation(s) | Register · status |
+|---|---|---|
+| **1 Harmonic Selection** | Ψ = Σ_{n∈D₃₆₀}aₙe^{inx}; T₀₀ = Σ\|aₙ\|²h₀₀^(n) | rigorous · falsifiable (−40 dBc) |
+| **2 Contextual Selection** | Ψ_context; N_context(t)=f(E,T,G,I,C) → [selection-rule.md](framework/selection-rule.md) §12 | rigorous · falsifiable |
+| **3 Bounded-Amplitude** | V(A)=λ(\|A\|²−v²)² ⇒ \|aₙ\|≤a_sat | rigorous · falsifiable (plateau) |
+| **4 Aligned Newton** | F = m·θ̈; F = m·∇²θ | interpretive · falsifiable |
+| **5 Harmonic-Tensor Gravity** | T_μν = Σ\|aₙ\|²h_μν^(n); **G_μν = 8π·T_μν** | interpretive · falsifiable (lensing analogue); **fixes K=8π** |
+| **6 Topological Conservation** | Q_top = (1/16π²)∫ε^{μνρσ}A_μ∂_νA_ρ∂_σA d⁴x | rigorous · falsifiable (integer winding) |
+| **7 Observation–Disruption** | D_μD^μA + ∂V/∂A = J_defect + S_meas | interpretive · falsifiable (Q-spoiling) |
+| **8 Alignment–Entropy** | α = Σ_{n∈D₆₀}\|aₙ\|²; α̇ ≤ 0 unless driven; α(t+1)=α(t)+η[S−α] | interpretive · falsifiable (water α) |
+| **AUFT backbone** | D_μD^μA + ∂V/∂A = J_defect + S(x,t); äₙ + ωₙ²aₙ = Sₙ(t) | mixed · the shared field equation |
+
 ---
 
 ## Reconciliations
@@ -83,14 +102,21 @@ statements of the "same" object are logged in
 Where the "same" object has more than one statement — tracked, not
 silently duplicated:
 
-- **Resonance Tensor R_μν vs conserved T_μν.** The hand-authored R_μν
-  ([resonant-energy.md](framework/resonant-energy.md) §6) is the
-  interpretive object; its **conserved, action-derived** form is T_μν
-  ([selection-rule.md](framework/selection-rule.md) §6), which is the
-  one to use for GR coupling. Resonance Gravity (G_μν = K·R_μν,
-  [resonance-equations.md](framework/resonance-equations.md) §3) is
-  asserted against R_μν and has **not** yet been reconciled with T_μν
-  (open).
+- **Three tensor forms — partly reconciled.** There are now **three**
+  stress/harmonic tensors: (i) the hand-authored, phase-interference
+  **R_μν = Σ aₙa*ₘ e^{i(φₙ−φₘ)}h_μν**
+  ([resonant-energy.md](framework/resonant-energy.md) §6, interpretive);
+  (ii) the conserved, **action-derived T_μν**
+  ([selection-rule.md](framework/selection-rule.md) §6, rigorous — the
+  one to use for GR coupling); (iii) the **mode-intensity
+  T_μν = Σ |aₙ|²h_μν^(n)** ([alignment-laws.md](framework/alignment-laws.md)
+  Law 5). Form (iii) is the **diagonal (n = m) part** of form (i) — the
+  incoherent-intensity reduction of R_μν. **Progress:** Law 5 **fixes
+  the proportionality constant** the Resonance Gravity equation
+  ([resonance-equations.md](framework/resonance-equations.md) §3) left
+  open — **G_μν = 8π·T_μν, so K = 8π**. **Still open:** whether the
+  GR-coupled object is the conserved action-derived T_μν (ii) or the
+  mode-intensity T_μν (iii); the two agree only when phases decohere.
 - **The amplitude ODE — one law, three guises.** The device dynamics
   (i∂a/∂t = Ha + λ\|a\|²a − γa + S,
   [resonant-energy.md](framework/resonant-energy.md) §5), the Resonance
@@ -105,11 +131,19 @@ silently duplicated:
   §5) and simultaneously kept load-bearing as a projector algebra in the
   spectral triple. Per the two-register rule ([CORPUS.md](CORPUS.md)),
   both stand; neither replaces the other.
-- **The Alignment Index vs the coherence index α_context.** A =
-  Σκ\|aₙ\|²/Σ\|aₙ\|² ([resonant-energy.md](framework/resonant-energy.md)
-  §4) is the global coherent-transfer fraction; α_context =
-  (1/\|D_{N(t)}\|)Σ\|aₙ\|² ([selection-rule.md](framework/selection-rule.md)
-  §12) is its context-scoped, cardinality-normalized cousin.
+- **Three alignment/coherence metrics.** (a) the **Alignment Index**
+  A = Σκ\|aₙ\|²/Σ\|aₙ\|²
+  ([resonant-energy.md](framework/resonant-energy.md) §4) — the
+  coupling-weighted coherent-transfer *fraction*; (b) the **coherence
+  index** α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|²
+  ([selection-rule.md](framework/selection-rule.md) §12) — the
+  context-scoped, cardinality-normalized version; (c) the
+  **alignment index** α = Σ_{n∈D₆₀}\|aₙ\|²
+  ([alignment-laws.md](framework/alignment-laws.md) Law 8) — the
+  *unnormalized* coherent energy in D₆₀, the second-law variable
+  (α̇ ≤ 0 unless driven). Same family (Σ over allowed \|aₙ\|²), three
+  normalizations for three uses (transfer fraction / occupancy /
+  entropy). The naming collision (A vs α) is worth a future cleanup.
 
 ## The two registers, applied to the math
 

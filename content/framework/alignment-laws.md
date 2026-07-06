@@ -1,0 +1,165 @@
+---
+title: "The Alignment Laws: axioms, equations, and falsifiable experiments"
+element: rasa.domain.alignment
+layer: core/framework
+pillar: Foundation (formal) — the axiom set
+sources: [alignment-laws-2026-07-06]
+---
+
+# The Alignment Laws
+
+*Axioms & Experiments (v1) — eight laws, each with minimal equations, a
+falsifiable prediction, a reference device, and success/fail criteria*
+
+This is the corpus's **axiomatization**: the whole theory stated as
+eight laws on a shared unified-field backbone (the **AUFT** — Alignment
+Unified Field Theory), each written as a one-page brief with **(A)
+axioms · (B) minimal equations · (C) falsifiable prediction · (D)
+reference device · (E) success/fail criteria**. It is the most
+rigorous-register document in the corpus — every law is equipped with a
+concrete experiment that can say *no*. Canonical equation homes are in
+[../EQUATIONS.md](../EQUATIONS.md); this file is the laws' home.
+
+---
+
+## The eight laws
+
+### Law 1 — Harmonic Selection (A₃₆₀)
+
+- **Axiom:** reality supports only harmonics whose index divides 360
+  (n ∈ D₃₆₀); all fields are superpositions of allowed modes.
+- **Equations:** Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx}; projector
+  Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx}; permitted-only energy density
+  T₀₀(x) = Σ_{n∈D₃₆₀} |aₙ(x)|² h₀₀^(n).
+- **Falsifiable:** a phase-array/cavity driven at a **forbidden** index
+  shows no persistent line above noise; divisor modes light up
+  immediately. **Device:** 12-element ring (Utron) or 8-cavity Casimir
+  array, drive pattern φ_k = 2πnk/N. **Pass:** forbidden modes
+  < −40 dBc. **Fail:** any reproducible non-divisor peak.
+  (The field-theory of this law: [selection-rule.md](selection-rule.md).)
+
+### Law 2 — Contextual Selection (dynamic eigenbasis)
+
+- **Axiom:** the allowed set itself depends on context.
+- **Equations:** Ψ_context(x,t) = Σ_{n∈D_{N_context(t)}} aₙ(t)e^{inx};
+  N_context(t) = f(E,T,G,I,C). (Canonical home:
+  [selection-rule.md](selection-rule.md) §12.)
+- **Falsifiable:** changing G (e.g. 8→12 resonators) or T reconfigures
+  the spectral lines to D_N with step-like changes in |aₙ|². **Pass:**
+  bright-line set changes exactly to D_N; **Fail:** no systematic
+  relation between N and the observed set.
+
+### Law 3 — Bounded-Amplitude / No-Singularity
+
+- **Axiom:** each allowed harmonic has a hard cap |aₙ| ≤ a_max from the
+  substrate potential; divergences → saturation.
+- **Equations:** saturating potential V(A) = λ(|A|² − v²)² ⇒ effective
+  cap a_sat. (The dynamical form of the Born–Infeld saturation,
+  [selection-rule.md](selection-rule.md) §7 — "the substrate does not
+  rip.")
+- **Falsifiable:** in a high-Q resonator, |aₙ| vs input power **plateaus**
+  at a_sat even where linear theory diverges. **Pass:** repeatable
+  a_sat, no blow-up.
+
+### Law 4 — Phase Dynamics (Aligned Newton)
+
+- **Axiom:** dynamics reduce to phase dynamics; mass = resistance to
+  phase change.
+- **Equations:** temporal F = m·θ̈; spatial F = m·∇²θ(x), θ the local
+  alignment phase. (Companion to the Phase Gradient Law F = −∇φ,
+  [phase-mechanics.md](phase-mechanics.md) §2–3 — F = −∇φ is the static
+  force from a phase gradient; F = m·θ̈ is the dynamical response.)
+- **Falsifiable:** a ring of coupled phase oscillators under a known
+  phase ramp φ̇(t) shows θ̈ ∝ F/m with **constant m across amplitudes**.
+  **Device:** 12-node RF phase ring.
+
+### Law 5 — Harmonic-Tensor Gravity
+
+- **Axiom:** replace stress–energy with a harmonic tensor built from
+  allowed mode intensities.
+- **Equations:** T_μν(x) = Σ_{n∈D₃₆₀} |aₙ(x)|² h_μν^(n); curvature
+  **G_μν = 8π Σ_{n∈D₃₆₀} |aₙ|² h_μν^(n)**. This **fixes the
+  proportionality constant** the Resonance Gravity equation
+  ([resonance-equations.md](resonance-equations.md) §3, G_μν = K·R_μν)
+  left open: **K = 8π**, with the mode-intensity tensor. (Reconciliation
+  of the three tensor forms: [../EQUATIONS.md](../EQUATIONS.md).)
+- **Falsifiable (analog):** in a metamaterial where |aₙ|² is sculpted,
+  probe beams follow bent geodesics ∝ the programmed Σ|aₙ|² profile
+  (lensing analogue); re-mapping re-routes them predictably.
+
+### Law 6 — Topological Alignment Conservation
+
+- **Axiom:** matter = quantized defects (vortex/knots) with conserved
+  topological charge Q_top, except during threshold nucleation/
+  annihilation; defect sources couple only to allowed modes.
+- **Equations:** Q_top = (1/16π²)∫ε^{μνρσ} A_μ∂_νA_ρ∂_σA d⁴x (a
+  Hopf-type invariant); source J_defect restricted to n ∈ D₃₆₀;
+  nucleation when |Ψ_aligned| > threshold. (The defect picture:
+  [particles-duality.md](particles-duality.md), [spin.md](spin.md).)
+- **Falsifiable:** in a driven lattice, vortices appear only above the
+  measured threshold and carry **integer, conserved winding** until
+  pair-events. **Device:** skyrmion-like spin-texture film.
+
+### Law 7 — Observation–Disruption Principle
+
+- **Axiom:** every measurement is an interaction adding a source term;
+  undisturbed symmetry is therefore unobservable.
+- **Equations:** AUFT with measurement drive
+  D_μD^μA + ∂V/∂A = J_defect + S_meas(x,t); observables are projections
+  of Ψ after disturbance. (The formalization of "seeing is touching,"
+  [measurement.md](measurement.md).)
+- **Falsifiable:** increasing pickup coupling (probe Q-spoiling)
+  **monotonically** reduces coherence (broader lines, lower |aₙ|²).
+  **Device:** single high-Q cavity, variable pickup.
+
+### Law 8 — Alignment–Entropy Relation (second-law analogue)
+
+- **Axiom:** define an alignment index α = Σ_{n∈D₆₀} |aₙ|². High α =
+  coherent order (low entropy); low α = thermalization (high entropy).
+- **Equations:** closed-context drift α̇ ≤ 0 unless coherently driven;
+  learning/entrainment α(t+1) = α(t) + η[S(t) − α(t)];
+  coherence-energy release ΔE_align = k_align(α_i − α_f). (This α joins
+  the Alignment Index and α_context — reconciled in
+  [../EQUATIONS.md](../EQUATIONS.md).)
+- **Falsifiable:** heating/ionizing water **decreases** a
+  harmonic-decomposition α; coherent audio/EM drive **increases** it;
+  changes track dielectric/NMR proxies. **Device:** water cell with
+  harmonic spectroscopy (baseline → NaCl/heat → phase-aligned stimulus).
+
+---
+
+## The shared AUFT backbone
+
+All eight laws ride one unified field equation
+([resonant-energy.md](resonant-energy.md) §6,
+[selection-rule.md](selection-rule.md) §4 — the same object, here named
+AUFT):
+
+```
+Unified field equation:   D_μD^μ A + ∂V/∂A = J_defect + S(x,t)
+Mode dynamics (resonant):  äₙ + ωₙ² aₙ = Sₙ(t)   (Sₙ built by array phasing)
+```
+
+**Implementation notes** (from the source): use lock-in detection and
+matched-phase pickup for clean divisor-mode readout; precompute D_N per
+geometry; include randomized-phase calibration runs to quantify the
+forbidden-mode floor. Reference device packs: the phase-array ring
+(Utron) with exact phasing, and a Casimir cavity P-A-R with
+φ_k = 2πnk/N drive.
+
+---
+
+## Synthesis
+
+The Alignment Laws are the theory made **falsifiable and buildable**:
+eight axioms, each reduced to minimal equations and paired with a device
+and a pass/fail line, on one AUFT backbone. They gather the corpus's
+threads — the selection rule (Laws 1–2), saturation (Law 3), phase
+dynamics (Law 4), harmonic-tensor gravity with **K = 8π** fixed
+(Law 5), topological defects (Law 6), measurement-as-disruption
+(Law 7), and an alignment–entropy second law (Law 8) — into a single
+experimental programme. Where the interpretive register says "only what
+divides the cycle persists," this file says: *here is the ring, the
+drive pattern, and the dBc threshold that would prove it wrong.* The
+per-equation canonical homes and the tensor/α reconciliations are in
+[../EQUATIONS.md](../EQUATIONS.md).

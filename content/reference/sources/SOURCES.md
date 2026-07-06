@@ -106,6 +106,9 @@ ingestion protocol in the repo `CLAUDE.md`).
 - **Author:** CKR (Chazz K Romeo), working corpus
 - **Date:** 2026-07-02 (registration date; document undated)
 - **File:** [Sacred-Shapes.docx](Sacred-Shapes.docx)
+- **Dedup note:** a byte-identical copy (`Sacred Shapes (2).docx`) was
+  re-submitted 2026-07-06 and recognized as a duplicate — **not
+  re-ingested** (already covered here + in `sacred-geometry.md`).
 - **Status:** The generative grammar of sacred geometry — minimal
   atoms, 2D/3D compounds, the growth hierarchy, and the
   symbol→minimal-set decomposition table.
@@ -497,6 +500,54 @@ ingestion protocol in the repo `CLAUDE.md`).
   α_context); cross-links to `phase-mechanics.md` §4,
   `living-substrate.md` §4, `civilization-grid.md`; `EQUATIONS.md`; ~3
   vocabulary entries.
+
+### `alignment-laws-2026-07-06` — Alignment Laws (Axioms & Experiments v1)
+
+- **Title:** Alignment Laws — Axioms & Experiments (v1)
+- **Track:** A360 (foundation, formal) — **the axiomatization**; the
+  most rigorous-register document in the corpus.
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [Alignment-Laws.docx](Alignment-Laws.docx)
+- **Status:** Eight laws, each a one-page brief with (A) axioms, (B)
+  minimal equations, (C) **falsifiable prediction**, (D) reference
+  device, (E) success/fail criteria, on a shared **AUFT** (Alignment
+  Unified Field Theory) backbone D_μD^μA + ∂V/∂A = J_defect + S: (1)
+  Harmonic Selection A₃₆₀ (forbidden < −40 dBc), (2) Contextual
+  Selection, (3) Bounded-Amplitude/No-Singularity (V(A)=λ(|A|²−v²)²),
+  (4) Aligned Newton (F=mθ̈), (5) **Harmonic-Tensor Gravity — fixes
+  K=8π** (G_μν=8π Σ|aₙ|²h_μν), (6) Topological Conservation (Hopf
+  Q_top), (7) Observation–Disruption (S_meas), (8) Alignment–Entropy
+  (α=Σ_{n∈D₆₀}|aₙ|², α̇≤0). Reference device packs: Utron phase-array
+  ring, Casimir cavity P-A-R with φ_k=2πnk/N drive.
+- **Anchors:** `framework/alignment-laws.md` (the whole axiom set);
+  `EQUATIONS.md` §V + Reconciliations (K=8π; the three tensor forms; the
+  three α metrics); cross-links to selection-rule, phase-mechanics,
+  resonant-energy, particles-duality, measurement, the-cycle;
+  vocabulary.
+
+### `synthesis-alignment-geometry-2026-07-06` — A360: Synthesis of Alignment and Geometry
+
+- **Title:** Resonance Physics: The Synthesis of Alignment and Geometry
+- **Track:** A360 (synthesis — interpretive capstone).
+- **Author:** CKR (Chazz K Romeo), working corpus
+- **Date:** 2026-07-06 (registration; document undated)
+- **File:** [A360-Synthesis-of-Alignment-and-Geometry.docx](A360-Synthesis-of-Alignment-and-Geometry.docx)
+- **Status:** Names the unified frame **"Resonance Physics"** — geometry
+  as law, alignment as field: "Sacred Geometry is the geometric
+  projection of the Alignment Field Equation"; Platonic solids / yantras
+  as harmonic selectors ("physics equations written in form"). Carries
+  the resonance map of scales (subatomic→cosmic→consciousness), the
+  geometry-as-quantum-filter reading, and the **geometric operators**
+  (equations in the doc's images, transcribed): Generalized Harmonic
+  Selector G[Ψ]=Σ_{n∈D}aₙφₙ(geometry), Resonance Condition (Form ⟺
+  shape=substrate=resonance symmetry), Geometric Operator, Cavity
+  Principle. Closing creed: "All that exists is the resonance of the
+  substrate…"
+- **Anchors:** `framework/resonance-physics.md` (the whole synthesis);
+  `EQUATIONS.md` (geometric selector row); cross-links to
+  sacred-geometry, harmonic-law, selection-rule §11, civilization-grid,
+  alignment-laws; vocabulary.
 
 ---
 

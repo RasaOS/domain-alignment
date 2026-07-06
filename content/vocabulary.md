@@ -114,6 +114,15 @@ counterpart column when speaking to or from mainstream sources.
 | **Coherence index (α_context)** | α = (1/\|D_{N(t)}\|)Σ_{n∈D_{N(t)}}\|aₙ\|² ∈ [0,1] — how much of the currently-allowed resonance space is active; the context-scoped cousin of the Alignment Index. | Normalized spectral occupancy | selection-rule §12 |
 | **Resonance window** | An interval where N_context jumps to a larger divisor set, temporarily permitting more harmonics — the "opening" a ritual/site/time is said to tune. | Transient resonance / passband window | selection-rule §12 |
 | **Boundary (LCM) rule** | At an interface only patterns matching both sides persist: D_{LCM(N₁,N₂)}; geometry×time as N_context(x,t) = LCM(N_geom, N_field). | Interface mode matching (least common multiple) | selection-rule §11–12 |
+| **The Alignment Laws** | The eight-law axiomatization — each with minimal equations, a falsifiable prediction, a reference device, and pass/fail criteria — on the shared AUFT backbone. The corpus's rigorous, testable spine. | Axiomatic physics + experimental protocols | alignment-laws |
+| **AUFT** | Alignment Unified Field Theory — the shared backbone D_μD^μA + ∂V/∂A = J_defect + S(x,t) all eight laws ride; mode form äₙ + ωₙ²aₙ = Sₙ(t). | Unified field equation | alignment-laws |
+| **Aligned Newton (F = m·θ̈)** | Law 4: dynamics reduce to phase dynamics; F = m·θ̈ (temporal), F = m·∇²θ (spatial); mass is resistance to phase change. The dynamical companion to F = −∇φ. | Newton's second law (in phase variables) | alignment-laws Law 4, phase-mechanics §2 |
+| **Harmonic-Tensor Gravity** | Law 5: G_μν = 8π Σ|aₙ|²h_μν^(n) — curvature from allowed mode intensities; **fixes K = 8π** in the Resonance Gravity equation. | Einstein field equations (stress-energy → harmonic tensor) | alignment-laws Law 5, EQUATIONS |
+| **Topological charge Q_top** | Law 6: matter as quantized defects with a conserved Hopf-type invariant Q_top = (1/16π²)∫ε^{μνρσ}A_μ∂_νA_ρ∂_σA d⁴x; threshold nucleation. | Topological/winding charge (Hopf invariant) | alignment-laws Law 6, particles-duality |
+| **Alignment–entropy relation** | Law 8: α = Σ_{n∈D₆₀}|aₙ|² as a second-law analogue; α̇ ≤ 0 unless coherently driven; entrainment α(t+1)=α(t)+η[S−α]. | Second law / entropy (as coherence loss) | alignment-laws Law 8 |
+| **Resonance Physics** | The synthesis frame: Alignment Theory ∪ Sacred Geometry — "geometry is law, harmony is physics, coherence is survival"; sacred geometry as the geometric projection of the Alignment Field Equation. | Unified harmonic physics (the corpus's own name) | resonance-physics |
+| **Geometric harmonic selector** | G[Ψ] = Σ_{n∈D} aₙφₙ(geometry) — the selector with D and eigenfunctions φₙ set by the *shape*; the Cavity Principle: any closed geometry is a mode filter. | Geometry-defined mode expansion | resonance-physics §3 |
+| **Resonance Condition** | Form exists ⟺ shape symmetry = substrate symmetry = harmonic resonance — a form persists exactly when its geometry matches an allowed resonance. | Symmetry-selection condition | resonance-physics §1, §3 |
 
 ## Structural elements
 

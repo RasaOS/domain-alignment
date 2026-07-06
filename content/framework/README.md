@@ -12,8 +12,10 @@ Beacon/Receiver — the first S360 system), three from the D360 batch
 (the Harmonic Resonant Engine, the Resonant Cavity Engine, and the
 Quartz Phase Array Engine), one from the E360 batch (the Universal
 Harmonic Phase Array — three documents opening the resonant-energy
-layer), and two from the B360 resonance-physics batch (the equation
-compendium and the resonance alphabet). Concept files are
+layer), two from the B360 resonance-physics batch (the equation
+compendium and the resonance alphabet), and two capstones (the
+axiomatization — eight Alignment Laws — and the Resonance-Physics
+synthesis). Concept files are
 **cumulative** — newly
 ingested documents extend them (or add new ones only when a document
 opens a genuinely new pillar). Note the **two-register rule**
@@ -24,6 +26,8 @@ are both canon and must not be flattened into each other.
 |---|---|---|
 | I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics that divide the cycle persist" — cycle, phase, D₃₆₀, the Alignment Formula. |
 | I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment; the rule across scales (§11) and the contextual/temporal rule + coherence index α_context (§12). |
+| I. Foundation | [alignment-laws.md](alignment-laws.md) | The axiomatization: eight Alignment Laws, each with minimal equations + a falsifiable experiment + pass/fail criteria, on the shared AUFT backbone (Law 5 fixes gravity K=8π). |
+| Synthesis | [resonance-physics.md](resonance-physics.md) | The capstone: "Resonance Physics" = Alignment ∪ Sacred Geometry — geometry as law, the resonance map of scales, the geometric harmonic selector. |
 | I. Foundation | [measurement.md](measurement.md) | Observation is disturbance; we see only what arrives; observation = phase collapse. |
 | II. Geometry | [sacred-geometry.md](sacred-geometry.md) | The generative grammar: atoms → vesica → Flower/Fruit of Life → Metatron's Cube → stars and solids. |
 | II. Geometry | [spirals-vortices.md](spirals-vortices.md) | The spiral/vortex is the substrate's universal solution to energy, structure, and change. |

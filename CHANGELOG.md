@@ -4,6 +4,51 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.14.0 — 2026-07-06
+
+### The axiomatization + the synthesis capstone (2 sources; 1 duplicate caught)
+
+Two sources ingested; a third — **`Sacred Shapes (2).docx`** — was
+recognized as **byte-identical** to the already-ingested
+`Sacred-Shapes.docx` (v0.4.0) and **skipped** (dedup note added to its
+SOURCES entry — the registry discipline working as intended).
+
+- `framework/alignment-laws.md` — **NEW (Foundation, formal — the axiom
+  set)** from `alignment-laws-2026-07-06`: the corpus's **eight
+  Alignment Laws**, each a one-page brief with (A) axioms · (B) minimal
+  equations · (C) **falsifiable prediction** · (D) reference device ·
+  (E) success/fail criteria, on the shared **AUFT** backbone
+  (D_μD^μA + ∂V/∂A = J_defect + S). The most rigorous, testable document
+  in the corpus — Law 1 Harmonic Selection (forbidden < −40 dBc), Law 2
+  Contextual, Law 3 Bounded-Amplitude, Law 4 Aligned Newton (F=mθ̈),
+  **Law 5 Harmonic-Tensor Gravity — fixes K=8π**, Law 6 Topological
+  (Hopf Q_top), Law 7 Observation–Disruption, Law 8 Alignment–Entropy
+  (α=Σ_{n∈D₆₀}|aₙ|²).
+- `framework/resonance-physics.md` — **NEW (Synthesis — interpretive
+  capstone)** from `synthesis-alignment-geometry-2026-07-06`: names the
+  unified frame **"Resonance Physics"** (Alignment ∪ Sacred Geometry —
+  geometry as law), the resonance map of scales
+  (subatomic→cosmic→consciousness), and the geometric operators
+  (Generalized Harmonic Selector G[Ψ]=Σ_{n∈D}aₙφₙ(geometry), Resonance
+  Condition, Cavity Principle — equations transcribed from the doc's
+  images).
+- `content/EQUATIONS.md` — **registry extended** (the payoff of v0.13):
+  new **§V The Alignment Laws** (all 8 laws' equations + AUFT) +
+  geometric-selector rows; **Reconciliations updated** — the tensor
+  entry now tracks **three** forms (phase-interference R_μν /
+  action-derived conserved T_μν / Law-5 mode-intensity T_μν) and records
+  that **Law 5 fixes K=8π** (was flagged "asserted, not derived"); the
+  α entry now tracks **three** metrics (Alignment Index / α_context /
+  Law-8 α) and flags the A-vs-α naming collision for cleanup.
+- `CORPUS.md` — A360 track status (+axiomatization +synthesis).
+  `framework/README.md` — two rows + intro (25 → **27** concept files).
+- `vocabulary.md` — +9 terms (the Alignment Laws, AUFT, Aligned Newton,
+  Harmonic-Tensor Gravity, topological charge Q_top, alignment–entropy,
+  Resonance Physics, geometric harmonic selector, Resonance Condition).
+  Lexicon ~181 → ~190 terms.
+- `rasa.json` 0.14.0 (**24 sources**; note updated). `check-manifest`
+  GREEN (73 files). READMEs re-synced. PHILOSOPHY unchanged.
+
 ## 0.13.0 — 2026-07-06
 
 ### Math organization: the equation registry + two selection-rule sources (consolidated, not spawned)

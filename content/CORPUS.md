@@ -21,9 +21,14 @@ track; the ledger in `reference/sources/SOURCES.md` records which.
 | **R360** | Resonant Language / Universal Language | The Base-60 alphabet as language: semantic resonance, phase modulation. |
 
 **Track status in this brain:** A360 carries the founding document, the
-definitions, the book outline, and now its **first hands-on/practical
+definitions, the book outline, the **first hands-on/practical
 document** — the Hemi-Sync entrainment protocol (Domain IV ch. 23 →
-[framework/living-substrate.md](framework/living-substrate.md)); B360
+[framework/living-substrate.md](framework/living-substrate.md)) — the
+**axiomatization** (eight falsifiable Alignment Laws on the AUFT
+backbone, [framework/alignment-laws.md](framework/alignment-laws.md)),
+and the **synthesis capstone** naming "Resonance Physics" — geometry as
+law, alignment as field
+([framework/resonance-physics.md](framework/resonance-physics.md)); B360
 carries the Energy Variable Index, the **Base-60 Harmonic Table**, and
 the **Resonance Constants** table (all in `tables/`) plus the
 **research-mathematics layer** — the operator axiomatization

@@ -12,7 +12,7 @@ the choice locked — this README replaces it).
 | `CORPUS.md` | The corpus map — the six tracks (A360…R360) + the 36-chapter book architecture. | `.claude/alignment/CORPUS.md` |
 | `EQUATIONS.md` | The equation registry — every equation → its one canonical home + register + status + reconciliations (the math index). | `.claude/alignment/EQUATIONS.md` |
 | `vocabulary.md` | The locked lexicon + the Alignment ↔ mainstream translation table. | `.claude/alignment/vocabulary.md` |
-| `framework/` | The twenty-five concept files carrying the theory (see `framework/README.md`). | `.claude/alignment/framework/` |
+| `framework/` | The twenty-seven concept files carrying the theory (see `framework/README.md`). | `.claude/alignment/framework/` |
 | `tables/` | Operational reference tables — the B360 Energy Variable Index + the Base-60 Harmonic Table (the divisor selection rule enumerated across one base-60 cycle). | `.claude/alignment/tables/` |
 | `reference/` | Provenance: `sources/SOURCES.md` ledger + the first-party source documents. | *(repo-side only, opt-in)* |
 | `skills/`, `rules/`, `agents/` | Empty toolkit scaffold — a future toolkit layer (e.g. an explain-through-Alignment skill, a document-ingestion skill) sits here. | *(opt-in until populated)* |

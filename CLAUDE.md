@@ -1,5 +1,8 @@
 # CLAUDE.md — `rasa.domain.alignment`
 
+> **Who you are (SA-025).** `rasa.domain.alignment` — the RasaOS domain for Alignment Theory — CKR's crystalline-substrate physics. Substrate: **RasaOS**; role: **domain**. On install `bin/init` renders this into `.claude/rasa-identity.md`; `/whoami` composes the full identity with the project's deployment layer.
+
+
 Per-repo working contract for Claude sessions opened inside this
 folder. Extends the user-level Claude contract and the workspace
 contract of the `rasa.tenant.rasaos` tenant; does not override them.

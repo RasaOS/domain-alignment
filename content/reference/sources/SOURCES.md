@@ -608,8 +608,9 @@ ingestion protocol in the repo `CLAUDE.md`).
 - **Author:** CKR (Chazz K Romeo), in-session ruling
 - **Date:** 2026-07-14
 - **File:** [emergence-pivot-2026-07-14.md](emergence-pivot-2026-07-14.md)
-  (verbatim ruling + evidence annex; validation scripts at
-  `tools/validation/`)
+  (verbatim ruling + evidence annex; validation scripts in the lab
+  notebook, `calculations/projected-schrodinger/` +
+  `calculations/emergence-stress-test/`)
 - **Status:** The corpus's first conversational source: the author
   withdraws the universal-D₃₆₀ claim and folds D₃₆₀ into the selection
   rule as a contextual dynamic filter ("everything is about emergence…

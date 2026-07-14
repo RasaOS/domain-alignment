@@ -48,8 +48,11 @@ And, presented with the proposed reframe and validation evidence
 
 ## 3. The evidence that prompted it (annex)
 
-Two validation scripts (committed at `tools/validation/`) tested the
-selection-rule projector against known mathematics:
+Two validation scripts (lab topics
+`calculations/projected-schrodinger/` and
+`calculations/emergence-stress-test/`; committed at `tools/validation/`
+at v0.17.0, migrated into the lab-notebook structure at v0.18.0) tested
+the selection-rule projector against known mathematics:
 
 **`selection_rule_schrodinger.py`** — solver validated against the free
 ring (E = n², exact) and the quantum pendulum (scipy Mathieu values,

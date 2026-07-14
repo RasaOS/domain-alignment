@@ -1,0 +1,61 @@
+# calculations/ — the lab notebook
+
+Every piece of math, numerical work, or scripted calculation done for
+this domain gets a **topic folder** here: the record, the exact script,
+and the captured run — so any result in the corpus can be traced to the
+code and numbers that produced it, and re-run years later.
+
+Repo-side only (not installed to consumers; outside the `content/`
+manifest — like `reference/`). The discipline is enforced by the
+**`/calc` skill** (`content/skills/calc/SKILL.md`).
+
+```
+calculations/
+  README.md                 <- this ledger (index + contract)
+  TEMPLATE.md               <- copy-me topic record
+  requirements.txt          <- shared deps for the suite
+  <topic-slug>/
+    README.md               <- the record: stamped metadata + narrative
+    <script>.py             <- the exact code that produced the numbers
+    run-YYYY-MM-DD.txt      <- captured output, env-stamped
+```
+
+## The contract (how a calculation gets logged)
+
+1. **One topic = one question.** Name the folder a short kebab-case
+   slug of the question (`projected-schrodinger`), not of the method.
+2. **Copy `TEMPLATE.md`** to `<topic>/README.md` and fill **every**
+   metadata field — date, session, version-context, scripts, runs,
+   ground truth, verdict. An unfilled field is a hole in provenance.
+3. **Commit the script beside it** — the exact code that produced the
+   numbers, runnable as-is (no scratchpad paths, no absolute paths).
+4. **Capture the run.** Prepend the env stamp (date · corpus version ·
+   session branch · python/numpy/scipy versions · command), save as
+   `run-YYYY-MM-DD.txt`, commit it. The record quotes key numbers; the
+   capture holds them all.
+5. **Validate before interpreting.** A solver must reproduce a *known*
+   answer (closed form, scipy special functions, a theorem) before its
+   novel numbers mean anything. The record's Ground-truth field says
+   what anchored it.
+6. **Add the index row** below (newest first).
+7. **If the result touches canon** — a new equation, a re-statused row,
+   a ruling — follow the normal ingestion protocol (`CLAUDE.md`):
+   EQUATIONS.md row, source record if it's a ruling, CHANGELOG, version
+   bump. Link record ↔ canon both ways.
+8. **Versioning:** a calculation alone does not bump the Element
+   version (it is lab provenance, like `reference/`); the canon changes
+   it motivates do.
+
+## Index
+
+| Topic | Date | Status | Question | Verdict |
+|---|---|---|---|---|
+| [emergence-stress-test](emergence-stress-test/README.md) | 2026-07-14 | complete | Can the selection-rule projector hold up against known mathematics — and which allowed sets survive? | Machinery PASSes (interlacing, convergence, conservation); hard D₃₆₀ fails every content test; emergent (contextual/symmetry) sets pass. **Evidence for the v0.17.0 emergence pivot.** |
+| [projected-schrodinger](projected-schrodinger/README.md) | 2026-07-14 | complete | What does `i∂ₜΨ = P_D Ĥ P_D Ψ` do to a known problem (ring / pendulum)? | Well-defined spectral truncation: ground state lifts 0→1, forbidden momenta deleted, Mathieu levels shift by definite amounts, soft rule decays forbidden modes. |
+
+## Running
+
+```
+pip install -r calculations/requirements.txt
+python3 calculations/<topic>/<script>.py
+```

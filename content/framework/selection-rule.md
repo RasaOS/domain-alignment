@@ -344,8 +344,10 @@ gcd(M₁,M₂) = 1 means *nothing* is conserved — the context itself says
 "no selection rule here," and the dynamics obeys. The divisor *grammar*
 (divide/tile, gcd/LCM) survives the pivot; the fixed 360 does not.
 
-**Validation against known math** (scripts: `tools/validation/`, results
-in the source record):
+**Validation against known math** (lab records:
+`calculations/emergence-stress-test/` and
+`calculations/projected-schrodinger/`; results also in the source
+record):
 
 - **Interlacing (Cauchy):** every P Ĥ P compression interlaces the full
   spectrum — the projector machinery is sound, and projected levels can

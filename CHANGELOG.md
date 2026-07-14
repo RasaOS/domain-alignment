@@ -4,6 +4,41 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.18.0 — 2026-07-14
+
+### The lab notebook + the toolkit layer opens
+
+**New structure — `calculations/`** (repo-side, like `reference/`): the
+domain's lab notebook. One **topic folder per question**, each holding a
+stamped-metadata record (from `TEMPLATE.md`: date · logged · session ·
+version-context · scripts · runs · requires · ground-truth · verdict ·
+canon links · register), the **exact script** that produced the numbers,
+and an **env-stamped run capture** (`run-YYYY-MM-DD.txt`). Ledger + the
+8-step contract in `calculations/README.md` — one topic = one question;
+no orphan numbers; validate against known ground truth before
+interpreting; never edit a past capture; calculations alone don't bump
+the version.
+
+**New skill — `/calc`** (`content/skills/calc/`, directory-mirror in the
+manifest): enforces the contract — the domain's **first own skill**,
+opening the toolkit layer (whoami/sync/promote are inherited element
+machinery). CLAUDE.md gains "The calculation protocol" section.
+
+**Founding topics backfilled** (migrated from `tools/validation/`, which
+is removed; live references updated in selection-rule §13, the
+emergence-pivot source record, SOURCES.md, README, CLAUDE.md):
+
+- `calculations/projected-schrodinger/` — what `i∂ₜΨ = P_D Ĥ P_D Ψ`
+  does to a known problem (ring ground truth exact; Mathieu to 8×10⁻¹¹;
+  ground state 0 → 1; forbidden momenta deleted; soft-rule decay).
+- `calculations/emergence-stress-test/` — the v0.17.0 evidence base
+  (interlacing PASS; Galerkin convergence with the hard-D₃₆₀ permanent
+  error floor; the [P,H] = 0 criterion — P_D₃₆₀ commutes with no
+  generic context; conservation to 5.6×10⁻¹⁶).
+
+Both re-run at logging time; fresh captures committed. Minor bump
+(new structure + new skill + backfill).
+
 ## 0.17.0 — 2026-07-14
 
 ### The emergence pivot (1 source — the corpus's first conversational ruling)

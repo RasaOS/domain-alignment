@@ -1,0 +1,73 @@
+# calculations run capture — topic: projected-schrodinger
+# date: 2026-07-14 | corpus: v0.17.0 | session branch: claude/undertow-water-geometry-iot4s2
+# python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 selection_rule_schrodinger.py
+
+========================================================================
+A. VALIDATE THE STANDARD-QM SOLVER (must reproduce known answers)
+========================================================================
+
+A1 free ring, lowest 9 eigenvalues:
+   numeric : [ 0.  1.  1.  4.  4.  9.  9. 16. 16.]
+   exact   : [0, 1, 1, 4, 4, 9, 9, 16, 16]  (n^2, n=0,+/-1,+/-2..)
+   -> PASS
+
+A2 quantum pendulum V=2q cos(2x), q=1.0, lowest 6 eigenvalues:
+   numeric : [-0.455139 -0.110249  1.859108  3.917025  4.371301  9.047739]
+   scipy   : [-0.455139 -0.110249  1.859108  3.917025  4.371301  9.047739]  (Mathieu a_m / b_m)
+   max abs diff = 8.21e-11
+   -> PASS (solver trusted)
+
+========================================================================
+B. APPLY P_D TO THE FREE RING  (i dpsi/dt = P_D H P_D psi)
+========================================================================
+
+   standard ground state : 0.0  (n=0, uniform)
+   selection-rule ground : 1.0  (n=0 forbidden -> n=+/-1)
+   => the selection rule LIFTS the ground state 0.0 -> 1.0
+   forbidden low momenta removed from spectrum: [0, 7, 11, 13, 14]
+   allowed low momenta (survive): [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15]
+
+========================================================================
+C. APPLY P_D TO THE PENDULUM  (how the KNOWN Mathieu levels move)
+========================================================================
+
+   q=1.0.  level | standard(Mathieu) | selection-rule | shift
+       0  |      -0.455139  |     -0.110248  | +0.344890
+       1  |      -0.110249  |      1.859109  | +1.969358
+       2  |       1.859108  |      3.917025  | +2.057917
+       3  |       3.917025  |      3.917025  | -0.000000
+       4  |       4.371301  |      9.047836  | +4.676535
+       5  |       9.047739  |      9.078466  | +0.030726
+   (the n=0 vacuum is gone, so every level is pushed up / reshuffled)
+
+========================================================================
+D. DYNAMICS: seed forbidden mode n=7, evolve, watch its amplitude
+========================================================================
+
+   |a_7(t)|   (gamma=0.5 on forbidden modes)
+     t    standard   selection-rule
+     0    1.0000      1.0000
+     1    1.0000      0.6065
+     2    1.0000      0.3679
+     4    1.0000      0.1353
+     6    1.0000      0.0498
+     8    1.0000      0.0183
+   standard QM: forbidden mode PERSISTS (|a_7| = 1 forever).
+   selection rule: forbidden mode DECAYS  (|a_7| -> 0.0183 by t=8.0).
+   -> the crisp binary signature selection-rule.md sec.9 predicts.
+
+========================================================================
+SUMMARY
+========================================================================
+   - Solver validated against closed form (n^2) AND scipy Mathieu.
+   - The projector is a well-defined truncation of Schrodinger's eq.
+   - Concrete, quantified consequences of the selection rule:
+       * free-ring ground state lifts 0 -> 1 (no uniform mode),
+       * forbidden momenta {0,7,11,13,14,...} deleted from the spectrum,
+       * known pendulum (Mathieu) levels shift by definite amounts,
+       * a seeded forbidden mode decays instead of persisting.
+   NOTE: this validates the MATH and shows what the rule DOES; it does not
+   confirm nature obeys D_360.  That needs the physical 12-site-ring
+   experiment (sec.9), where standard QM is the null hypothesis this code
+   just reproduced.

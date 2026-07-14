@@ -4,7 +4,7 @@
 **Repo / folder:** `domain-alignment`
 **Kind:** `domain` (canon Spec §6) — structural shape
 **Contract:** Element Contract v1.3.0
-**Version:** 0.17.0
+**Version:** 0.18.0
 **Status:** Live — 28 sources ingested across the interpretive + rigorous registers (27 documents + 1 conversational ruling); corpus grows by ingestion.
 
 ## What this is
@@ -24,7 +24,7 @@ core per the ingestion protocol in `CLAUDE.md`.
 (RLHF, evals, interpretability). It is Alignment Theory — the physics
 framework.
 
-## The core (as of v0.17.x)
+## The core (as of v0.18.x)
 
 | Piece | What | Installs to |
 |---|---|---|
@@ -35,7 +35,8 @@ framework.
 | `content/tables/` | Operational reference tables — the B360 Energy Variable Index, the Base-60 Harmonic Table, the Resonance Constants, the Universal Harmonic Table | `.claude/alignment/tables/` |
 | `content/vocabulary.md` | Locked lexicon (~194 terms) + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
 | `content/reference/` | Provenance — SOURCES.md ledger + the 28 first-party sources (27 documents + the v0.17.0 emergence-pivot ruling) | repo-side only |
-| `tools/validation/` | Numerical validation suite — the selection-rule tests behind the emergence pivot (interlacing, Mathieu convergence, [P,H] = 0 criterion) | repo-side only |
+| `content/skills/calc/` | The **/calc skill** — enforces the lab-notebook contract: every calculation gets a topic folder (stamped record + exact script + captured run) | `.claude/skills/calc/` |
+| `calculations/` | The **lab notebook** — one topic per question; founding topics: `projected-schrodinger`, `emergence-stress-test` (the v0.17.0 evidence base) | repo-side only |
 
 Sources are **first-party** (CKR-authored), so original PDFs are
 committed as provenance — unlike third-party-sourced domains (cf.

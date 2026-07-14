@@ -8,10 +8,12 @@ sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-
 # Equation Registry
 
 The **canonical index of every equation in the corpus** — one row per
-equation, its **canonical home** (the file that gives the authoritative
-statement), its **register** (rigorous / interpretive), its **status**
-(postulate / derived / consolidated), and where else it appears. When a
-session needs an equation, it comes here first; when a new document
+equation: its **Form** (the symbols), its **Reads as** (a plain-language,
+symbol-free reading — the equation said aloud in the theory's own terms,
+so it can be understood without a lookup), its **canonical home** (the
+file that gives the authoritative statement), its **register** (rigorous
+/ interpretive), and its **status** (postulate / derived / consolidated).
+When a session needs an equation, it comes here first; when a new document
 restates a known equation, it is cross-linked to the canonical home
 rather than re-derived.
 
@@ -22,78 +24,88 @@ gets a row here and a canonical home at ingestion time. Divergent
 statements of the "same" object are logged in
 [§ Reconciliations](#reconciliations), not silently duplicated.
 
+**The plain-reading rule (going forward):** every equation also carries
+a **Reads as** — one symbol-free sentence that says the equation aloud,
+so it can be read without decoding notation. This is a hard requirement:
+a new equation is **not fully registered until its Reads as is written**.
+The reading tracks the equation's register — an interpretive law reads in
+the theory's own voice ("force is the downhill slope of phase"); a
+rigorous result reads as what it proves ("aligning the two mass operators
+fixes the mixing angle"). The Reads as is the one column a non-specialist
+can scan top-to-bottom.
+
 ---
 
 ## I. Foundation — the selection rule
 
-| Equation | Form | Canonical home | Register · status |
-|---|---|---|---|
-| **Alignment Formula (A₃₆₀)** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} | [harmonic-law.md](framework/harmonic-law.md) | interpretive · **postulate** |
-| **Spectral projector / mask** | P_D, χ₃₆₀(k) | [selection-rule.md](framework/selection-rule.md) §1,§3 | rigorous · derived |
-| **Action + penalty λ** | S = ∫[|D_μA|²−m²|A|² − (λ/2)‖(I−P_D)A‖² + …] | [selection-rule.md](framework/selection-rule.md) §4 | rigorous · derived |
-| **Aligned field equation** | D_μD^μA + m²A + δU/δA* + λ(I−P_D)A = J | [selection-rule.md](framework/selection-rule.md) §4,§8 | rigorous · derived |
-| **Born–Infeld saturation** | 𝓛_BI = Λ⁴(1−√(1−|D_μA|²/Λ⁴)) + V_sat | [selection-rule.md](framework/selection-rule.md) §7 | rigorous · derived |
-| **Selection across scales** | Ψ_mol, Ψ_atom, Ψ_crystal(BZ), Ψ_device … | [selection-rule.md](framework/selection-rule.md) §11 | mixed · standard (crystal/molecular) + interpretive |
-| **Geometric harmonic selector** | G[Ψ] = Σ_{n∈D} aₙφₙ(geometry); Ĝ^Shape[Ψ] = allowed modes for shape | [resonance-physics.md](framework/resonance-physics.md) §3 | interpretive · postulate |
-| **Harmonic projector Ŝ₃₆₀** | Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx} (filter to permitted) | [alignment-laws.md](framework/alignment-laws.md) Law 1 | rigorous · derived (= P_D) |
-| **Contextual rule** | Ψ_context = Σ_{n∈D_{N(t)}} aₙ(t)e^{inx}; N(t)=f(E,T,G,I,C) | [selection-rule.md](framework/selection-rule.md) §12 | rigorous form / interpretive application |
-| **Coherence index** | α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
-| **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · postulate |
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Alignment Formula (A₃₆₀)** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} | The field is a sum of harmonic waves, keeping only the harmonics that divide the 360-cycle. | [harmonic-law.md](framework/harmonic-law.md) | interpretive · **postulate** |
+| **Spectral projector / mask** | P_D, χ₃₆₀(k) | A filter that keeps the allowed harmonics and zeroes out all the rest. | [selection-rule.md](framework/selection-rule.md) §1,§3 | rigorous · derived |
+| **Action + penalty λ** | S = ∫[\|D_μA\|²−m²\|A\|² − (λ/2)‖(I−P_D)A‖² + …] | The system's action, with a penalty λ that punishes any field content lying outside the allowed harmonics. | [selection-rule.md](framework/selection-rule.md) §4 | rigorous · derived |
+| **Aligned field equation** | D_μD^μA + m²A + δU/δA* + λ(I−P_D)A = J | The field's equation of motion: wave operator, mass, self-interaction, and a restoring pull toward allowed harmonics balance the source. | [selection-rule.md](framework/selection-rule.md) §4,§8 | rigorous · derived |
+| **Born–Infeld saturation** | 𝓛_BI = Λ⁴(1−√(1−\|D_μA\|²/Λ⁴)) + V_sat | A Lagrangian that caps field strength at a ceiling Λ, so amplitudes saturate instead of diverging. | [selection-rule.md](framework/selection-rule.md) §7 | rigorous · derived |
+| **Selection across scales** | Ψ_mol, Ψ_atom, Ψ_crystal(BZ), Ψ_device … | The same allowed-harmonic selection written out at each scale — molecule, atom, crystal, device. | [selection-rule.md](framework/selection-rule.md) §11 | mixed · standard (crystal/molecular) + interpretive |
+| **Geometric harmonic selector** | G[Ψ] = Σ_{n∈D} aₙφₙ(geometry); Ĝ^Shape[Ψ] = allowed modes for shape | A shape admits only the harmonics that fit its geometry; the selector keeps just those modes. | [resonance-physics.md](framework/resonance-physics.md) §3 | interpretive · postulate |
+| **Harmonic projector Ŝ₃₆₀** | Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx} (filter to permitted) | Filter any signal down to just its permitted (divisor-of-360) harmonics. | [alignment-laws.md](framework/alignment-laws.md) Law 1 | rigorous · derived (= P_D) |
+| **Contextual rule** | Ψ_context = Σ_{n∈D_{N(t)}} aₙ(t)e^{inx}; N(t)=f(E,T,G,I,C) | The permitted harmonics change with context — the allowed set depends on energy, temperature, geometry, intention, and coherence over time. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous form / interpretive application |
+| **Coherence index** | α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | How coherent the field is right now: the average energy per allowed harmonic in the current context. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
+| **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | Only the 24 whole numbers that divide 360 are permitted as harmonics. | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · postulate |
 
 ## II. Resonance dynamics — energy, force, tensor
 
-| Equation | Form | Canonical home | Register · status |
-|---|---|---|---|
-| **Resonant Energy Field Law** | E = ρc_φ²\|Ψ\|² (replaces E=mc²) | [resonant-energy.md](framework/resonant-energy.md) §2 | interpretive · postulate |
-| **Energy density / storage** | E(x) = Σ_{n∈D₃₆₀}\|aₙ\|² h₀₀(n) | [resonant-energy.md](framework/resonant-energy.md) §1 | interpretive · postulate |
-| **Coupling κ replaces efficiency** | E_out = κ_{n→m}\|aₙ\|²; A = Σκ\|aₙ\|²/Σ\|aₙ\|² | [resonant-energy.md](framework/resonant-energy.md) §3–4 | interpretive · postulate |
-| **Superradiant burst** | E_burst = \|Σ_{n∈S} aₙe^{iφₙ}\|² | [resonant-energy.md](framework/resonant-energy.md) §5 | interpretive · postulate |
-| **Amplitude ODE (device)** | i∂a/∂t = Ha + λ\|a\|²a − γa + S | [resonant-energy.md](framework/resonant-energy.md) §5 | interpretive · postulate |
-| **Phase Gradient Law** | F = −∇φ; P = Ψ²∇φ | [phase-mechanics.md](framework/phase-mechanics.md) §2 | interpretive · postulate |
-| **Resonance Tensor** | R_μν = Σ aₙa*ₘ e^{i(φₙ−φₘ)} h_μν(n,m) | [resonant-energy.md](framework/resonant-energy.md) §6 | interpretive · **hand-authored** |
-| **Conserved harmonic tensor** | T_μν (action-derived, conserved on-shell) | [selection-rule.md](framework/selection-rule.md) §6 | rigorous · **derived** (supersedes the above) |
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Resonant Energy Field Law** | E = ρc_φ²\|Ψ\|² (replaces E=mc²) | Energy is substrate density times phase-speed squared, weighted by how strongly the field is present — resonance carries energy, not rest-mass. | [resonant-energy.md](framework/resonant-energy.md) §2 | interpretive · postulate |
+| **Energy density / storage** | E(x) = Σ_{n∈D₃₆₀}\|aₙ\|² h₀₀(n) | The energy at a point is the sum of each allowed harmonic's intensity, weighted by its energy per mode. | [resonant-energy.md](framework/resonant-energy.md) §1 | interpretive · postulate |
+| **Coupling κ replaces efficiency** | E_out = κ_{n→m}\|aₙ\|²; A = Σκ\|aₙ\|²/Σ\|aₙ\|² | Energy passed from one harmonic to another is set by their coupling strength; overall alignment is the coupling-weighted fraction that transfers coherently. | [resonant-energy.md](framework/resonant-energy.md) §3–4 | interpretive · postulate |
+| **Superradiant burst** | E_burst = \|Σ_{n∈S} aₙe^{iφₙ}\|² | When harmonics fire in phase their amplitudes add before squaring, so the burst far exceeds the sum of the separate parts. | [resonant-energy.md](framework/resonant-energy.md) §5 | interpretive · postulate |
+| **Amplitude ODE (device)** | i∂a/∂t = Ha + λ\|a\|²a − γa + S | How a device's amplitude evolves in time: its own dynamics and self-interaction, drained by loss γ, fed by an external drive S. | [resonant-energy.md](framework/resonant-energy.md) §5 | interpretive · postulate |
+| **Phase Gradient Law** | F = −∇φ; P = Ψ²∇φ | Force is the downhill slope of phase — it points the way phase falls fastest; power flows along that same slope. | [phase-mechanics.md](framework/phase-mechanics.md) §2 | interpretive · postulate |
+| **Resonance Tensor** | R_μν = Σ aₙa*ₘ e^{i(φₙ−φₘ)} h_μν(n,m) | A tensor built from every pair of harmonics interfering by their phase difference — the interference pattern standing in for stress-energy. | [resonant-energy.md](framework/resonant-energy.md) §6 | interpretive · **hand-authored** |
+| **Conserved harmonic tensor** | T_μν (action-derived, conserved on-shell) | The stress-energy tensor derived from the action and conserved — the one to use when coupling to gravity. | [selection-rule.md](framework/selection-rule.md) §6 | rigorous · **derived** (supersedes the above) |
 
 ## III. Resonance physics (B360 compendium)
 
-| Equation | Form | Canonical home | Register · status |
-|---|---|---|---|
-| **Resonance Schrödinger** | i·daₙ/dt = ΣH_nm a_m + Σκ_nm e^{i(φ_m−φ_n)}a_m | [resonance-equations.md](framework/resonance-equations.md) §2 | interpretive · **new** |
-| **Resonance Gravity** | G_μν = K·R_μν | [resonance-equations.md](framework/resonance-equations.md) §3 | interpretive · **asserted, not derived** |
-| **EM in resonance form** | F_μν = Im[R_μν]; ∇·E = ρ_coh; Maxwell set | [resonance-equations.md](framework/resonance-equations.md) §4 | interpretive · postulate |
-| **Charge as phase twist** | q = ∮∇φ·dℓ | [resonance-equations.md](framework/resonance-equations.md) §4 | interpretive · postulate |
-| **Harmonic flux quantization** | Φ_B = 2πn, n∈D₃₆₀ | [resonance-equations.md](framework/resonance-equations.md) §4 | interpretive · postulate |
-| **Coherence Domain Law** | L = λ/2 (water) | [resonance-equations.md](framework/resonance-equations.md) §5 | interpretive · postulate |
-| **Fibonacci/Divisor law** | lim F_{n+1}/F_n = φ ≈ 97/60 | [resonance-equations.md](framework/resonance-equations.md) §5 | interpretive · postulate (numeric note, §5/§6) |
-| **Constants as fractions** | π≈377/120, φ≈97/60, √2≈509/360 … | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed · classical values + interpretation |
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Resonance Schrödinger** | i·daₙ/dt = ΣH_nm a_m + Σκ_nm e^{i(φ_m−φ_n)}a_m | Each harmonic's amplitude evolves under its own energy plus a phase-dependent coupling to every other harmonic. | [resonance-equations.md](framework/resonance-equations.md) §2 | interpretive · **new** |
+| **Resonance Gravity** | G_μν = K·R_μν | Spacetime curvature is proportional to the resonance (interference) tensor — gravity as standing-wave interference. | [resonance-equations.md](framework/resonance-equations.md) §3 | interpretive · **asserted, not derived** |
+| **EM in resonance form** | F_μν = Im[R_μν]; ∇·E = ρ_coh; Maxwell set | The electromagnetic field is the imaginary part of the resonance tensor; charge density is coherence density. | [resonance-equations.md](framework/resonance-equations.md) §4 | interpretive · postulate |
+| **Charge as phase twist** | q = ∮∇φ·dℓ | Charge is the total twist of phase accumulated around a closed loop — a winding number. | [resonance-equations.md](framework/resonance-equations.md) §4 | interpretive · postulate |
+| **Harmonic flux quantization** | Φ_B = 2πn, n∈D₃₆₀ | Magnetic flux comes only in whole-number steps set by the allowed harmonics. | [resonance-equations.md](framework/resonance-equations.md) §4 | interpretive · postulate |
+| **Coherence Domain Law** | L = λ/2 (water) | A coherence domain in water spans half a wavelength. | [resonance-equations.md](framework/resonance-equations.md) §5 | interpretive · postulate |
+| **Fibonacci/Divisor law** | lim F_{n+1}/F_n = φ ≈ 97/60 | Successive Fibonacci numbers approach the golden ratio, well-approximated as the fraction 97/60. | [resonance-equations.md](framework/resonance-equations.md) §5 | interpretive · postulate (numeric note, §5/§6) |
+| **Constants as fractions** | π≈377/120, φ≈97/60, √2≈509/360 … | The fundamental constants read as simple Base-60 fractions. | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed · classical values + interpretation |
 
 ## IV. Research mathematics (B360 — the rigorous register)
 
-| Equation | Form | Canonical home | Register · status |
-|---|---|---|---|
-| **Six operators** | 𝒪_univ = {G,M,A,L,D,B} | [operator-system.md](framework/operator-system.md) §1 | rigorous · axiom |
-| **Alignment functional** | E_direct(R) = ‖H₁R − RH₂‖²_F | [operator-system.md](framework/operator-system.md) §2 | rigorous · derived |
-| **Reality functional / Master Law** | 𝓕(R)=𝓔+λL; **Truth = argmin_R 𝓕(R)** | [operator-system.md](framework/operator-system.md) §7 | rigorous · axiom |
-| **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
-| **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ^{\|nᵢ−nⱼ\|} | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
-| **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived |
-| **Flavor alignment** | A=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² → θ₂₃ | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · **theorems 1–3** |
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Six operators** | 𝒪_univ = {G,M,A,L,D,B} | Any system reduces to six operators: Geometry, Material, Alignment, Loss, Drive, and Boundary. | [operator-system.md](framework/operator-system.md) §1 | rigorous · axiom |
+| **Alignment functional** | E_direct(R) = ‖H₁R − RH₂‖²_F | Misalignment between two systems is how far the best rotation R still fails to line their operators up; the true state minimizes it. | [operator-system.md](framework/operator-system.md) §2 | rigorous · derived |
+| **Reality functional / Master Law** | 𝓕(R)=𝓔+λL; **Truth = argmin_R 𝓕(R)** | Reality is the configuration that minimizes total misalignment plus loss — truth is the best-aligned state. | [operator-system.md](framework/operator-system.md) §7 | rigorous · axiom |
+| **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | The allowed modes are an operator's own eigenvalues (its spectrum) — the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
+| **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ setting all the Yukawa mass hierarchies. | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
+| **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The full Standard-Model Lagrangian — geometry, gauge, Higgs, fermion, Yukawa terms — recovered from the triple. | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived |
+| **Flavor alignment** | A=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² → θ₂₃ | Aligning the charged-lepton and neutrino mass operators fixes the one mixing angle (θ₂₃) that spectral geometry alone leaves undetermined. | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · **theorems 1–3** |
 
 ## V. The Alignment Laws (axioms + falsifiable experiments)
 
 Canonical home [alignment-laws.md](framework/alignment-laws.md) — each
 law paired with a device and a pass/fail line.
 
-| Law | Minimal equation(s) | Register · status |
-|---|---|---|
-| **1 Harmonic Selection** | Ψ = Σ_{n∈D₃₆₀}aₙe^{inx}; T₀₀ = Σ\|aₙ\|²h₀₀^(n) | rigorous · falsifiable (−40 dBc) |
-| **2 Contextual Selection** | Ψ_context; N_context(t)=f(E,T,G,I,C) → [selection-rule.md](framework/selection-rule.md) §12 | rigorous · falsifiable |
-| **3 Bounded-Amplitude** | V(A)=λ(\|A\|²−v²)² ⇒ \|aₙ\|≤a_sat | rigorous · falsifiable (plateau) |
-| **4 Aligned Newton** | F = m·θ̈; F = m·∇²θ | interpretive · falsifiable |
-| **5 Harmonic-Tensor Gravity** | T_μν = Σ\|aₙ\|²h_μν^(n); **G_μν = 8π·T_μν** | interpretive · falsifiable (lensing analogue); **fixes K=8π** |
-| **6 Topological Conservation** | Q_top = (1/16π²)∫ε^{μνρσ}A_μ∂_νA_ρ∂_σA d⁴x | rigorous · falsifiable (integer winding) |
-| **7 Observation–Disruption** | D_μD^μA + ∂V/∂A = J_defect + S_meas | interpretive · falsifiable (Q-spoiling) |
-| **8 Alignment–Entropy** | α = Σ_{n∈D₆₀}\|aₙ\|²; α̇ ≤ 0 unless driven; α(t+1)=α(t)+η[S−α] | interpretive · falsifiable (water α) |
-| **AUFT backbone** | D_μD^μA + ∂V/∂A = J_defect + S(x,t); äₙ + ωₙ²aₙ = Sₙ(t) | mixed · the shared field equation |
+| Law | Minimal equation(s) | Reads as | Register · status |
+|---|---|---|---|
+| **1 Harmonic Selection** | Ψ = Σ_{n∈D₃₆₀}aₙe^{inx}; T₀₀ = Σ\|aₙ\|²h₀₀^(n) | The field keeps only harmonics that divide 360; its energy is the sum of those harmonics' intensities. | rigorous · falsifiable (−40 dBc) |
+| **2 Contextual Selection** | Ψ_context; N_context(t)=f(E,T,G,I,C) → [selection-rule.md](framework/selection-rule.md) §12 | The permitted harmonics shift with context — set by energy, temperature, geometry, intention, and coherence. | rigorous · falsifiable |
+| **3 Bounded-Amplitude** | V(A)=λ(\|A\|²−v²)² ⇒ \|aₙ\|≤a_sat | A restoring potential caps every harmonic's amplitude, so nothing grows without bound. | rigorous · falsifiable (plateau) |
+| **4 Aligned Newton** | F = m·θ̈; F = m·∇²θ | Force is mass times phase acceleration — Newton's law with phase standing in for position. | interpretive · falsifiable |
+| **5 Harmonic-Tensor Gravity** | T_μν = Σ\|aₙ\|²h_μν^(n); **G_μν = 8π·T_μν** | Curvature equals 8π times the harmonic stress-energy — Einstein's equation with the source built from mode intensities. | interpretive · falsifiable (lensing analogue); **fixes K=8π** |
+| **6 Topological Conservation** | Q_top = (1/16π²)∫ε^{μνρσ}A_μ∂_νA_ρ∂_σA d⁴x | A conserved integer winding number counts the field's topological defects. | rigorous · falsifiable (integer winding) |
+| **7 Observation–Disruption** | D_μD^μA + ∂V/∂A = J_defect + S_meas | Measurement enters the field equation as an extra source term — observing disturbs the field ("seeing is touching"). | interpretive · falsifiable (Q-spoiling) |
+| **8 Alignment–Entropy** | α = Σ_{n∈D₆₀}\|aₙ\|²; α̇ ≤ 0 unless driven; α(t+1)=α(t)+η[S−α] | Coherence is the energy held in the allowed harmonics; it only decays unless actively driven — the theory's second law. | interpretive · falsifiable (water α) |
+| **AUFT backbone** | D_μD^μA + ∂V/∂A = J_defect + S(x,t); äₙ + ωₙ²aₙ = Sₙ(t) | The shared master field equation: a driven wave operator whose modes are damped, driven harmonic oscillators. | mixed · the shared field equation |
 
 ---
 

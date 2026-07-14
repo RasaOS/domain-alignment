@@ -4,6 +4,26 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.16.0 — 2026-07-14
+
+### Plain-language readings for every equation (registry organization)
+
+- Added a **"Reads as" column** to all six tables in
+  `content/EQUATIONS.md` (§§I–V): every equation now carries a
+  symbol-free, one-sentence reading — the equation said aloud in the
+  theory's own terms (e.g. `F = −∇φ` → *"Force is the downhill slope of
+  phase."*). Readings track register — interpretive laws read in the
+  theory's voice, rigorous results read as what they prove.
+- Codified the **plain-reading rule going forward** in the registry's
+  management section: a new equation is not fully registered until its
+  *Reads as* is written. Updated the intro's column description to list
+  *Reads as* alongside Form / home / register / status.
+- Fixed two pre-existing rows (Action-penalty, Born–Infeld) whose Form
+  cells had unescaped `|` absolute-value bars that would mis-render the
+  new columns; escaped to `\|` per the file's existing convention.
+- Additive registry organization, no new source/equation/concept file —
+  every existing equation gains one field. `check-manifest` GREEN.
+
 ## 0.15.4 — 2026-07-14
 
 ### The undertow — F = −∇φ shown in water (patch, no new source)

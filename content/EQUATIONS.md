@@ -52,6 +52,52 @@ can scan top-to-bottom.
 | **Coherence index** | α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | How coherent the field is right now: the average energy per allowed harmonic in the current context. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
 | **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | Only the 24 whole numbers that divide 360 are permitted as harmonics. | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · postulate |
 
+### The selection rule is an operator, not an equation
+
+Several §I rows — the **Alignment Formula**, the **Spectral projector /
+mask**, the **Harmonic projector Ŝ₃₆₀** — and the **Aligned field
+equation** in §II are not independent equations. They are **one
+operator** and **the host equations it plugs into**. Read them that way
+and the catalog gets shorter and clearer.
+
+**The operator.** The selection rule is the projector
+
+```
+P_D  (equivalently the mask χ₃₆₀(k) = 1 if k∈±D₃₆₀ else 0)
+```
+
+— it keeps the allowed divisor harmonics and zeroes the rest
+([selection-rule.md](framework/selection-rule.md) §1,§3). On its own it
+has **no dynamics**; it only acts on something else.
+
+**The host forms — the same P_D plugged in five ways** (canonical home
+[selection-rule.md](framework/selection-rule.md), sections noted):
+
+| Where it plugs in | Form | § |
+|---|---|---|
+| **Filter any field** | Ψ_aligned = P_D Ψ (mask off-key modes) | §1,§3 |
+| **Projected dynamics** (wrap any generator) | ∂ₜA = P_D 𝓕[A] | §8 |
+| **Projected Schrödinger** (the plug-in reading) | i∂ₜΨ = P_D Ĥ P_D Ψ — restrict the Hamiltonian to allowed modes | §3,§8 |
+| **Action penalty** (soft; λ→∞ = hard projection) | −(λ/2)‖(I−P_D)A‖² | §4 |
+| **Aligned field equation** (restoring term) | … + λ(I−P_D)A = J | §4,§8 |
+| **Vertex wrap** (so mixing can't make forbidden n) | U_int[A] → U_int[P_D A] | §4 |
+| **Contextual/soft damping** (Schrödinger guise) | daₙ/dt = F_drive − γₙaₙ + S_align, γₙ large for n∉D | §12 |
+
+**Why this framing matters.** As an *operator* the form is **standard
+machinery** — a projected (model-space / Feshbach `PĤP`) Hamiltonian, a
+spectroscopic selection rule zeroing forbidden matrix elements, a
+Brillouin-zone restriction of allowed modes (the mainstream counterparts
+in [vocabulary.md](vocabulary.md); §11 states the molecular/atomic/
+crystal rows *are* textbook). So **the theory's one non-standard claim is
+which modes** — the allowed set is D₃₆₀ — not the machinery that enforces
+it. The operator view isolates the postulate.
+
+**Its limit form.** The v2 generalization **D₃₆₀ → σ(H)**
+([operator-system.md](framework/operator-system.md) §5–6) replaces the
+fixed divisor table with the **host operator's own spectrum** — at which
+point the selection rule becomes a plug-in that *reads the equation it is
+inserted into*, with no external table at all.
+
 ## II. Resonance dynamics — energy, force, tensor
 
 | Equation | Form | Reads as | Canonical home | Register · status |

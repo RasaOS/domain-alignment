@@ -4,6 +4,25 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.16.1 — 2026-07-14
+
+### The selection rule reframed as an operator (registry clarity)
+
+- Added a first-class note to `content/EQUATIONS.md` §I,
+  *"The selection rule is an operator, not an equation."* Consolidates
+  the scattered Alignment-Formula / Spectral-projector / Harmonic-
+  projector / Aligned-field-equation rows into **one operator P_D** and
+  **the host equations it plugs into** — filter (`P_D Ψ`), projected
+  dynamics (`∂ₜA = P_D𝓕[A]`), projected Schrödinger (`i∂ₜΨ = P_D Ĥ P_D Ψ`),
+  action penalty, aligned field equation, vertex-wrap, and the §12 soft-
+  damping guise — all cross-referenced to `selection-rule.md` sections.
+- Makes explicit that the operator *form* is standard machinery
+  (model-space/Feshbach `PĤP`, spectroscopic selection rules, Brillouin-
+  zone restriction) so the theory's one non-standard claim is isolated:
+  *which* modes (D₃₆₀). Notes the `D₃₆₀ → σ(H)` limit where the rule
+  reads the host equation's own spectrum.
+- No new equation or source; clarifying reorganization. Manifest GREEN.
+
 ## 0.16.0 — 2026-07-14
 
 ### Plain-language readings for every equation (registry organization)

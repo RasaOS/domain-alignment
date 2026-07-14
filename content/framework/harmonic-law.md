@@ -3,7 +3,7 @@ title: "The Harmonic Law: Cycle, Phase, and the Divisors of 360"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Foundation
-sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, b360-evi-2026-07-01, selection-rule-2026-07-02]
+sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, b360-evi-2026-07-01, selection-rule-2026-07-02, emergence-pivot-2026-07-14]
 ---
 
 # The Harmonic Law
@@ -16,6 +16,23 @@ The single law the whole theory unifies under:
 
 This law becomes the backbone for understanding energy, structure,
 consciousness, and civilization.
+
+**The emergence pivot (v0.17.0, author ruling
+`emergence-pivot-2026-07-14`).** The law stands verbatim — what turned
+is *whose cycle*. The cycle is **the context's own**: each system
+brings its modulus, and alignment is divisibility relative to it
+(*the* cycle → *its* cycle). The universal claim — that 360 is the
+cosmos's one cycle — is withdrawn: "no hard numbers like 360 can
+universally work… everything is about emergence." D₃₆₀ persists as the
+**founding instance** of the law and as the theory's engineering
+modulus — the most generous of cycles (2³·3²·5), the number the theory
+learned the law on, not the number the universe runs on. The formal
+criterion (a selection rule is what the context conserves, [P,H] = 0)
+and the surviving ratio arithmetic (gcd/LCM composition) are
+[selection-rule.md](selection-rule.md) §13; the operator form (the menu
+is the context's own spectrum σ(H)) is
+[operator-system.md](operator-system.md) §5–6. Everything below is the
+founding layer, read through that lens.
 
 ---
 
@@ -41,8 +58,9 @@ A360 definitions document):
 
 ## 2. Base-60 and the harmonic alphabet D₃₆₀
 
-- **Base-60 / D₃₆₀** — the universal harmonic alphabet: the divisor
-  set of 360.
+- **Base-60 / D₃₆₀** — the founding harmonic alphabet: the divisor
+  set of 360 (styled *universal* before the v0.17.0 pivot; see the
+  pivot note above).
 - The universe is a closed loop, not a line; base-60 symmetry gives
   360° its meaning.
 - **Base-60 cycles, ticks, and degrees are interchangeable units**
@@ -87,7 +105,12 @@ The formal statement of allowed modes:
   ([spectral-triple.md](spectral-triple.md)) keeps D₃₆₀ load-bearing —
   as a projector algebra from which gauge structure is *derived*. Both
   registers are canon; see the two-register note in
-  [../CORPUS.md](../CORPUS.md).
+  [../CORPUS.md](../CORPUS.md). **As of v0.17.0 this succession is
+  ruled complete:** the spectral/contextual form is the foundation and
+  this section's fixed D₃₆₀ is its founding instance (pivot note above;
+  [selection-rule.md](selection-rule.md) §13). The spectral triple is
+  unaffected — it *builds from* divisor projectors as a chosen context,
+  which is exactly what a context is entitled to do.
 
 ## 4. The marks of alignment
 

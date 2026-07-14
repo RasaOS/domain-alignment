@@ -86,11 +86,15 @@ spectral-triple notebook's publication strategy):
   (the founding document and the definitions/outline layer).
 
 Both are canon. The registers disagree in places by design — e.g. the
-D₃₆₀ divisor law is a postulate in the interpretive register,
+D₃₆₀ divisor law was a postulate in the interpretive register,
 generalized to operator spectra σ(H) in Alignment-Math v2, and
 simultaneously kept load-bearing (as a projector algebra) in the
 spectral-triple construction. Sessions must not flatten one register
-into the other.
+into the other. **(v0.17.0, the emergence pivot: the σ(H)/contextual
+succession is ruled complete — the allowed set is emergent from the
+context, D₃₆₀ its founding instance. See `harmonic-law.md`'s pivot
+note and `selection-rule.md` §13; ruling
+`reference/sources/emergence-pivot-2026-07-14`.)**
 
 ---
 
@@ -101,8 +105,8 @@ canonical map of every equation to its **one canonical home**, with its
 register (rigorous/interpretive) and status (postulate/derived/
 consolidated) marked, plus a Reconciliations section tracking where the
 "same" object has divergent statements (R_μν vs the conserved T_μν; the
-amplitude ODE in three guises; D₃₆₀ vs σ(H); the Alignment Index vs
-α_context). **The management rule:** every equation has exactly one
+amplitude ODE in three guises; D₃₆₀ vs σ(H) — resolved v0.17.0; the
+Alignment Index vs α_context). **The management rule:** every equation has exactly one
 canonical home; other files reference it rather than restating it, and
 a genuinely new equation gets a registry row at ingestion. Use it to
 answer "where is the authoritative statement of X, and is this new or a

@@ -4,6 +4,54 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.17.0 — 2026-07-14
+
+### The emergence pivot (1 source — the corpus's first conversational ruling)
+
+**The canon reshape:** the author withdrew the universal-D₃₆₀ claim and
+folded D₃₆₀ into the selection rule as a contextual dynamic filter.
+Verbatim: *"I am essentially abandoning the D360 concept and folding it
+into the selection rule as a contextual dynamic filter and utilization
+of ratios..everything is about emergence to me. so no hard numbers like
+360 can universally work like I wanted."*
+
+- **Registered** `emergence-pivot-2026-07-14` (SOURCES.md + full source
+  record with the verbatim ruling and the evidence annex) — a *ruling*,
+  not a document; source count 27 → 28.
+- **The law survives verbatim, its reading turns:** only harmonics that
+  divide **its** cycle persist — the cycle is the context's own. D₃₆₀
+  persists as the **founding instance** and engineering modulus
+  (2³·3²·5), no longer a universal.
+- **New canonical section** `framework/selection-rule.md` §13 — the
+  **emergence criterion**: a projector is a genuine selection rule of a
+  context iff **[P,H] = 0** (von Neumann / Bloch mod-M; rigorous
+  register, adopted), with **gcd/LCM composition arithmetic** (composed
+  drives conserve the gcd; interfaces pass the LCM) and the validation
+  summary.
+- **Succession notes:** `harmonic-law.md` (pivot note at the canonical
+  home; founding layer intact beneath it), `operator-system.md` §6
+  (D₃₆₀ → σ(H) **ruled complete**), `PHILOSOPHY.md` (the manifesto
+  absorbs the pivot under the law), `CORPUS.md` (two-register note
+  updated). The spectral triple is unaffected — it builds *from*
+  divisor projectors as its chosen context.
+- **Registry:** A₃₆₀ + Divisor-law rows re-statused postulate →
+  **founding instance**; new rows **Emergence criterion** and
+  **Composition arithmetic**; the "D₃₆₀ vs σ(H)" reconciliation
+  **RESOLVED** (formerly "both stand").
+- **Vocabulary:** Harmonic Law + Base-60/D₃₆₀ entries updated; new
+  terms *emergence criterion*, *its-cycle reading*, *composition
+  arithmetic (gcd/LCM)*.
+- **Evidence committed:** `tools/validation/` (repo-side, outside the
+  manifest) — `selection_rule_schrodinger.py` (projected Schrödinger vs
+  ring/Mathieu ground truth) and `selection_rule_known_math.py`
+  (interlacing PASS; Galerkin convergence — emergent sets → truth, hard
+  D₃₆₀ permanent error floor; [P,H] = 0 criterion — P_D₃₆₀ commutes
+  with no generic context; exact-dynamics conservation — ⟨P_mod2⟩
+  constant to ~10⁻¹⁶ while ⟨P_D₃₆₀⟩ leaks from an all-allowed start).
+- Minor bump (new source + new canonical section + registry rows);
+  README/CLAUDE.md/rasa.json synced (incl. the missing v0.16.x arc in
+  CLAUDE.md's version discipline).
+
 ## 0.16.1 — 2026-07-14
 
 ### The selection rule reframed as an operator (registry clarity)

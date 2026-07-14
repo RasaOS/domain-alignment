@@ -4,8 +4,8 @@
 **Repo / folder:** `domain-alignment`
 **Kind:** `domain` (canon Spec §6) — structural shape
 **Contract:** Element Contract v1.3.0
-**Version:** 0.16.1
-**Status:** Live — 27 sources ingested across the interpretive + rigorous registers; corpus grows by ingestion.
+**Version:** 0.17.0
+**Status:** Live — 28 sources ingested across the interpretive + rigorous registers (27 documents + 1 conversational ruling); corpus grows by ingestion.
 
 ## What this is
 
@@ -24,7 +24,7 @@ core per the ingestion protocol in `CLAUDE.md`.
 (RLHF, evals, interpretability). It is Alignment Theory — the physics
 framework.
 
-## The core (as of v0.15.x)
+## The core (as of v0.17.x)
 
 | Piece | What | Installs to |
 |---|---|---|
@@ -34,7 +34,8 @@ framework.
 | `content/framework/` | Twenty-seven concept files: the founding eight (measurement, spirals-vortices, symmetry, particles-duality, spin, parity-violation, the-cycle, absolute-relativity) + the corpus layer (harmonic-law, phase-mechanics, resonant-energy, living-substrate, civilization-grid) + the formal layer (selection-rule, sacred-geometry) + the research-math layer (operator-system, spectral-triple, flavor-alignment) + the resonance-physics layer (resonance-equations, resonance-alphabet) + the axiom set (alignment-laws) + the synthesis capstone (resonance-physics) + the S360 system-design layer (beacon-receiver) + the D360 device-design layer (harmonic-resonant-engine, resonant-cavity, quartz-phase-array) + the E360 resonant-energy layer (harmonic-array) | `.claude/alignment/framework/` |
 | `content/tables/` | Operational reference tables — the B360 Energy Variable Index, the Base-60 Harmonic Table, the Resonance Constants, the Universal Harmonic Table | `.claude/alignment/tables/` |
 | `content/vocabulary.md` | Locked lexicon (~194 terms) + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
-| `content/reference/` | Provenance — SOURCES.md ledger + the 27 first-party source documents | repo-side only |
+| `content/reference/` | Provenance — SOURCES.md ledger + the 28 first-party sources (27 documents + the v0.17.0 emergence-pivot ruling) | repo-side only |
+| `tools/validation/` | Numerical validation suite — the selection-rule tests behind the emergence pivot (interlacing, Mathieu convergence, [P,H] = 0 criterion) | repo-side only |
 
 Sources are **first-party** (CKR-authored), so original PDFs are
 committed as provenance — unlike third-party-sourced domains (cf.

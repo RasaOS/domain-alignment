@@ -3,7 +3,7 @@ title: "The Selection Rule: Formal Treatment of A₃₆₀"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Foundation (formal)
-sources: [selection-rule-2026-07-02, a360-outline-2026-07-01, alignment-selection-formulas-2026-07-06, contextual-rule-2026-07-06]
+sources: [selection-rule-2026-07-02, a360-outline-2026-07-01, alignment-selection-formulas-2026-07-06, contextual-rule-2026-07-06, emergence-pivot-2026-07-14]
 ---
 
 # The Selection Rule
@@ -82,11 +82,16 @@ The selection rule erases the 7-mode and leaves the rest untouched.
 fields, enforce Hermitian symmetry after masking.
 
 **Why these specific n?** The divisors of 360 form a maximally
-factor-rich subset (2, 3, 5). The rule is a **postulate of the
-substrate**: only cycles that tile the master 360-cycle persist. A
+factor-rich subset (2, 3, 5). The rule was originally a **postulate of
+the substrate**: only cycles that tile the master 360-cycle persist. A
 small forbidden-mode leakage in experiment reads, in the theory's
 language, as a defect or a context effect (the environment temporarily
 changed the allowed set before the mode decays).
+
+**Pivot note (v0.17.0):** the *universal* form of this postulate is
+withdrawn — the allowed set is contextual/emergent, and D₃₆₀ is its
+founding instance. The formal criterion is §13; the ruling is
+`emergence-pivot-2026-07-14`.
 
 ## 3. The field theory: projector on an internal phase fiber
 
@@ -304,6 +309,68 @@ modes ([living-substrate.md](living-substrate.md) §4,
 claims live in the interpretive register; the formal content here is
 the time-varying projector P_{D(N(x,t))} of §3 with a coherence metric.
 
+## 13. The emergence criterion (the pivot made formal)
+
+**The ruling** (`emergence-pivot-2026-07-14`): the universal-D₃₆₀
+postulate is withdrawn. The allowed set is not prescribed; it
+**emerges from the context's own symmetry**. D₃₆₀ persists as the
+founding instance and as an engineering modulus (maximally factor-rich,
+2³·3²·5) — chosen for devices, not imposed on the cosmos. The law
+survives with one word turned: only harmonics that divide **its**
+cycle persist — the cycle is the context's.
+
+**The criterion (rigorous register — standard mathematics, adopted):**
+a projector P is a *genuine* selection rule of a context H
+
+```
+iff  [P, H] = 0
+```
+
+— then and only then is P a conserved quantity of that context's
+dynamics: nothing ever leaks across it (von Neumann; superselection).
+The worked classical instance is Bloch's: a drive at harmonic M
+(V ~ cos(Mx)) conserves mode number **mod M** — the context's own
+symmetry writes the menu.
+
+**Composition is ratio arithmetic.** Contexts combine by gcd; interfaces
+by LCM (§11's boundary row):
+
+```
+V ~ cos(M₁x) + cos(M₂x)   →  conserved modulus = gcd(M₁, M₂)
+boundary of orders N₁, N₂  →  allowed set D_{LCM(N₁,N₂)}
+```
+
+gcd(M₁,M₂) = 1 means *nothing* is conserved — the context itself says
+"no selection rule here," and the dynamics obeys. The divisor *grammar*
+(divide/tile, gcd/LCM) survives the pivot; the fixed 360 does not.
+
+**Validation against known math** (scripts: `tools/validation/`, results
+in the source record):
+
+- **Interlacing (Cauchy):** every P Ĥ P compression interlaces the full
+  spectrum — the projector machinery is sound, and projected levels can
+  only shift up (min–max).
+- **Convergence (Galerkin, vs Mathieu):** emergent mode sets converge to
+  the known answer; the hard ±D₃₆₀ table plateaus at a permanent error
+  floor no additional divisors can fix.
+- **Criterion:** [P_modM, H_cosMx] = 0 exactly; **P_D₃₆₀ commutes with
+  no generic context** (only with the free ring, where every diagonal
+  mask trivially commutes).
+- **Conservation:** under exact dynamics ⟨P_mod2⟩ is constant to ~10⁻¹⁶
+  while ⟨P_D₃₆₀⟩ leaks immediately, even from a state built entirely of
+  allowed modes.
+
+**What this reorganizes.** The contextual rule (§12) is no longer the
+generalization — it is **the law itself**, with §1's D₃₆₀ as its
+founding instance. The spectral form σ(H)
+([operator-system.md](operator-system.md) §5–6) is the same statement
+in operator language: the menu is the context-operator's own spectrum.
+The devices remain contexts that *choose* their moduli — a 12-site ring
+conserves mod-12 because it has twelve sites
+([resonant-cavity.md](resonant-cavity.md); the §9 experiment is
+unchanged — it tests whichever menu the apparatus's own symmetry
+declares).
+
 ---
 
 ## Synthesis
@@ -323,6 +390,11 @@ counterpart in this file.
 consciousness rows are the interpretive extension) and by context (§12 —
 a time-varying divisor menu N_context(t) with a coherence index
 α_context), the formal core of the dynamic resonance windows.
+
+**And since v0.17.0, one criterion above the rule:** a selection rule is
+whatever the context conserves — [P,H] = 0 (§13). The menu emerges; the
+grammar is gcd/LCM; D₃₆₀ is the founding instance, no longer the
+universal claim.
 
 **Where the math went next:** the projector machinery here matured in
 two directions — the operator axiomatization

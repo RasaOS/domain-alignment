@@ -23,8 +23,11 @@ orientational order — Alignment Theory. It is NOT the AI-safety sense
 
 The theory in one paragraph: underneath everything is a substrate — a
 universal lattice whose natural state is perfect symmetry. The single
-law: **"Only harmonics that divide the cycle persist"** (the divisors
-of 360, D₃₆₀). Bosons are its resonant waves; fermions are its
+law: **"Only harmonics that divide the cycle persist"** — and since the
+emergence pivot (v0.17.0) **the cycle is the context's own**: the
+allowed set emerges from each context's symmetry (criterion [P,H] = 0;
+composition by gcd/LCM), with D₃₆₀ — the divisors of 360 — as the
+founding instance and engineering modulus, no longer a universal claim. Bosons are its resonant waves; fermions are its
 topological defects; observation is disturbance ("seeing is touching"
 = phase collapse); force is phase gradient, mass is phase inertia;
 energy is coherence (E = ρc_φ²|Ψ|²); physical law is what the
@@ -71,6 +74,8 @@ will open their own layers when they arrive.
   source documents
 - `content/skills|rules|agents/` — empty toolkit scaffold; a future
   toolkit layer sits on top of the knowledge core
+- `tools/validation/` — repo-side numerical validation scripts (the
+  selection-rule / emergence-pivot test suite; not installed)
 
 Install shape: PHILOSOPHY, CORPUS, EQUATIONS, vocabulary, framework/,
 and tables/ install to `.claude/alignment/` in consumers; reference/
@@ -148,7 +153,12 @@ v0.12.0 = the B360 resonance-physics layer (equation compendium +
 resonance alphabet); v0.13.0 = **the equation registry** + selection-
 rule consolidation (math organization); v0.14.0 = the axiomatization
 (eight Alignment Laws) + the Resonance-Physics synthesis; v0.15.0 = the
-quasicrystal chamber + the Universal Harmonic Table. Additive
+quasicrystal chamber + the Universal Harmonic Table; v0.16.0 = the
+"Reads as" column (plain-language readings for every equation, +
+registry rule); v0.17.0 = **the emergence pivot** (universal D₃₆₀
+withdrawn — selection is contextual/emergent, criterion [P,H] = 0,
+gcd/LCM composition; first conversational source + `tools/validation/`
+suite). Additive
 ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 

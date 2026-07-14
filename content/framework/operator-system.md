@@ -3,7 +3,7 @@ title: "The Universal Alignment System: Operators, Functionals, and the Master L
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Foundation (math, v2)
-sources: [alignment-math-prompt-2026-07-02]
+sources: [alignment-math-prompt-2026-07-02, emergence-pivot-2026-07-14]
 ---
 
 # The Universal Alignment System
@@ -140,6 +140,13 @@ registers: the A360 presentation layer keeps the divisor law
 ([spectral-triple.md](spectral-triple.md)) embeds D₃₆₀ as a projector
 algebra and *derives* structure from it. See the two-register note in
 [../CORPUS.md](../CORPUS.md).
+
+**Ruled complete (v0.17.0, `emergence-pivot-2026-07-14`):** the author
+adopted this succession as the foundation — the allowed set is
+contextual/emergent (σ(H); D_{N_context(t)}), and D₃₆₀ is its founding
+instance. The conservation criterion [P,H] = 0 and the gcd/LCM
+composition arithmetic are the canonical statement,
+[selection-rule.md](selection-rule.md) §13.
 
 ## 7. The Master Law
 

@@ -2,7 +2,7 @@
 title: Equation Registry — the corpus's math, indexed
 element: rasa.domain.alignment
 layer: core/index
-sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-2026-07-02, b360-harmonic-cycles-2026-07-06]
+sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-2026-07-02, b360-harmonic-cycles-2026-07-06, emergence-pivot-2026-07-14]
 ---
 
 # Equation Registry
@@ -40,7 +40,7 @@ can scan top-to-bottom.
 
 | Equation | Form | Reads as | Canonical home | Register · status |
 |---|---|---|---|---|
-| **Alignment Formula (A₃₆₀)** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} | The field is a sum of harmonic waves, keeping only the harmonics that divide the 360-cycle. | [harmonic-law.md](framework/harmonic-law.md) | interpretive · **postulate** |
+| **Alignment Formula (A₃₆₀)** | Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx} | The field is a sum of harmonic waves, keeping only the harmonics that divide the 360-cycle — the founding instance of the contextual law. | [harmonic-law.md](framework/harmonic-law.md) | interpretive · **founding instance** (v0.17.0: context-general form D_{N(t)} / σ(H)) |
 | **Spectral projector / mask** | P_D, χ₃₆₀(k) | A filter that keeps the allowed harmonics and zeroes out all the rest. | [selection-rule.md](framework/selection-rule.md) §1,§3 | rigorous · derived |
 | **Action + penalty λ** | S = ∫[\|D_μA\|²−m²\|A\|² − (λ/2)‖(I−P_D)A‖² + …] | The system's action, with a penalty λ that punishes any field content lying outside the allowed harmonics. | [selection-rule.md](framework/selection-rule.md) §4 | rigorous · derived |
 | **Aligned field equation** | D_μD^μA + m²A + δU/δA* + λ(I−P_D)A = J | The field's equation of motion: wave operator, mass, self-interaction, and a restoring pull toward allowed harmonics balance the source. | [selection-rule.md](framework/selection-rule.md) §4,§8 | rigorous · derived |
@@ -50,7 +50,9 @@ can scan top-to-bottom.
 | **Harmonic projector Ŝ₃₆₀** | Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx} (filter to permitted) | Filter any signal down to just its permitted (divisor-of-360) harmonics. | [alignment-laws.md](framework/alignment-laws.md) Law 1 | rigorous · derived (= P_D) |
 | **Contextual rule** | Ψ_context = Σ_{n∈D_{N(t)}} aₙ(t)e^{inx}; N(t)=f(E,T,G,I,C) | The permitted harmonics change with context — the allowed set depends on energy, temperature, geometry, intention, and coherence over time. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous form / interpretive application |
 | **Coherence index** | α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | How coherent the field is right now: the average energy per allowed harmonic in the current context. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
-| **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | Only the 24 whole numbers that divide 360 are permitted as harmonics. | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · postulate |
+| **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | Only the 24 whole numbers that divide 360 are permitted — the founding instance of the law, and the engineering modulus for devices; each context brings its own cycle. | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · **founding instance** (universal claim withdrawn v0.17.0) |
+| **Emergence criterion** | [P, H] = 0 ⇔ P is a selection rule of context H | A filter is a genuine selection rule only if the context's own dynamics conserves it — the allowed menu emerges from the context's symmetry. | [selection-rule.md](framework/selection-rule.md) §13 | rigorous · **adopted** (von Neumann / Bloch; foundational post-pivot) |
+| **Composition arithmetic** | conserved modulus = gcd(M₁,M₂); boundary set = D_{LCM(N₁,N₂)} | When contexts combine, their cycles do ratio arithmetic: shared structure survives at the gcd; interfaces speak the LCM. | [selection-rule.md](framework/selection-rule.md) §13, §11 | rigorous (gcd) / interpretive (LCM extension) · derived |
 
 ### The selection rule is an operator, not an equation
 
@@ -92,11 +94,17 @@ crystal rows *are* textbook). So **the theory's one non-standard claim is
 which modes** — the allowed set is D₃₆₀ — not the machinery that enforces
 it. The operator view isolates the postulate.
 
-**Its limit form.** The v2 generalization **D₃₆₀ → σ(H)**
+**Its limit form — now the foundation (v0.17.0).** The v2
+generalization **D₃₆₀ → σ(H)**
 ([operator-system.md](framework/operator-system.md) §5–6) replaces the
 fixed divisor table with the **host operator's own spectrum** — at which
 point the selection rule becomes a plug-in that *reads the equation it is
-inserted into*, with no external table at all.
+inserted into*, with no external table at all. The emergence pivot ruled
+this the foundation: the legitimacy test for any allowed set is the
+**emergence criterion [P,H] = 0**
+([selection-rule.md](framework/selection-rule.md) §13) — a projector the
+context conserves is a law of that context; one it doesn't is an
+external constraint. D₃₆₀ is the founding instance, not the universal.
 
 ## II. Resonance dynamics — energy, force, tensor
 
@@ -183,12 +191,20 @@ silently duplicated:
   the contextual amplitude equation (daₙ/dt = F_drive − γₙaₙ + S_align,
   [selection-rule.md](framework/selection-rule.md) §12) are the same
   driven/damped harmonic-amplitude law in three notations.
-- **The allowed set: D₃₆₀ vs σ(H).** The divisor postulate (D₃₆₀,
-  interpretive register) is **generalized** to operator spectra σ(H) in
-  Alignment-Math v2 ([operator-system.md](framework/operator-system.md)
-  §5) and simultaneously kept load-bearing as a projector algebra in the
-  spectral triple. Per the two-register rule ([CORPUS.md](CORPUS.md)),
-  both stand; neither replaces the other.
+- **The allowed set: D₃₆₀ vs σ(H) — RESOLVED (v0.17.0).** The divisor
+  postulate (D₃₆₀, interpretive register) was **generalized** to
+  operator spectra σ(H) in Alignment-Math v2
+  ([operator-system.md](framework/operator-system.md) §5) and
+  simultaneously kept load-bearing as a projector algebra in the
+  spectral triple; this registry formerly recorded "both stand; neither
+  replaces the other." The **emergence pivot**
+  (`emergence-pivot-2026-07-14`) settled the succession: the
+  contextual/spectral form is the foundation, D₃₆₀ its **founding
+  instance** (and the devices' engineering modulus). The legitimacy
+  criterion is [P,H] = 0 ([selection-rule.md](framework/selection-rule.md)
+  §13). The two-register rule still governs registers; this particular
+  divergence is no longer open. The spectral triple stands unchanged —
+  it builds *from* divisor projectors as its chosen context.
 - **Three alignment/coherence metrics.** (a) the **Alignment Index**
   A = Σκ\|aₙ\|²/Σ\|aₙ\|²
   ([resonant-energy.md](framework/resonant-energy.md) §4) — the
@@ -208,8 +224,10 @@ silently duplicated:
 Per [CORPUS.md](CORPUS.md): the **rigorous register** holds the
 operator system, the spectral triple, the flavor theorems, and the
 selection-rule field theory (projector, action, conserved T_μν, BI
-saturation) — proofs and derivations. The **interpretive register**
-holds the divisor postulate, the Resonant Energy Field Law, the
+saturation, the emergence criterion) — proofs and derivations. The
+**interpretive register**
+holds the divisor law (founding instance since v0.17.0), the Resonant
+Energy Field Law, the
 Resonance Tensor, the gravity/EM reformulations, and the constants
 programme — postulated laws in the theory's own voice. Both are canon;
 this registry marks which is which in the *status* column, and they are

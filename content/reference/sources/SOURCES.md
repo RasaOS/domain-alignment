@@ -600,6 +600,32 @@ ingestion protocol in the repo `CLAUDE.md`).
   Merged into the combined table with the Universal Harmonic Table.
 - **Anchors:** `tables/universal-harmonic-table.md` (D60 column + method).
 
+### `emergence-pivot-2026-07-14` — The Emergence Pivot (author ruling)
+
+- **Title:** The Emergence Pivot — universal D₃₆₀ withdrawn; selection
+  is contextual/emergent
+- **Track:** A360 (foundation) — a canon *ruling*, not a document.
+- **Author:** CKR (Chazz K Romeo), in-session ruling
+- **Date:** 2026-07-14
+- **File:** [emergence-pivot-2026-07-14.md](emergence-pivot-2026-07-14.md)
+  (verbatim ruling + evidence annex; validation scripts in the lab
+  notebook, `calculations/projected-schrodinger/` +
+  `calculations/emergence-stress-test/`)
+- **Status:** The corpus's first conversational source: the author
+  withdraws the universal-D₃₆₀ claim and folds D₃₆₀ into the selection
+  rule as a contextual dynamic filter ("everything is about emergence…
+  no hard numbers like 360 can universally work"). The law survives
+  with a contextual reading (*its* cycle); D₃₆₀ persists as founding
+  instance + engineering modulus (2³·3²·5); gcd/LCM ratio arithmetic is
+  the surviving grammar; the formal core is the emergence criterion
+  [P,H] = 0 (rigorous register). Prompted by numerical validation
+  against known math (interlacing, Mathieu convergence, von Neumann
+  criterion, exact-dynamics conservation).
+- **Anchors:** `framework/harmonic-law.md` (pivot note),
+  `framework/selection-rule.md` §13, `framework/operator-system.md` §6,
+  `EQUATIONS.md` (rows + Reconciliations), `PHILOSOPHY.md`,
+  `vocabulary.md`.
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

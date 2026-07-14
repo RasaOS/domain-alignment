@@ -4,6 +4,145 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.18.0 — 2026-07-14
+
+### The lab notebook + the toolkit layer opens
+
+**New structure — `calculations/`** (repo-side, like `reference/`): the
+domain's lab notebook. One **topic folder per question**, each holding a
+stamped-metadata record (from `TEMPLATE.md`: date · logged · session ·
+version-context · scripts · runs · requires · ground-truth · verdict ·
+canon links · register), the **exact script** that produced the numbers,
+and an **env-stamped run capture** (`run-YYYY-MM-DD.txt`). Ledger + the
+8-step contract in `calculations/README.md` — one topic = one question;
+no orphan numbers; validate against known ground truth before
+interpreting; never edit a past capture; calculations alone don't bump
+the version.
+
+**New skill — `/calc`** (`content/skills/calc/`, directory-mirror in the
+manifest): enforces the contract — the domain's **first own skill**,
+opening the toolkit layer (whoami/sync/promote are inherited element
+machinery). CLAUDE.md gains "The calculation protocol" section.
+
+**Founding topics backfilled** (migrated from `tools/validation/`, which
+is removed; live references updated in selection-rule §13, the
+emergence-pivot source record, SOURCES.md, README, CLAUDE.md):
+
+- `calculations/projected-schrodinger/` — what `i∂ₜΨ = P_D Ĥ P_D Ψ`
+  does to a known problem (ring ground truth exact; Mathieu to 8×10⁻¹¹;
+  ground state 0 → 1; forbidden momenta deleted; soft-rule decay).
+- `calculations/emergence-stress-test/` — the v0.17.0 evidence base
+  (interlacing PASS; Galerkin convergence with the hard-D₃₆₀ permanent
+  error floor; the [P,H] = 0 criterion — P_D₃₆₀ commutes with no
+  generic context; conservation to 5.6×10⁻¹⁶).
+
+Both re-run at logging time; fresh captures committed. Minor bump
+(new structure + new skill + backfill).
+
+## 0.17.0 — 2026-07-14
+
+### The emergence pivot (1 source — the corpus's first conversational ruling)
+
+**The canon reshape:** the author withdrew the universal-D₃₆₀ claim and
+folded D₃₆₀ into the selection rule as a contextual dynamic filter.
+Verbatim: *"I am essentially abandoning the D360 concept and folding it
+into the selection rule as a contextual dynamic filter and utilization
+of ratios..everything is about emergence to me. so no hard numbers like
+360 can universally work like I wanted."*
+
+- **Registered** `emergence-pivot-2026-07-14` (SOURCES.md + full source
+  record with the verbatim ruling and the evidence annex) — a *ruling*,
+  not a document; source count 27 → 28.
+- **The law survives verbatim, its reading turns:** only harmonics that
+  divide **its** cycle persist — the cycle is the context's own. D₃₆₀
+  persists as the **founding instance** and engineering modulus
+  (2³·3²·5), no longer a universal.
+- **New canonical section** `framework/selection-rule.md` §13 — the
+  **emergence criterion**: a projector is a genuine selection rule of a
+  context iff **[P,H] = 0** (von Neumann / Bloch mod-M; rigorous
+  register, adopted), with **gcd/LCM composition arithmetic** (composed
+  drives conserve the gcd; interfaces pass the LCM) and the validation
+  summary.
+- **Succession notes:** `harmonic-law.md` (pivot note at the canonical
+  home; founding layer intact beneath it), `operator-system.md` §6
+  (D₃₆₀ → σ(H) **ruled complete**), `PHILOSOPHY.md` (the manifesto
+  absorbs the pivot under the law), `CORPUS.md` (two-register note
+  updated). The spectral triple is unaffected — it builds *from*
+  divisor projectors as its chosen context.
+- **Registry:** A₃₆₀ + Divisor-law rows re-statused postulate →
+  **founding instance**; new rows **Emergence criterion** and
+  **Composition arithmetic**; the "D₃₆₀ vs σ(H)" reconciliation
+  **RESOLVED** (formerly "both stand").
+- **Vocabulary:** Harmonic Law + Base-60/D₃₆₀ entries updated; new
+  terms *emergence criterion*, *its-cycle reading*, *composition
+  arithmetic (gcd/LCM)*.
+- **Evidence committed:** `tools/validation/` (repo-side, outside the
+  manifest) — `selection_rule_schrodinger.py` (projected Schrödinger vs
+  ring/Mathieu ground truth) and `selection_rule_known_math.py`
+  (interlacing PASS; Galerkin convergence — emergent sets → truth, hard
+  D₃₆₀ permanent error floor; [P,H] = 0 criterion — P_D₃₆₀ commutes
+  with no generic context; exact-dynamics conservation — ⟨P_mod2⟩
+  constant to ~10⁻¹⁶ while ⟨P_D₃₆₀⟩ leaks from an all-allowed start).
+- Minor bump (new source + new canonical section + registry rows);
+  README/CLAUDE.md/rasa.json synced (incl. the missing v0.16.x arc in
+  CLAUDE.md's version discipline).
+
+## 0.16.1 — 2026-07-14
+
+### The selection rule reframed as an operator (registry clarity)
+
+- Added a first-class note to `content/EQUATIONS.md` §I,
+  *"The selection rule is an operator, not an equation."* Consolidates
+  the scattered Alignment-Formula / Spectral-projector / Harmonic-
+  projector / Aligned-field-equation rows into **one operator P_D** and
+  **the host equations it plugs into** — filter (`P_D Ψ`), projected
+  dynamics (`∂ₜA = P_D𝓕[A]`), projected Schrödinger (`i∂ₜΨ = P_D Ĥ P_D Ψ`),
+  action penalty, aligned field equation, vertex-wrap, and the §12 soft-
+  damping guise — all cross-referenced to `selection-rule.md` sections.
+- Makes explicit that the operator *form* is standard machinery
+  (model-space/Feshbach `PĤP`, spectroscopic selection rules, Brillouin-
+  zone restriction) so the theory's one non-standard claim is isolated:
+  *which* modes (D₃₆₀). Notes the `D₃₆₀ → σ(H)` limit where the rule
+  reads the host equation's own spectrum.
+- No new equation or source; clarifying reorganization. Manifest GREEN.
+
+## 0.16.0 — 2026-07-14
+
+### Plain-language readings for every equation (registry organization)
+
+- Added a **"Reads as" column** to all six tables in
+  `content/EQUATIONS.md` (§§I–V): every equation now carries a
+  symbol-free, one-sentence reading — the equation said aloud in the
+  theory's own terms (e.g. `F = −∇φ` → *"Force is the downhill slope of
+  phase."*). Readings track register — interpretive laws read in the
+  theory's voice, rigorous results read as what they prove.
+- Codified the **plain-reading rule going forward** in the registry's
+  management section: a new equation is not fully registered until its
+  *Reads as* is written. Updated the intro's column description to list
+  *Reads as* alongside Form / home / register / status.
+- Fixed two pre-existing rows (Action-penalty, Born–Infeld) whose Form
+  cells had unescaped `|` absolute-value bars that would mis-render the
+  new columns; escaped to `\|` per the file's existing convention.
+- Additive registry organization, no new source/equation/concept file —
+  every existing equation gains one field. `check-manifest` GREEN.
+
+## 0.15.4 — 2026-07-14
+
+### The undertow — F = −∇φ shown in water (patch, no new source)
+
+- Distilled a conversational extension into a worked instance in
+  `content/framework/phase-mechanics.md` §2.1: the ocean undertow read
+  as the everyday face of the Phase Gradient Law — not a *pull* but a
+  **slope in the phase-geometry of water**, a body taking the geodesic
+  down it. Ties to the gravity-as-slope and drain/rip-vortex canon in
+  `spirals-vortices.md` §§2–3 and the water-as-phase-medium of
+  `living-substrate.md` §1, with the rigorous (hydrodynamic return flow)
+  and interpretive (falling along −∇φ) registers kept apart per the
+  CORPUS two-register rule.
+- No source ingested (no SOURCES.md entry), no new concept file, no new
+  pillar — an application of existing A360/B360 canon, hence a patch.
+  README version header brought current (had lagged at 0.15.1).
+
 ## 0.15.3 — 2026-07-09
 
 ### Element identity layer (canon SA-025)

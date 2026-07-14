@@ -24,8 +24,8 @@ are both canon and must not be flattened into each other.
 
 | Domain | File | Claim |
 |---|---|---|
-| I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics that divide the cycle persist" — cycle, phase, D₃₆₀, the Alignment Formula. |
-| I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment; the rule across scales (§11) and the contextual/temporal rule + coherence index α_context (§12). |
+| I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics that divide the cycle persist" — cycle, phase, D₃₆₀, the Alignment Formula. **v0.17.0 pivot note: the cycle is the context's; D₃₆₀ = founding instance.** |
+| I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment; the rule across scales (§11), the contextual/temporal rule + coherence index α_context (§12), and **the emergence criterion [P,H] = 0 + gcd/LCM composition (§13, the v0.17.0 pivot's formal core)**. |
 | I. Foundation | [alignment-laws.md](alignment-laws.md) | The axiomatization: eight Alignment Laws, each with minimal equations + a falsifiable experiment + pass/fail criteria, on the shared AUFT backbone (Law 5 fixes gravity K=8π). |
 | Synthesis | [resonance-physics.md](resonance-physics.md) | The capstone: "Resonance Physics" = Alignment ∪ Sacred Geometry — geometry as law, the resonance map of scales, the geometric harmonic selector. |
 | I. Foundation | [measurement.md](measurement.md) | Observation is disturbance; we see only what arrives; observation = phase collapse. |

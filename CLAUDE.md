@@ -23,8 +23,11 @@ orientational order — Alignment Theory. It is NOT the AI-safety sense
 
 The theory in one paragraph: underneath everything is a substrate — a
 universal lattice whose natural state is perfect symmetry. The single
-law: **"Only harmonics that divide the cycle persist"** (the divisors
-of 360, D₃₆₀). Bosons are its resonant waves; fermions are its
+law: **"Only harmonics that divide the cycle persist"** — and since the
+emergence pivot (v0.17.0) **the cycle is the context's own**: the
+allowed set emerges from each context's symmetry (criterion [P,H] = 0;
+composition by gcd/LCM), with D₃₆₀ — the divisors of 360 — as the
+founding instance and engineering modulus, no longer a universal claim. Bosons are its resonant waves; fermions are its
 topological defects; observation is disturbance ("seeing is touching"
 = phase collapse); force is phase gradient, mass is phase inertia;
 energy is coherence (E = ρc_φ²|Ψ|²); physical law is what the
@@ -69,8 +72,14 @@ will open their own layers when they arrive.
   Harmonic Table)
 - `content/reference/sources/` — SOURCES.md ledger + first-party
   source documents
-- `content/skills|rules|agents/` — empty toolkit scaffold; a future
-  toolkit layer sits on top of the knowledge core
+- `content/skills/` — the toolkit layer: `/whoami`, `/sync`, `/promote`
+  (element machinery) + **`/calc`** (the lab-notebook discipline —
+  the domain's first own skill); `rules/` and `agents/` still scaffold
+- `calculations/` — **the lab notebook** (repo-side, like reference/):
+  one topic folder per question — stamped record (TEMPLATE.md) + the
+  exact script + the env-stamped run capture. Contract in
+  `calculations/README.md`, enforced by `/calc`. Every quoted number
+  must trace to a topic here.
 
 Install shape: PHILOSOPHY, CORPUS, EQUATIONS, vocabulary, framework/,
 and tables/ install to `.claude/alignment/` in consumers; reference/
@@ -103,6 +112,18 @@ When Chazz brings a new Alignment document:
 5. **Ship.** Minor version bump (additive content = minor), CHANGELOG
    entry naming the ingested source, commit + tag. Update workspace
    REGISTRY/track-#2 per workspace contract.
+
+## The calculation protocol (the lab notebook)
+
+Every calculation, numerical test, or math script gets logged as a
+topic in `calculations/` — record + exact script + env-stamped run
+capture — per the contract in `calculations/README.md` (enforced by the
+`/calc` skill). The hard lines: one topic = one question; no orphan
+numbers (a number quoted anywhere durable traces to a committed run
+capture); validate against known ground truth before interpreting;
+never edit a past run capture (new run = new file); calculations alone
+don't bump the version — the canon changes they motivate do, via the
+ingestion protocol above.
 
 ## Fidelity rules (the hard ones)
 
@@ -148,7 +169,14 @@ v0.12.0 = the B360 resonance-physics layer (equation compendium +
 resonance alphabet); v0.13.0 = **the equation registry** + selection-
 rule consolidation (math organization); v0.14.0 = the axiomatization
 (eight Alignment Laws) + the Resonance-Physics synthesis; v0.15.0 = the
-quasicrystal chamber + the Universal Harmonic Table. Additive
+quasicrystal chamber + the Universal Harmonic Table; v0.16.0 = the
+"Reads as" column (plain-language readings for every equation, +
+registry rule); v0.17.0 = **the emergence pivot** (universal D₃₆₀
+withdrawn — selection is contextual/emergent, criterion [P,H] = 0,
+gcd/LCM composition; first conversational source); v0.18.0 = **the lab
+notebook + the toolkit layer opens** (`calculations/` topic structure +
+the `/calc` skill; founding topics backfilled from the pivot's
+validation suite). Additive
 ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 

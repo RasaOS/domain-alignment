@@ -2,7 +2,7 @@
 title: Domain Philosophy — Alignment Theory
 element: rasa.domain.alignment
 layer: core/manifesto
-sources: [af-2025-06-15, a360-defs-2026-07-01, a360-outline-2026-07-01]
+sources: [af-2025-06-15, a360-defs-2026-07-01, a360-outline-2026-07-01, emergence-pivot-2026-07-14]
 ---
 
 # Alignment Theory
@@ -23,6 +23,15 @@ theory is unclear, return to this page.
 The whole theory unifies under a single harmonic law:
 
 > **"Only harmonics that divide the cycle persist."**
+
+**And the cycle is the context's own** (the emergence pivot,
+2026-07-14): nothing divides 360 by cosmic decree — each system brings
+its cycle, and alignment is divisibility relative to it. The menu is
+written by the context's own symmetry; when contexts combine, their
+cycles do ratio arithmetic (gcd, LCM). 360 remains the founding
+instance — the most generous of cycles, 2³·3²·5 — the number the
+theory learned the law on, not the number the universe runs on.
+Emergence, not decree.
 
 And its invitation:
 
@@ -84,7 +93,7 @@ Base-60 cycle: six domains × six chapters = 36 — the divisor core of
 
 | Domain (arc) | Claim | Framework files |
 |---|---|---|
-| **I. Foundation** (0°–60°) | The substrate is a lattice of cycles; phase is the true coordinate; only divisor harmonics (D₃₆₀) persist; observation is disturbance. | [harmonic-law.md](framework/harmonic-law.md), [selection-rule.md](framework/selection-rule.md), [measurement.md](framework/measurement.md), [the-cycle.md](framework/the-cycle.md) |
+| **I. Foundation** (0°–60°) | The substrate is a lattice of cycles; phase is the true coordinate; only harmonics that divide the context's cycle persist (D₃₆₀ the founding instance); observation is disturbance. | [harmonic-law.md](framework/harmonic-law.md), [selection-rule.md](framework/selection-rule.md), [measurement.md](framework/measurement.md), [the-cycle.md](framework/the-cycle.md) |
 | **II. Geometry** (60°–120°) | Geometry is the visible language of resonance — spirals/vortices, sacred geometry, Platonic resonators; forces and particles arise from the substrate's symmetry. | [sacred-geometry.md](framework/sacred-geometry.md), [spirals-vortices.md](framework/spirals-vortices.md), [symmetry.md](framework/symmetry.md), [spin.md](framework/spin.md) |
 | **III. Resonance dynamics** (120°–180°) | Phase generates force (F = −∇φ), mass (phase inertia), and measurement (phase collapse); energy is coherence (E = ρc_φ²Ψ²); particles are locked misalignments. | [phase-mechanics.md](framework/phase-mechanics.md), [resonant-energy.md](framework/resonant-energy.md), [particles-duality.md](framework/particles-duality.md), [parity-violation.md](framework/parity-violation.md) |
 | **IV. The living substrate** (180°–240°) | Water stores phase-aligned resonance; the biofield is its biological carrier; consciousness is a coherence field phase-locked to the substrate. | [living-substrate.md](framework/living-substrate.md) |

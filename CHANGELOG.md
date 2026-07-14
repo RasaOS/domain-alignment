@@ -4,6 +4,23 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.15.4 — 2026-07-14
+
+### The undertow — F = −∇φ shown in water (patch, no new source)
+
+- Distilled a conversational extension into a worked instance in
+  `content/framework/phase-mechanics.md` §2.1: the ocean undertow read
+  as the everyday face of the Phase Gradient Law — not a *pull* but a
+  **slope in the phase-geometry of water**, a body taking the geodesic
+  down it. Ties to the gravity-as-slope and drain/rip-vortex canon in
+  `spirals-vortices.md` §§2–3 and the water-as-phase-medium of
+  `living-substrate.md` §1, with the rigorous (hydrodynamic return flow)
+  and interpretive (falling along −∇φ) registers kept apart per the
+  CORPUS two-register rule.
+- No source ingested (no SOURCES.md entry), no new concept file, no new
+  pillar — an application of existing A360/B360 canon, hence a patch.
+  README version header brought current (had lagged at 0.15.1).
+
 ## 0.15.3 — 2026-07-09
 
 ### Element identity layer (canon SA-025)

@@ -60,6 +60,38 @@ Universe**: phase gradient as the origin of motion and force.
 the negative gradient of a potential is classical mechanics' F = −∇V;
 Alignment Theory identifies the potential with *phase itself*.
 
+### 2.1 The undertow — a phase gradient you can stand in
+
+The everyday reading of F = −∇φ, in water. The naive story of an ocean
+undertow is a *pull* — something in the deep reaching up to drag a
+swimmer down. The theory reads it the other way: nothing pulls. The
+water develops a **slope in its own geometry**, and the body takes the
+geodesic down it. You are not seized and dragged under; a downhill
+opens where the surface had been flat, and "down" becomes the direction
+the phase tilts.
+
+This is the same move the theory makes for gravity — *"objects falling
+not in straight lines, but curving, orbiting, forever spiraling"* down
+the substrate's slope ([spirals-vortices.md](spirals-vortices.md) §3) —
+carried one scale down, into water. Force is not a hand; it is a
+gradient, and a body in a gradient simply falls along it. The
+concentrated case, where the return flow winds into a channel (a rip),
+is that same geometry deepened into a vortex — the water that "whirls
+down a drain" of [spirals-vortices.md](spirals-vortices.md) §2.
+
+**The two registers, kept apart** (the corpus's rigorous/interpretive
+rule, [CORPUS.md](../CORPUS.md)): in the *rigorous* register the slope
+is a literal hydrodynamic gradient — waves pile water shoreward, gravity
+returns it seaward, and the pressure/velocity difference carries the
+swimmer; a rip is that return flow concentrated into a channel. In the
+*interpretive* register that hydrodynamic gradient simply *is* a slope
+in the phase-geometry of water-space, and "being pulled down" is the
+ordinary name for **falling along −∇φ**. The wager is not that these are
+two competing explanations but that the second is what the first is made
+of — the same water-as-phase-medium the theory develops for coherence in
+[living-substrate.md](living-substrate.md) §1, here shown in its
+macroscopic flow.
+
 ## 3. Mass as phase inertia
 
 - Mass is **stored phase inertia** — resistance to phase change.

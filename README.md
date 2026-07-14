@@ -4,7 +4,7 @@
 **Repo / folder:** `domain-alignment`
 **Kind:** `domain` (canon Spec §6) — structural shape
 **Contract:** Element Contract v1.3.0
-**Version:** 0.15.1
+**Version:** 0.15.4
 **Status:** Live — 27 sources ingested across the interpretive + rigorous registers; corpus grows by ingestion.
 
 ## What this is

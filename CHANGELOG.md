@@ -36,10 +36,20 @@ mainstream meaning; every Alignment-specific quantity wears the A-mark
 T^(A)_μν; hats for the six operators Ĝ M̂ Â L̂ D̂ B̂; 𝒜 for the
 alignment index; the golden ratio moves to ϕ, reserving φ for phase).
 Self-designating compounds (P_D, c_φ, D₃₆₀, Q_top …) stay bare. Full
-remap table in SYMBOLS.md § The A-mark. Framework files and
-EQUATIONS.md keep legacy notation pending the corpus-wide renotation
-pass; the registry is the authority meanwhile. Minor bump (new index
-structure, v0.13.0 precedent).
+remap table in SYMBOLS.md § The A-mark. 
+
+**EQUATIONS.md renotated (same entry, third pass):** all six tables,
+the operator host-forms, and Reconciliations rewritten in designated
+notation — λ_A, γ_A, S_A (S_A,meas / S_A,align / S_A,n), κ_A, ρ_A,coh,
+E_A, Λ_A, η_A, α_A (all three normalizations), R^(A)_μν, h^(A)_μν(n),
+T^(A)_μν (mode-intensity form; the action-derived conserved T_μν stays
+bare by design), the hatted six operators, Â in the flavor row, 𝒜, and
+ϕ for the golden ratio. The geometric selector's basis functions are
+renotated φₙ(geometry) → uₙ(geometry) so φ stays phase-only (new
+SYMBOLS row); the A-vs-α naming collision in Reconciliations is marked
+resolved. Audited with per-replacement assertions; zero legacy
+leftovers. Framework files keep legacy notation pending their
+renotation pass. Minor bump (new index structure, v0.13.0 precedent).
 
 ---
 

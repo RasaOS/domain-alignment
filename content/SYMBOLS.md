@@ -70,16 +70,18 @@ its designation is not registered.
 | G, M, A, L, D, B | **Ĝ, M̂, Â, L̂, D̂, B̂** | the six operators (hats free the bare letters: D_μ, B boundary values, field A) |
 | A (alignment index) | **𝒜** | the coupling-weighted transfer fraction (resolves the A vs α collision) |
 | φ (golden ratio) | **ϕ** | the golden ratio takes the variant glyph; **φ is reserved for phase** |
+| φₙ(geometry) | **uₙ(geometry)** | mode/basis functions of a geometry — renamed so φ stays phase-only |
 
 Unmarked and unchanged (mainstream sense, or self-designating): Ψ, aₙ,
 A (field variable, local to its action), ω, t, T, τ, Q, q, m, F, e, π,
 i, H, σ(H), G_μν, F_μν, Φ_B, T_μν (action-derived), ∇, ∂, D_μ, ∮,
 [·,·], ⊗, ‖·‖_F, gcd, lcm, argmin, lim.
 
-**Status:** the convention is registry-canon as of v0.19.0. Framework
-files and EQUATIONS.md still carry legacy notation until the
-corpus-wide renotation pass; until then, this table is the authority
-for which reading a legacy glyph carries.
+**Status:** the convention is registry-canon as of v0.19.0, and
+**EQUATIONS.md is fully renotated** to designated form (audited row by
+row, zero legacy leftovers). Framework files still carry legacy
+notation until their renotation pass; this table remains the authority
+for reading legacy glyphs there.
 
 ---
 
@@ -90,6 +92,7 @@ for which reading a legacy glyph carries.
 | **Ψ** | The field | The substrate's state — the sum of whatever harmonics the context permits; what is present. | [harmonic-law.md](framework/harmonic-law.md) | canon |
 | **A** | Field amplitude (in dynamics) | The field variable in the action/field-equation layer (the selection rule's host). | [selection-rule.md](framework/selection-rule.md) §4 | canon |
 | **aₙ** | Mode amplitude | How much of harmonic *n* is present; the coefficient of one allowed wave. | [harmonic-law.md](framework/harmonic-law.md) | canon |
+| **uₙ(geometry)** | Mode function | The spatial shape of one allowed mode of a given geometry (renotated from φₙ(geometry) — φ is reserved for phase). | [resonance-physics.md](framework/resonance-physics.md) §3 | standard |
 | **α_A** (was α) | Coherence / alignment index | The energy held in the allowed harmonics — how "in tune" a system is right now. Three registered normalizations (see EQUATIONS.md § Reconciliations). | [selection-rule.md](framework/selection-rule.md) §12, [alignment-laws.md](framework/alignment-laws.md) Law 8 | canon |
 | **Ψ₀** | Undisturbed state | The field as it is when nothing measures it — defined by a vanishing measurement source (S = 0). | [alignment-laws.md](framework/alignment-laws.md) Law 7 | canon |
 
@@ -201,8 +204,9 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   collision: φ is the phase field (phase-mechanics, ∇φ, c_φ) *and* the
   golden ratio (resonance-constants, Fibonacci law). Context decides:
   φ with an argument or under ∇/∂ is phase; φ as a standalone constant
-  (≈ 97/60) is golden. Papers that need both in one expression should
-  write the golden ratio as ϕ or spell "the golden ratio."
+  (≈ 97/60) is golden. **Resolved (A-mark):** the golden ratio now writes ϕ everywhere;
+  φ is phase. Mode functions formerly φₙ(geometry) are renotated
+  uₙ(geometry).
 - **P — projector vs power.** P is the selection projector (P_D)
   everywhere in the selection-rule layer; phase-mechanics also has
   P = Ψ²∇φ (power flow). The projector sense is primary; the power

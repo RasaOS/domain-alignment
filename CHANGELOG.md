@@ -4,6 +4,28 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.19.0 — 2026-07-18
+
+### The symbol registry
+
+**New index — `content/SYMBOLS.md`**: the notation sibling of
+EQUATIONS.md. One row per symbol — glyph · name · plain-sentence
+meaning · canonical home · status (canon / standard / mixed) — across
+eight sections (fields & states; phase & motion; selection & operators;
+energy & tensors; topology & charge; time, decay & sustainability;
+mathematical constants; operations & notation), plus a **Collisions &
+disambiguation** section logging every glyph that carries more than one
+registered meaning (φ phase vs golden ratio; P projector vs power; S
+drive vs action; λ penalty vs eigenvalue vs wavelength; γ loss vs
+chirality; A field vs operator vs index; D covariant derivative vs
+Drive vs divisor set; E, Q, m, H). Management rule: new documents check
+the registry before introducing a symbol; collisions are logged, never
+silent; a symbol is not registered until its meaning sentence is
+written. EQUATIONS.md gains the cross-link. Minor bump (new index
+structure, v0.13.0 precedent).
+
+---
+
 ## 0.18.0 — 2026-07-14
 
 ### The lab notebook + the toolkit layer opens

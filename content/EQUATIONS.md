@@ -235,7 +235,9 @@ never flattened into each other.
 
 ---
 
-See also: [framework/README.md](framework/README.md) (the concept-file
+See also: [SYMBOLS.md](SYMBOLS.md) (the symbol registry — every
+symbol's meaning, home, and collision log),
+[framework/README.md](framework/README.md) (the concept-file
 map), [tables/README.md](tables/README.md) (the numeric tables),
 [vocabulary.md](vocabulary.md) (terms + the mainstream translation
 table).

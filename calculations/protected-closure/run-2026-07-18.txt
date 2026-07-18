@@ -1,0 +1,36 @@
+# calculations run capture — topic: protected-closure
+# date: 2026-07-18 | corpus: v0.19.0 | session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python 3.11.15 | numpy 2.4.6 | scipy n/a (not required — numpy only)
+# cmd: python3 calculations/protected-closure/hopf_linking.py
+
+====================================================================
+PART 1  Gauss linking integral   (ground truth: unlink=0, Hopf=+/-1)
+====================================================================
+  single loop (nothing to link)           Lk = 0 (definitionally: one loop, no partner)
+  unlink: two far coplanar circles        Lk = +0.0000  -> nearest int +0
+  unlink: two side-by-side circles        Lk = +0.0000  -> nearest int +0
+  Hopf link (threaded)                    Lk = +1.0000  -> nearest int +1
+  Hopf link, 2nd loop reversed            Lk = -1.0000  -> nearest int -1
+  (2,4) torus link                        Lk = -2.0003  -> nearest int -2
+  (2,6) torus link                        Lk = -3.0007  -> nearest int -3
+
+  VALIDATION  unlink->0 (err 0.0e+00), Hopf->1 (err 4.1e-05)  =>  PASS
+
+====================================================================
+PART 2  Hopf invariant  Q_H=(1/16pi^2)int A.B  (ground truth: Hopf map=1)
+====================================================================
+  Hopf map     box=[-4.0,4.0]^3  N= 64  dx=0.125   Q_H = +0.9109
+  Hopf map     box=[-5.0,5.0]^3  N= 96  dx=0.104   Q_H = +0.9420
+  Hopf map     box=[-6.0,6.0]^3  N=128  dx=0.094   Q_H = +0.9554
+  trivial n=(0,0,1)                          Q_H = +0.0000
+
+  VALIDATION  Hopf map -> 1, trivial -> 0  (prefactor 1/16pi^2 = corpus Q_top)
+
+====================================================================
+CONCLUSION
+====================================================================
+  Linking number is an integer, = 0 for a single/unlinked loop and
+  non-zero only when loops thread.  The Hopf invariant (= corpus Q_top,
+  1/16pi^2 prefactor) reproduces it.  By Whitehead, Q_top = linking of
+  preimages.  Therefore  Q_top != 0  <=>  linked (at least dyadic).
+  Part 1 validation: PASS

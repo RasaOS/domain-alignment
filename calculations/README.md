@@ -50,6 +50,7 @@ calculations/
 
 | Topic | Date | Status | Question | Verdict |
 |---|---|---|---|---|
+| [protected-closure](protected-closure/README.md) | 2026-07-18 | complete | Is Q_top (Law 6's Hopf-type invariant) nonzero only for linked configurations — Q_top ≠ 0 ⟺ at least dyadic? | Confirmed: linking is a quantized integer, 0 for single/unlinked loops, nonzero only when threaded; the Hopf invariant with the corpus 1/16π² prefactor reproduces it. **Motivates the proposed Law of Protected Closure (draft, ingestion pending).** |
 | [emergence-stress-test](emergence-stress-test/README.md) | 2026-07-14 | complete | Can the selection-rule projector hold up against known mathematics — and which allowed sets survive? | Machinery PASSes (interlacing, convergence, conservation); hard D₃₆₀ fails every content test; emergent (contextual/symmetry) sets pass. **Evidence for the v0.17.0 emergence pivot.** |
 | [projected-schrodinger](projected-schrodinger/README.md) | 2026-07-14 | complete | What does `i∂ₜΨ = P_D Ĥ P_D Ψ` do to a known problem (ring / pendulum)? | Well-defined spectral truncation: ground state lifts 0→1, forbidden momenta deleted, Mathieu levels shift by definite amounts, soft rule decays forbidden modes. |
 

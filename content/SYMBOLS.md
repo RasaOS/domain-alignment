@@ -45,7 +45,7 @@ symbol is not fully registered until its meaning sentence is written.
 | **∇φ** | Phase gradient | The slope of phase — which way and how steeply the cycle falls; force is this slope. | [phase-mechanics.md](framework/phase-mechanics.md) §2 | canon |
 | **θ** | Angle / phase variable | Generic angular position (rotation angle, mixing angle θ₂₃, phase in Law 4's F = m·θ̈). | [flavor-alignment.md](framework/flavor-alignment.md), [alignment-laws.md](framework/alignment-laws.md) Law 4 | standard |
 | **ω** | Angular frequency | How fast a mode beats — radians of cycle per unit time. | [resonance-equations.md](framework/resonance-equations.md) | standard |
-| **c_φ** | Phase speed | The substrate's propagation speed for phase — the theory's replacement for c in the energy law. | [resonant-energy.md](framework/resonant-energy.md) §2 | canon |
+| **c_φ** | Phase speed | The substrate's propagation speed for phase — the theory's replacement for c in the energy law (mainstream counterpart: phase velocity v_p = ω/k). | [resonant-energy.md](framework/resonant-energy.md) §2 | canon |
 | **F** | Force | The push a defect feels — the downhill direction of phase (F = −∇φ). | [phase-mechanics.md](framework/phase-mechanics.md) §2 | mixed |
 
 ## III. Selection & operators
@@ -100,7 +100,7 @@ symbol is not fully registered until its meaning sentence is written.
 | **t** | Time | The spiral of cycles — each return arriving at a new place. | [the-cycle.md](framework/the-cycle.md) | mixed |
 | **T** | Period | The length of one full cycle (T = 2π/ω). | standard usage | standard |
 | **τ** | Decay time | How long a mode holds before fading to 1/e — the reciprocal of loss (τ = 1/γ). | standard usage | standard |
-| **Q** | Quality factor | Circulations per depletion — how long a resonator lasts, counted in its own beats (ω over the loss rate). Canon touches it via Law 7's Q-spoiling test; the Q = ω/γ ratio/recursion forms are session-derived, not yet ingested. | [alignment-laws.md](framework/alignment-laws.md) Law 7 | mixed |
+| **Q** | Quality factor | Circulations per depletion — how long a resonator lasts, counted in its own beats. Convention matters: Q = ω/γ when γ is the *energy* decay rate; with the corpus's registered amplitude-rate γ (device ODE), Q = ω/2γ. Canon touches it via Law 7's Q-spoiling test; the ratio/recursion forms are session-derived, not yet ingested. | [alignment-laws.md](framework/alignment-laws.md) Law 7 | mixed |
 
 ## VII. Mathematical constants
 
@@ -122,7 +122,7 @@ symbol is not fully registered until its meaning sentence is written.
 | **∮** | Closed-loop integral | Sum a quantity all the way around a loop and back to the start — the going-all-the-way-around operation behind winding and flux. | [resonance-equations.md](framework/resonance-equations.md) §4 | standard |
 | **[·,·]** | Commutator | Mutual disturbance — zero when two operators leave each other unchanged; the emergence criterion's core. | [selection-rule.md](framework/selection-rule.md) §13 | mixed |
 | **⊗** | Tensor product | Joining two systems into one; the algebra's way of saying "together." | [spectral-triple.md](framework/spectral-triple.md) | standard |
-| **‖·‖_F** | Frobenius norm | The size of a matrix as a flat sum of squares — how misalignment is measured. | [operator-system.md](framework/operator-system.md) §2 | standard |
+| **‖·‖_F** | Frobenius norm | The size of a matrix as the square root of the sum of its squared entries — how misalignment is measured. | [operator-system.md](framework/operator-system.md) §2 | standard |
 | **gcd, lcm** | Cycle arithmetic | What two cycles share (gcd) and the smallest cycle holding both (lcm) — how contexts compose. | [selection-rule.md](framework/selection-rule.md) §13 | mixed |
 | **argmin** | The minimizer | The configuration achieving the smallest value — how truth is selected in the Master Law. | [operator-system.md](framework/operator-system.md) §7 | standard |
 | **lim** | Limit | The destination of a process — where a sequence is heading, whether or not it arrives. | standard | standard |
@@ -163,17 +163,37 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   damping) *and* the chirality grading γ⊗D_F in the spectral triple.
   The loss sense is primary; the spectral-triple γ never leaves that
   file.
-- **A — field vs Alignment operator vs alignment index.** A is the
-  dynamical field (selection-rule), the Alignment operator of the six
-  (operator-system §1), and the alignment index A = Σκ|aₙ|²/Σ|aₙ|²
-  (resonant-energy §4). The operator sense is bold-registered in
-  operator-system; the field sense governs the action layer.
+- **A — field vs Alignment operator vs alignment index vs potential.**
+  A is the dynamical field (selection-rule), the Alignment operator of
+  the six (operator-system §1), the alignment index A = Σκ|aₙ|²/Σ|aₙ|²
+  (resonant-energy §4), and — indexed as A_μ in Law 6's topological
+  integral — the gauge/vector potential of mainstream field theory.
+  The operator sense is bold-registered in operator-system; the field
+  sense governs the action layer; A_μ with a spacetime index is always
+  the potential.
 - **D — covariant derivative vs Drive vs divisor set.** D_μ (subscript
   Greek index) is always the covariant derivative; D as one of the six
   operators is Drive; D₃₆₀ / D_{N(t)} (subscript number/cycle) are
   divisor sets.
-- **E — energy vs misalignment functional.** E alone is energy;
-  E_direct / E_comm / E_△ (subscripted) are the alignment functionals.
+- **E — energy vs electric field vs misalignment functional.** E alone
+  is energy; in the EM reformulation E is the electric field
+  (∇·E = ρ_coh, resonance-equations §4); E_direct / E_comm / E_△
+  (subscripted) are the alignment functionals.
+- **ρ — substrate density vs coherence density.** ρ alone is substrate
+  density (the energy law); ρ_coh is coherence/charge density in the EM
+  reformulation. Always subscript the EM sense.
+- **R_μν — resonance tensor vs Ricci tensor.** The corpus's R_μν is the
+  phase-interference resonance tensor — but in general relativity R_μν
+  universally denotes the **Ricci curvature tensor**, and the Resonance
+  Gravity equation G_μν = K·R_μν visually collides with the GR identity
+  G_μν = R_μν − ½Rg_μν, in which curvature appears on *both* sides.
+  Any document speaking to mainstream GR must say "resonance tensor"
+  aloud or subscript it (R^res_μν) to avoid reading as a false
+  curvature identity.
+- **h_μν — mode weight vs metric perturbation.** The corpus's h_μν(n)
+  is the per-harmonic tensor weight; in mainstream GR h_μν is the
+  metric perturbation (gravitational waves). The (n) argument is the
+  disambiguator — keep it.
 - **Q — quality factor vs topological charge.** Q alone (Law 7 context,
   Q-spoiling) is the quality factor; Q_top is always the conserved
   winding count.
@@ -184,7 +204,28 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   as a Hermitian operator," but which context varies: the generic host
   (selection-rule §13), sector Hermitians H₁, H₂ (operator-system §2),
   mass operators H_e, H_ν (flavor-alignment). Same role, different
-  stages.
+  stages. (This one *matches* mainstream convention — H is the
+  Hamiltonian everywhere in physics — and that agreement is worth
+  protecting.)
+
+### Collisions with mainstream notation
+
+Glyphs whose corpus meaning differs from what a mainstream physicist
+reads by default. Not errors — but any document speaking *to* the
+mainstream must disambiguate these aloud:
+
+| Glyph | Corpus meaning | Mainstream default reading |
+|---|---|---|
+| **S** | drive / source (device ODE, S_meas, Law 8) | **entropy** (also: action, spin). Sharpest risk in the corpus: Law 8 is an entropy-flavored law whose S is *not* entropy — say "drive" aloud near it. |
+| **Q** | quality factor | **electric charge**; heat. (Corpus charge is q / Q_top — keep the case distinction strict.) |
+| **α** | coherence / alignment index | the **fine-structure constant** (≈ 1/137). |
+| **γ** | loss rate | **Lorentz factor**; the photon; adiabatic index. |
+| **σ** | (in σ(H)) an operator's spectrum | **Pauli matrices** σ_x,y,z; conductivity; cross-section. The (H) argument disambiguates — keep it. |
+| **T** | period of a cycle | **temperature** (T_μν stays stress-energy in both languages). |
+| **Λ** | Born–Infeld saturation ceiling | the **cosmological constant**; a cutoff scale (the cutoff sense is cousin to the corpus use). |
+| **P** | the selection projector | **momentum**; pressure; power. (Projector *is* a standard reading in quantum contexts — the corpus's strongest suit here.) |
+| **φ** | phase (or golden ratio) | scalar field; electric potential; azimuthal angle. |
+| **E** | energy | **electric field** (a collision the corpus itself carries — see the internal entry above). |
 
 ---
 

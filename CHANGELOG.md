@@ -21,7 +21,12 @@ chirality; A field vs operator vs index; D covariant derivative vs
 Drive vs divisor set; E, Q, m, H). Management rule: new documents check
 the registry before introducing a symbol; collisions are logged, never
 silent; a symbol is not registered until its meaning sentence is
-written. EQUATIONS.md gains the cross-link. Minor bump (new index
+written. A second collision layer logs **collisions with mainstream
+notation** (S drive vs entropy; Q quality vs charge; R_μν resonance
+vs Ricci; h_μν mode weight vs metric perturbation; α, γ, σ, T, Λ,
+P, E) — verified row-by-row against known physics, with the Q
+convention (ω/γ energy-rate vs ω/2γ amplitude-rate) pinned.
+EQUATIONS.md gains the cross-link. Minor bump (new index
 structure, v0.13.0 precedent).
 
 ---

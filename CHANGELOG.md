@@ -26,7 +26,19 @@ notation** (S drive vs entropy; Q quality vs charge; R_μν resonance
 vs Ricci; h_μν mode weight vs metric perturbation; α, γ, σ, T, Λ,
 P, E) — verified row-by-row against known physics, with the Q
 convention (ω/γ energy-rate vs ω/2γ amplitude-rate) pinned.
-EQUATIONS.md gains the cross-link. Minor bump (new index
+EQUATIONS.md gains the cross-link.
+
+**The A-mark (author-directed, same entry):** the registry adopts a
+**designation contract** — an unmarked glyph always carries its
+mainstream meaning; every Alignment-specific quantity wears the A-mark
+(subscript A for scalars/operators: S_A, γ_A, α_A, κ_A, λ_A, ρ_A, E_A,
+Λ_A, η_A; superscript (A) for indexed tensors: R^(A)_μν, h^(A)_μν(n),
+T^(A)_μν; hats for the six operators Ĝ M̂ Â L̂ D̂ B̂; 𝒜 for the
+alignment index; the golden ratio moves to ϕ, reserving φ for phase).
+Self-designating compounds (P_D, c_φ, D₃₆₀, Q_top …) stay bare. Full
+remap table in SYMBOLS.md § The A-mark. Framework files and
+EQUATIONS.md keep legacy notation pending the corpus-wide renotation
+pass; the registry is the authority meanwhile. Minor bump (new index
 structure, v0.13.0 precedent).
 
 ---

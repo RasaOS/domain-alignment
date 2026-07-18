@@ -17,6 +17,11 @@ defines or first uses it), and its **status**:
 - **standard** — mainstream mathematics/physics used as-is
 - **mixed** — standard machinery carrying an added Alignment reading
 
+**The designation contract (v0.19.0, author-directed):** an **unmarked
+glyph always carries its mainstream meaning**; every Alignment-specific
+quantity wears the **A-mark** — see [§ The A-mark](#the-a-mark--designating-alignment-symbols).
+Mainstream notation is never overloaded silently again.
+
 **The management rule (going forward):** every symbol has **exactly one
 primary meaning per register**. Before a new document introduces a
 symbol, check this registry — is the glyph free, or does it collide with
@@ -27,6 +32,57 @@ symbol is not fully registered until its meaning sentence is written.
 
 ---
 
+## The A-mark — designating Alignment symbols
+
+The rule, in four lines:
+
+1. **Unmarked = mainstream.** A bare glyph (E, S, T, α, γ, R_μν …)
+   always carries its standard-physics meaning.
+2. **Subscript A** marks a scalar or operator carrying an
+   Alignment-Theory meaning: **S_A** (drive), **γ_A** (loss),
+   **α_A** (coherence). Sub-labels stack after it: S_A,meas · ρ_A,coh.
+3. **Superscript (A)** marks indexed tensors, whose subscript slots are
+   taken: **R^(A)_μν** (resonance tensor), **h^(A)_μν(n)** (mode
+   weight), **T^(A)_μν** (mode-intensity tensor).
+4. **Self-designating compounds stay bare.** Symbols whose form is
+   already unambiguously Alignment-native need no mark: P_D, χ₃₆₀,
+   Ŝ₃₆₀, D₃₆₀, D_{N(t)}, c_φ, Q_top, 𝓕, 𝓔.
+
+New quantities must take the mark at ingestion — a new symbol without
+its designation is not registered.
+
+**The remap** (legacy glyph → designated form):
+
+| Was | Now | Quantity |
+|---|---|---|
+| α | **α_A** | coherence / alignment index (all three normalizations) |
+| γ | **γ_A** | loss rate |
+| λ | **λ_A** | misfit penalty (λₙ eigenvalues and wavelength λ stay mainstream) |
+| κ | **κ_A** | harmonic coupling |
+| S | **S_A** | drive / source (S_A,meas — the measurement source) |
+| ρ | **ρ_A** | substrate density (ρ_A,coh — coherence density) |
+| E | **E_A** | resonant energy (the E = ρc_φ²\|Ψ\|² law); bare E stays mainstream energy / electric field by context |
+| Λ | **Λ_A** | Born–Infeld saturation ceiling |
+| η | **η_A** | coherence update rate (Law 8) |
+| R_μν | **R^(A)_μν** | resonance (interference) tensor — bare R_μν is now unambiguously Ricci |
+| h_μν(n) | **h^(A)_μν(n)** | per-harmonic mode weight — bare h_μν is the GR metric perturbation |
+| T_μν (mode-intensity form) | **T^(A)_μν** | the Law-5 harmonic tensor; the action-derived conserved T_μν keeps its bare standard form |
+| G, M, A, L, D, B | **Ĝ, M̂, Â, L̂, D̂, B̂** | the six operators (hats free the bare letters: D_μ, B boundary values, field A) |
+| A (alignment index) | **𝒜** | the coupling-weighted transfer fraction (resolves the A vs α collision) |
+| φ (golden ratio) | **ϕ** | the golden ratio takes the variant glyph; **φ is reserved for phase** |
+
+Unmarked and unchanged (mainstream sense, or self-designating): Ψ, aₙ,
+A (field variable, local to its action), ω, t, T, τ, Q, q, m, F, e, π,
+i, H, σ(H), G_μν, F_μν, Φ_B, T_μν (action-derived), ∇, ∂, D_μ, ∮,
+[·,·], ⊗, ‖·‖_F, gcd, lcm, argmin, lim.
+
+**Status:** the convention is registry-canon as of v0.19.0. Framework
+files and EQUATIONS.md still carry legacy notation until the
+corpus-wide renotation pass; until then, this table is the authority
+for which reading a legacy glyph carries.
+
+---
+
 ## I. Fields & states
 
 | Symbol | Name | Meaning | Canonical home | Status |
@@ -34,14 +90,14 @@ symbol is not fully registered until its meaning sentence is written.
 | **Ψ** | The field | The substrate's state — the sum of whatever harmonics the context permits; what is present. | [harmonic-law.md](framework/harmonic-law.md) | canon |
 | **A** | Field amplitude (in dynamics) | The field variable in the action/field-equation layer (the selection rule's host). | [selection-rule.md](framework/selection-rule.md) §4 | canon |
 | **aₙ** | Mode amplitude | How much of harmonic *n* is present; the coefficient of one allowed wave. | [harmonic-law.md](framework/harmonic-law.md) | canon |
-| **α** | Coherence / alignment index | The energy held in the allowed harmonics — how "in tune" a system is right now. Three registered normalizations (see EQUATIONS.md § Reconciliations). | [selection-rule.md](framework/selection-rule.md) §12, [alignment-laws.md](framework/alignment-laws.md) Law 8 | canon |
+| **α_A** (was α) | Coherence / alignment index | The energy held in the allowed harmonics — how "in tune" a system is right now. Three registered normalizations (see EQUATIONS.md § Reconciliations). | [selection-rule.md](framework/selection-rule.md) §12, [alignment-laws.md](framework/alignment-laws.md) Law 8 | canon |
 | **Ψ₀** | Undisturbed state | The field as it is when nothing measures it — defined by a vanishing measurement source (S = 0). | [alignment-laws.md](framework/alignment-laws.md) Law 7 | canon |
 
 ## II. Phase & motion
 
 | Symbol | Name | Meaning | Canonical home | Status |
 |---|---|---|---|---|
-| **φ** | Phase | Where in its cycle a point of the substrate stands; the theory's fundamental coordinate of tension and orientation. (Collides with the golden ratio — see § Collisions.) | [phase-mechanics.md](framework/phase-mechanics.md) | canon |
+| **φ** | Phase | Where in its cycle a point of the substrate stands; the theory's fundamental coordinate of tension and orientation. **φ is reserved for phase**; the golden ratio writes ϕ (see § The A-mark). | [phase-mechanics.md](framework/phase-mechanics.md) | canon |
 | **∇φ** | Phase gradient | The slope of phase — which way and how steeply the cycle falls; force is this slope. | [phase-mechanics.md](framework/phase-mechanics.md) §2 | canon |
 | **θ** | Angle / phase variable | Generic angular position (rotation angle, mixing angle θ₂₃, phase in Law 4's F = m·θ̈). | [flavor-alignment.md](framework/flavor-alignment.md), [alignment-laws.md](framework/alignment-laws.md) Law 4 | standard |
 | **ω** | Angular frequency | How fast a mode beats — radians of cycle per unit time. | [resonance-equations.md](framework/resonance-equations.md) | standard |
@@ -60,28 +116,28 @@ symbol is not fully registered until its meaning sentence is written.
 | **D_{N(t)}** | The contextual set | The allowed harmonics of the current context — changes as the context's cycle N(t) changes. | [selection-rule.md](framework/selection-rule.md) §12 | canon |
 | **N(t)** | The context cycle | The cycle length the current context imposes — a function of energy, temperature, geometry, intention, coherence. | [selection-rule.md](framework/selection-rule.md) §12 | canon |
 | **Ŝ₃₆₀** | Harmonic projector | The projector in filter-a-signal form (= P_D applied to any signal). | [alignment-laws.md](framework/alignment-laws.md) Law 1 | canon |
-| **G, M, A, L, D, B** | The six operators | Geometry, Material, Alignment, Loss, Drive, Boundary — the parent degrees of freedom of any system. (Each letter also collides with other uses — see § Collisions.) | [operator-system.md](framework/operator-system.md) §1 | canon |
+| **Ĝ, M̂, Â, L̂, D̂, B̂** (were G, M, A, L, D, B) | The six operators | Geometry, Material, Alignment, Loss, Drive, Boundary — the parent degrees of freedom of any system. (Each letter also collides with other uses — see § Collisions.) | [operator-system.md](framework/operator-system.md) §1 | canon |
 | **R** | The alignment map | The rotation/transformation that best carries one system's operator into another's; truth is its optimum. | [operator-system.md](framework/operator-system.md) §2 | canon |
 | **𝓕** | Reality functional | Total misalignment plus loss; reality is its minimizer (the Master Law). | [operator-system.md](framework/operator-system.md) §7 | canon |
 | **𝓔** | Misalignment functional | How far the best map R still fails to line two operators up. | [operator-system.md](framework/operator-system.md) §2 | canon |
-| **λ** | Penalty strength | How hard the action punishes field content outside the allowed set (λ→∞ = hard projection). (Collides with eigenvalue λₙ and wavelength — see § Collisions.) | [selection-rule.md](framework/selection-rule.md) §4 | canon |
-| **κ** | Coupling | How strongly one harmonic hands energy to another; replaces "efficiency." Also the one geometric constant setting Yukawa hierarchies in the spectral triple. | [resonant-energy.md](framework/resonant-energy.md) §3, [spectral-triple.md](framework/spectral-triple.md) | canon |
-| **γ** | Loss rate | How fast a mode bleeds amplitude; the Loss operator's rate. (Collides with the chirality grading in the spectral triple — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §5 | canon |
-| **S** | Drive / source | What feeds a mode from outside — external input, including the act of measurement (S_meas). (Collides with the action S — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §5, [alignment-laws.md](framework/alignment-laws.md) Law 7 | canon |
-| **η** | Update rate | How fast coherence tracks its drive in the Law-8 recursion α(t+1) = α(t) + η[S − α]. | [alignment-laws.md](framework/alignment-laws.md) Law 8 | canon |
+| **λ_A** (was λ) | Penalty strength | How hard the action punishes field content outside the allowed set (λ→∞ = hard projection). (Collides with eigenvalue λₙ and wavelength — see § Collisions.) | [selection-rule.md](framework/selection-rule.md) §4 | canon |
+| **κ_A** (was κ) | Coupling | How strongly one harmonic hands energy to another; replaces "efficiency." Also the one geometric constant setting Yukawa hierarchies in the spectral triple. | [resonant-energy.md](framework/resonant-energy.md) §3, [spectral-triple.md](framework/spectral-triple.md) | canon |
+| **γ_A** (was γ) | Loss rate | How fast a mode bleeds amplitude; the Loss operator's rate. (Collides with the chirality grading in the spectral triple — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §5 | canon |
+| **S_A** (was S) | Drive / source | What feeds a mode from outside — external input, including the act of measurement (S_meas). (Collides with the action S — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §5, [alignment-laws.md](framework/alignment-laws.md) Law 7 | canon |
+| **η_A** (was η) | Update rate | How fast coherence tracks its drive in the Law-8 recursion α(t+1) = α(t) + η[S − α]. | [alignment-laws.md](framework/alignment-laws.md) Law 8 | canon |
 
 ## IV. Energy & tensors
 
 | Symbol | Name | Meaning | Canonical home | Status |
 |---|---|---|---|---|
-| **E** | Energy | What resonance carries — substrate density times phase-speed squared times presence. (Collides with E_direct the misalignment functional — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §2 | mixed |
-| **ρ** | Substrate density | How much lattice there is locally to carry the resonance. | [resonant-energy.md](framework/resonant-energy.md) §2 | canon |
+| **E_A** (was E, in the resonant law) | Energy | What resonance carries — substrate density times phase-speed squared times presence. (Collides with E_direct the misalignment functional — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §2 | mixed |
+| **ρ_A** (was ρ) | Substrate density | How much lattice there is locally to carry the resonance. | [resonant-energy.md](framework/resonant-energy.md) §2 | canon |
 | **T_μν** | Harmonic stress-energy | The energy-momentum content built from mode intensities; the source of curvature (three registered forms — see EQUATIONS.md § Reconciliations). | [selection-rule.md](framework/selection-rule.md) §6 | mixed |
-| **R_μν** | Resonance tensor | Every pair of harmonics interfering by their phase difference — the interference pattern standing in for stress-energy. | [resonant-energy.md](framework/resonant-energy.md) §6 | canon |
+| **R^(A)_μν** (was R_μν) | Resonance tensor | Every pair of harmonics interfering by their phase difference — the interference pattern standing in for stress-energy. | [resonant-energy.md](framework/resonant-energy.md) §6 | canon |
 | **G_μν** | Curvature (Einstein tensor) | Spacetime's bending, sourced by the harmonic tensor (G_μν = 8π·T_μν, Law 5). | [alignment-laws.md](framework/alignment-laws.md) Law 5 | standard |
 | **F_μν** | Electromagnetic field | The EM field as the imaginary part of the resonance tensor. | [resonance-equations.md](framework/resonance-equations.md) §4 | mixed |
-| **h_μν(n)** | Mode weight | The per-harmonic weighting that turns mode intensity into tensor components. | [resonant-energy.md](framework/resonant-energy.md) §1,§6 | canon |
-| **Λ** | Saturation ceiling | The Born–Infeld cap on field strength — amplitudes saturate instead of diverging. | [selection-rule.md](framework/selection-rule.md) §7 | canon |
+| **h^(A)_μν(n)** (was h_μν) | Mode weight | The per-harmonic weighting that turns mode intensity into tensor components. | [resonant-energy.md](framework/resonant-energy.md) §1,§6 | canon |
+| **Λ_A** (was Λ) | Saturation ceiling | The Born–Infeld cap on field strength — amplitudes saturate instead of diverging. | [selection-rule.md](framework/selection-rule.md) §7 | canon |
 | **m** | Mass | Phase inertia — a defect's resistance to being retuned. (Collides with mode index m — see § Collisions.) | [phase-mechanics.md](framework/phase-mechanics.md), [alignment-laws.md](framework/alignment-laws.md) Law 4 | mixed |
 
 ## V. Topology & charge
@@ -108,7 +164,7 @@ symbol is not fully registered until its meaning sentence is written.
 |---|---|---|---|---|
 | **e** | Euler's number (≈ 2.71828) | The number of becoming — the unique base whose growth equals its present size; every "change proportional to amount" law compiles to it. Transcendental; no registered Base-60 fraction (nearest 60ths: 163/60, unregistered). | standard usage throughout | standard |
 | **π** | Pi (≈ 3.14159) | The number of the circle — circumference per diameter; canon carries the Base-60 reading π ≈ 377/120. | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
-| **φ** | Golden ratio (≈ 1.618) | The number of proportion — the limit of Fibonacci ratios; canon carries φ ≈ 97/60. (Collides with phase φ — see § Collisions.) | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
+| **ϕ** (variant glyph; was φ) | Golden ratio (≈ 1.618) | The number of proportion — the limit of Fibonacci ratios; canon carries φ ≈ 97/60. (Collides with phase φ — see § Collisions.) | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
 | **√2** | Root two (≈ 1.41421) | The diagonal's ratio; canon carries √2 ≈ 509/360. | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
 | **i** | Imaginary unit | The quarter-turn — multiplication by i rotates instead of scales; what makes e^{iθ} spin rather than grow. | standard usage throughout | standard |
 
@@ -131,6 +187,11 @@ symbol is not fully registered until its meaning sentence is written.
 ---
 
 ## Collisions & disambiguation
+
+**The A-mark resolves these going forward** — an unmarked glyph is
+mainstream, a marked one is Alignment (§ The A-mark). The entries below
+record the legacy state (still present in framework files pending the
+renotation pass) and each collision's resolution.
 
 Where one glyph carries more than one registered meaning — tracked, not
 silently duplicated (the notation counterpart of EQUATIONS.md

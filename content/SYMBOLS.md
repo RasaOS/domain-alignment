@@ -168,7 +168,8 @@ table remains the authority for reading legacy glyphs there.
 | Symbol | Name | Meaning | Canonical home | Status |
 |---|---|---|---|---|
 | **q** | Charge (winding) | The total twist of phase accumulated around a closed loop — a winding number; quantized. | [resonance-equations.md](framework/resonance-equations.md) §4 | canon |
-| **Q_top** | Topological charge | The conserved integer counting a field's defects — the knot number time cannot untie. | [alignment-laws.md](framework/alignment-laws.md) Law 6 | canon |
+| **Q_top** | Topological charge | The conserved integer counting a field's defects — the knot number time cannot untie. Nonzero only for linked (dyadic-or-higher) defects (Law 9). | [alignment-laws.md](framework/alignment-laws.md) Law 6 | canon |
+| **Lk** | Linking number | How many times two closed defect loops thread each other (Gauss integral; Whitehead). Q_top equals the Lk of the field's preimages, so Q_top ≠ 0 ⇔ linked — the content of Law 9. | [alignment-laws.md](framework/alignment-laws.md) Law 9 | standard |
 | **Φ_B** | Magnetic flux | Field threading a loop; comes only in whole-number steps set by allowed harmonics. | [resonance-equations.md](framework/resonance-equations.md) §4 | mixed |
 | **n, m** | Mode indices | Which harmonic — the integer labels of the allowed waves (n ∈ D₃₆₀ in the founding instance). | [harmonic-law.md](framework/harmonic-law.md) | standard |
 

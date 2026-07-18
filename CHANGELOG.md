@@ -4,6 +4,38 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.0 — 2026-07-18
+
+### Law 9 — Protected Closure (the axiom set grows to nine)
+
+**New law** in `content/framework/alignment-laws.md` (eight → nine): a
+defect persists in proportion to its **linking** — only linked
+(dyadic-or-higher) closures carry conserved topological charge, formally
+**Q_top ≠ 0 ⇔ the defect is linked**; a single loop has Q_top = 0 and is
+unprotected (may shrink away with no charge barrier). Bridges Law 6
+(matter = quantized defect) and the persistence ⟺ closure reading of the
+selection law: closure buys persistence, *linking* buys protection.
+Interpretive law on a rigorous (topological) result; falsifiable (linked
+cores carry conserved integer charge and survive below the cutting
+threshold, unlinked loops decay).
+
+**Evidence base — the lab notebook** (`calculations/protected-closure/`,
+logged at v0.19.0, motivates this bump): validated Q_top ≠ 0 ⇔ linked on
+known ground truth — Gauss linking integral (unlink → 0 exact, Hopf →
+±1 to 4×10⁻⁵, (2,4)/(2,6) torus links → ∓2/∓3) + the field-theoretic
+Hopf invariant with the corpus's own 1/16π² prefactor (→1 for the Hopf
+map, 0 for trivial); tied by Whitehead's theorem (Q_top = linking of
+preimages). Honest caveat carried: the linking content is the 3D spatial
+Hopf/Whitehead invariant; the 4D θ-term reading of the registered
+4-index Q_top is a reading noted in the record.
+
+**Registry updates:** `EQUATIONS.md §V` gains the Law-9 row; `SYMBOLS.md`
+registers **Lk** (linking number) with a Q_top cross-link. CLAUDE.md
+version discipline + rasa.json (0.18.0 → 0.20.0) synced. Minor bump (new
+axiom; additive ingestion).
+
+---
+
 ## 0.19.0 — 2026-07-18
 
 ### The symbol registry

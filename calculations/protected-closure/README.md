@@ -7,13 +7,13 @@ logged: 2026-07-18
 session: claude/alignment-tattoo-ideas-rmuxk9
 authors: [CKR (direction), Claude (implementation)]
 status: complete
-version-context: "v0.19.0 (run) → motivates a proposed Law of Protected Closure (Law 9, draft — not yet ingested)"
+version-context: "v0.19.0 (run) → v0.20.0 (ingested as Law 9 — Protected Closure)"
 scripts: [hopf_linking.py]
 runs: [run-2026-07-18.txt]
 requires: [python3, numpy]
 ground-truth: ["Gauss linking integral on known links (unlink = 0 exact; Hopf link = ±1 to 4×10⁻⁵; (2,4)/(2,6) torus links = ∓2/∓3)", "standard Hopf map has Hopf invariant 1; constant map has 0", "Whitehead's theorem: the Hopf invariant equals the linking number of the preimages of two regular values"]
 verdict: "Confirmed. Linking number is an integer that is exactly 0 for a single or unlinked loop and non-zero only when loops thread; the field-theoretic Hopf invariant carrying the corpus's own 1/16π² prefactor reproduces it (→1 for the Hopf map, 0 for trivial). By Whitehead, Q_top = linking of preimages, so Q_top ≠ 0 ⟺ linked (at least dyadic). A single vortex carries Q_top = 0; only a linked dyad carries conserved charge."
-canon: ["content/framework/alignment-laws.md Law 6 (Q_top, the invariant tested here)", "content/EQUATIONS.md §V Law 6 + §III charge-as-winding", "content/SYMBOLS.md Q_top / q rows", "→ proposed Law of Protected Closure (draft in this record; ingestion pending author approval)"]
+canon: ["content/framework/alignment-laws.md Law 6 (Q_top, the invariant tested here) + Law 9 (Protected Closure — ingested v0.20.0, this topic is its evidence base)", "content/EQUATIONS.md §V Law 9 row", "content/SYMBOLS.md Lk row + Q_top cross-link"]
 register: rigorous (numerical validation)
 ---
 
@@ -99,9 +99,8 @@ integer (→1 for the Hopf map). By Whitehead's theorem the Hopf invariant
 
 ## Canon disposition
 
-Motivates a **proposed Law of Protected Closure** (draft Law 9), stated
-in this session and reproduced here — **not yet ingested** (awaiting
-author approval per the ingestion protocol):
+**Ingested as Law 9 — Protected Closure (v0.20.0)**, approved by the
+author. This topic is its evidence base. The law as stated:
 
 > **Law 9 — Protected Closure.** A defect persists in proportion to its
 > linking: only linked (dyadic-or-higher) closures carry conserved
@@ -114,9 +113,11 @@ author approval per the ingestion protocol):
 > carry conserved integer charge and survive below the cutting
 > threshold; unlinked loops decay (shrink) with no charge barrier.
 
-On approval: add the Law-9 row to `content/framework/alignment-laws.md`
-and `content/EQUATIONS.md §V`, register any new symbol, CHANGELOG +
-minor version bump, and link this record ↔ canon both ways.
+Done at ingestion (v0.20.0): Law-9 brief added to
+`content/framework/alignment-laws.md`; Law-9 row in
+`content/EQUATIONS.md §V`; `Lk` (linking number) registered in
+`content/SYMBOLS.md` with a Q_top cross-link; CHANGELOG + minor bump;
+this record linked ↔ canon both ways.
 
 ## Reproduce
 

@@ -176,7 +176,12 @@ withdrawn — selection is contextual/emergent, criterion [P,H] = 0,
 gcd/LCM composition; first conversational source); v0.18.0 = **the lab
 notebook + the toolkit layer opens** (`calculations/` topic structure +
 the `/calc` skill; founding topics backfilled from the pivot's
-validation suite). Additive
+validation suite); v0.19.0 = **the symbol registry** (`content/SYMBOLS.md`
++ the **A-mark** designation contract — unmarked glyphs stay mainstream,
+Alignment quantities wear the mark; EQUATIONS.md renotated + audited);
+v0.20.0 = **Law 9, Protected Closure** (the axiom set grows to nine —
+only linked/dyadic⁺ defects carry conserved charge, Q_top ≠ 0 ⇔ linked;
+validated in `calculations/protected-closure/`). Additive
 ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 

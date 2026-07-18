@@ -169,6 +169,7 @@ law paired with a device and a pass/fail line.
 | **6 Topological Conservation** | Q_top = (1/16π²)∫ε^{μνρσ}A_μ∂_νA_ρ∂_σA d⁴x | A conserved integer winding number counts the field's topological defects. | rigorous · falsifiable (integer winding) |
 | **7 Observation–Disruption** | D_μD^μA + ∂V/∂A = J_defect + S_A,meas | Measurement enters the field equation as an extra source term — observing disturbs the field ("seeing is touching"). | interpretive · falsifiable (Q-spoiling) |
 | **8 Alignment–Entropy** | α_A = Σ_{n∈D₆₀}\|aₙ\|²; α̇_A ≤ 0 unless driven; α_A(t+1)=α_A(t)+η_A[S_A−α_A] | Coherence is the energy held in the allowed harmonics; it only decays unless actively driven — the theory's second law. | interpretive · falsifiable (water α) |
+| **9 Protected Closure** | Q_top ≠ 0 ⇔ defect linked (Whitehead: Q_top = linking number Lk); single loop → 0, Hopf dyad → 1, (2,2k) chain → k | Only linked (dyadic-or-higher) defects carry conserved charge — a single loop is unprotected and may shrink away; linking is what protects persistence. | interpretive law on a rigorous (topological) result · falsifiable · **new v0.20.0** (validated: [calculations/protected-closure](../calculations/protected-closure/README.md)) |
 | **AUFT backbone** | D_μD^μA + ∂V/∂A = J_defect + S_A(x,t); äₙ + ωₙ²aₙ = S_A,n(t) | The shared master field equation: a driven wave operator whose modes are damped, driven harmonic oscillators. | mixed · the shared field equation |
 
 ---

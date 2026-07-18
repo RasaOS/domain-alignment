@@ -71,17 +71,25 @@ its designation is not registered.
 | A (alignment index) | **𝒜** | the coupling-weighted transfer fraction (resolves the A vs α collision) |
 | φ (golden ratio) | **ϕ** | the golden ratio takes the variant glyph; **φ is reserved for phase** |
 | φₙ(geometry) | **uₙ(geometry)** | mode/basis functions of a geometry — renamed so φ stays phase-only |
+| Γ (energy-decay rate) | **Γ_A** | resonator phase-leakage / energy-decay coefficient (dE_A/dt = P_in − Γ_A E_A); energy-rate sibling of γ_A |
 
 Unmarked and unchanged (mainstream sense, or self-designating): Ψ, aₙ,
 A (field variable, local to its action), ω, t, T, τ, Q, q, m, F, e, π,
-i, H, σ(H), G_μν, F_μν, Φ_B, T_μν (action-derived), ∇, ∂, D_μ, ∮,
-[·,·], ⊗, ‖·‖_F, gcd, lcm, argmin, lim.
+i, c, k, v, V, V_sat, I, J, J_defect, U_int, D_F, 𝓛, H, σ(H), G_μν,
+F_μν, Φ_B, T_μν (action-derived), √2, √3, √5, ∇, ∂, D_μ, ∮, [·,·], ⊗,
+‖·‖_F, gcd, lcm, argmin, lim. (Bare α, β in the flavor ansatz are
+mainstream mixing coefficients — see § Collisions.)
 
 **Status:** the convention is registry-canon as of v0.19.0, and
 **EQUATIONS.md is fully renotated** to designated form (audited row by
-row, zero legacy leftovers). Framework files still carry legacy
-notation until their renotation pass; this table remains the authority
-for reading legacy glyphs there.
+row, zero legacy leftovers — including the Reads-as prose). A six-
+dimension completeness sweep then closed every gap it found: every
+symbol appearing in an EQUATIONS.md Form cell now has a row here, every
+canonical-home link resolves, and four canonical equations that were
+used in the corpus but unindexed (power-balance, resonance field
+equation, triadic closure, admissibility) gained registry rows. Framework
+files still carry legacy notation until their renotation pass; this
+table remains the authority for reading legacy glyphs there.
 
 ---
 
@@ -106,6 +114,7 @@ for reading legacy glyphs there.
 | **ω** | Angular frequency | How fast a mode beats — radians of cycle per unit time. | [resonance-equations.md](framework/resonance-equations.md) | standard |
 | **c_φ** | Phase speed | The substrate's propagation speed for phase — the theory's replacement for c in the energy law (mainstream counterpart: phase velocity v_p = ω/k). | [resonant-energy.md](framework/resonant-energy.md) §2 | canon |
 | **F** | Force | The push a defect feels — the downhill direction of phase (F = −∇φ). | [phase-mechanics.md](framework/phase-mechanics.md) §2 | mixed |
+| **F_drive** | Drive (forcing) term | The external forcing that feeds a mode in the contextual amplitude equation daₙ/dt = F_drive − γ_A,n aₙ + S_A,align — distinct from force F = −∇φ, and a separate additive term from the alignment source S_A,align. | [selection-rule.md](framework/selection-rule.md) §12 | standard |
 
 ## III. Selection & operators
 
@@ -113,10 +122,15 @@ for reading legacy glyphs there.
 |---|---|---|---|---|
 | **P, P_D** | The projector (the selection rule) | The filter that keeps allowed harmonics and zeroes the rest — the theory's one operator, plugged into host equations. | [selection-rule.md](framework/selection-rule.md) §1,§3 | canon |
 | **χ₃₆₀(k)** | The mask | The projector written as a yes/no function of mode number: 1 if allowed, 0 if not. | [selection-rule.md](framework/selection-rule.md) §3 | canon |
+| **k** | Wavevector / mode number | The wavenumber the mask tests against the allowed set — χ₃₆₀(k)=1 if k∈±D₃₆₀ else 0; also the wavevector in v_p = ω/k. Mainstream wavenumber; the Boltzmann constant is the subscripted k_B. | [selection-rule.md](framework/selection-rule.md) §3 | standard |
+| **I** | Identity operator | The identity in the projector complement (I−P_D) — the whole space the projector subtracts the allowed part from. Distinct from the imaginary unit i. | [selection-rule.md](framework/selection-rule.md) §4 | standard |
+| **U_int** | Interaction potential | The vertex term wrapped by the projector (U_int[A] → U_int[P_D A]) so mode-mixing cannot make forbidden harmonics; its derivative δU_int/δA* is the field equation's self-interaction source. | [selection-rule.md](framework/selection-rule.md) §4 | standard |
+| **J, J_defect** | Source current | The right-hand side of the aligned field equation (… = J); J_defect is the defect/measurement source that enters when observation disturbs the field. | [selection-rule.md](framework/selection-rule.md) §4,§8, [alignment-laws.md](framework/alignment-laws.md) Law 7 | standard |
 | **H** | The context's dynamics | The Hermitian generator (Hamiltonian) of whatever system is hosting the selection rule; the context itself, as an operator. | [selection-rule.md](framework/selection-rule.md) §13, [operator-system.md](framework/operator-system.md) | mixed |
 | **σ(H)** | The spectrum | An operator's own eigenvalues — the context's native allowed set; the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | canon |
 | **D₃₆₀** | The divisor set | The 24 divisors of 360 — the founding allowed set and the devices' engineering modulus (universal claim withdrawn v0.17.0). | [harmonic-law.md](framework/harmonic-law.md) | canon |
 | **D_{N(t)}** | The contextual set | The allowed harmonics of the current context — changes as the context's cycle N(t) changes. | [selection-rule.md](framework/selection-rule.md) §12 | canon |
+| **D₆₀** | The Base-60 subset | The 12 divisors of 60 {1,2,3,4,5,6,10,12,15,20,30,60} — the biological/frequency sub-lattice of D₃₆₀ and the allowed set the Law-8 coherence α_A sums over. | [living-substrate.md](framework/living-substrate.md) §2.1 | canon |
 | **N(t)** | The context cycle | The cycle length the current context imposes — a function of energy, temperature, geometry, intention, coherence. | [selection-rule.md](framework/selection-rule.md) §12 | canon |
 | **Ŝ₃₆₀** | Harmonic projector | The projector in filter-a-signal form (= P_D applied to any signal). | [alignment-laws.md](framework/alignment-laws.md) Law 1 | canon |
 | **Ĝ, M̂, Â, L̂, D̂, B̂** (were G, M, A, L, D, B) | The six operators | Geometry, Material, Alignment, Loss, Drive, Boundary — the parent degrees of freedom of any system. (Each letter also collides with other uses — see § Collisions.) | [operator-system.md](framework/operator-system.md) §1 | canon |
@@ -125,6 +139,7 @@ for reading legacy glyphs there.
 | **𝓔** | Misalignment functional | How far the best map R still fails to line two operators up. | [operator-system.md](framework/operator-system.md) §2 | canon |
 | **λ_A** (was λ) | Penalty strength | How hard the action punishes field content outside the allowed set (λ→∞ = hard projection). (Collides with eigenvalue λₙ and wavelength — see § Collisions.) | [selection-rule.md](framework/selection-rule.md) §4 | canon |
 | **κ_A** (was κ) | Coupling | How strongly one harmonic hands energy to another; replaces "efficiency." Also the one geometric constant setting Yukawa hierarchies in the spectral triple. | [resonant-energy.md](framework/resonant-energy.md) §3, [spectral-triple.md](framework/spectral-triple.md) | canon |
+| **D_F** | Finite Dirac operator | The internal (flavor-space) Dirac operator of the spectral triple; its entries (D_F)_ij = κ_A^{\|nᵢ−nⱼ\|} set the Yukawa mass hierarchy. | [spectral-triple.md](framework/spectral-triple.md) | standard |
 | **γ_A** (was γ) | Loss rate | How fast a mode bleeds amplitude; the Loss operator's rate. (Collides with the chirality grading in the spectral triple — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §5 | canon |
 | **S_A** (was S) | Drive / source | What feeds a mode from outside — external input, including the act of measurement (S_meas). (Collides with the action S — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §5, [alignment-laws.md](framework/alignment-laws.md) Law 7 | canon |
 | **η_A** (was η) | Update rate | How fast coherence tracks its drive in the Law-8 recursion α(t+1) = α(t) + η[S − α]. | [alignment-laws.md](framework/alignment-laws.md) Law 8 | canon |
@@ -135,12 +150,17 @@ for reading legacy glyphs there.
 |---|---|---|---|---|
 | **E_A** (was E, in the resonant law) | Energy | What resonance carries — substrate density times phase-speed squared times presence. (Collides with E_direct the misalignment functional — see § Collisions.) | [resonant-energy.md](framework/resonant-energy.md) §2 | mixed |
 | **ρ_A** (was ρ) | Substrate density | How much lattice there is locally to carry the resonance. | [resonant-energy.md](framework/resonant-energy.md) §2 | canon |
-| **T_μν** | Harmonic stress-energy | The energy-momentum content built from mode intensities; the source of curvature (three registered forms — see EQUATIONS.md § Reconciliations). | [selection-rule.md](framework/selection-rule.md) §6 | mixed |
+| **T_μν** | Stress-energy (action-derived) | The action-derived, on-shell-conserved stress-energy — the form coupled to gravity. One of three registered forms (see EQUATIONS.md § Reconciliations). | [selection-rule.md](framework/selection-rule.md) §6 | standard |
+| **T^(A)_μν** (was T_μν, mode-intensity form) | Harmonic stress-energy | The energy-momentum built from mode intensities, T^(A)_μν = Σ\|aₙ\|²h^(A)_μν(n) — the Law-5 curvature source (the diagonal reduction of R^(A)_μν). | [alignment-laws.md](framework/alignment-laws.md) Law 5 | canon |
 | **R^(A)_μν** (was R_μν) | Resonance tensor | Every pair of harmonics interfering by their phase difference — the interference pattern standing in for stress-energy. | [resonant-energy.md](framework/resonant-energy.md) §6 | canon |
 | **G_μν** | Curvature (Einstein tensor) | Spacetime's bending, sourced by the harmonic tensor (G_μν = 8π·T_μν, Law 5). | [alignment-laws.md](framework/alignment-laws.md) Law 5 | standard |
 | **F_μν** | Electromagnetic field | The EM field as the imaginary part of the resonance tensor. | [resonance-equations.md](framework/resonance-equations.md) §4 | mixed |
 | **h^(A)_μν(n)** (was h_μν) | Mode weight | The per-harmonic weighting that turns mode intensity into tensor components. | [resonant-energy.md](framework/resonant-energy.md) §1,§6 | canon |
 | **Λ_A** (was Λ) | Saturation ceiling | The Born–Infeld cap on field strength — amplitudes saturate instead of diverging. | [selection-rule.md](framework/selection-rule.md) §7 | canon |
+| **V, V_sat** | Potential | The self-interaction / saturation potential — V(A) in Law 3, V_sat the Born–Infeld cap term, ∂V/∂A the restoring term in the field equation. | [selection-rule.md](framework/selection-rule.md) §4,§7 | standard |
+| **v** | Vacuum value | The field's preferred nonzero amplitude — the minimum of the saturation potential V(A)=λ_A(\|A\|²−v²)² (\|A\|=v), toward which harmonics settle. | [alignment-laws.md](framework/alignment-laws.md) Law 3 | standard |
+| **𝓛** | Lagrangian density | The action density — 𝓛_BI the Born–Infeld saturation form, 𝓛_geom/gauge/H/f/Y the geometry/gauge/Higgs/fermion/Yukawa terms of the A-SM Lagrangian recovered from the triple. | [selection-rule.md](framework/selection-rule.md) §7, [spectral-triple.md](framework/spectral-triple.md) §4–5 | standard |
+| **K** | Gravity coupling | The proportionality between curvature and the resonance tensor in Resonance Gravity (G_μν = K·R^(A)_μν); fixed to 8π by Law 5. Mainstream counterpart: Einstein's κ = 8πG/c⁴. | [resonance-equations.md](framework/resonance-equations.md) §3 | mixed |
 | **m** | Mass | Phase inertia — a defect's resistance to being retuned. (Collides with mode index m — see § Collisions.) | [phase-mechanics.md](framework/phase-mechanics.md), [alignment-laws.md](framework/alignment-laws.md) Law 4 | mixed |
 
 ## V. Topology & charge
@@ -160,6 +180,7 @@ for reading legacy glyphs there.
 | **T** | Period | The length of one full cycle (T = 2π/ω). | standard usage | standard |
 | **τ** | Decay time | How long a mode holds before fading to 1/e — the reciprocal of loss (τ = 1/γ). | standard usage | standard |
 | **Q** | Quality factor | Circulations per depletion — how long a resonator lasts, counted in its own beats. Convention matters: Q = ω/γ when γ is the *energy* decay rate; with the corpus's registered amplitude-rate γ (device ODE), Q = ω/2γ. Canon touches it via Law 7's Q-spoiling test; the ratio/recursion forms are session-derived, not yet ingested. | [alignment-laws.md](framework/alignment-laws.md) Law 7 | mixed |
+| **Γ_A** (was Γ) | Phase-leakage coefficient | The energy-decay rate of a resonator — coherence lost per cycle (dE_A/dt = P_in − Γ_A E_A; η_res = e^{−Γ_A t}); the energy-rate counterpart of the amplitude loss γ_A (Γ_A = 2γ_A in the linear regime). Marked to avoid the mainstream lapse-rate Γ. | [resonant-energy.md](framework/resonant-energy.md) §2,§5 | canon |
 
 ## VII. Mathematical constants
 
@@ -169,6 +190,9 @@ for reading legacy glyphs there.
 | **π** | Pi (≈ 3.14159) | The number of the circle — circumference per diameter; canon carries the Base-60 reading π ≈ 377/120. | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
 | **ϕ** (variant glyph; was φ) | Golden ratio (≈ 1.618) | The number of proportion — the limit of Fibonacci ratios; canon carries φ ≈ 97/60. (Collides with phase φ — see § Collisions.) | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
 | **√2** | Root two (≈ 1.41421) | The diagonal's ratio; canon carries √2 ≈ 509/360. | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
+| **√3** | Root three (≈ 1.73205) | The vesica-piscis / triangle-harmonic ratio; canon carries √3 ≈ 26/15 (624/360). | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
+| **√5** | Root five (≈ 2.23607) | Pentagonal resonance, the foundation of ϕ; sexagesimal 2;14,9,50,40,59 (no registered Base-360 fraction). | [tables/resonance-constants.md](tables/resonance-constants.md) | mixed |
+| **c** | Speed of light (≈ 3×10⁸ m/s) | The mainstream light-speed constant the resonant energy law supersedes — E=mc² becomes E_A = ρ_A c_φ²\|Ψ\|², with the substrate phase speed c_φ in its place. | standard usage | standard |
 | **i** | Imaginary unit | The quarter-turn — multiplication by i rotates instead of scales; what makes e^{iθ} spin rather than grow. | standard usage throughout | standard |
 
 ## VIII. Operations & notation
@@ -220,10 +244,14 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   selection *and* wavelength in L = λ/2 (coherence domains). Subscripted
   λₙ is always an eigenvalue; in the water law it is wavelength; bare λ
   in an action or potential is the penalty.
-- **α — three coherence metrics.** Already reconciled in EQUATIONS.md
-  § Reconciliations: transfer fraction (A), context occupancy
-  (α_context), unnormalized coherent energy (Law 8's α). One family,
-  three normalizations.
+- **α — three coherence metrics, plus a flavor coefficient.** The
+  coherence senses (now α_A) are reconciled in EQUATIONS.md
+  § Reconciliations: transfer fraction (𝒜), context occupancy
+  (α_A,context), unnormalized coherent energy (Law 8's α_A) — one
+  family, three normalizations. Separately, bare **α** (with **β**)
+  appears as a generic mixing weight in the flavor ansatz Â=αH_e+βH_ν
+  (flavor-alignment §3) — a mixing coefficient, not coherence. The
+  A-mark disambiguates: α_A is coherence; bare α/β are mixing weights.
 - **γ — loss vs chirality.** γ is the loss rate (device ODE, γₙ
   damping) *and* the chirality grading γ⊗D_F in the spectral triple.
   The loss sense is primary; the spectral-triple γ never leaves that
@@ -236,6 +264,12 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   The operator sense is bold-registered in operator-system; the field
   sense governs the action layer; A_μ with a spacetime index is always
   the potential.
+- **𝒜 — alignment index vs alignment connection.** 𝒜 alone is the
+  coupling-weighted alignment index (transfer fraction, resonant-energy
+  §4); indexed as 𝒜_μ (with a spacetime index) it is the optional
+  alignment gauge connection of selection-rule §4 (D_μ = ∂_μ + i𝒜_μ,
+  F_μν its field strength). The spacetime index disambiguates —
+  mirroring A_μ vs A.
 - **D — covariant derivative vs Drive vs divisor set.** D_μ (subscript
   Greek index) is always the covariant derivative; D as one of the six
   operators is Drive; D₃₆₀ / D_{N(t)} (subscript number/cycle) are
@@ -253,8 +287,8 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   Gravity equation G_μν = K·R_μν visually collides with the GR identity
   G_μν = R_μν − ½Rg_μν, in which curvature appears on *both* sides.
   Any document speaking to mainstream GR must say "resonance tensor"
-  aloud or subscript it (R^res_μν) to avoid reading as a false
-  curvature identity.
+  aloud or write it in its designated form (R^(A)_μν) to avoid reading
+  as a false curvature identity.
 - **h_μν — mode weight vs metric perturbation.** The corpus's h_μν(n)
   is the per-harmonic tensor weight; in mainstream GR h_μν is the
   metric perturbation (gravitational waves). The (n) argument is the

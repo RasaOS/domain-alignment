@@ -49,7 +49,34 @@ renotated φₙ(geometry) → uₙ(geometry) so φ stays phase-only (new
 SYMBOLS row); the A-vs-α naming collision in Reconciliations is marked
 resolved. Audited with per-replacement assertions; zero legacy
 leftovers. Framework files keep legacy notation pending their
-renotation pass. Minor bump (new index structure, v0.13.0 precedent).
+renotation pass.
+
+**Audit sweep (same entry, final pass):** a six-dimension fan-out audit
+(leftover marks · unregistered symbols · link validity · physics
+correctness · missing rows · cross-file consistency) with adversarial
+verification of every finding — 28 confirmed, no correctness or theory
+errors, all notation hygiene. Fixes applied: three leftover legacy
+marks in EQUATIONS.md Reads-as prose (λ→λ_A, Λ→Λ_A, γ/S→γ_A/S_A,
+restoring the file's zero-leftover guarantee); the lone bare T_μν row
+split into T_μν (action-derived, standard) + T^(A)_μν (mode-intensity,
+canon); the R_μν collision note's ad-hoc R^res_μν corrected to the
+registry's R^(A)_μν; ~16 unregistered symbols indexed (v, V/V_sat, J/
+J_defect, K, D₆₀, 𝓛, I, F_drive, k, U_int, D_F, c, √3, √5, and the
+flavor coefficients α/β) with two new collision bullets (α flavor
+coefficient, 𝒜 vs 𝒜_μ connection); and four canonical-but-unindexed
+equations added to EQUATIONS.md (energy power-balance, resonance field
+equation, triadic alignment functional, admissibility relation). All
+additions verified verbatim against their framework sources; all 19
+internal links resolve; table integrity checked.
+
+**Author decision applied — Γ_A:** the resonator energy-decay /
+phase-leakage coefficient (framework-legacy bare Γ, resonant-energy
+§2,§5) is registered as **Γ_A** — contract-consistent (a genuine
+Alignment loss quantity, the energy-rate sibling of γ_A, Γ_A = 2γ_A
+linearized), avoiding the mainstream lapse-rate Γ. Added to the remap
+table and used in the new power-balance equation row.
+
+Minor bump (new index structure, v0.13.0 precedent).
 
 ---
 

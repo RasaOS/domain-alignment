@@ -4,6 +4,36 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.1 — 2026-07-19
+
+### Correction — flavor-alignment.md §4 / Theorem 3 (θ₂₃ is a fit, not a derivation)
+
+**Canon correction** motivated by the lab notebook. The
+`calculations/flavor-transport/` battery (five falsification gates) plus a
+**source audit of the author's own code** (`CODE-AUDIT.md`, repo
+`github.com/ChazzCoin/Yukawa-Emergence`) showed that Theorem 3's claim —
+that the misalignment functional 𝓔(θ) = ‖[H_e,R(θ)H_νR(θ)†]‖² has its
+minimum at **near-maximal θ₂₃** — does not hold two ways: (i)
+mathematically, 𝓔 **vanishes at** simultaneous block-diagonalization, so
+its global minimum is the **aligned** configuration θ₂₃ → 0, and under the
+exact Theorem-2 premise H_ν|_E ∝ 𝟙 it is θ-**flat** (selects nothing); (ii)
+the implementation does **not** minimize 𝓔 — it relaxes a phase-harmonic
+misalignment energy Σₙ wₙ(1−cos n·Δφ) and fixes θ₂₃ by **scoring against the
+measured value** (`pmns_score` target 45°; cost ((θ₂₃−49°)/σ)²), yielding
+small CKM-like θ₂₃ (≈3–5°) when un-targeted.
+
+**Edit.** `flavor-alignment.md` §4 restated as a **consistency / fit
+construction** (intro + Synthesis lines synced); the "minimum = near-maximal
+mixing" reading **withdrawn**. **Theorems 1–2 are unchanged** — the SO(2)
+μ–τ obstruction and the unique linear operator A = αH_e + βH_ν stand.
+`EQUATIONS.md`: flavor row re-read (arrow "→ θ₂₃" dropped; value = fit) and
+status annotated; new **Reconciliations** entry ("θ₂₃ — derived vs fit —
+CORRECTED"). Provenance: `calculations/flavor-transport/` (record + 5
+scripts + run capture + `CODE-AUDIT.md`). Patch bump (doc-sync / correction;
+no new content).
+
+---
+
 ## 0.20.0 — 2026-07-18
 
 ### Law 9 — Protected Closure (the axiom set grows to nine)

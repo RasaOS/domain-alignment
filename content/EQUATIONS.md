@@ -152,7 +152,7 @@ external constraint. D₃₆₀ is the founding instance, not the universal.
 | **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | The allowed modes are an operator's own eigenvalues (its spectrum) — the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
 | **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ_A^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ_A setting all the Yukawa mass hierarchies. | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
 | **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The full Standard-Model Lagrangian — geometry, gauge, Higgs, fermion, Yukawa terms — recovered from the triple. | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived |
-| **Flavor alignment** | Â=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² → θ₂₃ | Aligning the charged-lepton and neutrino mass operators fixes the one mixing angle (θ₂₃) that spectral geometry alone leaves undetermined. | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · **theorems 1–3** |
+| **Flavor alignment** | Â=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² | Aligning the charged-lepton and neutrino mass operators supplies the one μ–τ degree of freedom (θ₂₃) that spectral geometry leaves undetermined; the angle's *value* is fixed as a consistency construction against the measured mixing, not derived (𝓔's own minimum is θ₂₃→0). | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · Thm 1–2 (obstruction + unique operator) intact; **Thm 3 corrected v0.20.1** — 𝓔 min = aligned (θ₂₃→0), value is a fit (`calculations/flavor-transport/`) |
 
 ## V. The Alignment Laws (axioms + falsifiable experiments)
 
@@ -216,6 +216,23 @@ silently duplicated:
   §13). The two-register rule still governs registers; this particular
   divergence is no longer open. The spectral triple stands unchanged —
   it builds *from* divisor projectors as its chosen context.
+- **θ₂₃ — "derived" vs "fit" — CORRECTED (v0.20.1).** The flavor row
+  formerly read that 𝓔(θ) = ‖[H_e,R(θ)H_νR(θ)†]‖² "fixes θ₂₃ → θ₂₃."
+  A source audit of the implementation (`github.com/ChazzCoin/Yukawa-Emergence`,
+  logged in `calculations/flavor-transport/` — five falsification gates +
+  `CODE-AUDIT.md`) showed two things: (i) 𝓔 **vanishes at** simultaneous
+  block-diagonalization, so its global minimum is the **aligned**
+  configuration θ₂₃ → 0 — and under the exact Theorem-2 premise
+  H_ν|_E ∝ 𝟙 it is θ-**flat** (selects nothing); either way it does not
+  minimize *to* near-maximal mixing; (ii) the code does not minimize 𝓔
+  at all — it relaxes a phase-harmonic misalignment energy
+  Σₙ wₙ(1−cos n·Δφ) and then **scores θ₂₃ against the measured value**
+  (`pmns_score` target 45°, cost ((θ₂₃−49°)/σ)²). So §4 is a
+  **consistency/fit construction**, not a parameter-free derivation.
+  Theorem 1 (the SO(2) obstruction) and Theorem 2 (the unique linear
+  operator) are **unaffected**; only Theorem 3's "minimum = near-maximal"
+  reading is withdrawn. Register unchanged (rigorous); the arrow "→ θ₂₃"
+  dropped from the formula cell.
 - **Three alignment/coherence metrics.** (a) the **Alignment Index**
   𝒜 = Σκ_A\|aₙ\|²/Σ\|aₙ\|²
   ([resonant-energy.md](framework/resonant-energy.md) §4) — the

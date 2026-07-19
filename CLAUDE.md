@@ -181,8 +181,12 @@ validation suite); v0.19.0 = **the symbol registry** (`content/SYMBOLS.md`
 Alignment quantities wear the mark; EQUATIONS.md renotated + audited);
 v0.20.0 = **Law 9, Protected Closure** (the axiom set grows to nine —
 only linked/dyadic⁺ defects carry conserved charge, Q_top ≠ 0 ⇔ linked;
-validated in `calculations/protected-closure/`). Additive
-ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
+validated in `calculations/protected-closure/`); v0.20.1 = **the θ₂₃
+correction** (flavor-alignment.md §4/Thm 3 restated as a consistency/fit
+construction — the misalignment functional's minimum is *minimal* mixing,
+and the code fixes θ₂₃ by scoring against the measured angle; Theorems 1–2
+intact; motivated by `calculations/flavor-transport/` + its `CODE-AUDIT.md`).
+Additive ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 
 **Dedup discipline:** before ingesting, compare the incoming file's

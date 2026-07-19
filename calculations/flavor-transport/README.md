@@ -7,9 +7,10 @@ logged: 2026-07-19
 session: claude/alignment-tattoo-ideas-rmuxk9
 authors: [CKR (direction), Claude (implementation; multi-agent build + adversarial verification)]
 status: complete
-version-context: "v0.20.0 → no canon bump (falsification result); flags one internal inconsistency in flavor-alignment.md §4/Thm 3 for the author's ruling"
+version-context: "v0.20.0 (run) → v0.20.1 (the Test-G flag + CODE-AUDIT.md motivated the flavor-alignment.md §4/Thm 3 correction)"
 scripts: [test_e_equivalence.py, test_f_flavor125.py, test_g_theta23.py, test_h_masses.py, test_i_transport.py]
 runs: [run-2026-07-19.txt]
+audits: [CODE-AUDIT.md]
 requires: [python3, numpy, scipy]
 ground-truth: ["cycle C_N Laplacian eig = 2−2cos(2πk/N)", "2-3 divisor box triad graph = Cartesian product P_m□P_n, spectrum = Kronecker sum of path spectra", "exact su(2) on the 5-fiber of D(360) (residual 0)", "Thm-3 checks: real-analytic + π-periodic + unique min on the fundamental domain + E(θ*)→0", "diagonal M → singular values = |diag| exactly; 2×2 symmetric M diagonalized by the analytic arctan angle", "gcd(360,63)=9, lcm(360,63)=2520, |D(2520)|=48; unit-cap max-flow = min edge cut (max-flow/min-cut)"]
 verdict: "The transport↔flavor bridge is FALSIFIED — every load-bearing claim fails, and each failure sharpens the picture. (E) 'triad-open set = degenerate operator fiber' is FALSE both ways (Pearson r=+0.30, wrong sign; degeneracy tracks the triad-graph's non-abelian automorphism group, not triad-openness). (F) The generation set {1,2,5} is itself triad-OPEN, so the bridge misfiles charged leptons in a 'transport' set; and D_F{1,2,5} shows NO natural μ-τ degeneracy (gaps order κ≈0.24) — the flat 2D block is imposed by hand. (G) The alignment functional does NOT predict near-maximal θ₂₃: on its literal premise it is FLAT (permits everything); with any slope its argmin CO-DIAGONALIZES the sectors → θ₂₃→0 (4000-draw mean ≈0°), and θ* is inherited 1:1 from the charged-lepton orientation φ_e. This surfaces a genuine internal inconsistency in flavor-alignment.md §4/Thm 3 (below). (H) The κ-hop mass operator cannot produce even ONE PMNS-sized angle (max attainable folded θ₁₃ = 0.046° vs needed 8.6°); its 0-parameter mixing output is hierarchically small (CKM-like), missing the large PMNS angles. (I) The 7-carrying region is an ISOMORPHIC copy of the bulk (f_triad 0.500 = 0.500), and the shared interface is all of D(360), not the mod-9 layer {1,3,9} (min cut = 24, not 3; bypass 2→14 exists). Net: 1-3-7 is a genuine parallel realm (per triad-first-tests) but NOT a transport layer that explains flavor, and the transport/degeneracy reading of neutrinos is not derivable from set-level triadic openness."
@@ -175,15 +176,18 @@ corner from 45°. Numerically (E(θ*)/scale = 2.9e-20 with folded θ₂₃ =
 point. **Thm 3's mechanism and its stated conclusion point in opposite
 directions.**
 
-Per the fidelity rules, this is a **first-party source claim** and the
-framework file is **NOT edited**. This is flagged for CKR's ruling:
-either (a) the functional should be **maximized** (or a different
-functional whose *max* is the physical vacuum), (b) an extra term selects
-the anti-aligned corner, or (c) the "near-maximal" reading needs
-restating. The test does **not** line-audit the author's own
-Yukawa-Emergence implementation (github.com/ChazzCoin/Yukawa-Emergence) —
-so this is a flag against the *distilled* §4 text as written, for the
-author to reconcile, not a unilateral correction.
+**Resolved (2026-07-19, v0.20.1).** A follow-up **code audit** of the
+author's own implementation (`CODE-AUDIT.md`; repo
+`github.com/ChazzCoin/Yukawa-Emergence`) settled it: the code does **not**
+minimize 𝓔 at all — it relaxes a phase-harmonic misalignment energy
+Σₙ wₙ(1−cos n·Δφ) and fixes θ₂₃ by **scoring against the measured value**
+(`pmns_score` target 45°, cost ((θ₂₃−49°)/σ)²); un-targeted it yields small
+CKM-like θ₂₃ (≈3–5°). So §4 is a **consistency/fit construction**, not a
+parameter-free derivation. Per CKR's ruling, `flavor-alignment.md` §4/Thm 3
+was corrected (Theorems 1–2 intact; the "minimum = near-maximal" reading
+withdrawn), with matching edits to `EQUATIONS.md` (flavor row +
+Reconciliations) and the CHANGELOG. This record + `CODE-AUDIT.md` are the
+provenance for that canon change.
 
 ## Interpretation
 
@@ -230,13 +234,14 @@ in the orientation.
 
 ## Canon disposition
 
-**No `content/` change.** This is a falsification result recorded as lab
-provenance (like `reference/`) — it removes a proposed bridge from
-consideration rather than adding canon. **One flag raised** for the
-author's ruling: the flavor-alignment.md §4 / Thm-3 internal inconsistency
-(argmin co-diagonalizes ⇒ θ₂₃→0, contradicting the "near-maximal" claim).
-Any canon edit follows the ingestion protocol with CKR's go-ahead.
-Cross-links: refutes the session's transport/flavor bridge over
+**The bridge falsification adds no canon** (it removes a proposed bridge).
+But Test G's flag, once confirmed by the code audit (`CODE-AUDIT.md`),
+**did motivate a canon correction** under the ingestion protocol with CKR's
+go-ahead (**v0.20.1**): `flavor-alignment.md` §4 / Theorem 3 restated as a
+consistency/fit construction (the "minimum = near-maximal θ₂₃" reading
+withdrawn; Theorems 1–2 intact), plus `EQUATIONS.md` flavor row +
+Reconciliations entry + CHANGELOG. Cross-links: refutes the session's
+transport/flavor bridge over
 `flavor-alignment.md §2,§4` and `spectral-triple.md §1,§5`; builds on
 `triad-first-tests` (1-3-7 as a parallel realm; degeneracy = symmetry, not
 triad).

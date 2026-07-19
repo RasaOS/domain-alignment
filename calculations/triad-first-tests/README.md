@@ -10,6 +10,7 @@ status: complete
 version-context: "v0.20.0 (run) → flags two canon discrepancies in spectral-triple.md §4 (ruling pending); no canon changed by this topic"
 scripts: [test_a_gauge.py, test_b_conservation.py, test_c_composition.py, test_d_mod9.py]
 runs: [run-2026-07-19.txt]
+audits: [CODE-AUDIT.md]
 requires: [python3, numpy, scipy]
 ground-truth: ["su(2) relations on 2-rung fibers (spectral-triple.md §4's SU(2)_A — exact, machine precision)", "Bloch/von Neumann: a mod-M residue class is exactly conserved by M-periodic coupling", "τ(360)=24, τ(63)=6, gcd(360,63)=9, lcm=2520; 2 is a primitive root mod 9", "n ≡ digital-root(n) mod 9 (exhaustive to 10⁶)"]
 verdict: "No triad survives as a stand-alone 'realm' in the naive sense; each resolves into something sharper. 2-3-5: owns an exact su(2) (5-fiber) and is the most triad-stable realm (closure fraction 1/2, its stable core = exactly D(60)) — but the corpus's SU(3)_A mechanism fails as stated ([T₂,T₃] = 0 exactly; the 2-3 grid emits su(2)⊕sp(2), dim 13, not su(3)). 3-6-9: not a realm — it is the zero-divisor arithmetic of ℤ₉ (real, base-10-dependent), the only exactly-conserved mask (as the mod-3 class — the set {3,6,9} per se plays no role), and multiplicatively only the wedge b≥a of the color sector (misses 12, 24, 72). 1-3-7: a structurally genuine parallel realm (own modulus 63, own exact su(2) 7-fiber, interfaces with the 360-realm exactly at D(9)={1,3,9}, interface speaks lcm=2520) — but categorically fails the corpus's triadic stability law: 63 is odd, so {n,2n,3n} closure is impossible (0/6). Bonus structural result: the triad-closed core of D(360) is exactly D(60) — base-60 falls out of the stability law with no base-60 input."
@@ -131,6 +132,20 @@ ingestion if the author wants it stated in canon; the odd-modulus
 triadic-exclusion fact is available as a corollary note to the triadic
 closure law. This record links to the flags; any canon edit follows the
 ingestion protocol with the author's go-ahead.
+
+**Code audit (2026-07-19 — `CODE-AUDIT.md`).** A source audit of the
+author's own `Yukawa-Emergence` repo corroborates both flags: **no file
+implements the T₂/T₃/T₅ raising operators or the emergent SU(3)_A**; where
+divisors act as operators they are **diagonal projectors**
+(`proj_div(d)=diag(n%d==0)`, which commute exactly — consistent with
+[T₂,T₃]=0), the internal flavor algebra is explicitly *"commutative … no
+explicit SU(3) yet,"* and the only SU(3) present is the standard hardcoded
+Gell-Mann set. The σ₃=[T₅,T₅†] fiber is absent from code. So flag 1 is
+refuted by computation *and* unbacked by implementation (the emergent-SU(3)
+claim is aspirational); flag 2 is a notebook-only hand-derivation. The §4
+correction (restate SU(3)_A as not-derived; record closure = su(2)⊕sp(2)
+dim 13; fix σ₃ orientation) still **awaits CKR's go-ahead** — nothing in
+`content/` edited by this topic.
 
 ## Reproduce
 

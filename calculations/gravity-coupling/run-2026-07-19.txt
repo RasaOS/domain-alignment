@@ -1,0 +1,57 @@
+# run capture — gravity-coupling
+date:    2026-07-19
+corpus:  v0.20.x (audit; git HEAD 7b3e3fe)
+session: claude/alignment-tattoo-ideas-rmuxk9
+python:  3.11.15
+sympy:   1.14.0
+numpy:   2.4.6
+command: python3 calculations/gravity-coupling/weak_field_coupling.py
+========================================================================
+======================================================================
+PART 1 — GROUND TRUTH: linearized Einstein tensor G_tt
+======================================================================
+G_tt (linearized)      = 2*epsilon*(Derivative(Phi(x, y, z), (x, 2)) + Derivative(Phi(x, y, z), (y, 2)) + Derivative(Phi(x, y, z), (z, 2)))
+nabla^2 Phi            = Derivative(Phi(x, y, z), (x, 2)) + Derivative(Phi(x, y, z), (y, 2)) + Derivative(Phi(x, y, z), (z, 2))
+G_tt / (eps * nabla^2 Phi) = 2  -> G_tt = 2*nabla^2 Phi
+GROUND-TRUTH CHECK PASSED: G_tt = 2 * nabla^2(Phi).
+
+======================================================================
+PART 2 — MATCHING: solve a GENERIC coupling K against Newton
+======================================================================
+linearized GR :  2*nabla^2Phi = K*rho
+Newton target :  nabla^2Phi   = 4*pi*G*rho
+=> K = 8*pi*G    (in G=c=1 units:  K = 8*pi )
+MATCHING RESULT: K = 8*pi*G is FORCED by demanding the Newtonian limit.
+  The 8*pi = 2 (from linearized G_tt) x 4*pi (from Poisson/Newton).
+  NOTHING harmonic entered: only the two GR coefficients.
+
+======================================================================
+PART 3 — STRUCTURAL TEST: does the harmonic tensor supply 8*pi?
+======================================================================
+With harmonic source T^(A)_tt = rho_eff = Sum|a_n|^2 h00^(n):
+   K = 8*pi*G  -> identical 8*pi*G, independent of the source's makeup.
+
+|D360| = 24 divisors: [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360]
+Numerically:  8*pi = 25.132741228718345
+Candidate 'derivations' from mode counting, all MISS 8*pi(=25.13):
+                   |D360| = 24
+                 2*|D360| = 48
+                 |D360|/3 = 8.0
+      sum(D360)/something = 1170
+There is NO function of {24, Sigma|a_n|^2, the h^(n) weights} in the
+corpus that yields 8*pi. The number is imported from Einstein's eqn.
+
+======================================================================
+PART 4 — BIANCHI / CONSERVATION GATE
+======================================================================
+Contracted Bianchi identity makes nabla^mu G_mu_nu = 0 an IDENTITY,
+so G_mu_nu = K*T is consistent ONLY if nabla^mu T_mu_nu = 0.
+Corpus status (EQUATIONS.md Reconciliations): the conserved, action-
+derived tensor is selection-rule.md sec.6 T_mu_nu; the mode-intensity
+T^(A)_mu_nu = Sum|a_n|^2 h^(n) is the DIAGONAL (n=m) reduction of the
+hand-authored R_mu_nu and is NOT shown conserved -- the two agree
+'only when phases decohere'. So the object Law 5 couples to gravity
+is not the one guaranteed to satisfy nabla^mu T=0.
+
+VERDICT: K = 8*pi is MATCHED to GR (Newtonian limit), NOT derived from
+the harmonic construction; and the coupled tensor is not the conserved one.

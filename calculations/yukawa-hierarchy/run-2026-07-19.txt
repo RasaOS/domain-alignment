@@ -1,0 +1,140 @@
+# Run capture — Audit A (Yukawa mass hierarchy)
+# date: 2026-07-19
+# corpus version-context: v0.20.2 (run) — audit only, no version bump
+# session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python: Python 3.11.15 | numpy: 2.4.6 | scipy: 1.17.1
+# command: python3 calculations/yukawa-hierarchy/yukawa_audit.py
+
+
+========================================================================
+0. GROUND TRUTH (validate solver before interpreting)
+========================================================================
+(a) diag SVD vs |diag|: max err = 0.00e+00
+(b) 3x3 symmetric eig vs closed form: max err = 2.22e-16
+GROUND TRUTH PASS
+
+========================================================================
+1. kappa-ONLY hierarchy (alpha = 0): does one coupling make the spread?
+========================================================================
+|n_i - n_j| on [1, 2, 5]: |1-2|=1, |1-5|=4, |2-5|=3  -> exponents {1,3,4}
+D_F =
+ [[1.       0.24     0.003318]
+ [0.24     1.       0.013824]
+ [0.003318 0.013824 1.      ]]
+eigenvalues (sorted)      = [0.75977  0.999619 1.240611]
+singular values (sorted)  = [0.75977  0.999619 1.240611]
+claimed-formula eigs a=0  = [0.76     0.996491 1.24    ]
+formula-vs-matrix max err = 3.128e-03
+
+MODEL mass ratios (sv / sv_max, alpha=0) = [0.612416 0.805747 1.      ]
+   model spread (max/min)  = 1.633  (= 0.21 decades)
+OBSERVED lepton ratios (m/m_tau)         = [0.000288 0.059464 1.      ]
+   lepton spread (m_tau/m_e) = 3477.2  (= 3.54 decades)
+
+--> kappa alone gives THREE O(1) numbers clustered near 1;
+    the real lepton hierarchy spans ~3.5 decades. kappa supplies
+    essentially NONE of the hierarchy magnitude.
+
+========================================================================
+2. Do the alpha (VEV) terms carry the hierarchy? (fit to leptons)
+========================================================================
+target m_tau/m_mu = 16.817
+  -> required k(1+a1) = 0.8877  ->  a1 = 2.6989
+  (a1 is an O(1)-to-O(10) FREE knob doing the 2-3 splitting; kappa=0.24 is inert)
+target m_e/m_mu   = 4.8363e-03
+  -> need m1 = 0.00054; with a2=0, a3 = 16.3547
+     (a2 free & UNDETERMINED -> the m1 equation is underdetermined:
+      2 VEV knobs a2,a3 for 1 mass -> a continuum of fits)
+
+fitted eigenvalue ratios = [0.000288 0.059464 1.      ]
+observed lepton ratios   = [0.000288 0.059464 1.      ]
+match max err            = 7.91e-17
+
+--> 3 masses reproduced by 3 free alpha (a1,a2,a3) [+ 1 scale].
+    Params >= outputs. Exact fit with alpha to spare -> NO
+    predictive content. kappa does not set the ratios.
+
+========================================================================
+2b. Sensitivity: share of the hierarchy set by kappa vs by alpha
+========================================================================
+log10 spread from kappa alone (alpha=0)   = 0.213 decades
+log10 spread needed for charged leptons   = 3.541 decades
+fraction of the hierarchy kappa supplies   = 6.0%
+fraction the alpha (VEV) terms must supply = 94.0%
+
+--> alpha carries ~95%+ of the hierarchy; kappa carries a few %.
+
+========================================================================
+3. delta_CP = phi12 + phi23 - phi13 : prediction or 3 free phases?
+========================================================================
+delta distribution over uniform free phases (deg bins):
+  [ -180.0, -150.0) :  8.38%
+  [ -150.0, -120.0) :  8.29%
+  [ -120.0,  -90.0) :  8.46%
+  [  -90.0,  -60.0) :  8.40%
+  [  -60.0,  -30.0) :  8.28%
+  [  -30.0,    0.0) :  8.35%
+  [    0.0,   30.0) :  8.27%
+  [   30.0,   60.0) :  8.17%
+  [   60.0,   90.0) :  8.43%
+  [   90.0,  120.0) :  8.36%
+  [  120.0,  150.0) :  8.24%
+  [  150.0,  180.0) :  8.37%
+
+mean |density| deviation from uniform (8.33%/bin) = 0.080 pp
+fraction of random phase draws within 5 deg of -87 = 2.78%  (a few % -> nothing special)
+
+--> delta is a LINEAR COMBINATION of 3 unconstrained VEV phases.
+    It is UNIFORM on the full circle: -87 deg is one choice among
+    all values, NOT a derived prediction. 3 free phases -> 1 output.
+
+========================================================================
+4. m3 ~= 0.058 eV : derived number or overall-scale fit?
+========================================================================
+largest dimensionless eigenvalue (alpha=0) = 1.2406
+to land m3 = 0.058 eV, overall scale  = 0.04675 eV
+  (0.058 eV = sqrt(dm^2_atm) ~ 0.05 eV, the KNOWN atmospheric scale)
+  The eigenvalue is O(1) and dimensionless; the eV value comes
+  ENTIRELY from choosing the overall (VEV x Yukawa-norm) scale.
+
+--> m3 = 0.058 eV is a SCALE FIT to the measured atmospheric mass,
+    not a derived output. The model fixes ratios (badly), never
+    the absolute eV scale.
+
+========================================================================
+5. PARAMETER LEDGER (free inputs vs genuine outputs)
+========================================================================
+  FREE PARAMETERS (real d.o.f.):
+    kappa                     1  (fixed 0.24 by fiat; inert for hierarchy)
+    alpha_1, alpha_2, alpha_3 3  (VEV reals -> set the mass ratios)
+    overall mass scale        1  (sets the eV / MeV magnitude, e.g. m3)
+    phi12, phi23, phi13       3  (complex VEV phases -> set delta_CP)
+    ---------------------------------------------------------------
+    TOTAL free reals          8
+
+  GENUINE OUTPUTS claimed:
+    m1, m2, m3                3  (fit by alpha_i + scale)
+    theta12,theta23,theta13   3  (ordering ~ kappa powers is the ONE real
+                                  qualitative kappa-output; VALUES wrong/CKM)
+    delta_CP                  1  (= sum of 3 free phases -> any value)
+    ---------------------------------------------------------------
+    TOTAL outputs             7
+
+  Free params (8) >= outputs (7).  The masses (3 alpha + scale for 3 masses)
+  and delta_CP (3 phases for 1 angle) are OVERDETERMINED-FREE: exact fits
+  with parameters to spare. The single genuine kappa-derived structure is
+  the small-angle ORDERING theta12 > theta23 > theta13 (~ kappa/2, k^3, k^4)
+  -- qualitatively CKM-like, quantitatively too small for PMNS
+  (see calculations/flavor-transport, Test H).
+
+========================================================================
+VERDICT
+========================================================================
+FIT dressed as derivation. The single coupling kappa does NOT derive
+the mass hierarchy: on {1,2,5} it yields three O(1) eigenvalues (spread
+< 0.3 decades) against the leptons' ~3.5-decade hierarchy. The alpha VEV
+terms carry ~95%+ of the hierarchy and fit 3 masses with 3 free reals
+(+ scale). delta_CP is a sum of 3 unconstrained phases -> uniform ->
+-87 deg is a choice, not a prediction. m3 = 0.058 eV is an overall-scale
+fit to the known atmospheric scale. Only the small-angle mixing ORDERING
+is a genuine (but CKM-sized, PMNS-failing) kappa output.

@@ -1,0 +1,54 @@
+=== RUN CAPTURE ===
+date:    2026-07-19
+corpus:  v0.20.1 (working tree; git branch claude/alignment-tattoo-ideas-rmuxk9)
+python:  Python 3.11.15
+sympy:   1.14.0
+numpy:   2.4.6
+command: python3 calculations/higgs-traces/higgs_traces.py
+===================
+
+=== Setup ===
+flavor points n = [1, 2, 5]
+distances: |1-2|=1  |1-5|=4  |2-5|=3
+D_F entries: D12=k^1  D13=k^4  D23=k^3
+
+=== Validation anchor: Tr(H^2) = 2 sum_{i<j} H_ij^2 (symmetric build) ===
+Tr(H^2)          = 2*a1**2*kappa**8 + 2*a1**2*kappa**2 - 4*a1*a2*kappa**2 - 4*a1*a3*kappa**8 + 2*a2**2*kappa**6 + 2*a2**2*kappa**2 - 4*a2*a3*kappa**6 + 2*a3**2*kappa**8 + 2*a3**2*kappa**6
+2*sum_{i<j}H_ij^2 = 2*a1**2*kappa**8 + 2*a1**2*kappa**2 - 4*a1*a2*kappa**2 - 4*a1*a3*kappa**8 + 2*a2**2*kappa**6 + 2*a2**2*kappa**2 - 4*a2*a3*kappa**6 + 2*a3**2*kappa**8 + 2*a3**2*kappa**6
+identity holds   : True
+
+=== Tr(H^2) ===
+actual (Hermitian build)     : 2*a1**2*kappa**8 + 2*a1**2*kappa**2 - 4*a1*a2*kappa**2 - 4*a1*a3*kappa**8 + 2*a2**2*kappa**6 + 2*a2**2*kappa**2 - 4*a2*a3*kappa**6 + 2*a3**2*kappa**8 + 2*a3**2*kappa**6
+actual (antisym literal build): -2*a1**2*kappa**8 - 2*a1**2*kappa**2 + 4*a1*a2*kappa**2 + 4*a1*a3*kappa**8 - 2*a2**2*kappa**6 - 2*a2**2*kappa**2 + 4*a2*a3*kappa**6 - 2*a3**2*kappa**8 - 2*a3**2*kappa**6
+claimed                      : 2*a1**2*kappa**8 + 2*a1**2*kappa**2 - 4*a1*a2*kappa**2 - 4*a1*a3*kappa**8 + 2*a2**2*kappa**6 + 2*a2**2*kappa**2 - 4*a2*a3*kappa**6 + 2*a3**2*kappa**8 + 2*a3**2*kappa**6
+MATCH (Hermitian vs claim)   : True
+antisym build == -claim      : True
+
+=== Tr(H^4) ===
+actual Tr(H^4) (Hermitian build):
+    2*a1**4*kappa**16 + 4*a1**4*kappa**10 + 2*a1**4*kappa**4 - 8*a1**3*a2*kappa**10 - 8*a1**3*a2*kappa**4 - 8*a1**3*a3*kappa**16 - 8*a1**3*a3*kappa**10 + 4*a1**2*a2**2*kappa**14 + 4*a1**2*a2**2*kappa**10 + 4*a1**2*a2**2*kappa**8 + 12*a1**2*a2**2*kappa**4 - 8*a1**2*a2*a3*kappa**14 + 16*a1**2*a2*a3*kappa**10 - 8*a1**2*a2*a3*kappa**8 + 12*a1**2*a3**2*kappa**16 + 4*a1**2*a3**2*kappa**14 + 4*a1**2*a3**2*kappa**10 + 4*a1**2*a3**2*kappa**8 - 8*a1*a2**3*kappa**8 - 8*a1*a2**3*kappa**4 - 8*a1*a2**2*a3*kappa**14 - 8*a1*a2**2*a3*kappa**10 + 16*a1*a2**2*a3*kappa**8 + 16*a1*a2*a3**2*kappa**14 - 8*a1*a2*a3**2*kappa**10 - 8*a1*a2*a3**2*kappa**8 - 8*a1*a3**3*kappa**16 - 8*a1*a3**3*kappa**14 + 2*a2**4*kappa**12 + 4*a2**4*kappa**8 + 2*a2**4*kappa**4 - 8*a2**3*a3*kappa**12 - 8*a2**3*a3*kappa**8 + 4*a2**2*a3**2*kappa**14 + 12*a2**2*a3**2*kappa**12 + 4*a2**2*a3**2*kappa**10 + 4*a2**2*a3**2*kappa**8 - 8*a2*a3**3*kappa**14 - 8*a2*a3**3*kappa**12 + 2*a3**4*kappa**16 + 4*a3**4*kappa**14 + 2*a3**4*kappa**12
+actual Tr(H^4) (antisym build)  :
+    2*a1**4*kappa**16 + 4*a1**4*kappa**10 + 2*a1**4*kappa**4 - 8*a1**3*a2*kappa**10 - 8*a1**3*a2*kappa**4 - 8*a1**3*a3*kappa**16 - 8*a1**3*a3*kappa**10 + 4*a1**2*a2**2*kappa**14 + 4*a1**2*a2**2*kappa**10 + 4*a1**2*a2**2*kappa**8 + 12*a1**2*a2**2*kappa**4 - 8*a1**2*a2*a3*kappa**14 + 16*a1**2*a2*a3*kappa**10 - 8*a1**2*a2*a3*kappa**8 + 12*a1**2*a3**2*kappa**16 + 4*a1**2*a3**2*kappa**14 + 4*a1**2*a3**2*kappa**10 + 4*a1**2*a3**2*kappa**8 - 8*a1*a2**3*kappa**8 - 8*a1*a2**3*kappa**4 - 8*a1*a2**2*a3*kappa**14 - 8*a1*a2**2*a3*kappa**10 + 16*a1*a2**2*a3*kappa**8 + 16*a1*a2*a3**2*kappa**14 - 8*a1*a2*a3**2*kappa**10 - 8*a1*a2*a3**2*kappa**8 - 8*a1*a3**3*kappa**16 - 8*a1*a3**3*kappa**14 + 2*a2**4*kappa**12 + 4*a2**4*kappa**8 + 2*a2**4*kappa**4 - 8*a2**3*a3*kappa**12 - 8*a2**3*a3*kappa**8 + 4*a2**2*a3**2*kappa**14 + 12*a2**2*a3**2*kappa**12 + 4*a2**2*a3**2*kappa**10 + 4*a2**2*a3**2*kappa**8 - 8*a2*a3**3*kappa**14 - 8*a2*a3**3*kappa**12 + 2*a3**4*kappa**16 + 4*a3**4*kappa**14 + 2*a3**4*kappa**12
+sym == antisym                  : True
+
+Tr(H^4) == (1/2) Tr(H^2)^2 ?    : True
+
+=== Triadic cross-term test ===
+triple product b*c*d = D12*D13*D23 * k^8 (k-power = k^{1+4+3}=k^8)
+Tr(H^3) (Hermitian build)       : 6*kappa**8*Abs(a1 - a2)*Abs(a1 - a3)*Abs(a2 - a3)
+det(H)  (Hermitian build)       : 2*kappa**8*Abs(a1 - a2)*Abs(a1 - a3)*Abs(a2 - a3)
+
+coefficient of k^8 in Tr(H^4)   : 4*a1**2*a2**2 - 8*a1**2*a2*a3 + 4*a1**2*a3**2 - 8*a1*a2**3 + 16*a1*a2**2*a3 - 8*a1*a2*a3**2 + 4*a2**4 - 8*a2**3*a3 + 4*a2**2*a3**2
+claimed k^8 triadic coeff       : 4*a1**2*a2 - 4*a1**2*a3 - 4*a1*a2**2 + 4*a1*a3**2 + 4*a2**2*a3 - 4*a2*a3**2
+match?                          : False
+
+=== Numerical check (kappa=0.24, random a_i) ===
+a_i = [-0.32514199 -0.65359187 -0.36232631]  kappa = 0.24
+Tr(H^2) numeric              : 0.012460153050638589
+Tr(H^2) claimed              : 0.012460153050638587  diff: 1.734723475976807e-18
+Tr(H^4) numeric              : 7.762770702266907e-05
+Tr(H^4) = 0.5*Tr(H^2)^2      : 7.762770702266904e-05  diff: 2.710505431213761e-20
+[claimed triadic 4|..|k^8]   : 1.5662749250406994e-07  -- magnitude vs Tr(H^4): 0.0020176751125513875
+
+antisym Tr(H^2) numeric      : -0.012460153050638589  (= -claim: -0.012460153050638587 )
+antisym Tr(H^4) numeric      : 7.762770702266907e-05

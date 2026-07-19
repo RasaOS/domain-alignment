@@ -190,7 +190,14 @@ v0.20.2 = **the SU(3)_A correction** (spectral-triple.md §4 — the 2-3
 lattice does not seed su(3): [T₂,T₃]=0 exactly, closure su(2)⊕sp(2) dim 13;
 SU(2)_A/U(1)_A stand, σ₃ orientation fixed, 12:1:6 couplings flagged
 conditional; motivated by `calculations/triad-first-tests/` + its
-`CODE-AUDIT.md`). Additive ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
+`CODE-AUDIT.md`); v0.20.3 = **the overclaim sweep** (four audits correct the
+corpus's "derive a specific SM number" claims: spectral-triple.md §5 Yukawa
+masses/δ_CP/m₃ = fit not derived — κ gives ordering only [`yukawa-hierarchy/`];
+§5 Higgs Tr(H⁴)=½Tr(H²)² math fix, triadic term is cubic [`higgs-traces/`];
+alignment-laws.md Law 5 "fixes K=8π"→"matches Einstein" [`gravity-coupling/`];
+spectral-triple.md §4 κ/λ/g "possibly linked"→coincidence
+[`coupling-coincidence/`]; the ten axioms + Thm 1–2 + fibers untouched).
+Additive ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 
 **Dedup discipline:** before ingesting, compare the incoming file's

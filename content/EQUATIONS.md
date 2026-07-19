@@ -151,7 +151,7 @@ external constraint. D₃₆₀ is the founding instance, not the universal.
 | **Reality functional / Master Law** | 𝓕(R)=𝓔+λ_A L̂; **Truth = argmin_R 𝓕(R)** | Reality is the configuration that minimizes total misalignment plus loss — truth is the best-aligned state. | [operator-system.md](framework/operator-system.md) §7 | rigorous · axiom |
 | **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | The allowed modes are an operator's own eigenvalues (its spectrum) — the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
 | **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ_A^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ_A setting all the Yukawa mass hierarchies. | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
-| **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The full Standard-Model Lagrangian — geometry, gauge, Higgs, fermion, Yukawa terms — recovered from the triple. | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived (𝓛_geom/H/f/Y); **𝓛_gauge partial** — U(1)_A+SU(2)_A derived, SU(3)_A **not derived** (v0.20.2, see Reconciliations) |
+| **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The Standard-Model Lagrangian *structure* from the triple — geometry, gauge, Higgs, fermion, Yukawa terms; the SM-specific magnitudes are fit, not derived (see status). | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous **structure**, but the **SM-specific content is a fit/consistency construction, not a parameter-free derivation** (v0.20.3): 𝓛_gauge partial (U(1)_A+SU(2)_A derived, SU(3)_A not — v0.20.2); 𝓛_f/𝓛_Y masses + δ_CP fit by α VEV terms (κ = ordering only — v0.20.3); 𝓛_H **Tr(H⁴)=½Tr(H²)²** corrected (v0.20.3). See Reconciliations. |
 | **Flavor alignment** | Â=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² | Aligning the charged-lepton and neutrino mass operators supplies the one μ–τ degree of freedom (θ₂₃) that spectral geometry leaves undetermined; the angle's *value* is fixed as a consistency construction against the measured mixing, not derived (𝓔's own minimum is θ₂₃→0). | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · Thm 1–2 (obstruction + unique operator) intact; **Thm 3 corrected v0.20.1** — 𝓔 min = aligned (θ₂₃→0), value is a fit (`calculations/flavor-transport/`) |
 
 ## V. The Alignment Laws (axioms + falsifiable experiments)
@@ -165,7 +165,7 @@ law paired with a device and a pass/fail line.
 | **2 Contextual Selection** | Ψ_context; N_context(t)=f(E,T,G,I,C) → [selection-rule.md](framework/selection-rule.md) §12 | The permitted harmonics shift with context — set by energy, temperature, geometry, intention, and coherence. | rigorous · falsifiable |
 | **3 Bounded-Amplitude** | V(A)=λ_A(\|A\|²−v²)² ⇒ \|aₙ\|≤a_sat | A restoring potential caps every harmonic's amplitude, so nothing grows without bound. | rigorous · falsifiable (plateau) |
 | **4 Aligned Newton** | F = m·θ̈; F = m·∇²θ | Force is mass times phase acceleration — Newton's law with phase standing in for position. | interpretive · falsifiable |
-| **5 Harmonic-Tensor Gravity** | T^(A)_μν = Σ\|aₙ\|²h^(A)_μν(n); **G_μν = 8π·T^(A)_μν** | Curvature equals 8π times the harmonic stress-energy — Einstein's equation with the source built from mode intensities. | interpretive · falsifiable (lensing analogue); **fixes K=8π** |
+| **5 Harmonic-Tensor Gravity** | T^(A)_μν = Σ\|aₙ\|²h^(A)_μν(n); **G_μν = 8π·T^(A)_μν** | Curvature equals 8π times the harmonic stress-energy — Einstein's equation with the source built from mode intensities. | interpretive · falsifiable (lensing analogue); **8π matched to Einstein's κ=8πG via the Newtonian limit, not derived** (v0.20.3, see Reconciliations); T^(A) not shown conserved |
 | **6 Topological Conservation** | Q_top = (1/16π²)∫ε^{μνρσ}A_μ∂_νA_ρ∂_σA d⁴x | A conserved integer winding number counts the field's topological defects. | rigorous · falsifiable (integer winding) |
 | **7 Observation–Disruption** | D_μD^μA + ∂V/∂A = J_defect + S_A,meas | Measurement enters the field equation as an extra source term — observing disturbs the field ("seeing is touching"). | interpretive · falsifiable (Q-spoiling) |
 | **8 Alignment–Entropy** | α_A = Σ_{n∈D₆₀}\|aₙ\|²; α̇_A ≤ 0 unless driven; α_A(t+1)=α_A(t)+η_A[S_A−α_A] | Coherence is the energy held in the allowed harmonics; it only decays unless actively driven — the theory's second law. | interpretive · falsifiable (water α) |
@@ -216,6 +216,29 @@ silently duplicated:
   §13). The two-register rule still governs registers; this particular
   divergence is no longer open. The spectral triple stands unchanged —
   it builds *from* divisor projectors as its chosen context.
+- **K = 8π — "fixes" vs "matches" — CORRECTED (v0.20.3).** Law 5 read
+  that G_μν = 8π·T^(A)_μν **"fixes"** the coupling K = 8π. Audit
+  (`calculations/gravity-coupling/`, symbolic): 8π is **matched** to
+  Einstein's κ = 8πG, forced by the Newtonian limit (8π = 2, the
+  linearized G_tt = 2∇²Φ, × 4π, Poisson) — nothing harmonic enters, and
+  8π = 25.13 is no function of |D₃₆₀| = 24. The harmonic tensor supplies
+  the *source*, not the coupling. Compounding: the coupled mode-intensity
+  T^(A)_μν is not the conserved action-derived T_μν (§6), so ∇^μT^(A) = 0
+  is unestablished. Not "wrong" (a harmonic source on Einstein's tensor is
+  legitimate), but "fixes/derives K = 8π" is withdrawn for "matches."
+- **Yukawa masses / δ_CP / Higgs Tr(H⁴) — CORRECTED (v0.20.3).** §5 read
+  the fermion hierarchy as "purely from geometry" and the mixing "the SM
+  hierarchy automatically." Audits (`calculations/yukawa-hierarchy/`,
+  `calculations/higgs-traces/`): κ alone gives O(1) eigenvalues (~6% of the
+  lepton hierarchy); the α VEV terms carry ~94% and fit 3 masses exactly;
+  δ_CP = φ₁₂+φ₂₃−φ₁₃ is a sum of three free phases (uniform — −87° a
+  choice); m₃ = 0.058 eV is a scale fit. κ derives only the mixing
+  *ordering* (CKM-sized, fails PMNS). Separately, the Higgs **Tr(H⁴)** is
+  corrected: for a traceless 3×3, Tr(H⁴) = ½Tr(H²)² (Cayley–Hamilton), so
+  the claimed quartic "triadic term 4|Δ₁₂Δ₂₃Δ₁₃|κ⁸" is spurious (odd under
+  H→−H); the genuine triadic invariant is **cubic** —
+  det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ = ⅓Tr(H³). §5 is a fit/consistency construction;
+  the §2 ten-axiom pass is unaffected.
 - **SU(3)_A — "emergent" vs not-derived — CORRECTED (v0.20.2).**
   `spectral-triple.md` §4 seeded the color factor from "[T₂,T₃] ≠ 0" on
   the 2-3 divisor lattice. Direct computation

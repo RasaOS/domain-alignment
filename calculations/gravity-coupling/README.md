@@ -188,3 +188,8 @@ via the ingestion protocol.)
 pip install sympy
 python3 calculations/gravity-coupling/weak_field_coupling.py
 ```
+
+
+---
+
+**Resolved (v0.20.3).** Per CKR's go-ahead, `alignment-laws.md` Law 5 was corrected: **"fixes K = 8π" → "matches Einstein's κ = 8πG"** (fixed by the Newtonian limit, not derived; the coupled T^(A) is not the conserved §6 tensor). Synced to `EQUATIONS.md:168` + Reconciliations, `SYMBOLS.md` (K), `vocabulary.md`, and the Law-5 Synthesis line.

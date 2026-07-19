@@ -121,3 +121,8 @@ sector**, so λ cannot be an output.
 pip install -r calculations/requirements.txt
 python3 calculations/coupling-coincidence/coupling_coincidence.py
 ```
+
+
+---
+
+**Resolved (v0.20.3).** Per CKR's go-ahead, `spectral-triple.md` §4's parenthetical was tightened: **"possibly linked" → "a coincidence, not a link"** (three disjoint sectors, no mechanism; the lepton-only triple has no quark sector so λ can't be an output; ~1-in-10 null).

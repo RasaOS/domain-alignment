@@ -140,3 +140,8 @@ Tr(H⁴). The Tr(H²) result stands unconditionally.
 pip install sympy numpy
 python3 calculations/higgs-traces/higgs_traces.py
 ```
+
+
+---
+
+**Resolved (v0.20.3).** Per CKR's go-ahead (most-complete option), `spectral-triple.md` §5 was corrected: **Tr(H⁴) = ½Tr(H²)²** (no triadic term), with a note that the genuine triadic invariant is **cubic** — det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ = ⅓Tr(H³), a candidate Tr(H³) coupling. Tr(H²) kept (verified exact). Synced to `EQUATIONS.md` Reconciliations.

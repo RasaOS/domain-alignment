@@ -78,11 +78,17 @@ concrete experiment that can say *no*. Canonical equation homes are in
 - **Axiom:** replace stress–energy with a harmonic tensor built from
   allowed mode intensities.
 - **Equations:** T_μν(x) = Σ_{n∈D₃₆₀} |aₙ(x)|² h_μν^(n); curvature
-  **G_μν = 8π Σ_{n∈D₃₆₀} |aₙ|² h_μν^(n)**. This **fixes the
-  proportionality constant** the Resonance Gravity equation
-  ([resonance-equations.md](resonance-equations.md) §3, G_μν = K·R_μν)
-  left open: **K = 8π**, with the mode-intensity tensor. (Reconciliation
-  of the three tensor forms: [../EQUATIONS.md](../EQUATIONS.md).)
+  **G_μν = 8π Σ_{n∈D₃₆₀} |aₙ|² h_μν^(n)**. The 8π **matches Einstein's
+  constant** (κ = 8πG/c⁴): it is fixed by the **Newtonian limit**
+  (8π = 2, from the linearized G_tt = 2∇²Φ, × 4π, from Poisson), **not
+  derived** from the harmonic structure — the mode intensities supply the
+  *source*, not the coupling. (Corrected v0.20.3 —
+  `calculations/gravity-coupling/`; this supersedes the earlier "fixes
+  K = 8π" reading. Note the coupled mode-intensity tensor is **not** the
+  conserved action-derived T_μν of
+  [selection-rule.md](selection-rule.md) §6, so ∇^μT^(A) = 0
+  is unestablished. Tensor-form reconciliation:
+  [../EQUATIONS.md](../EQUATIONS.md).)
 - **Falsifiable (analog):** in a metamaterial where |aₙ|² is sculpted,
   probe beams follow bent geodesics ∝ the programmed Σ|aₙ|² profile
   (lensing analogue); re-mapping re-routes them predictably.
@@ -180,8 +186,8 @@ The Alignment Laws are the theory made **falsifiable and buildable**:
 nine axioms, each reduced to minimal equations and paired with a device
 and a pass/fail line, on one AUFT backbone. They gather the corpus's
 threads — the selection rule (Laws 1–2), saturation (Law 3), phase
-dynamics (Law 4), harmonic-tensor gravity with **K = 8π** fixed
-(Law 5), topological defects (Law 6), measurement-as-disruption
+dynamics (Law 4), harmonic-tensor gravity with **K = 8π** matched to
+Einstein (Law 5), topological defects (Law 6), measurement-as-disruption
 (Law 7), an alignment–entropy second law (Law 8), and protected closure
 — only linked defects carry conserved charge (Law 9) — into a single
 experimental programme. Where the interpretive register says "only what

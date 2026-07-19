@@ -137,3 +137,8 @@ the canon change, if CKR rules for it, follows the ingestion protocol.
 pip install -r calculations/requirements.txt
 python3 calculations/yukawa-hierarchy/yukawa_audit.py
 ```
+
+
+---
+
+**Resolved (v0.20.3).** Per CKR's go-ahead, `spectral-triple.md` §5 was corrected: the fermion masses / mixing / δ_CP / m₃ are restated as a **consistency/fit construction** (κ derives the mixing *ordering* only; the α VEV terms carry the hierarchy magnitudes; δ_CP is a free-phase choice; m₃ a scale fit). Synced to `EQUATIONS.md` (A-SM row + a Reconciliations entry). The §2 ten-axiom NCG pass is untouched. This record + `CODE-AUDIT.md` are the provenance.

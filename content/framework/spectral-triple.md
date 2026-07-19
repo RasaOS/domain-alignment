@@ -113,8 +113,13 @@ The coupling story rests on the same seed and is flagged with it: the
 g₁⁻²:g₂⁻²:g₃⁻² = 12:1:6) presupposes the three-factor gauge structure
 the color factor does not supply — so the 12:1:6 ratio is **conditional
 on** an SU(3)_A that is not derived. (The notebook's flagged numerical
-neighborhood — g ≈ 0.204, Cabibbo λ ≈ 0.224, κ ≈ 0.24 — is recorded as a
-coincidence to watch, not a result.)
+neighborhood — g ≈ 0.204, Cabibbo λ ≈ 0.224, κ ≈ 0.24 — is a
+**coincidence, not a link** (audited, `calculations/coupling-coincidence/`,
+v0.20.3): the three sit in disjoint sectors — gauge (g = 1/√24, an integer
+divisor count), lepton flavor (κ ≈ √(m_μ/m_τ), a mass-ratio fit), and
+quark mixing (λ = sin θ_C, a measured input the lepton-only
+one-generation triple cannot even produce) — with no mechanism connecting
+them; a cluster this tight (≈18% span) is a ~1-in-10 null event.)
 
 > **Correction (v0.20.2 — computation + source audit).** §4's original
 > "[T₂,T₃] ≠ 0 → emergent SU(3)_A" is **withdrawn**: [T₂,T₃] = 0 exactly
@@ -141,18 +146,38 @@ Connes–Chamseddine form) expands by heat kernel into:
 - **Geometric:** 𝓛_geom = C_geom Σ_{n∈D₃₆₀} n² — the resonance energy
   of the harmonic tower (cosmological-term analogue).
 - **Gauge:** −¼Σ g_j⁻² Tr(F_j²) for B_μ, W_μⁱ, G_μᵃ.
-- **Higgs:** 𝓛_H = |D_μH|² − μ²Tr(H²) − λTr(H⁴), with the traces
-  computed in closed form in κ-powers:
-  Tr(H²) = 2[Δ₁₂²κ² + Δ₁₃²κ⁸ + Δ₂₃²κ⁶] and Tr(H⁴) with the **triadic
-  coupling term** 4|Δ₁₂Δ₂₃Δ₁₃|κ⁸ (Δᵢⱼ = (aᵢ−aⱼ)_vev). VEV analysis →
-  |a₁−a₂| ≪ |a₁−a₃|, |a₂−a₃|; v ≈ |a₁−a₂|·κ.
-- **Fermion masses:** M_f = D_F + H_vev → hierarchical eigenvalues
-  m₃ ≈ 1+κ(1+α₁), m₂ ≈ 1−κ(1+α₁), m₁ ≈ 1−κ⁴(1+α₃)²−κ⁶(1+α₂)² —
-  heavy/mid/ultra-light purely from geometry.
+- **Higgs:** 𝓛_H = |D_μH|² − μ²Tr(H²) − λTr(H⁴). For H a traceless 3×3
+  (κ-power of each term = κ^{2|nᵢ−nⱼ|}; Δᵢⱼ = (aᵢ−aⱼ)_vev):
+  **Tr(H²) = 2[Δ₁₂²κ² + Δ₁₃²κ⁸ + Δ₂₃²κ⁶]** and
+  **Tr(H⁴) = ½Tr(H²)²** (Cayley–Hamilton) — a pure function of Tr(H²),
+  with **no independent triadic term** (corrected; see the §5 note). VEV
+  analysis → |a₁−a₂| ≪ |a₁−a₃|, |a₂−a₃|; v ≈ |a₁−a₂|·κ.
+- **Fermion masses:** M_f = D_F + H_vev → eigenvalues
+  m₃ ≈ 1+κ(1+α₁), m₂ ≈ 1−κ(1+α₁), m₁ ≈ 1−κ⁴(1+α₃)²−κ⁶(1+α₂)²
+  (heavy/mid/ultra-light) — the *ordering* from κ, the *magnitudes* fit
+  by the α VEV terms (corrected; see the §5 note).
 - **Mixing:** θ₁₂ ≈ κ(1+α₁)/2 (largest), θ₂₃ ~ κ³, θ₁₃ ~ κ⁴ — the SM
-  mixing hierarchy automatically; complex VEV phases give a CKM-like
-  CP phase δ ≈ φ₁₂+φ₂₃−φ₁₃. (Claimed outputs include
-  m₃ ≈ 0.058 eV and δ_CP ~ −87°.)
+  mixing *ordering* from κ, but **CKM-sized** (small), so it misses the
+  large near-maximal PMNS angles (cf. `flavor-transport/` Test H). The
+  CP phase δ ≈ φ₁₂+φ₂₃−φ₁₃ is a sum of **three free VEV phases**. (Earlier
+  "claimed outputs" m₃ ≈ 0.058 eV and δ_CP ~ −87° are an overall-scale fit
+  and a free-phase choice — see the §5 note.)
+
+> **Correction (v0.20.3 — audits).** "purely from geometry" and "the SM
+> mixing hierarchy automatically" overstated a **fit**: on {1,2,5},
+> κ = 0.24 gives three O(1) eigenvalues (~0.2-decade spread) while the real
+> leptons span ~3.5 decades — κ carries ≈6% of the hierarchy, the α VEV
+> terms ≈94% (3 α + one overall scale fit 3 masses exactly); δ_CP is a sum
+> of three free phases (uniform — −87° a choice) and m₃ = 0.058 eV is a
+> scale fit to √(Δm²_atm). So §5 is a **consistency/fit construction** (as
+> §4 flavor became in v0.20.1): κ derives the mixing *ordering* only, not
+> the SM's specific magnitudes. Separately, the Higgs **Tr(H⁴) = ½Tr(H²)²**
+> correction above removes a spurious triadic term — a triple product is
+> odd under H→−H and cannot sit in the even Tr(H⁴); the genuine triadic
+> invariant is **cubic**: det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ = ⅓Tr(H³), a candidate
+> Tr(H³) coupling, not a Tr(H⁴) one. The §2 ten-axiom NCG pass is
+> **unaffected**. Provenance: `calculations/yukawa-hierarchy/` (+ its
+> `CODE-AUDIT.md`), `calculations/higgs-traces/`.
 
 ## 6. RG behavior and scales
 

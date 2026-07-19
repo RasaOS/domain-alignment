@@ -4,6 +4,49 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.3 — 2026-07-19
+
+### Corrections — the overclaim sweep (four audits: masses, gravity, couplings, Higgs)
+
+**Canon corrections** motivated by four lab-notebook audits (each built +
+ground-truth-validated + independently re-verified). All target the corpus's
+"we *derive* a specific Standard-Model number" claims; each restates the
+overclaim to match what the audit found. **The surviving machinery is
+untouched** — the ten Connes axioms, the SO(2) obstruction (Thm 1–2), the
+exact su(2)/U(1) fibers, the selection rule, composition, and Law 9.
+
+- **Yukawa masses = fit** (`calculations/yukawa-hierarchy/`). `spectral-triple.md`
+  §5's "hierarchical eigenvalues … purely from geometry" and "the SM mixing
+  hierarchy automatically" overstated a fit: on {1,2,5}, κ = 0.24 gives three
+  O(1) eigenvalues (~0.2-decade spread) vs the leptons' ~3.5 decades — κ
+  carries ≈6% of the hierarchy, the α VEV terms ≈94% (3 α + one scale fit 3
+  masses); δ_CP = φ₁₂+φ₂₃−φ₁₃ is a sum of three free phases (uniform — −87° a
+  choice); m₃ = 0.058 eV is a scale fit to √(Δm²_atm). §5 restated as a
+  consistency/fit construction (κ derives the mixing *ordering* only,
+  CKM-sized, fails PMNS). Code corroborates (O(1) ratios; δ read off; mixing
+  scored vs measured angles).
+- **Higgs Tr(H⁴) corrected** (`calculations/higgs-traces/`). For H a traceless
+  3×3, Tr(H⁴) = ½Tr(H²)² (Cayley–Hamilton), so §5's claimed quartic "triadic
+  coupling term 4|Δ₁₂Δ₂₃Δ₁₃|κ⁸" is spurious (a triple product is odd under
+  H→−H). The genuine triadic invariant is **cubic**: det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ =
+  ⅓Tr(H³) — noted as a Tr(H³) candidate. Tr(H²) verified exact and kept.
+- **Law 5 "fixes K=8π" → "matches"** (`calculations/gravity-coupling/`). 8π is
+  matched to Einstein's κ = 8πG, forced by the Newtonian limit (8π = 2, the
+  linearized G_tt = 2∇²Φ, × 4π, Poisson) — nothing harmonic enters; and the
+  coupled mode-intensity T^(A) is not the conserved §6 tensor. `alignment-laws.md`
+  Law 5 + Synthesis, `EQUATIONS.md:168`, `SYMBOLS.md` K, `vocabulary.md` synced.
+- **κ/λ/g "possibly linked" → coincidence** (`calculations/coupling-coincidence/`).
+  Three disjoint sectors (g = 1/√24 count, κ ≈ √(m_μ/m_τ) mass-fit, λ = sin θ_C
+  measured — the lepton-only triple has no quark sector, so λ can't be an
+  output); ~1-in-10 null. `spectral-triple.md` §4 parenthetical tightened.
+
+**Registry:** `EQUATIONS.md` gains two Reconciliations entries ("K = 8π —
+fixes vs matches", "Yukawa masses / δ_CP / Higgs Tr(H⁴)") and its Law-5 +
+A-SM rows re-statused. CHANGELOG + rasa.json (0.20.2 → 0.20.3) + CLAUDE.md
+synced. Patch bump (doc-sync / corrections; no new content).
+
+---
+
 ## 0.20.2 — 2026-07-19
 
 ### Correction — spectral-triple.md §4 (SU(3)_A is not derived from the lattice)

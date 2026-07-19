@@ -142,10 +142,17 @@ divisors act as operators they are **diagonal projectors**
 explicit SU(3) yet,"* and the only SU(3) present is the standard hardcoded
 Gell-Mann set. The σ₃=[T₅,T₅†] fiber is absent from code. So flag 1 is
 refuted by computation *and* unbacked by implementation (the emergent-SU(3)
-claim is aspirational); flag 2 is a notebook-only hand-derivation. The §4
-correction (restate SU(3)_A as not-derived; record closure = su(2)⊕sp(2)
-dim 13; fix σ₃ orientation) still **awaits CKR's go-ahead** — nothing in
-`content/` edited by this topic.
+claim is aspirational); flag 2 is a notebook-only hand-derivation.
+
+**Resolved (2026-07-19, v0.20.2).** Per CKR's go-ahead, `spectral-triple.md`
+§4 was corrected: **U(1)_A (phase) + SU(2)_A (5-fiber) derived exactly;
+SU(3)_A aspirational/not-derived** (2-3 lattice [T₂,T₃]=0, closure
+su(2)⊕sp(2) dim 13); σ₃ orientation fixed; the 12:1:6 "divisor-class
+unification" flagged conditional; §2's ten Connes axioms untouched. Synced
+edits to §7, the Synthesis, `vocabulary.md`, and `EQUATIONS.md`
+(+ Reconciliations). This record + `CODE-AUDIT.md` are the provenance. (The
+positive D(60) = triad-closed core result remains available for ingestion if
+the author wants it stated in canon.)
 
 ## Reproduce
 

@@ -185,8 +185,12 @@ validated in `calculations/protected-closure/`); v0.20.1 = **the θ₂₃
 correction** (flavor-alignment.md §4/Thm 3 restated as a consistency/fit
 construction — the misalignment functional's minimum is *minimal* mixing,
 and the code fixes θ₂₃ by scoring against the measured angle; Theorems 1–2
-intact; motivated by `calculations/flavor-transport/` + its `CODE-AUDIT.md`).
-Additive ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
+intact; motivated by `calculations/flavor-transport/` + its `CODE-AUDIT.md`);
+v0.20.2 = **the SU(3)_A correction** (spectral-triple.md §4 — the 2-3
+lattice does not seed su(3): [T₂,T₃]=0 exactly, closure su(2)⊕sp(2) dim 13;
+SU(2)_A/U(1)_A stand, σ₃ orientation fixed, 12:1:6 couplings flagged
+conditional; motivated by `calculations/triad-first-tests/` + its
+`CODE-AUDIT.md`). Additive ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 
 **Dedup discipline:** before ingesting, compare the incoming file's

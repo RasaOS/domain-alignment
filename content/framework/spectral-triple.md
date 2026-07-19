@@ -76,30 +76,58 @@ D_A = D + A + JAJ⁻¹ with A = Σaᵢ[D,bᵢ]:
   fluctuation H = [D_F, A_F], a 3×3 off-diagonal Hermitian "alignment
   misfit" operator.
 
-## 4. Emergent gauge group from the divisor lattice
+## 4. Gauge group from the divisor lattice
 
 Each divisor d = 2ᵃ3ᵇ5ᶜ (a≤3, b≤2, c≤1). The prime-decomposition
-clusters generate the gauge structure:
+clusters were proposed to generate the full gauge structure. **Two of
+the three factors hold; the color factor does not derive as stated**
+(corrected v0.20.2 — see the note that closes this section):
 
-- **SU(3)_A** from the 2–3 lattice: the 12 divisors 2ᵃ3ᵇ form a 4×3
-  grid; T₂: d↦2d and T₃: d↦3d act as raising operators with
-  [T₂,T₃] ≠ 0 — eight generators on a 3-dimensional representation
-  (an A₂-root-lattice precursor of color).
-- **SU(2)_A** from the 5-fiber: d ↔ 5d is a Z₂ doublet; σ₁ = T₅+T₅†,
-  σ₂ = i(T₅−T₅†), σ₃ = [T₅,T₅†] satisfy the su(2) relations.
-- **U(1)_A** from the global phase operator e^{iθΦ̂}.
+- **SU(2)_A from the 5-fiber — holds (exact).** d ↔ 5d is a Z₂ doublet;
+  σ₁ = T₅+T₅†, σ₂ = i(T₅−T₅†), σ₃ = [T₅,T₅†] close an **exact su(2)**
+  (residual 0, machine precision). Orientation fix: the literal
+  σ₃ = [T₅,T₅†] gives **[σ₁,σ₂] = −2iσ₃** (the sign as first written was
+  flipped — su(2) either way).
+- **U(1)_A from the global phase operator e^{iθΦ̂} — holds.**
+- **SU(3)_A from the 2–3 lattice — NOT derived (aspirational).** The
+  proposed seed — "T₂: d↦2d and T₃: d↦3d act as raising operators with
+  [T₂,T₃] ≠ 0 → eight generators on a 3-dim rep" — is **refuted**. On the
+  2-3 divisor box (which factorizes as ℂ⁴⊗ℂ³) **[T₂,T₃] = 0 exactly**
+  (and [T₂,T₃†] = 0): all cross-prime structure is abelian. The honest
+  Lie closure of the 2-3 grid is **su(2)(spin-1) ⊕ sp(2) ≅ so(5),
+  dim 13** — structured and exactly closing, but **nothing selects
+  su(3)**. The "A₂-root-lattice precursor" is exponent-space *geometry*,
+  not gauge algebra.
+
+So the structure the lattice actually derives is **U(1)_A × SU(2)_A**
+(phase + 5-fiber); the color factor is an **open aspiration**, not a
+lattice consequence:
 
 ```
-G_A-SM = U(1)_A × SU(2)_A × SU(3)_A
+G_A-SM = U(1)_A × SU(2)_A × [ SU(3)_A — aspirational, not derived ]
 ```
 
-— the Standard Model's gauge structure, arising from divisor resonance
-rather than postulated matrix algebras. Couplings are **geometric,
-not free**: g⁻² ∝ divisor multiplicities (|D₃₆₀| = 24 → g ≈ 0.204 for
-a single sector; class partition gives g₁⁻²:g₂⁻²:g₃⁻² = 12:1:6) — a
-"divisor-class unification" replacing SM-style unification. (The
-notebook flags the numerical neighborhood of g ≈ 0.204, the Cabibbo
-λ ≈ 0.224, and κ ≈ 0.24 as possibly linked.)
+The coupling story rests on the same seed and is flagged with it: the
+"divisor-class unification" g⁻² ∝ divisor multiplicities
+(|D₃₆₀| = 24 → g ≈ 0.204 for a single sector; class partition
+g₁⁻²:g₂⁻²:g₃⁻² = 12:1:6) presupposes the three-factor gauge structure
+the color factor does not supply — so the 12:1:6 ratio is **conditional
+on** an SU(3)_A that is not derived. (The notebook's flagged numerical
+neighborhood — g ≈ 0.204, Cabibbo λ ≈ 0.224, κ ≈ 0.24 — is recorded as a
+coincidence to watch, not a result.)
+
+> **Correction (v0.20.2 — computation + source audit).** §4's original
+> "[T₂,T₃] ≠ 0 → emergent SU(3)_A" is **withdrawn**: [T₂,T₃] = 0 exactly
+> (2-3 box closure = su(2)⊕sp(2) ≅ so(5), dim 13), validated in
+> `calculations/triad-first-tests/`. A source audit of the implementation
+> (`.../triad-first-tests/CODE-AUDIT.md`, repo
+> `github.com/ChazzCoin/Yukawa-Emergence`) found **no raising-operator
+> machinery at all** — the repo's divisor operators are diagonal
+> projectors (which commute), its flavor algebra is *"commutative … no
+> explicit SU(3) yet,"* and the only SU(3) present is a standard hardcoded
+> Gell-Mann set. **SU(2)_A (5-fiber) and U(1)_A (phase) stand**; the σ₃
+> orientation is fixed. The §2 ten-axiom pass is **unaffected** (separately
+> code-verified: first/zero-order conditions to machine zero).
 
 ## 5. The A-SM Lagrangian
 
@@ -143,7 +171,7 @@ Connes–Chamseddine form) expands by heat kernel into:
 | Finite algebra | ℂ ⊕ ℍ ⊕ M₃(ℂ) | ℂ³ (abelian) — **the key structural difference** |
 | Higgs | inner fluctuation, SU(2) doublet | same mechanism; 3×3 Hermitian alignment matrix |
 | Fermion masses | free Yukawa inputs | geometric: κ^{\|nᵢ−nⱼ\|}, κ ≈ 0.24 |
-| Gauge group | SU(3)×SU(2)×U(1) from the algebra | U(1)ᵏ algebraically; SU(3)_A×SU(2)_A×U(1)_A **emergent** from divisor clusters |
+| Gauge group | SU(3)×SU(2)×U(1) from the algebra | U(1)ᵏ algebraically; **U(1)_A (phase) + SU(2)_A (5-fiber) derived exactly**; **SU(3)_A aspirational, not derived** (2-3 lattice: [T₂,T₃]=0, closes to su(2)⊕sp(2) dim 13 — §4 corrected v0.20.2) |
 | Fermion content | 45/generation | 3 modes (one-generation prototype; 18 after chiral doubling) |
 | Predictivity | low (dozens of free parameters) | high (κ, nᵢ, μ, λ) |
 
@@ -177,8 +205,10 @@ distinct. See [../CORPUS.md](../CORPUS.md).
 Here the divisor law stops being a postulate and becomes
 infrastructure: D₃₆₀ enters as a projector algebra, survives all ten
 Connes axioms, and *yields* — via nothing but standard NCG machinery —
-gauge groups, a Higgs, mass hierarchies, mixing angles, and CP
-violation, with couplings fixed by divisor counting. The selection
+a Higgs, mass hierarchies, and part of the gauge structure (U(1)_A ×
+SU(2)_A derived exactly; the SU(3)_A color factor and the
+divisor-counted couplings are flagged as **not-yet-derived** — §4,
+corrected v0.20.2). The selection
 rule of [selection-rule.md](selection-rule.md) is this construction's
 single-field shadow; the operator system of
 [operator-system.md](operator-system.md) is its axiomatics; the flavor

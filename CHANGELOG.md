@@ -4,6 +4,40 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.2 — 2026-07-19
+
+### Correction — spectral-triple.md §4 (SU(3)_A is not derived from the lattice)
+
+**Canon correction** motivated by the lab notebook. `calculations/triad-first-tests/`
+(direct computation) plus a **source audit of the author's code**
+(`triad-first-tests/CODE-AUDIT.md`, repo `github.com/ChazzCoin/Yukawa-Emergence`)
+settled the two §4 flags raised at v0.20.0:
+
+- **SU(3)_A refuted.** §4 seeded color from "T₂: d↦2d, T₃: d↦3d, [T₂,T₃] ≠ 0
+  → 8 generators on a 3-dim rep." Refuted: on the 2-3 divisor box (ℂ⁴⊗ℂ³)
+  **[T₂,T₃] = 0 exactly** (and [T₂,T₃†] = 0); the honest Lie closure is
+  **su(2)⊕sp(2) ≅ so(5), dim 13**, and nothing selects su(3). The code audit
+  found **no raising-operator machinery at all** — repo divisor operators are
+  diagonal projectors (commuting), the flavor algebra is *"commutative … no
+  explicit SU(3) yet,"* and the only SU(3) present is a standard hardcoded
+  Gell-Mann set. So the emergent-SU(3) claim is **aspirational, not derived**.
+- **σ₃ orientation fixed.** The literal σ₃ = [T₅,T₅†] gives [σ₁,σ₂] = −2iσ₃
+  (sign as first written flipped; exact su(2) either way).
+
+**Edit.** `spectral-triple.md` §4 restated: **U(1)_A (phase) and SU(2)_A
+(5-fiber) derived exactly; SU(3)_A aspirational/not-derived**; the 12:1:6
+"divisor-class unification" flagged **conditional** on the missing color
+factor; a Correction block added. Synced: §7 comparison-table gauge row, the
+Synthesis paragraph, `vocabulary.md` (A-SM + Divisor-class unification entries),
+`EQUATIONS.md` (A-SM Lagrangian status cell + new Reconciliations entry
+"SU(3)_A — emergent vs not-derived"). **Unchanged:** §2's ten Connes axioms
+(separately code-verified — first/zero-order conditions to machine zero) and
+the SU(2)_A/U(1)_A factors. Provenance: `calculations/triad-first-tests/`
+(record + 4 scripts + run capture + `CODE-AUDIT.md`). Patch bump (doc-sync /
+correction; no new content).
+
+---
+
 ## 0.20.1 — 2026-07-19
 
 ### Correction — flavor-alignment.md §4 / Theorem 3 (θ₂₃ is a fit, not a derivation)

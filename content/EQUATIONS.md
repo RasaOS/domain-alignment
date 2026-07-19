@@ -151,7 +151,7 @@ external constraint. D₃₆₀ is the founding instance, not the universal.
 | **Reality functional / Master Law** | 𝓕(R)=𝓔+λ_A L̂; **Truth = argmin_R 𝓕(R)** | Reality is the configuration that minimizes total misalignment plus loss — truth is the best-aligned state. | [operator-system.md](framework/operator-system.md) §7 | rigorous · axiom |
 | **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | The allowed modes are an operator's own eigenvalues (its spectrum) — the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
 | **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ_A^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ_A setting all the Yukawa mass hierarchies. | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
-| **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The full Standard-Model Lagrangian — geometry, gauge, Higgs, fermion, Yukawa terms — recovered from the triple. | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived |
+| **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The full Standard-Model Lagrangian — geometry, gauge, Higgs, fermion, Yukawa terms — recovered from the triple. | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous · derived (𝓛_geom/H/f/Y); **𝓛_gauge partial** — U(1)_A+SU(2)_A derived, SU(3)_A **not derived** (v0.20.2, see Reconciliations) |
 | **Flavor alignment** | Â=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² | Aligning the charged-lepton and neutrino mass operators supplies the one μ–τ degree of freedom (θ₂₃) that spectral geometry leaves undetermined; the angle's *value* is fixed as a consistency construction against the measured mixing, not derived (𝓔's own minimum is θ₂₃→0). | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · Thm 1–2 (obstruction + unique operator) intact; **Thm 3 corrected v0.20.1** — 𝓔 min = aligned (θ₂₃→0), value is a fit (`calculations/flavor-transport/`) |
 
 ## V. The Alignment Laws (axioms + falsifiable experiments)
@@ -216,6 +216,21 @@ silently duplicated:
   §13). The two-register rule still governs registers; this particular
   divergence is no longer open. The spectral triple stands unchanged —
   it builds *from* divisor projectors as its chosen context.
+- **SU(3)_A — "emergent" vs not-derived — CORRECTED (v0.20.2).**
+  `spectral-triple.md` §4 seeded the color factor from "[T₂,T₃] ≠ 0" on
+  the 2-3 divisor lattice. Direct computation
+  (`calculations/triad-first-tests/`) shows **[T₂,T₃] = 0 exactly** — the
+  2-3 box factorizes ℂ⁴⊗ℂ³, and its Lie closure is **su(2)⊕sp(2) ≅ so(5),
+  dim 13**, not su(3). A source audit (`.../CODE-AUDIT.md`, repo
+  `Yukawa-Emergence`) finds **no raising-operator implementation**: the
+  repo's divisor operators are diagonal projectors (commuting), the flavor
+  algebra is *"commutative … no explicit SU(3) yet,"* and the only SU(3)
+  present is a standard hardcoded Gell-Mann set. **SU(2)_A (5-fiber, exact)
+  and U(1)_A (phase) stand**; the σ₃ = [T₅,T₅†] orientation is fixed
+  ([σ₁,σ₂] = −2iσ₃). The "divisor-class unification" 12:1:6 is **conditional
+  on** the not-derived color factor. §2's ten-axiom pass is unaffected
+  (separately code-verified). So `G_A-SM = U(1)_A × SU(2)_A ×
+  [SU(3)_A — aspirational]`.
 - **θ₂₃ — "derived" vs "fit" — CORRECTED (v0.20.1).** The flavor row
   formerly read that 𝓔(θ) = ‖[H_e,R(θ)H_νR(θ)†]‖² "fixes θ₂₃ → θ₂₃."
   A source audit of the implementation (`github.com/ChazzCoin/Yukawa-Emergence`,

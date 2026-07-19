@@ -1,0 +1,194 @@
+# calculations run capture — topic: triad-first-tests
+# date: 2026-07-19 | corpus: v0.20.0 | session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/triad-first-tests/test_{a_gauge,b_conservation,c_composition,d_mod9}.py
+
+############################################################
+## test_a_gauge.py
+############################################################
+========================================================================
+TEST A - STRUCTURE REPRODUCTION (gauge algebras from triad lattices)
+========================================================================
+|360-realm lattice| = 24  (divisors of 360; expect 24)
+|63-realm  lattice| = 6   (divisors of 63;  expect 6)
+|3-6-9 closure lattice| = 9  elements: [3, 6, 9, 18, 27, 36, 54, 108, 216]
+3-6-9 reachable exponent pairs (2-exp alpha, 3-exp beta): [(0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)]
+  exact characterization  beta >= max(alpha,1): CONFIRMED
+  equals full beta>=1 sector of div(2160)? NO - closure has only 9 of 15 such pairs (missing e.g. 12=2^2*3, 24, 48: 2-exp > 3-exp unreachable, and all 2^a with beta=0)
+
+GATE: su(2) on 360-lattice 5-fiber (12 pairs d<->5d, d|72): PASS  max relation error = 0.000e+00 (tol 1e-12); pairs found = 12 (expect 12); consistent sign eps = -1
+      note: with the corpus's literal s3=[T5,T5^dag] the exact relations are [s1,s2] = -1*2i*s3 (+cyclic); eps=-1 means s3 as written is -sigma_z per fiber -- an orientation-reversed but still EXACT su(2) (Pauli) triple.
+
+VERDICT: [claim 1] 2-3-5 realm, 5-fiber su(2): PASS - EXACT (residual 0.000e+00 vs 1e-12; 12 disjoint 2-rung fibers d<->5d; first exact known algebra of the 2-3-5 triad)
+VERDICT: [claim 2] 1-3-7 realm, 7-fiber su(2): PASS - EXACT (residual 0.000e+00, pairs 3 of 3 expected (d in {1,3,9} <-> 7d), sign eps = -1, same as 360's -1: identical su(2) machinery on disjoint substrate)
+VERDICT: [claim 3a] [T2,T3] on 2-3 grid: PASS - EXACTLY ZERO (||[T2,T3]||_max = 0.000e+00), and the mixed commutator [T2,T3^dag] is ALSO exactly zero (||.||_max = 0.000e+00): on a full divisor box both compositions are gated by identical in-lattice conditions, so there is NO boundary noncommutativity between different primes at all -- the grid factorizes as a tensor product C^4 (2-exponent chain) x C^3 (3-exponent chain), T2 = A x I, T3 = I x B. Noncommutativity lives only within a single prime ([Tp,Tp^dag] != 0).
+VERDICT: [claim 3b] su(3) from 2-3 grid: PARTIAL - Lie closure dim = 13, NOT su(3) (dim 8) and NOT full su(12) (143) / u(12) (144) / so(12) (66) / sp(6) (78); max |trace| of basis = 0.00e+00 (traceless); commutant dim = 1 (1 = irreducible rep of the closure). Structure: exact tensor factorization gives closure = g_4chain (+) g_3chain with dim 10 + dim 3 = 13 (CONSISTENT). 4-chain factor: dim 10, invariant bilinear form nullity 1 (antisymmetric) => sp(2) (=so(5)). 3-chain factor: dim 3 => su(2) [spin-1 irrep] (uniform 3-chain hops ARE sqrt(2)*(Jx,Jy) of spin-1). So the 2-3 grid emits su(2) [spin-1 irrep] (+) sp(2) (=so(5)) -- a structured, small, exactly-closing algebra, but the 'A2 precursor' does NOT mature into su(3); its honest content is the exactly-commuting shift pair (A2/Z^2 lattice GEOMETRY in exponent space).
+VERDICT: [claim 4-369] 3-6-9 closure lattice (9 states): Lie closure from its OWN generators {T3,T6,T9}: dim = 80 (su(9)=80, u(9)=81); identified: ['su(9)']; commutant dim = 1. Prime-shift version {T2,T3}: dim = 80 (['su(9)']).
+VERDICT: [claim 4-369-own] exact su(2) fibers owned by 3-6-9: PASS for T9; per-shift su(2) residuals: T2: res=2.00e+00, links=6, T3: res=1.00e+00, links=5, T6: res=1.00e+00, links=5, T9: res=0.00e+00, links=2
+VERDICT: [claim 4-63line] 63-realm 3-line {1,3,9} with T3: Lie closure dim = 3 -> ['so(3)', 'su(2)']; this is su(2) in its SPIN-1 (3-dim) irrep -- the uniform-hop pair (T3+T3^dag, i(T3-T3^dag)) equals sqrt(2)*(Jx,Jy) exactly -- NOT su(3) (dim 8). The naive 2-rung su(2) triple does not close (residual 1.000e+00, T3^2 != 0 on a 3-rung ladder), but the generated algebra is still exactly su(2). CAVEAT: any 3-state uniform open chain does this - inherited from chain length, not triad-specific.
+
+SURPRISES / honest notes:
+  * corpus sign convention: with s3=[T5,T5^dag] as literally written in spectral-triple.md section 4, the closed relation is [s1,s2] = -2i*s3, not +2i*s3. Exact su(2) either way.
+  * NO boundary noncommutativity between primes at all: on the full divisor box not only [T2,T3]=0 but also [T2,T3^dag]=0 exactly - the expected 'boundary effect' is REFUTED; the grid is an exact tensor product and cross-prime structure is abelian.
+  * the 2-3 grid's closure is small and structured (dim 13 = 3+10: spin-1 su(2) (+) sp(2) (=so(5))), not full su(12)=143 - uniform hopping is special (sp(2) (=so(5)) is the free-fermion-like algebra of the 4-chain). But nothing selects su(3): the 'A2 precursor' stays geometric.
+  * 3-6-9 DOES own exact su(2) structure via ['T9'] (2-rung fibers inside its closure lattice) - same mechanism as the 5-fiber, so 'exact known algebra' is not unique to 2-3-5 / 1-3-7; the mechanism is 'any shift whose square exits the lattice', not the triad itself.
+  * the truncated (non-box) 3-6-9 closure lattice destroys the tensor-product protection: its {T3,T6,T9} (and {T2,T3}) closures saturate the FULL su(9) (dim 80) - the triad with the most famous numerology owns the LEAST structure (maximal, unstructured closure), while both 2-3-5 and 1-3-7 emit exact small algebras.
+
+############################################################
+## test_b_conservation.py
+############################################################
+==============================================================================
+GATE: ||[P_369, H_3per]||_F = 0.000e+00  (known: exact 0; tol 1e-13)  -> PASS
+      (Bloch/von Neumann: 3-periodic coupling conserves the mod-3 class)
+==============================================================================
+
+Static commutator table  ||[P,H]||_F / ||H||_F   (raw ||[P,H]||_F in parens)
+        H_gen                     H_3per                    H_9per                    
+P_235   1.228e-04 (3.399e+01)     6.657e-05 (1.843e+01)     3.003e-05 (8.314e+00)     
+P_369   2.273e-04 (6.291e+01)     0.000e+00 (0.000e+00)     0.000e+00 (0.000e+00)     
+P_137   9.905e-05 (2.742e+01)     5.577e-05 (1.544e+01)     2.585e-05 (7.155e+00)     
+
+VERDICT: Claim 1 (P_369 exactly conserved under H_3per & H_9per, broken under H_gen): PASS
+         ||[P_369,H_3per]||=0.0e+00  ||[P_369,H_9per]||=0.0e+00  ||[P_369,H_gen]||=6.291e+01
+
+VERDICT: Claim 2 (P_235 conserved under NO tested context): PASS
+         ||[P_235,H]||_F = gen 3.399e+01 / 3per 1.843e+01 / 9per 8.314e+00 (all > 0)
+         witness leak under H_3per: n=-4 (|n| divides 360) -> n=-7 (|-7| does NOT divide 360) via M=3 coupling
+
+VERDICT: Claim 3 (P_137 conserved under any context or none): conserved under NONE -> PASS (as a determinate answer)
+         ||[P_137,H]||_F = gen 2.742e+01 / 3per 1.544e+01 / 9per 7.155e+00
+         witness under H_gen : n=-1 (in {3,7}-set) -> n=-2 (not in set), M=1
+         witness under H_3per: n=-1 (in {3,7}-set) -> n=2 (not in set), M=3
+         witness under H_9per: n=-1 (in {3,7}-set) -> n=8 (not in set), M=9
+
+Dynamics: psi0 = uniform state on each P's allowed set; t in [0,2], 21 samples; drift = max_t |<P>(t) - <P>(0)|  (<P>(0)=1)
+        drift(H_gen)    drift(H_3per)   
+P_235   3.159e-02       6.420e-03       
+P_369   2.316e-02       2.220e-16       
+P_137   1.882e-01       4.332e-02       
+
+VERDICT: Claim 4 (dynamics confirm the static commutator verdicts): PASS
+         P_369 under H_3per: drift 2.2e-16 (< 1e-10, exact); P_369 under H_gen: drift 2.316e-02 (leak)
+         P_235 leaks: H_gen 3.159e-02, H_3per 6.420e-03; P_137 leaks: H_gen 1.882e-01, H_3per 4.332e-02
+
+VERDICT: Scoreboard (3-6-9 is the ONLY triad exactly conserved by some natural context family): PASS
+         3-6-9: exact under 3-periodic AND 9-periodic couplings (it is a mod-3 crystal-momentum class).
+         2-3-5: exact under none of the tested contexts -- the divisor-of-360 set (untruncated) is not closed under any fixed translation step (for any M >= 1, 360 is in the set but 360+M is not); it can only be selected by emergence (a context whose symmetry is its own), consistent with v0.17.0.
+         [Finite-lattice caveat: at K=180 the degenerate large steps M=300 and M=360 conserve P_235 by edge truncation alone (only member pairs -180<->120 and -120<->180 survive); M in {294, 328..360} likewise conserve P_137. These are truncation artifacts, not natural context families, and are outside the tested menu.]
+         1-3-7: exact under none -- the {3,7}-multiplicative set is closed under multiplication, not addition; additive (translation) couplings always leak.
+
+NOTE (structural, not softened): P_369 is the only one of the three masks that is a residue class (closed under +/-M for 3|M). P_235 and P_137 are multiplicatively defined sets, so no non-degenerate translation-coupling context conserves them exactly (see the finite-lattice caveat above); a multiplicative-shift context (T_p) would be their natural home.
+
+############################################################
+## test_c_composition.py
+############################################################
+========================================================================
+GATE — known number theory, verified exhaustively
+========================================================================
+  tau(360)     =    24   expected    24   ok
+  tau(63)      =     6   expected     6   ok
+  tau(2160)    =    40   expected    40   ok
+  gcd(360,63)  =     9   expected     9   ok
+  lcm(360,63)  =  2520   expected  2520   ok
+  ord_9(2)     =     6   expected     6   ok
+  phi(9)       =     6   expected     6   ok
+  2 is a primitive root mod 9: True
+GATE: PASS (total absolute error = 0, exact integer checks)
+
+========================================================================
+CLAIM 1 — the 3-6-9 multiplicative closure, exactly
+========================================================================
+  closure(3,6,9) up to 10^6 : 58 elements
+  wedge  b>=a>=0, b>=1      : 58 elements   closure == wedge  : True
+  full sector b>=1          : 122 elements   closure == sector : False
+  smallest closure elements : [3, 6, 9, 18, 27, 36, 54, 81, 108, 162]
+  in sector, NOT reachable  : [12, 24, 48, 72, 96, 144, 192, 288] ...
+  witness 12 = 2^2*3  reachable? False   (wedge predicts False: b=1 < a=2)
+  witness 18 = 2*3^2  reachable? True   (wedge predicts True : b=2 >= a=1; 18 = 3*6)
+  2-3 color grid of 360 = D(72), 12 divisors: [1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72]
+  generated by 3-6-9 closure   : [3, 6, 9, 18, 36]  (5/12)
+VERDICT 1: PASS — closure(3,6,9) is exactly the wedge {2^a 3^b : b>=a>=0, b>=1} (58 elts to 10^6), NOT the full b>=1 sector (122 elts); 12 unreachable, 18 reachable; it generates 5/12 of the 2-3 color grid D(72).
+
+========================================================================
+CLAIM 2 — prime-support orthogonality: the shared subrealm is D(9)
+========================================================================
+  support(360) = [2, 3, 5]   support(63) = [3, 7]   intersection = [3]
+  D(360) & D(63) = [1, 3, 9]
+  D(gcd(360,63)) = D(9) = [1, 3, 9]
+VERDICT 2: PASS — supports intersect in {3}; D(360) & D(63) = [1, 3, 9] = D(9): the gcd composition law holds exactly; the two realms interface at the mod-9 layer.
+
+========================================================================
+CLAIM 3 — the interface modulus: lcm(360,63) = 2520 crosses the 7-wall
+========================================================================
+  lcm(360,63) = 2520 = 2^3 * 3^2 * 5 * 7
+  factorization == 2^3 * 3^2 * 5 * 7 : True
+  D(360) | D(63) subset of D(2520)   : True  (|union| = 27, |D(2520)| = 48, proper subset: True)
+  smallest common multiple by brute force: 2520
+VERDICT 3: PASS — lcm = 2520 = 2^3*3^2*5*7, the minimal {2,3,5,7} modulus reachable from these realms; composing the 360-realm with the 63-realm forces the interface to speak 2520 (D(360)|D(63) = 27 of its 48 divisors).
+
+========================================================================
+CLAIM 4 — what 3-6-9 is, relative to both realms
+========================================================================
+  {3,6,9} subset of D(360) : True
+  {3,9}  subset of D(63)  : True
+  6 in D(63)               : False   (63 is odd — 6 cannot divide it)
+  odd part of the triad    : [3, 9] = D(9) \ {1} = the shared subrealm of Claim 2, minus the unit
+  mod-9 residues of triad  : [0, 3, 6] (3, 6, 0 — lives entirely in the mod-9 layer, the gcd interface)
+VERDICT 4: PASS — 3-6-9 is NOT a parallel realm: it has no prime support of its own beyond {2,3}, sits entirely inside D(360), and its odd part {3,9} is exactly the nontrivial shared subrealm D(9)\{1} where the 360-realm and 63-realm interface. Computation supports: 3-6-9 = the shared (mod-9 / powers-of-3) structure of the other two realms, with one 2-colored element (6) that the 63-realm cannot see.
+
+========================================================================
+CLAIM 5 — triadic closure {n,2n,3n} inside each realm's allowed set
+========================================================================
+  D(360)          : |set| = 24, triad-closed = 12  fraction = 0.5000   closed elts: [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]
+  D(63)           : |set| =  6, triad-closed =  0  fraction = 0.0000   closed elts: []
+  369-clo & D(2160): |set| =  9, triad-closed =  3  fraction = 0.3333   closed elts: [3, 9, 18]
+  cross-check D(360): triad-closed set == D(60): True (tau(60) = 12)
+VERDICT 5: PASS — triadic-closure fractions: D(360) = 0.5000 (12/24, exactly D(60): True), D(63) = 0.0000 (63 is odd: 2n can never divide it — the 1-3-7 realm is totally triad-OPEN), 3-6-9 closure in D(2160) = 0.3333. Most triad-closed realm: D(360).
+
+========================================================================
+SUMMARY
+========================================================================
+  GATE PASS. Claims 1-4 PASS as stated; Claim 5 PASS (measured fractions).
+  Structural picture: 360-realm and 63-realm are near-orthogonal (interface
+  = mod-9 layer); their composite speaks 2520; 3-6-9 is the shared structure,
+  not a third realm; the 63-realm has ZERO triadic closure (odd modulus).
+
+############################################################
+## test_d_mod9.py
+############################################################
+========================================================================
+TEST D — MOD-9 / DIGITAL-ROOT LAYER (Tesla 3-6-9 vs Z_9 structure)
+========================================================================
+
+GATE: dr(n) == 1 + ((n-1) mod 9) exhaustive n=1..1000000: PASS (exceptions=0, string-method spot-check mismatches=0/2000, max|dr - closed_form|=0)
+
+VERDICT (claim 1): dr(n) in {3,6,9} <=> 3|n, n=1..1000000: PASS (exceptions=0; count with dr in {3,6,9} = 333333, count with 3|n = 333333)
+   Sharp restatement: Tesla's triad = the mod-3 zero class of Z_9 seen through digital roots.
+
+VERDICT (claim 2): doubling orbit / units of Z_9: PASS
+   orbit of 1 under x->dr(2x): [1, 2, 4, 8, 7, 5] (period 6); excluded = [3, 6, 9]
+   units of Z_9 (gcd(r,9)=1): [1, 2, 4, 5, 7, 8]; orbit == units: True
+   ord_9(2) = 6 = phi(9) = 6 -> 2 is a primitive root mod 9: True; powers of 2 mod 9: [2, 4, 8, 7, 5, 1]
+   excluded {3,6,9} are all zero-divisor classes (gcd>1 with 9): True
+   Sharp restatement: '3-6-9 vs the doubling circuit' = zero-divisors vs units of Z_9.
+
+VERDICT (claim 3): D360 hook: PASS
+   360 mod 9 = 0, 2160 mod 9 = 0, 63 mod 9 = 0  (all 9-aligned: True); contrast: 60 mod 9 = 6 (NOT 0: True)
+   |D(360)| = 24; split: 16 divisors with dr in {3,6,9} vs 8 in doubling orbit (16/8 = 24 total)
+   dr-in-{3,6,9} divisors == 3|d divisors exactly: True (16 of 24)
+   divisors with dr in {3,6,9}: [3, 6, 9, 12, 15, 18, 24, 30, 36, 45, 60, 72, 90, 120, 180, 360]
+   divisors in doubling orbit:   [1, 2, 4, 5, 8, 10, 20, 40]
+   digital-root histogram over D(360): {1: 2, 2: 2, 3: 4, 4: 2, 5: 1, 6: 4, 8: 1, 9: 8}
+
+VERDICT (claim 4): pi(9) = 24, |D(360)| = 24: PASS — equality holds but is flagged NUMERICAL COINCIDENCE (no mechanism exhibited).
+   controls: pi(3) = 8, pi(6) = 24, pi(7) = 16, pi(12) = 24, pi(60) = 120
+   pi also equals 24 for m in [6, 12] -> the value 24 is not special to the 9-vs-360 pairing.
+   QUARANTINE: any inference from pi(9) = |D(360)| is mechanism-free numerology until a structural map is exhibited. Detected and quarantined: YES.
+
+VERDICT (claim 5): Fibonacci mod 9 — facts only: PASS (computed)
+   one full period (length 24): [0, 1, 1, 2, 3, 5, 8, 4, 3, 7, 1, 8, 0, 8, 8, 7, 6, 4, 1, 5, 6, 2, 8, 1]
+   residues visited: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+   digital roots visited by F_n (n>=1): [1, 2, 3, 4, 5, 6, 7, 8, 9]; avoided: []
+
+========================================================================
+DONE.

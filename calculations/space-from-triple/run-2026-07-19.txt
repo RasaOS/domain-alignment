@@ -1,0 +1,48 @@
+# calculations run capture — topic: space-from-triple
+# date: 2026-07-19 | corpus: v0.20.0 | session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/space-from-triple/connes_circle.py
+
+======================================================================
+1. GROUND TRUTH  Connes distance == geodesic  (Connes' theorem)
+======================================================================
+     angle   geodesic     Connes    rel.err
+    30.0deg    0.52360    0.52360   2.22e-08
+    60.0deg    1.04720    1.04720   3.27e-08
+    90.0deg    1.57080    1.57080   1.10e-08
+   135.0deg    2.35619    2.35619   1.55e-08
+  => max rel error 3.27e-08   PASS  (triple reconstructs the round circle)
+  (the antipodal point 180deg is the geodesic cut locus and is excluded)
+
+======================================================================
+2. IS THERE A HARD DISTANCE FLOOR?  band-limit N=24 (top harmonic 24)
+======================================================================
+       sep  geodesic    Connes   ratio
+    0.0008    0.0008    0.0008   1.001
+    0.0020    0.0020    0.0020   1.001
+    0.0050    0.0050    0.0050   1.002
+    0.0200    0.0200    0.0200   1.000
+    0.1000    0.1000    0.1000   1.000
+    0.1309    0.1309    0.1309   1.000
+  => resolves to ratio~1 even far below pi/N: NO hard distance floor here.
+     (band-limited ALGEBRA + full metric can still have local slope 1.)
+
+======================================================================
+3. THE REAL FLOOR = LINE-ELEMENT SPECTRUM  ds = D^-1 = Phi^-1
+======================================================================
+  D360: 24 harmonics, top harmonic = 360
+  ds = D^-1 spectrum (units R): finest 0.002778 ... coarsest 1.000000
+  finest line-element quantum = R/max(n) = R/360 = 0.002778 R
+  registered UV cutoff Lambda ~ 360/R  ->  1/Lambda ~ R/360 = 0.002778 R   MATCH
+
+======================================================================
+VERDICT
+======================================================================
+  - Connes distance = geodesic: the triple reconstructs the circle. PASS.
+  - The R/360 'floor' is the smallest LINE-ELEMENT quantum (ds=D^-1),
+    and it equals 1/Lambda from the registered Lambda~360/R.  CONFIRMED.
+  - It is NOT a point-to-point distance floor in the band-limited-algebra
+    sense (that resolves finely).  A genuine distance floor ~pi/N needs the
+    operator-system (Toeplitz) truncation (D'Andrea-Lizzi-Martinetti) - NOT
+    computed here.  This REFINES the earlier informal 'finest resolvable
+    length R/360' to 'finest line-element quantum R/360'.

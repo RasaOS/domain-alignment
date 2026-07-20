@@ -176,8 +176,35 @@ withdrawn — selection is contextual/emergent, criterion [P,H] = 0,
 gcd/LCM composition; first conversational source); v0.18.0 = **the lab
 notebook + the toolkit layer opens** (`calculations/` topic structure +
 the `/calc` skill; founding topics backfilled from the pivot's
-validation suite). Additive
-ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
+validation suite); v0.19.0 = **the symbol registry** (`content/SYMBOLS.md`
++ the **A-mark** designation contract — unmarked glyphs stay mainstream,
+Alignment quantities wear the mark; EQUATIONS.md renotated + audited);
+v0.20.0 = **Law 9, Protected Closure** (the axiom set grows to nine —
+only linked/dyadic⁺ defects carry conserved charge, Q_top ≠ 0 ⇔ linked;
+validated in `calculations/protected-closure/`); v0.20.1 = **the θ₂₃
+correction** (flavor-alignment.md §4/Thm 3 restated as a consistency/fit
+construction — the misalignment functional's minimum is *minimal* mixing,
+and the code fixes θ₂₃ by scoring against the measured angle; Theorems 1–2
+intact; motivated by `calculations/flavor-transport/` + its `CODE-AUDIT.md`);
+v0.20.2 = **the SU(3)_A correction** (spectral-triple.md §4 — the 2-3
+lattice does not seed su(3): [T₂,T₃]=0 exactly, closure su(2)⊕sp(2) dim 13;
+SU(2)_A/U(1)_A stand, σ₃ orientation fixed, 12:1:6 couplings flagged
+conditional; motivated by `calculations/triad-first-tests/` + its
+`CODE-AUDIT.md`); v0.20.3 = **the overclaim sweep** (four audits correct the
+corpus's "derive a specific SM number" claims: spectral-triple.md §5 Yukawa
+masses/δ_CP/m₃ = fit not derived — κ gives ordering only [`yukawa-hierarchy/`];
+§5 Higgs Tr(H⁴)=½Tr(H²)² math fix, triadic term is cubic [`higgs-traces/`];
+alignment-laws.md Law 5 "fixes K=8π"→"matches Einstein" [`gravity-coupling/`];
+spectral-triple.md §4 κ/λ/g "possibly linked"→coincidence
+[`coupling-coincidence/`]; the ten axioms + Thm 1–2 + fibers untouched);
+v0.20.4 = **the Tier-3 sweep** (three "rigorous · derived" rows audited:
+selection-rule §6 T_μν "conserved on-shell" confirmed for the full tensor,
+qualified [P_D,H]=0 for the allowed-only form [`conserved-tensor/`]; §7
+Born–Infeld caps field-strength not amplitude, V_sat soft, T₀₀ density diverges
+[`born-infeld-saturation/`]; operator-system §3 E_△ gives K_n/(n−1)-simplex not
+n-simplex — 3 sectors → triangle, real content = cyclic frustration
+[`triadic-simplex/`]; the derived cores stand). Additive ingestions bump minor;
+doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 
 **Dedup discipline:** before ingesting, compare the incoming file's

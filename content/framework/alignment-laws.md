@@ -8,11 +8,11 @@ sources: [alignment-laws-2026-07-06]
 
 # The Alignment Laws
 
-*Axioms & Experiments (v1) — eight laws, each with minimal equations, a
+*Axioms & Experiments (v1) — nine laws, each with minimal equations, a
 falsifiable prediction, a reference device, and success/fail criteria*
 
 This is the corpus's **axiomatization**: the whole theory stated as
-eight laws on a shared unified-field backbone (the **AUFT** — Alignment
+nine laws on a shared unified-field backbone (the **AUFT** — Alignment
 Unified Field Theory), each written as a one-page brief with **(A)
 axioms · (B) minimal equations · (C) falsifiable prediction · (D)
 reference device · (E) success/fail criteria**. It is the most
@@ -22,7 +22,7 @@ concrete experiment that can say *no*. Canonical equation homes are in
 
 ---
 
-## The eight laws
+## The nine laws
 
 ### Law 1 — Harmonic Selection (A₃₆₀)
 
@@ -78,11 +78,17 @@ concrete experiment that can say *no*. Canonical equation homes are in
 - **Axiom:** replace stress–energy with a harmonic tensor built from
   allowed mode intensities.
 - **Equations:** T_μν(x) = Σ_{n∈D₃₆₀} |aₙ(x)|² h_μν^(n); curvature
-  **G_μν = 8π Σ_{n∈D₃₆₀} |aₙ|² h_μν^(n)**. This **fixes the
-  proportionality constant** the Resonance Gravity equation
-  ([resonance-equations.md](resonance-equations.md) §3, G_μν = K·R_μν)
-  left open: **K = 8π**, with the mode-intensity tensor. (Reconciliation
-  of the three tensor forms: [../EQUATIONS.md](../EQUATIONS.md).)
+  **G_μν = 8π Σ_{n∈D₃₆₀} |aₙ|² h_μν^(n)**. The 8π **matches Einstein's
+  constant** (κ = 8πG/c⁴): it is fixed by the **Newtonian limit**
+  (8π = 2, from the linearized G_tt = 2∇²Φ, × 4π, from Poisson), **not
+  derived** from the harmonic structure — the mode intensities supply the
+  *source*, not the coupling. (Corrected v0.20.3 —
+  `calculations/gravity-coupling/`; this supersedes the earlier "fixes
+  K = 8π" reading. Note the coupled mode-intensity tensor is **not** the
+  conserved action-derived T_μν of
+  [selection-rule.md](selection-rule.md) §6, so ∇^μT^(A) = 0
+  is unestablished. Tensor-form reconciliation:
+  [../EQUATIONS.md](../EQUATIONS.md).)
 - **Falsifiable (analog):** in a metamaterial where |aₙ|² is sculpted,
   probe beams follow bent geodesics ∝ the programmed Σ|aₙ|² profile
   (lensing analogue); re-mapping re-routes them predictably.
@@ -126,6 +132,31 @@ concrete experiment that can say *no*. Canonical equation homes are in
   changes track dielectric/NMR proxies. **Device:** water cell with
   harmonic spectroscopy (baseline → NaCl/heat → phase-aligned stimulus).
 
+### Law 9 — Protected Closure (topological persistence)
+
+*Added v0.20.0; session-derived, validated in
+[calculations/protected-closure](../../calculations/protected-closure/README.md).*
+
+- **Axiom:** a defect persists in proportion to its **linking**. Only
+  linked (dyadic-or-higher) closures carry conserved topological charge;
+  a single, unlinked loop has Q_top = 0 and is **unprotected** — it may
+  decay by shrinking with no charge barrier. Persistence-by-protection
+  begins at the dyad. (Bridges Law 6 — matter = quantized defect — and
+  the persistence ⟺ closure reading of the selection law: closure buys
+  persistence, *linking* buys protection.)
+- **Equations:** **Q_top ≠ 0 ⇔ the defect is linked** — by Whitehead's
+  theorem Q_top equals the linking number of the field's preimages, so a
+  single loop → Q_top = 0, a Hopf-linked dyad → |Q_top| = 1, a (2,2k)
+  chain → |Q_top| = k. (Builds on Law 6's Q_top; the linking content is
+  the 3D spatial Hopf/Whitehead invariant — whether the registered
+  4-index Q_top is read as that or as the 4D θ-term is a reading noted in
+  the calc record.)
+- **Falsifiable:** in a driven lattice, only defects whose cores **link**
+  carry conserved integer charge and survive below the cutting
+  threshold; **unlinked loops decay (shrink) with no charge barrier**,
+  while linked pairs persist until a threshold cut. **Device:** linked
+  vortex rings in a BEC, or a knotted/linked spin-texture film.
+
 ---
 
 ## The shared AUFT backbone
@@ -152,12 +183,13 @@ forbidden-mode floor. Reference device packs: the phase-array ring
 ## Synthesis
 
 The Alignment Laws are the theory made **falsifiable and buildable**:
-eight axioms, each reduced to minimal equations and paired with a device
+nine axioms, each reduced to minimal equations and paired with a device
 and a pass/fail line, on one AUFT backbone. They gather the corpus's
 threads — the selection rule (Laws 1–2), saturation (Law 3), phase
-dynamics (Law 4), harmonic-tensor gravity with **K = 8π** fixed
-(Law 5), topological defects (Law 6), measurement-as-disruption
-(Law 7), and an alignment–entropy second law (Law 8) — into a single
+dynamics (Law 4), harmonic-tensor gravity with **K = 8π** matched to
+Einstein (Law 5), topological defects (Law 6), measurement-as-disruption
+(Law 7), an alignment–entropy second law (Law 8), and protected closure
+— only linked defects carry conserved charge (Law 9) — into a single
 experimental programme. Where the interpretive register says "only what
 divides the cycle persists," this file says: *here is the ring, the
 drive pattern, and the dBc threshold that would prove it wrong.* The

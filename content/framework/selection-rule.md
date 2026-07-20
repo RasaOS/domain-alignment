@@ -170,10 +170,22 @@ Decomposed into modes:
 T_μν = Σ_{n∈D}[(∂_μaₙ*)(∂_νaₙ) + (∂_νaₙ*)(∂_μaₙ)] − η_μν·𝓛(aₙ)
 ```
 
-— the "sum over harmonics," now **conserved on-shell and
-dimensionally consistent**. Couple to gravity via √(−g) and covariant
-D_μ. Per-mode weights belong in U_int or in n-dependent masses (safer
-than hand-inserted tensors).
+— the "sum over harmonics." The **full-spectrum** tensor is a genuine
+Noether/Hilbert tensor, **conserved on-shell** and dimensionally
+consistent (the penalty (λ/2)‖(I−P_D)A‖² is an x-independent mass term —
+forbidden modes acquire m²+λ — so it does **not** break translation
+invariance; verified in `calculations/conserved-tensor/`). The
+**allowed-only** truncation written above (Σ over n∈D) is conserved
+**provided the dynamics stay P_D-closed** — i.e. iff **[P_D, H] = 0**,
+the emergence criterion of §13: an unwrapped cross-sector coupling leaks
+momentum into n∉D that the truncated sum drops. This is the conserved
+tensor to couple to gravity (via √(−g) and covariant D_μ) — unlike the
+mode-intensity R^(A)_μν, whose conservation is unestablished (cf. Law 5;
+[../EQUATIONS.md](../EQUATIONS.md)). Per-mode weights belong in U_int or
+in n-dependent masses (safer than hand-inserted tensors). *(Precision,
+v0.20.4 — "conserved on-shell" is confirmed for the full tensor and
+qualified with the [P_D,H]=0 closure condition for the allowed-only
+form.)*
 
 ## 7. Born–Infeld saturation (the black-hole fix)
 
@@ -185,9 +197,26 @@ the quadratic kinetic term with a Born–Infeld-type kinetic:
 V_sat = μ⁴(1 − e^{−|A|²/A*²})
 ```
 
-As |DA| or |A| grow, energy density asymptotes to 𝒪(Λ⁴ + μ⁴) — **T₀₀
-is capped without handwaving**. (The substrate "does not rip" —
-[spirals-vortices.md](spirals-vortices.md) §5 — here made precise.)
+Two distinct mechanisms on two distinct scales (corrected v0.20.4 —
+`calculations/born-infeld-saturation/`):
+
+- **The BI kinetic caps the field strength, not the amplitude.** Reality
+  of √(1 − |D_μA|²/Λ⁴) forces |D_μA| ≤ Λ² (standard Born–Infeld, the
+  E_max ↔ Λ structure) — it bounds the *gradient*. It does **not** bound
+  |A| or |aₙ|: 𝓛_BI depends only on D_μA (∂𝓛_BI/∂A = 0), so a uniform
+  field (D_μA = 0) costs zero BI kinetic energy at any amplitude.
+- **V_sat softly saturates the energy, not the amplitude.** V_sat is a
+  separate term on its own scales (μ, A*); its energy asymptotes to μ⁴,
+  but its restoring force is **bounded**, so a strong enough source still
+  drives |A| past any given value — it does **not** reinstate the hard
+  |aₙ| ≤ 1 it was meant to replace (a steep-wall potential would).
+
+So the earlier "T₀₀ is capped without handwaving" is refined: the
+*Lagrangian* is bounded (→ Λ⁴) and the *total self-energy* stays finite
+(as for the BI point charge), but the energy **density** T₀₀ *diverges*
+as |D_μA|² → Λ⁴. (The substrate "does not rip" —
+[spirals-vortices.md](spirals-vortices.md) §5 — holds for the field
+strength; amplitude behaviour is V_sat's, and only soft.)
 
 ## 8. The three equations to publish
 

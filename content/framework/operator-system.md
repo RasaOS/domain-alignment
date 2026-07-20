@@ -85,14 +85,25 @@ angles, SO(3) relations, 3-way closure). For three Hermitians:
 E_△(R₁,R₂,R₃) = E₁₂ + E₂₃ + E₃₁,    E_ij = ‖H_iR_j − R_iH_j‖²
 ```
 
-Minimization yields a **3-simplex (tetrahedral) relational geometry**;
-n sectors give n-simplices. The mapping:
+The n sectors' pairwise misalignment terms form the **complete graph
+K_n** (n rotations = n vertices; one E_ij per pair = the edges) — the
+1-skeleton of an **(n−1)-simplex** (corrected v0.20.4 —
+`calculations/triadic-simplex/`; the earlier "n sectors give n-simplices
+/ triadic → tetrahedral 3-simplex" was **off by one**: three sectors give
+a **triangle (2-simplex), not a tetrahedron** — there is no fourth vertex
+anywhere in E_△). The mapping:
 
-- Dual alignment operator → triadic emergent geometry
-- Triadic functional → tetrahedral simplicial geometry
-- General n-sector alignment → n-simplex relational constraints
+- Dual alignment operator → triadic (three-sector) relational structure
+- General n-sector alignment → K_n = the 1-skeleton of an (n−1)-simplex
 
-This is the **Triadic Closure Law "now made mathematically correct."**
+The K_n structure is **pairwise bookkeeping** — any n labelled objects
+with pairwise relations form K_n, and the frame cocycle
+(RᵢᵀRⱼ)(RⱼᵀR_k) = RᵢᵀR_k holds *by definition*, not as emergent flat-
+connection content. What the triadic sum genuinely adds over the pairwise
+case is **cyclic frustration**: min E_△ > 0 even when all three sectors
+are isospectral, because their three pairwise co-diagonalizations are
+mutually incompatible. This — a real, nonzero relational obstruction, not
+a simplex — is the **Triadic Closure Law's** actual mathematical content.
 
 ## 4. The embedding orientation search algorithm
 

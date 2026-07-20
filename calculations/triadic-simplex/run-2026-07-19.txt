@@ -1,0 +1,63 @@
+# Run capture — triadic-simplex (Audit E)
+# date: 2026-07-20
+# corpus version: v0.20.3 (pre-audit; no bump proposed)
+# session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# command: python3 calculations/triadic-simplex/triadic_simplex.py
+# seed: numpy default_rng(20260719)
+#----------------------------------------------------------------------
+
+PART A  --  ground truth for the pairwise functional E_direct
+----------------------------------------------------------------------
+(A1) isospectral H2 = Q^T H1 Q, d=5
+     Hoffman-Wielandt closed form   = 5.476e-30  (=0)
+     E_direct(analytic R*)          = 6.406e-30
+     random-O(d) min (20000 draws)  = 2.166e+00
+     => min = 0, R* co-diagonalizes H1,H2 (isospectral).
+
+(A2) generic H1,H2 (different spectra), d=5
+     Hoffman-Wielandt lower bound   = 1.289747   (theorem: E >= this)
+     E_direct(analytic R*)          = 1.289747   (achieves it)
+     |analytic - HW|                = 2.220e-16
+     Riemannian grad norm at R*     = 2.354e-14  (stationary)
+     random-O(d) min (20000 draws)  = 6.561028   (>= bound, never below)
+     => min E_direct = sum_i (lam_i^up(H1)-lam_i^up(H2))^2. ANCHORED.
+
+PART B/C  --  the triadic / n-sector functional E_tri
+----------------------------------------------------------------------
+(frustration) 3 ISOSPECTRAL sectors: min E_tri = 4.3908  (>0)
+   -> triadic alignment is cyclically FRUSTRATED even at equal
+      spectra; genuine content, but it is frustration, not simplices.
+
+n = 3 sectors  (ambient d = 4)
+   min E_tri (sum of 3 pairwise terms) = 14.4320
+   RELATIONAL GRAPH  = complete graph K_3: vertices = 3, edges = 3 (= n(n-1)/2)
+   claim  'n-simplex'   would need 4 vertices, 6 edges
+   honest (n-1)-simplex   has  3 vertices, 3 edges  <== matches
+   MDS embedding dim of the 3 frame-points = 2  (= n-1 = 2: n points span an (n-1)-simplex)
+----------------------------------------------------------------------
+n = 4 sectors  (ambient d = 4)
+   min E_tri (sum of 6 pairwise terms) = 17.9389
+   RELATIONAL GRAPH  = complete graph K_4: vertices = 4, edges = 6 (= n(n-1)/2)
+   claim  'n-simplex'   would need 5 vertices, 10 edges
+   honest (n-1)-simplex   has  4 vertices, 6 edges  <== matches
+   MDS embedding dim of the 4 frame-points = 3  (= n-1 = 3: n points span an (n-1)-simplex)
+----------------------------------------------------------------------
+n = 5 sectors  (ambient d = 5)
+   min E_tri (sum of 10 pairwise terms) = 122.4719
+   RELATIONAL GRAPH  = complete graph K_5: vertices = 5, edges = 10 (= n(n-1)/2)
+   claim  'n-simplex'   would need 6 vertices, 15 edges
+   honest (n-1)-simplex   has  5 vertices, 10 edges  <== matches
+   MDS embedding dim of the 5 frame-points = 4  (= n-1 = 4: n points span an (n-1)-simplex)
+----------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------
+A. Pairwise E_direct anchored: min=0 iff isospectral; else the
+   sorted eigenvalue-difference sum (Hoffman-Wielandt).
+B/C. The triadic 'relational geometry' is exactly the complete
+   graph K_n -- n vertices (one rotation per sector), n(n-1)/2 edges
+   (one pairwise term per pair). n points => an (n-1)-SIMPLEX.
+   So 3 sectors give a TRIANGLE (2-simplex: 3 vtx, 3 edges), NOT a
+   TETRAHEDRON (3-simplex: 4 vtx, 6 edges). Counting is off by one,
+   and the 'simplex' is just n-points bookkeeping over K_n -- no
+   filled/simplicial content is produced by the minimization.

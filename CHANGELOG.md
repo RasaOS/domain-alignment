@@ -4,6 +4,45 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.4 — 2026-07-20
+
+### Corrections — the Tier-3 sweep (three "rigorous · derived" rows audited)
+
+**Canon corrections** from three lab-notebook audits of the remaining
+`rigorous · derived` rows not already covered by other topics. Unlike the
+SM-number claims, these structural-math rows held up well — one clean pass and
+two precision fixes; no fabricated physics. The genuinely-derived cores
+(pairwise E_direct, the Noether tensor, the BI field-strength cap) are affirmed.
+
+- **selection-rule.md §6 — "conserved on-shell" qualified** (`calculations/conserved-tensor/`).
+  The full-spectrum tensor **is** a genuine Noether/Hilbert tensor, conserved
+  on-shell — the penalty (λ/2)‖(I−P_D)A‖² is an x-independent mass term, so the
+  fixed projector does **not** break translation invariance (verified vs the
+  plain-scalar KG anchor). This confirms it is the tensor to couple to gravity
+  (unlike the mode-intensity R^(A)). The *allowed-only* truncation (Σ over n∈D)
+  is conserved **iff [P_D,H]=0** — the emergence criterion (§13); qualified
+  accordingly. Near-pass / strengthening.
+- **selection-rule.md §7 — Born–Infeld claims split** (`calculations/born-infeld-saturation/`).
+  The BI kinetic caps the *field strength* |D_μA| ≤ Λ² (standard BI, derived),
+  but the amplitude is **not** capped by it (𝓛_BI depends only on D_μA;
+  ∂𝓛_BI/∂A=0). "Amplitudes saturate" is V_sat's separate *soft* mechanism (no
+  hard |aₙ|≤1); "T₀₀ capped" refined — the energy *density* diverges as
+  |D_μA|²→Λ⁴, the *total self-energy* stays finite. Small-field expansion passes.
+- **operator-system.md §3 — "n-simplex" corrected** (`calculations/triadic-simplex/`).
+  Minimizing E_△ gives the complete graph K_n = the 1-skeleton of an
+  **(n−1)-simplex**, so 3 sectors → a **triangle, not a tetrahedron** (the
+  "n sectors → n-simplex" claim was off by one and is trivial pairwise
+  bookkeeping — the frame cocycle holds by definition). The functional's real
+  content is **cyclic frustration** (min E_△ > 0 even at equal spectra). Pairwise
+  E_direct verified exact (von Neumann / Hoffman–Wielandt bound).
+
+**Registry:** `EQUATIONS.md` rows 53/127/150 re-read/re-statused + a new
+Reconciliations entry ("Tier-3 derived rows — audited"). CHANGELOG + rasa.json
+(0.20.3 → 0.20.4) + CLAUDE.md synced; the three calc records marked resolved.
+Patch bump (doc-sync / corrections; no new content).
+
+---
+
 ## 0.20.3 — 2026-07-19
 
 ### Corrections — the overclaim sweep (four audits: masses, gravity, couplings, Higgs)

@@ -50,7 +50,7 @@ legacy notation until their renotation pass.
 | **Spectral projector / mask** | P_D, χ₃₆₀(k) | A filter that keeps the allowed harmonics and zeroes out all the rest. | [selection-rule.md](framework/selection-rule.md) §1,§3 | rigorous · derived |
 | **Action + penalty λ_A** | S = ∫[\|D_μA\|²−m²\|A\|² − (λ_A/2)‖(I−P_D)A‖² + …] | The system's action, with a penalty λ_A that punishes any field content lying outside the allowed harmonics. | [selection-rule.md](framework/selection-rule.md) §4 | rigorous · derived |
 | **Aligned field equation** | D_μD^μA + m²A + δU/δA* + λ_A(I−P_D)A = J | The field's equation of motion: wave operator, mass, self-interaction, and a restoring pull toward allowed harmonics balance the source. | [selection-rule.md](framework/selection-rule.md) §4,§8 | rigorous · derived |
-| **Born–Infeld saturation** | 𝓛_BI = Λ_A⁴(1−√(1−\|D_μA\|²/Λ_A⁴)) + V_sat | A Lagrangian that caps field strength at a ceiling Λ_A, so amplitudes saturate instead of diverging. | [selection-rule.md](framework/selection-rule.md) §7 | rigorous · derived |
+| **Born–Infeld saturation** | 𝓛_BI = Λ_A⁴(1−√(1−\|D_μA\|²/Λ_A⁴)) + V_sat | The BI kinetic caps the *field strength* \|D_μA\| ≤ Λ_A² (standard BI); the *amplitude* is not capped by it — V_sat softly saturates the energy, not \|aₙ\| (corrected v0.20.4). | [selection-rule.md](framework/selection-rule.md) §7 | rigorous · derived (field-strength cap); "amplitudes saturate" / "T₀₀ capped" **corrected** — V_sat soft, T₀₀ density diverges (total self-energy finite) (v0.20.4) |
 | **Selection across scales** | Ψ_mol, Ψ_atom, Ψ_crystal(BZ), Ψ_device … | The same allowed-harmonic selection written out at each scale — molecule, atom, crystal, device. | [selection-rule.md](framework/selection-rule.md) §11 | mixed · standard (crystal/molecular) + interpretive |
 | **Geometric harmonic selector** | Ĝ[Ψ] = Σ_{n∈D} aₙuₙ(geometry); Ĝ^Shape[Ψ] = allowed modes for shape | A shape admits only the harmonics that fit its geometry; the selector keeps just those modes. | [resonance-physics.md](framework/resonance-physics.md) §3 | interpretive · postulate |
 | **Harmonic projector Ŝ₃₆₀** | Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx} (filter to permitted) | Filter any signal down to just its permitted (divisor-of-360) harmonics. | [alignment-laws.md](framework/alignment-laws.md) Law 1 | rigorous · derived (= P_D) |
@@ -124,7 +124,7 @@ external constraint. D₃₆₀ is the founding instance, not the universal.
 | **Amplitude ODE (device)** | i∂a/∂t = Ha + λ_A\|a\|²a − γ_A a + S_A | How a device's amplitude evolves in time: its own dynamics and self-interaction, drained by loss γ_A, fed by an external drive S_A. | [resonant-energy.md](framework/resonant-energy.md) §5 | interpretive · postulate |
 | **Phase Gradient Law** | F = −∇φ; P = Ψ²∇φ | Force is the downhill slope of phase — it points the way phase falls fastest; power flows along that same slope. | [phase-mechanics.md](framework/phase-mechanics.md) §2 | interpretive · postulate |
 | **Resonance Tensor** | R^(A)_μν = Σ aₙa*ₘ e^{i(φₙ−φₘ)} h^(A)_μν(n,m) | A tensor built from every pair of harmonics interfering by their phase difference — the interference pattern standing in for stress-energy. | [resonant-energy.md](framework/resonant-energy.md) §6 | interpretive · **hand-authored** |
-| **Conserved harmonic tensor** | T_μν (action-derived, conserved on-shell) | The stress-energy tensor derived from the action and conserved — the one to use when coupling to gravity. | [selection-rule.md](framework/selection-rule.md) §6 | rigorous · **derived** (supersedes the above) |
+| **Conserved harmonic tensor** | T_μν (action-derived) | The genuine Noether/Hilbert stress-energy from the action — the one to use when coupling to gravity; conserved on-shell for the full spectrum, and for the allowed-only truncation iff [P_D,H]=0 (v0.20.4). | [selection-rule.md](framework/selection-rule.md) §6 | rigorous · **derived** — full tensor conserved (Noether, confirmed); allowed-only form conditional on [P_D,H]=0; supersedes the mode-intensity R^(A) |
 
 ## III. Resonance physics (B360 compendium)
 
@@ -147,7 +147,7 @@ external constraint. D₃₆₀ is the founding instance, not the universal.
 | **Six operators** | 𝒪_univ = {Ĝ,M̂,Â,L̂,D̂,B̂} | Any system reduces to six operators: Geometry, Material, Alignment, Loss, Drive, and Boundary. | [operator-system.md](framework/operator-system.md) §1 | rigorous · axiom |
 | **Admissibility relation** | Alignment − Loss − Boundary Coherence = Stable Manifestation | A state persists only when its alignment outweighs its losses and boundary incoherence — the operator system's stability condition. | [operator-system.md](framework/operator-system.md) §1 | rigorous · axiom |
 | **Alignment functional** | E_direct(R) = ‖H₁R − RH₂‖²_F | Misalignment between two systems is how far the best rotation R still fails to line their operators up; the true state minimizes it. | [operator-system.md](framework/operator-system.md) §2 | rigorous · derived |
-| **Triadic alignment functional** | E_△(R₁,R₂,R₃)=E₁₂+E₂₃+E₃₁, E_ij=‖H_iR_j − R_iH_j‖²_F | Three systems' mutual misalignment summed pairwise; minimizing it yields a tetrahedral (3-simplex) relational geometry — n sectors give n-simplices (the Triadic Closure Law). | [operator-system.md](framework/operator-system.md) §3 | rigorous · derived |
+| **Triadic alignment functional** | E_△(R₁,R₂,R₃)=E₁₂+E₂₃+E₃₁, E_ij=‖H_iR_j − R_iH_j‖²_F | Three systems' mutual misalignment summed pairwise. The pairwise terms form K_n = the 1-skeleton of an (n−1)-simplex (3 sectors → a triangle, not a tetrahedron — corrected v0.20.4); its real content is **cyclic frustration** (min E_△ > 0 even at equal spectra), not simplicial geometry. | [operator-system.md](framework/operator-system.md) §3 | rigorous · derived (pairwise E_direct + frustration); the "n-simplex" reading **corrected** to K_n/(n−1)-simplex (v0.20.4) |
 | **Reality functional / Master Law** | 𝓕(R)=𝓔+λ_A L̂; **Truth = argmin_R 𝓕(R)** | Reality is the configuration that minimizes total misalignment plus loss — truth is the best-aligned state. | [operator-system.md](framework/operator-system.md) §7 | rigorous · axiom |
 | **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | The allowed modes are an operator's own eigenvalues (its spectrum) — the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
 | **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ_A^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ_A setting all the Yukawa mass hierarchies. | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
@@ -216,6 +216,22 @@ silently duplicated:
   §13). The two-register rule still governs registers; this particular
   divergence is no longer open. The spectral triple stands unchanged —
   it builds *from* divisor projectors as its chosen context.
+- **Tier-3 "derived" rows — audited (v0.20.4).** Three structural-math rows
+  swept (`calculations/{conserved-tensor,born-infeld-saturation,triadic-simplex}/`).
+  (a) **selection-rule §6 T_μν** — the full-spectrum Noether tensor **is**
+  conserved on-shell (confirmed; the x-independent penalty doesn't break
+  translation invariance), so it is the genuine gravity-coupling tensor; the
+  *allowed-only* truncation is conserved iff [P_D,H]=0 (the emergence
+  criterion). (b) **§7 Born–Infeld** — the BI kinetic caps the *field strength*
+  |D_μA| ≤ Λ² (derived, standard BI), but "amplitudes saturate" is V_sat's
+  separate *soft* mechanism (no hard |aₙ|≤1), and "T₀₀ capped" overstates
+  (energy density diverges as |D_μA|²→Λ⁴; the total self-energy is finite).
+  (c) **operator-system §3** — minimizing E_△ gives K_n = the 1-skeleton of an
+  **(n−1)-simplex** (3 sectors → a triangle, not a tetrahedron: the "n-simplex"
+  reading was off by one and is trivial pairwise bookkeeping); the genuine
+  content is **cyclic frustration** (min E_△ > 0 at equal spectra). Net: the
+  pairwise E_direct, the Noether tensor, and the BI field-strength cap are
+  genuinely derived — only the geometric overreach layered on top was trimmed.
 - **K = 8π — "fixes" vs "matches" — CORRECTED (v0.20.3).** Law 5 read
   that G_μν = 8π·T^(A)_μν **"fixes"** the coupling K = 8π. Audit
   (`calculations/gravity-coupling/`, symbolic): 8π is **matched** to

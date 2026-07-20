@@ -188,3 +188,8 @@ the simplex claim is not).
 pip install -r calculations/requirements.txt
 python3 calculations/triadic-simplex/triadic_simplex.py
 ```
+
+
+---
+
+**Resolved (v0.20.4).** Per CKR's go-ahead, `operator-system.md` §3 was corrected: minimizing E_△ gives **K_n = the 1-skeleton of an (n−1)-simplex** (3 sectors → a triangle, not a tetrahedron; the "n-simplex" claim was off by one and is trivial pairwise bookkeeping); the functional's real content is **cyclic frustration** (min E_△ > 0 even at equal spectra). Synced to `EQUATIONS.md:150` + Reconciliations. Pairwise E_direct kept (verified exact).

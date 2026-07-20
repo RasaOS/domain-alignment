@@ -165,3 +165,8 @@ unconditionally.
 ```
 python3 calculations/conserved-tensor/conserved_tensor.py
 ```
+
+
+---
+
+**Resolved (v0.20.4).** Per CKR's go-ahead, `selection-rule.md` §6 was qualified: the **full-spectrum** tensor is confirmed conserved on-shell (genuine Noether/Hilbert tensor; the fixed projector penalty does not break translation invariance), and the **allowed-only** truncation is conserved **iff [P_D,H]=0** (the emergence criterion, §13). Synced to `EQUATIONS.md:127` + a Reconciliations entry. Confirms this is the gravity-coupling tensor (vs the mode-intensity R^(A)).

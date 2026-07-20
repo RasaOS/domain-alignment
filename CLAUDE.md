@@ -196,8 +196,15 @@ masses/δ_CP/m₃ = fit not derived — κ gives ordering only [`yukawa-hierarch
 §5 Higgs Tr(H⁴)=½Tr(H²)² math fix, triadic term is cubic [`higgs-traces/`];
 alignment-laws.md Law 5 "fixes K=8π"→"matches Einstein" [`gravity-coupling/`];
 spectral-triple.md §4 κ/λ/g "possibly linked"→coincidence
-[`coupling-coincidence/`]; the ten axioms + Thm 1–2 + fibers untouched).
-Additive ingestions bump minor; doc-sync fixes bump patch. Follows domain-core
+[`coupling-coincidence/`]; the ten axioms + Thm 1–2 + fibers untouched);
+v0.20.4 = **the Tier-3 sweep** (three "rigorous · derived" rows audited:
+selection-rule §6 T_μν "conserved on-shell" confirmed for the full tensor,
+qualified [P_D,H]=0 for the allowed-only form [`conserved-tensor/`]; §7
+Born–Infeld caps field-strength not amplitude, V_sat soft, T₀₀ density diverges
+[`born-infeld-saturation/`]; operator-system §3 E_△ gives K_n/(n−1)-simplex not
+n-simplex — 3 sectors → triangle, real content = cyclic frustration
+[`triadic-simplex/`]; the derived cores stand). Additive ingestions bump minor;
+doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 
 **Dedup discipline:** before ingesting, compare the incoming file's

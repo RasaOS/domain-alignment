@@ -178,3 +178,8 @@ CHANGELOG, or `rasa.json`; the index row is left for the author to add.)
 pip install sympy numpy
 python3 calculations/born-infeld-saturation/born_infeld_saturation.py
 ```
+
+
+---
+
+**Resolved (v0.20.4).** Per CKR's go-ahead, `selection-rule.md` §7 was split into two mechanisms: the **BI kinetic caps the field strength** |D_μA| ≤ Λ² (derived), while **amplitude saturation is V_sat's separate soft job** (no hard |aₙ|≤1); the "T₀₀ capped" line refined (energy density diverges, total self-energy finite). Synced to `EQUATIONS.md:53` + Reconciliations.

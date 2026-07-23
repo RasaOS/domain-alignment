@@ -1,0 +1,36 @@
+# env: 2026-07-23 · corpus v0.20.4 · branch claude/alignment-tattoo-ideas-rmuxk9 · py 3.11.15 numpy 2.4.6 scipy 1.17.1
+# cmd: python3 calculations/dirac-selection/dirac_selection.py
+
+context: Z_360   |divisors D_360|=24
+D_360 = [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360]
+
+GROUND TRUTH
+  Gauss identity  sum_(d|N) phi(d) == N : 360 == 360  -> PASS
+  divisor set matches selection-rule.md §1 list : PASS
+
+THE OPERATOR
+  D=(S-S^-1)/2i  Hermitian=True  first-order(nn band)=True  D^2 2nd-order band=True
+  spec(D) = sin(2pi k/N) in [-1.000, 1.000]  (bounded; NOT the divisor set)
+
+SELECTION STRUCTURE
+  TEST 1  realizable fundamental periods == D_360 (mult phi(d), sum=360): PASS
+  TEST 2  non-divisor periods (7,11,50,...) realize 0 modes: PASS
+  TEST 3  allowed set closed under gcd & lcm (divisor lattice): PASS
+
+WHAT DOES THE SELECTING (controls that must FAIL)
+  TEST 4  closure: ring Z_360 -> 24 allowed periods ; open line -> 360 (selection DISSOLVES without closure)
+  TEST 5  specificity (mean Fourier participation ratio of eigenvectors):
+          cyclic generator = 1.00 (=1 clean sub-cycles) | random Hermitian = 181.0 (no structure)
+
+THE [P,H]=0 CRITERION ON THE FREE RING (selection-rule.md §13)
+  TEST 6  max||[P_d, S]|| over divisor projectors = 1.78e-15  (~0)
+          ...but an ARBITRARY diagonal-in-Fourier mask also commutes: ||[P_rand,S]|| = 3.89e-16
+          => on the free ring [P,S]=0 is satisfied by EVERY mask -> it does NOT single out divisors.
+
+CONTEXTUAL (different cycle -> different lawful set; v0.17.0 pivot)
+  Z_360 -> 24 allowed: [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360]
+  Z_100 -> 9 allowed: [1, 2, 4, 5, 10, 20, 25, 50, 100]
+  Z_64  -> 7 allowed: [1, 2, 4, 8, 16, 32, 64]
+  Z_7   -> 2 allowed: [1, 7]
+
+ALL GROUND-TRUTH + STRUCTURE TESTS PASS: True

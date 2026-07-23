@@ -374,8 +374,8 @@ gcd(M₁,M₂) = 1 means *nothing* is conserved — the context itself says
 (divide/tile, gcd/LCM) survives the pivot; the fixed 360 does not.
 
 **Validation against known math** (lab records:
-`calculations/emergence-stress-test/` and
-`calculations/projected-schrodinger/`; results also in the source
+`calculations/emergence-stress-test/`, `calculations/projected-schrodinger/`,
+and `calculations/dirac-selection/`; results also in the source
 record):
 
 - **Interlacing (Cauchy):** every P Ĥ P compression interlaces the full
@@ -386,7 +386,12 @@ record):
   floor no additional divisors can fix.
 - **Criterion:** [P_modM, H_cosMx] = 0 exactly; **P_D₃₆₀ commutes with
   no generic context** (only with the free ring, where every diagonal
-  mask trivially commutes).
+  mask trivially commutes — reconfirmed in `dirac-selection/`: an
+  *arbitrary* Fourier-diagonal mask commutes with the ring generator too
+  (‖[P,S]‖ ~ 1e-15 for both divisor and random masks), so [P,H]=0 singles
+  out nothing there; the divisor structure is the **closed cycle's
+  topology** — realizable periods = the divisors, multiplicity φ(d), Σ=N —
+  not a property of the Dirac operator, cf. spectral-triple.md §1).
 - **Conservation:** under exact dynamics ⟨P_mod2⟩ is constant to ~10⁻¹⁶
   while ⟨P_D₃₆₀⟩ leaks immediately, even from a state built entirely of
   allowed modes.

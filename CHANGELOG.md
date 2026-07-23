@@ -4,6 +4,38 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.5 — 2026-07-23
+
+### Clarification — where the divisor selection lives (`dirac-selection` audit)
+
+**Doc-sync patch** from the lab-notebook topic `calculations/dirac-selection/`
+(the question: does the Dirac operator *hold* the selection rule within it?).
+Verdict: **no — the selection is the closed cycle's topology, not the Dirac
+operator's spectrum.** A function on ℤ₃₆₀ can only have a period dividing 360, so
+realizable periods = exactly the divisors, multiplicity φ(d) (Σ=360, Gauss). The
+test also carries its controls: an open line selects nothing, and a random
+Hermitian operator has no sub-cycle structure (Fourier participation 181 vs the
+generator's 1) — so the divisor lattice needs *both* the closure and the cyclic
+symmetry, but not the Dirac operator specifically.
+
+- **spectral-triple.md §1 — clarification.** `D_geom = Φ̂` is the **number
+  operator** (grades the harmonics; its spectrum is the integers, not the divisor
+  set). The divisor selection is supplied by the **projector algebra** `A_geom`, a
+  diagonal input that commutes with `Φ̂` only trivially (the free-ring case §13
+  flags). So the triple **postulates** `D₃₆₀` and passes the ten axioms *with* it;
+  it does **not derive** the divisors from the Dirac operator. The intro's "`D₃₆₀`
+  is load-bearing mathematics, not numerology" now reads: a consistent input that
+  survives the axioms, not a structure the geometry selects (consistent with the
+  v0.17.0 pivot). The ten-axiom pass is unaffected.
+- **selection-rule.md §13 — corroborated.** `dirac-selection/` added to the
+  validation lab-records; the §13 free-ring caveat is independently reconfirmed —
+  an *arbitrary* Fourier-diagonal mask commutes with the ring generator too
+  (‖[P,S]‖ ~ 1e-15 for both divisor and random masks), so `[P,H]=0` singles out
+  nothing there.
+
+No equation status changes; the divisor law and the spectral triple stand as
+constructions — this only fixes *where* the selection is located.
+
 ## 0.20.4 — 2026-07-20
 
 ### Corrections — the Tier-3 sweep (three "rigorous · derived" rows audited)

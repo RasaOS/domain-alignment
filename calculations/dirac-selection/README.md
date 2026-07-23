@@ -7,7 +7,7 @@ logged: 2026-07-23
 session: claude/alignment-tattoo-ideas-rmuxk9
 authors: [CKR (direction), Claude (implementation)]
 status: complete
-version-context: "v0.20.4 → (audit note; no version bump yet)"
+version-context: "v0.20.4 → v0.20.5 (both patches adopted)"
 scripts: [dirac_selection.py]
 runs: [run-2026-07-23.txt]
 requires: [python3, numpy]
@@ -87,23 +87,22 @@ change the law). It **discriminates** — an open boundary (Test 4) or a non-cyc
 
 ## Canon disposition
 
-Two findings, **surfaced for a ruling — not written into canon here** (per CLAUDE.md
-ingestion protocol; author decides):
+Two findings, **adopted in v0.20.5** (author ruling; ingestion protocol —
+CHANGELOG 0.20.5, CLAUDE.md version line, `rasa.json` → 0.20.5):
 
-- **`selection-rule.md §13` — no correction; corroborated.** This topic is an independent
-  free-ring confirmation of the §13 caveat, and adds the `φ(d)` multiplicity structure and
-  the participation-ratio discrimination. Candidate: a one-line cross-reference to this
-  topic beside the existing `emergence-stress-test`/`projected-schrodinger` citations.
-- **`spectral-triple.md §1` — candidate clarification.** The geometric Dirac operator is
-  `D_geom = Φ̂` (the number operator, `Φ̂|n⟩ = n|n⟩`); the divisor selection is supplied by
-  the **projector algebra** `A_geom = Alg(Ĉ₃₆₀, …)`, whose diagonal masks commute with
-  `Φ̂` only *trivially* (the free-ring case §13 flags). So the triple **postulates** the
-  divisor structure as input and uses `Φ̂` to grade it — the selection is *not derived from*
-  the Dirac operator. This is consistent with the v0.17.0 pivot (D₃₆₀ = founding instance /
-  engineering input), but the section's framing ("D₃₆₀ is load-bearing mathematics, not
-  numerology") is worth an explicit line noting it is load-bearing **as an input that passes
-  the axioms**, not a structure the Dirac operator selects. Same spirit as the v0.20.2–.4
-  sweeps (valid construction; a "derivation" that is really an input/fit).
+- **`selection-rule.md §13` — corroborated (no status change).** This topic added to
+  the §13 validation lab-records as an independent free-ring confirmation of the caveat,
+  with the `φ(d)` multiplicity structure and the participation-ratio discrimination; the
+  Criterion bullet now notes an *arbitrary* Fourier-diagonal mask commutes too.
+- **`spectral-triple.md §1` — clarification note added.** `D_geom = Φ̂` is the number
+  operator (`Φ̂|n⟩ = n|n⟩`); the divisor selection is supplied by the **projector algebra**
+  `A_geom`, a diagonal input commuting with `Φ̂` only trivially (the free-ring case §13
+  flags). The triple **postulates** the divisor structure and passes the ten axioms *with*
+  it; it does not derive the divisors from the Dirac operator. The intro's "D₃₆₀ is
+  load-bearing mathematics, not numerology" now reads as a consistent input that survives
+  the axioms, not a structure the geometry selects (v0.17.0 pivot). Ten-axiom pass
+  unaffected. Same spirit as the v0.20.2–.4 sweeps (valid construction; a "derivation" that
+  is really an input).
 
 ## Reproduce
 

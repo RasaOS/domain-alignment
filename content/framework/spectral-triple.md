@@ -47,6 +47,23 @@ D₃₆₀ is load-bearing mathematics, not numerology.
 
 with J = complex conjugation on both factors.
 
+> **Clarification (v0.20.5 — `calculations/dirac-selection/`).** `D_geom = Φ̂` is
+> the **number operator** (`Φ̂|n⟩ = n|n⟩`): it *grades* the harmonics, it does not
+> *select* them (its spectrum is the integers `n`, not the divisor set). The divisor
+> selection is carried entirely by the **projector algebra** `A_geom = Alg(Ĉ₃₆₀, …)`
+> — a diagonal input that commutes with `Φ̂` only *trivially*, the free-ring case
+> flagged in [selection-rule.md §13](selection-rule.md) ("every diagonal mask
+> trivially commutes"; independently reconfirmed — an *arbitrary* Fourier-diagonal
+> mask commutes with the ring generator too, so `[P,H]=0` singles out nothing there).
+> So the triple **postulates** `D₃₆₀` as input and passes the ten axioms *with* it;
+> it does **not derive** the divisor structure from the Dirac operator — the divisors
+> are the closed 360-cycle's own combinatorics (a function on `ℤ₃₆₀` can only have a
+> period dividing 360; realizable periods = the divisors, multiplicity `φ(d)`, `Σ=N`).
+> So the intro's "`D₃₆₀` is load-bearing mathematics, not numerology" holds in the
+> sense of **a consistent input that survives the axioms**, not a structure the
+> geometry itself selects — consistent with the v0.17.0 pivot (founding instance /
+> engineering modulus). The §2 ten-axiom pass is unaffected.
+
 ## 2. The axiom checklist — all ten pass
 
 Finiteness ✔ · faithful representation ✔ · reality (J², JD, Jγ signs →

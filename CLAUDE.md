@@ -203,7 +203,14 @@ qualified [P_D,H]=0 for the allowed-only form [`conserved-tensor/`]; §7
 Born–Infeld caps field-strength not amplitude, V_sat soft, T₀₀ density diverges
 [`born-infeld-saturation/`]; operator-system §3 E_△ gives K_n/(n−1)-simplex not
 n-simplex — 3 sectors → triangle, real content = cyclic frustration
-[`triadic-simplex/`]; the derived cores stand). Additive ingestions bump minor;
+[`triadic-simplex/`]; the derived cores stand); v0.20.5 = **the dirac-selection
+clarification** (`calculations/dirac-selection/` — the divisor selection is the
+closed cycle's topology, not the Dirac operator: on ℤ₃₆₀ realizable periods =
+exactly the divisors, mult. φ(d), and on the free ring [P,H]=0 is satisfied by
+*every* Fourier-diagonal mask; spectral-triple.md §1 clarified — `D_geom=Φ̂` is the
+number operator that *grades* the harmonics, the divisor selection is the projector
+algebra's imposed input, not Dirac-derived; selection-rule.md §13 corroborated; ten
+axioms untouched). Additive ingestions bump minor;
 doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 

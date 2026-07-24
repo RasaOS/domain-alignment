@@ -3,7 +3,7 @@ title: "The Resonance Alphabet: constants as phase-locked harmonic fractions"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Base-60 math (B360) — R360-adjacent
-sources: [b360-resonance-geometry-2026-07-06]
+sources: [b360-resonance-geometry-2026-07-06, comparative-traditions-2026-07-24]
 ---
 
 # The Resonance Alphabet

@@ -1,0 +1,63 @@
+# calculations run capture — topic: causal-invariance
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 causal_invariance.py
+
+========================================================================
+ GROUND TRUTH — boost preserves m^2 and forward energy
+========================================================================
+  max |m'^2 - m^2| over eta=0.1..3 = 1.36e-12  (PASS)
+  forward energy omega' > 0 preserved (orthochronous): True  (PASS)
+
+========================================================================
+ RESULT A — leakage: does the allowed set map into itself?
+========================================================================
+                     selection  leak: time-transl  leak: boost eta=1
+    INVARIANT (by m^2 Casimir)             0.0000             0.0000
+       SPATIAL (by |k| <= cut)             0.0000             0.5533
+
+  SPATIAL selection: leakage vs boost rapidity (grows with eta):
+     eta beta=tanh(eta)  boost leakage
+    0.10         0.0997         0.0574
+    0.30         0.2913         0.1598
+    0.50         0.4621         0.2828
+    1.00         0.7616         0.5533
+    2.00         0.9640         0.4754
+  INVARIANT selection: boost leakage is EXACTLY 0 at every eta (m^2 is a boost invariant).
+
+========================================================================
+ RESULT B — [P,H]=0 is necessary but NOT sufficient
+========================================================================
+  H acts as multiplication by omega_k -> diagonal in (m^2, k);
+  so BOTH selections commute with H: their time-translation leakage
+  is 0 (verified above). They both PASS the emergence criterion [P,H]=0.
+  Under BOOST, only the INVARIANT selection survives. Therefore:
+
+    [P,H]=0  does NOT imply Lorentz invariance.
+    Causal invariance additionally needs [P,K]=0 (boost) and [P,J]=0,
+    i.e. commuting with the WHOLE Poincare algebra -> by Schur, P must
+    be a function of the Casimirs (m^2, spin). Selection by any FRAME-
+    DEPENDENT label (spatial wavenumber, lattice site) cannot be it.
+
+========================================================================
+ WHAT THIS MEANS FOR THE SELECTION RULE (honest)
+========================================================================
+  - D360 as 'harmonics that divide the SPATIAL cycle' = selection by
+    spatial wavenumber = the SPATIAL kind = NOT causal-invariant.
+    (Consistent with emergence-stress-test's D360 failure + v0.17.0.)
+  - The sigma(H) generalization IS causal-invariant IFF the context
+    operator H is Poincare-invariant, so its spectrum labels Casimirs.
+  - Constructive fix: strengthen the criterion [P,H]=0 -> [P, Poincare]=0
+    for any relativistic context. Then a microscopic tick can coexist
+    with Lorentz invariance (the tick becomes gauge/unobservable).
+  NOT shown: that the Alignment substrate actually realizes such an
+  invariant selection -- only the exact condition it would have to meet.
+
+done.
+
+# NOTE (added by hand, not script output): the SPATIAL boost-leakage is
+# non-monotonic at large eta (0.553 at eta=1 -> 0.475 at eta=2). This is a
+# finite-batch geometric artifact: at extreme boost nearly all sampled k
+# land outside |k|<=cut, so the flip FRACTION saturates and turns over.
+# The physics is only "leakage rises from 0 with eta" (frame-dependent);
+# the exact curve past eta~1 depends on the sampling window, not on nature.

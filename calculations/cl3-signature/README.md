@@ -74,7 +74,9 @@ No `content/` change. Provides the exact algebraic backbone for the
 "4D-from-triadic-closure" idea and marks precisely where it stops being
 proof and becomes conjecture. Candidate follow-up: whether a *pseudo*-
 Euclidean closure Cl(3,1)/Cl(1,3) forces the signature rather than
-assuming it.
+assuming it — **done:** [cl3-1-signature](../cl3-1-signature/README.md)
+shows Cl(3,0) is the even part of Cl(1,3) and the signature is *forced*
+Lorentzian given the even-part construction.
 
 ## Reproduce
 

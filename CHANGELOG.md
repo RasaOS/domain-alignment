@@ -4,6 +4,55 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.19.0 — 2026-07-24
+
+### Emergent-time / standing-wave ingestion (source `emergent-time-2026-07-24`)
+
+A working session (branch `claude/4d-emergent-triadic-closure`) walked
+the substrate's refresh-rate / standing-wave picture from intuition to
+**eight ground-truth-gated lab topics**, then directed three conclusions
+into canon. The corpus's **second conversational source**.
+
+**Three canon conclusions:**
+
+- **Fermion = redirected standing wave** (not a "crack"): the substrate's
+  own wave folded into a standing pattern that reads, from outside, as a
+  localized defect. `particles-duality.md` §1–2 reframed; new
+  internal-clock block (Compton clock f_C = mc²/h; mass of confined light
+  M c² = 2E; proper time = internal-cycle count) as the canonical home.
+  Backed by `calculations/compton-clock/` (reproduces CODATA Compton
+  wavelengths to ~1e-12) and `calculations/trapped-light-mass/`.
+- **dτ ∝ dL — rigorous half only.** Proper time = free-particle action
+  over −mc² = internal Compton-cycle count (S = −mc²τ) is exact; the
+  identification with the **L (loss/entropy)** operator is a *separate*,
+  still-owed claim (action is reversible, entropy has an arrow). Register
+  split logged in `EQUATIONS.md` §VI, not flattened. Backed by
+  `calculations/proper-time-as-action/`.
+- **Causal-invariance strengthening of the emergence criterion.**
+  `[P,H] = 0` is necessary but **not sufficient** for a relativistic
+  context: strengthen to `[P, Poincaré] = 0` ⇒ selection by a Casimir
+  (mass, spin). A spatial D₃₆₀ leaks ~0.55 of its set under a rapidity-1
+  boost while invariant-mass selection leaks 0 — the operator-level
+  reason hard D₃₆₀ failed the emergence stress test, and independent
+  support for the v0.17.0 pivot. `selection-rule.md` §13 + `EQUATIONS.md`
+  emergence-criterion row + Reconciliations. Backed by
+  `calculations/causal-invariance/`.
+
+**Lab notebook — eight new `calculations/` topics** (compton-clock,
+trapped-light-mass, proper-time-as-action, relativistic-rocket,
+gravitational-clock, planck-refresh-rate, cl3-signature,
+causal-invariance): five consistency-ledger (reproduce standard
+physics), three open differential seams (planck-refresh-rate LIV, cl3
+signature, the dτ∝dL entropy half). Committed `63f0492` / `f26fc8a`.
+
+**Also:** `vocabulary.md` Defect sharpened; new terms Compton clock,
+Causal invariance (Poincaré criterion). SOURCES.md +1. PHILOSOPHY tenets
+untouched (verbatim founding). Additive minor bump (new equation rows, a
+reframe, a strengthened criterion; calculations don't bump — the canon
+they motivate does).
+
+---
+
 ## 0.18.0 — 2026-07-14
 
 ### The lab notebook + the toolkit layer opens

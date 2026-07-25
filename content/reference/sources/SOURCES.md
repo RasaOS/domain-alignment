@@ -626,6 +626,33 @@ ingestion protocol in the repo `CLAUDE.md`).
   `EQUATIONS.md` (rows + Reconciliations), `PHILOSOPHY.md`,
   `vocabulary.md`.
 
+### `emergent-time-2026-07-24` — Emergent Time / Standing-Wave Matter (author-directed ingestion)
+
+- **Title:** Emergent Time / Standing-Wave Matter — the substrate
+  refresh-rate thread
+- **Track:** A360 (foundation) + B360 (the math) — a canon *ruling* +
+  lab campaign, not a document.
+- **Author:** CKR (Chazz K Romeo), in-session ruling
+- **Date:** 2026-07-24
+- **File:** [emergent-time-2026-07-24.md](emergent-time-2026-07-24.md)
+  (thread summary + the three conclusions + canon disposition; the
+  numerical work is in the lab notebook, eight `calculations/` topics)
+- **Status:** The corpus's second conversational source. Walked the
+  refresh-rate / standing-wave picture from intuition to eight
+  ground-truth-gated lab topics, then directed three conclusions into
+  canon: (1) **fermion = redirected standing wave** (not a crack);
+  (2) **dτ ∝ dL** rigorous only as action/phase (the entropy half owed);
+  (3) the **causal-invariance strengthening** of the emergence criterion
+  ([P, Poincaré] = 0 ⇒ Casimir selection — a spatial D₃₆₀ is not
+  Lorentz-safe). Five lab topics are consistency-ledger (reproduce
+  standard physics); three are open differential seams
+  (planck-refresh-rate LIV, cl3 signature, the dτ∝dL entropy half).
+- **Anchors:** `framework/particles-duality.md` §1–2 (fermion reframe +
+  internal-clock block), `framework/selection-rule.md` §13 (relativistic
+  strengthening), `EQUATIONS.md` §VI + emergence-criterion row +
+  Reconciliations, `vocabulary.md` (Defect sharpened; Compton clock;
+  Causal invariance); lab records `calculations/` (eight topics).
+
 ---
 
 *Next key: assign by document date, `<slug>-YYYY-MM-DD` (registration

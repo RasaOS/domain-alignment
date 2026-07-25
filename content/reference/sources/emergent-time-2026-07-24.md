@@ -1,0 +1,98 @@
+# Emergent Time / Standing-Wave Matter — author-directed ingestion, 2026-07-24
+
+*Source record for `emergent-time-2026-07-24`. Like
+`emergence-pivot-2026-07-14`, this is a **conversational source**: a
+working session (branch `claude/4d-emergent-triadic-closure`) that walked
+the substrate's refresh-rate / standing-wave picture from intuition to
+eight ground-truth-gated lab topics, then to three canon conclusions the
+author directed into the corpus.*
+
+---
+
+## 1. The thread (what was explored)
+
+Starting from "what if the 4th dimension is an emergent construct — the
+continuous stream is the illusion, the discrete is fundamental," the
+session worked through: the continuum as frame-fusion of discrete
+substrate ticks; c as the universal refresh rate (c = one cell per tick,
+ℓ_P/t_P); gravitational time dilation as the refresh slowing under load;
+proper time as the count of internal ticks; the c-limit as
+asymptotic/annihilation; **matter as a c-harmonic standing wave** (the
+Compton clock); and whether a universal tick can survive relativity.
+
+Each intuition was mapped to standard physics and, where computable,
+logged in the lab notebook (eight topics: `compton-clock`,
+`trapped-light-mass`, `proper-time-as-action`, `relativistic-rocket`,
+`gravitational-clock`, `planck-refresh-rate`, `cl3-signature`,
+`causal-invariance`). Five are consistency-ledger (reproduce standard
+physics); three isolate the framework's differential seams.
+
+## 2. The conceptual move (verbatim)
+
+CKR (Chazz K Romeo), 2026-07-24, in-session:
+
+> ive been starting to see fermions less as a 'crack' as a defect, but a
+> redirection and standing wave appearing as a defect.
+
+And the ingestion directive:
+
+> do the canon ingestion now, then the Cl(3,1) signature calc
+
+## 3. What the ingestion decides (three conclusions)
+
+1. **Fermion = redirected standing wave.** A fermion is not a *crack* /
+   absence in the lattice but the substrate's own wave **redirected into
+   a standing pattern** that reads, from outside, as a localized defect.
+   Backed by `calculations/trapped-light-mass/` (a standing wave of light
+   has rest mass 2E/c²; a travelling wave has none) and
+   `calculations/compton-clock/` (its internal frequency is f_C = mc²/h,
+   reproducing CODATA to ~1e-12). Rigorous register.
+
+2. **dτ ∝ dL — the rigorous half.** Proper time *is* the free-particle
+   action over −mc² and the count of internal Compton cycles
+   (S = −mc²τ; phase e^{−imc²τ/ℏ}); a photon's null path counts zero.
+   Backed by `calculations/proper-time-as-action/`. **Register split
+   (honest):** dτ ∝ dS_action / d(phase) is rigorous; the identification
+   of that increment with the **L (loss/entropy) operator** is a
+   *separate* claim — action is reversible, entropy has an arrow — and
+   remains owed (candidate justification: the thermodynamics-of-clocks
+   bound). Not flattened.
+
+3. **The causal-invariance strengthening of the emergence criterion.**
+   `[P, H] = 0` (the v0.17.0 criterion) is **necessary but not
+   sufficient** for a relativistic context: a selection can commute with
+   time yet fail to commute with boosts, picking a preferred frame. The
+   criterion strengthens to `[P, Poincaré] = 0`, forcing selection by a
+   Casimir (mass, spin). Backed by `calculations/causal-invariance/`: a
+   spatial-wavenumber menu (the literal D₃₆₀) leaks ~0.55 of its set
+   under a rapidity-1 boost while an invariant-mass menu leaks exactly
+   zero. This is the operator-level reason the emergence stress test saw
+   hard D₃₆₀ fail, and independent support for the v0.17.0 pivot; the
+   σ(H) form is causal-invariant iff H is Poincaré-invariant. Rigorous
+   register (Wigner/Schur).
+
+## 4. Canon disposition (what changed at v0.19.0)
+
+- `framework/particles-duality.md` §1–2 — fermion reframed to
+  redirected/confined standing wave; the internal-clock block
+  (f_C = mc²/h, mass of confined light, proper time = phase count) added
+  as the canonical home.
+- `framework/selection-rule.md` §13 — the relativistic strengthening
+  ([P, Poincaré] = 0 ⇒ Casimir selection) added under the emergence
+  criterion.
+- `EQUATIONS.md` — new §VI "Matter as a standing wave — the internal
+  clock" (Compton clock, mass of confined light, proper time = action/
+  phase with the dτ∝dL register split); causal-invariance row under the
+  emergence criterion; the D₃₆₀-vs-σ(H) reconciliation gains the
+  causal-invariance refinement.
+- `vocabulary.md` — Defect entry sharpened; new terms **Compton clock**
+  and **Causal invariance (Poincaré criterion)**.
+
+**Register note.** Everything drawn from standard physics (Compton
+frequency, mass of confined light, S = −mc²τ, boost invariance) is the
+rigorous register and validates only *consistency* with known physics —
+not any Alignment-specific claim. The three differential seams
+(planck-refresh-rate LIV; cl3 signature; the dτ∝dL entropy half) are
+flagged **open** in their lab records and here. Nothing claims the
+substrate *realises* an invariant selection — only the exact condition
+any relativistic version must meet.

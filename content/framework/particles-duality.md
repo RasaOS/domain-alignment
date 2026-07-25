@@ -3,7 +3,7 @@ title: "Particles (& Waves): Observing the Substrate — Duality vs Individualit
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Duality → Individuality
-sources: [af-2025-06-15]
+sources: [af-2025-06-15, emergent-time-2026-07-24]
 ---
 
 # Particles (& Waves)
@@ -41,8 +41,9 @@ sources: [af-2025-06-15]
   - If the measured spin is an *integer* (0, 1, 2…), the particle is a
     **boson** — a wave mode of the substrate.
   - If it's a *half-integer* (½, 3/2…), the particle is a **fermion** —
-    a defect, a topological knot, a localized misalignment in the
-    lattice.
+    not a *crack* in the lattice but the substrate's own wave
+    **redirected into a standing pattern** that reads, from outside, as
+    a localized defect: a topological knot, a confined resonance.
 - **Pauli exclusion and overlap:** no two identical fermions can share
   a quantum state; bosons, by contrast, can overlap indefinitely,
   resonating together in perfect harmony.
@@ -50,6 +51,28 @@ sources: [af-2025-06-15]
 > In short: we know a particle's identity only by how it aligns,
 > twists, or resonates in the cosmic substrate when we try to interact
 > with it.
+
+**The internal clock (matter as a standing wave, made quantitative).**
+A fermion is the substrate's wave *redirected* into a standing pattern —
+and a standing wave of light has rest mass where a travelling wave has
+none (two counter-propagating photons give M c² = 2E; a box of radiation
+gains ΔM = U/c²). That standing wave *ticks*: its rest energy is an
+internal oscillation at the **Compton frequency**
+
+```
+f_C = m c² / h ,    ω_C = m c² / ℏ
+```
+
+— de Broglie's 1924 internal clock; the electron's runs at 1.24×10²⁰ Hz.
+And that clock *is* the particle's proper time: the free-particle action
+is S = −m c² τ and the quantum phase e^{−i m c² τ/ℏ} advances one turn
+per internal cycle, so **aging is counting Compton ticks** — and a
+photon's null path (dτ = 0) counts none. Lab records (rigorous register):
+`calculations/compton-clock/`, `calculations/trapped-light-mass/`,
+`calculations/proper-time-as-action/`. *One caveat, kept explicit: the
+identification of each tick with the **L (loss) operator** — dτ ∝ dL — is
+rigorous only for the action/phase; the entropy/arrow half is a
+separate, still-owed claim (action is reversible, entropy is not).*
 
 ## 2. Duality split: bosons as waves, fermions as defects — individuality emerges
 

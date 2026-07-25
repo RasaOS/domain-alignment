@@ -2,7 +2,7 @@
 title: Equation Registry — the corpus's math, indexed
 element: rasa.domain.alignment
 layer: core/index
-sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-2026-07-02, b360-harmonic-cycles-2026-07-06, emergence-pivot-2026-07-14]
+sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-2026-07-02, b360-harmonic-cycles-2026-07-06, emergence-pivot-2026-07-14, emergent-time-2026-07-24]
 ---
 
 # Equation Registry
@@ -52,6 +52,7 @@ can scan top-to-bottom.
 | **Coherence index** | α_context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | How coherent the field is right now: the average energy per allowed harmonic in the current context. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
 | **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | Only the 24 whole numbers that divide 360 are permitted — the founding instance of the law, and the engineering modulus for devices; each context brings its own cycle. | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · **founding instance** (universal claim withdrawn v0.17.0) |
 | **Emergence criterion** | [P, H] = 0 ⇔ P is a selection rule of context H | A filter is a genuine selection rule only if the context's own dynamics conserves it — the allowed menu emerges from the context's symmetry. | [selection-rule.md](framework/selection-rule.md) §13 | rigorous · **adopted** (von Neumann / Bloch; foundational post-pivot) |
+| **Causal-invariance strengthening** | relativistic context: [P, Poincaré] = 0 ⇒ P = f(Casimirs) | For a relativistic context, commuting with time is not enough — P must commute with boosts too, forcing selection by an invariant label (mass, spin); a spatial-harmonic menu is not Lorentz-safe. | [selection-rule.md](framework/selection-rule.md) §13 | rigorous · **adopted 2026-07-24** (Wigner / Schur) |
 | **Composition arithmetic** | conserved modulus = gcd(M₁,M₂); boundary set = D_{LCM(N₁,N₂)} | When contexts combine, their cycles do ratio arithmetic: shared structure survives at the gcd; interfaces speak the LCM. | [selection-rule.md](framework/selection-rule.md) §13, §11 | rigorous (gcd) / interpretive (LCM extension) · derived |
 
 ### The selection rule is an operator, not an equation
@@ -163,6 +164,30 @@ law paired with a device and a pass/fail line.
 
 ---
 
+## VI. Matter as a standing wave — the internal clock
+
+The 2026-07-24 thread (`emergent-time-2026-07-24`) hardened "matter is a
+*redirected* standing wave" into standard relativistic-QM handles —
+**rigorous register** (de Broglie / Dirac), reproduced in the lab
+notebook (`calculations/compton-clock/`,
+`calculations/trapped-light-mass/`, `calculations/proper-time-as-action/`).
+
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Compton clock** | f_C = m c²/h;  ω_C = m c²/ℏ | Rest mass is an internal vibration whose pitch is set by c and the mass — the heavier the particle, the higher its note; aging is counting these cycles. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (de Broglie 1924 / Dirac) |
+| **Mass of confined light** | M c² = 2E·sin(θ/2) (two photons); ΔM = U/c² (box) | Light going straight is massless; light tied into a standing wave carries rest mass — a fermion is confined radiation. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (invariant mass) |
+| **Proper time = action / phase** | S = −m c² τ;  phase = e^{−i m c² τ/ℏ} = e^{−i ω_C τ} | Aging is the free-particle action divided by −mc², and the count of internal Compton cycles; a photon's null path accumulates zero. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard — **but see the dτ∝dL split** |
+
+**dτ ∝ dL — the register split (honest).** The *action/phase* reading is
+exact. The framework's further identification of that increment with the
+**L (loss / entropy) operator** is a *separate* claim: action is
+time-reversible, entropy carries an arrow. So **dτ ∝ dS_action is
+rigorous; dτ ∝ d(entropy) is interpretive** and owes its own
+justification (candidate: the thermodynamics-of-clocks bound that a real
+clock must dissipate to tick). Recorded, not flattened.
+
+---
+
 ## Reconciliations
 
 Where the "same" object has more than one statement — tracked, not
@@ -205,6 +230,10 @@ silently duplicated:
   §13). The two-register rule still governs registers; this particular
   divergence is no longer open. The spectral triple stands unchanged —
   it builds *from* divisor projectors as its chosen context.
+  **Relativistic refinement (2026-07-24):** the σ(H) form is
+  causal-invariant iff H is Poincaré-invariant (its spectrum labels
+  Casimirs); a *spatial* D₃₆₀ is not — see `selection-rule.md` §13's
+  relativistic strengthening and `calculations/causal-invariance/`.
 - **Three alignment/coherence metrics.** (a) the **Alignment Index**
   A = Σκ\|aₙ\|²/Σ\|aₙ\|²
   ([resonant-energy.md](framework/resonant-energy.md) §4) — the

@@ -1,0 +1,50 @@
+# calculations run capture — topic: cl3-signature
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 cl3_signature.py
+
+========================================================================
+ GROUND TRUTH — Pauli / Clifford relations  e_i e_j + e_j e_i = 2 delta_ij
+========================================================================
+  {e_i, e_j} = 2 delta_ij  ->  PASS  (Euclidean signature +,+,+ : each e_i^2 = +1)
+
+========================================================================
+ RESULT 1 — the pseudoscalar (triadic closure of all three)
+========================================================================
+  I = e1 e2 e3 =
+[[0.+1.j 0.+0.j]
+ [0.+0.j 0.+1.j]]
+  I == i * identity ?  True
+  I^2 =
+[[-1.+0.j  0.+0.j]
+ [ 0.+0.j -1.+0.j]]
+  I^2 == -1 ?  True   <-- TIME-LIKE / phase-like closure
+  I commutes with every e_i (central) ?  True
+
+========================================================================
+ RESULT 2 — the even subalgebra closes into the quaternions H
+========================================================================
+  (e2e3)^2 == -1 ?  True
+  (e3e1)^2 == -1 ?  True
+  (e1e2)^2 == -1 ?  True
+  (e2e3)(e3e1) = -3rd (e1e2)   [i j = +/- k : quaternion closure, sign = orientation]
+  (e3e1)(e1e2) = -3rd (e2e3)
+  (e1e2)(e2e3) = -3rd (e3e1)
+  dim_R span{1, e2e3, e3e1, e1e2} = 4  (== 4 = dim of quaternions H)
+
+========================================================================
+ RESULT 3 — the 3D cross product is the pseudoscalar dual of the wedge
+========================================================================
+  a x b (numpy)      = [ 0.74024628  0.20263256 -2.37484952]
+  a ^ b  ==  I (a x b) ?  True   (the cross product IS the pseudoscalar dual of the wedge — a 3D-only luxury)
+
+========================================================================
+ HONEST CAVEAT
+========================================================================
+  I^2 = -1 and the even subalgebra ~ H are EXACT and old (Clifford 1878).
+  What is NOT shown: that this emergent -1 element IS physical time, or
+  that it explains the Lorentzian signature of spacetime. That is the
+  interpretive leap (why-Lorentzian is an open problem). Register:
+  rigorous algebra, exploratory physics.
+
+done.

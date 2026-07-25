@@ -1,0 +1,40 @@
+# calculations run capture — topic: trapped-light-mass
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 trapped_light_mass.py
+
+========================================================================
+ GROUND TRUTH
+========================================================================
+  single photon M^2 = 0.00e+00  -> massless (PASS)
+  two-photon system M^2 = 4.000000 (expect (2E)^2 = 4.0); max drift over boosts beta=0.1..0.99 = 2.84e-14  -> Lorentz-invariant (PASS)
+
+========================================================================
+ RESULTS — invariant mass of two photons (energy E each) vs angle
+========================================================================
+  theta [deg]  M c^2 / E   (closed form 2 sin(theta/2))
+            0    0.00000                        0.00000
+           30    0.51764                        0.51764
+           60    1.00000                        1.00000
+           90    1.41421                        1.41421
+          120    1.73205                        1.73205
+          150    1.93185                        1.93185
+          180    2.00000                        2.00000
+
+  Headline: counter-propagating (theta=180 deg) -> M c^2 = 2E.  A standing wave of light HAS rest mass; a traveling wave does not.
+
+========================================================================
+ SI — a box of trapped light gains rest mass  dM = U / c^2
+========================================================================
+  U = 1 J of confined radiation  ->  dM = 1.1127e-17 kg
+  U = 0.001 J of confined radiation  ->  dM = 1.1127e-20 kg
+
+========================================================================
+ CROSS-LINK — electron rest mass as confined radiation
+========================================================================
+  If m_e c^2 = two counter-propagating photons, each carries E = 255.499 keV,
+  frequency f_photon = 6.17795e+19 Hz = f_C/2 (round-trip standing wave beats at f_C = 1.23559e+20 Hz).
+  (Consistency with compton-clock; the electron is not literally two
+   photons, but the mass-of-confined-light theorem is the mechanism.)
+
+done.

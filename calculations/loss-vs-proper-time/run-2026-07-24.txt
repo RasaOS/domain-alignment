@@ -1,0 +1,50 @@
+# calculations run capture — topic: loss-vs-proper-time
+# date: 2026-07-24 | corpus: v0.20.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 loss_vs_proper_time.py
+
+========================================================================
+ GROUND TRUTH — driven damped oscillator (resonance, Q = 10)
+========================================================================
+  (1) steady-state amplitude: measured 10.0000 vs analytic 10.0000  (rel 7.73e-11)
+  (2) energy balance: <P_drive>=4.9894 vs <P_diss>=4.9894  (rel 7.35e-11)
+  (3) loss per cycle: measured 31.4152 vs Q-relation 2*pi*<E>/Q = 31.4159  (rel 2.46e-05)
+  (4) L(N) linear in steady window: slope=31.4160, R^2=0.99998622
+
+  ground-truth gate: PASS
+
+========================================================================
+ RESULT — loss is LINEAR in the internal cycle count (∝ proper time)
+========================================================================
+  dL/dN = 31.416 per cycle  (= 2*pi*<E>/Q, context-dependent);
+  proper time = N/f, so dL = (2*pi*E/Q) * f * dtau  ∝  dtau.
+  The slope is set by the CONTEXT (Q, drive), not universal.
+
+========================================================================
+ THE BOUNDARY — lossless & undriven limits
+========================================================================
+  lossless free oscillator (gamma=0): cumulative loss L = 0.00e+00 (identically 0), yet it completed 127.3 cycles -> AGES with ZERO loss.
+  => the fundamental dtau∝dL FAILS here (this is the free-electron
+     counterexample in oscillator form).
+  undriven damped (no drive): stored E decays 0.500 -> 9.46e-36; cumulative loss SATURATES at 0.5000 ~ E0=0.500
+  => 'loss ∝ proper time' is the DRIVEN STEADY STATE only; transients
+     saturate. The proportionality is contextual, not general.
+
+========================================================================
+ INTERPRETATION (honest, and deliberately weak)
+========================================================================
+  With L = context energy loss, dtau ∝ dL holds ONLY contextually:
+  a driven dissipative resonator loses 2*pi*E/Q per internal cycle, so
+  cumulative loss is linear in cycle count (∝ proper time), slope set
+  by the context (Q). This is Q-factor bookkeeping -- true but weak.
+  It does NOT resurrect the fundamental claim: the lossless limit
+  (Q->inf) ages with zero loss, and proper time itself stays reversible
+  (dtau ∝ dS_action). It honors the 'every real cycle bleeds a little'
+  intuition without deriving time from loss.
+
+  NOT shown: that PROPER time specifically (vs elapsed lab time) does
+  any work here -- non-relativistically they coincide; the content is
+  'dissipation accrues per cycle', linked to proper time only via the
+  Compton-clock identity (proper time = cycle count).
+
+done.

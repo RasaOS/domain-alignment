@@ -177,6 +177,7 @@ notebook (`calculations/compton-clock/`,
 | **Compton clock** | f_C = m c²/h;  ω_C = m c²/ℏ | Rest mass is an internal vibration whose pitch is set by c and the mass — the heavier the particle, the higher its note; aging is counting these cycles. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (de Broglie 1924 / Dirac) |
 | **Mass of confined light** | M c² = 2E·sin(θ/2) (two photons); ΔM = U/c² (box) | Light going straight is massless; light tied into a standing wave carries rest mass — a fermion is confined radiation. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (invariant mass) |
 | **Proper time = action / phase** | S = −m c² τ;  phase = e^{−i m c² τ/ℏ} = e^{−i ω_C τ} | Aging is the free-particle action divided by −mc², and the count of internal Compton cycles; a photon's null path accumulates zero. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard — **but see the dτ∝dL split** |
+| **Refresh-rate ladder / Planck ceiling** | ω_C = m c²/ℏ (all masses);  1/t_P = m_P c²/ℏ = ω_C(m_P),  m_P = √(ℏc/G) | Every internal refresh rate is a Compton clock — h, c the converters, mass the dial; the Planck frequency is the clock of the Planck mass, the ceiling at the black-hole edge (reduced λ_C = ℓ_P at m_P). | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (assembled; **not a new law**) |
 
 **dτ ∝ dL — the scoping (resolved 2026-07-24).** With **L = context-
 dependent energy loss** (the author's reading — dissipation, not

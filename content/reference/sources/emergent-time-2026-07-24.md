@@ -97,6 +97,18 @@ And the ingestion directive:
    framing was an overclaim caught by an adversarial-verification pass
    (4 skeptic agents) before ingestion — canon was never polluted.*
 
+6. **The refresh-rate ladder (v0.22.0).** Synthesis of the `compton-clock`
+   and `planck-refresh-rate` threads: every internal refresh rate is a
+   Compton clock ω_C = m c²/ℏ (h, c the converters, mass the dial); the
+   Planck frequency is exactly the Compton clock of the Planck mass
+   (1/t_P = m_P c²/ℏ, machine-exact), the ceiling at the black-hole edge
+   (reduced λ_C = ℓ_P at m_P). h, c alone can't make a rate; h,c+mass →
+   per-particle; h,c+G → the universal ceiling.
+   `calculations/refresh-rate-ladder/`. Ingested v0.22.0
+   (`particles-duality.md` §1, `EQUATIONS.md` §VI, `vocabulary.md`), with
+   the honest-boundary line: standard physics (E=hf, E=mc², Planck-unit
+   definitions) assembled, **not a new law**.
+
 ## 4. Canon disposition (what changed at v0.19.0)
 
 - `framework/particles-duality.md` §1–2 — fermion reframed to

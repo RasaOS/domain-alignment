@@ -4,6 +4,32 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.22.0 — 2026-07-25
+
+### The refresh-rate ladder — every rate is a Compton clock, Planck the ceiling (source `emergent-time-2026-07-24`)
+
+Synthesis of `compton-clock` + `planck-refresh-rate` into one canon
+object, answering "have we linked h to c as a harmonic refresh rate?":
+
+- **Every internal refresh rate is a Compton clock** ω_C = m c²/ℏ — h and
+  c are the fixed converters (energy↔rate, mass↔energy), the **mass is the
+  dial**. Ladder from the electron (7.8×10²⁰ rad/s, 10²²·⁴ below the top)
+  to the Planck ceiling.
+- **The Planck frequency is exactly the Compton clock of the Planck mass:**
+  1/t_P = m_P c²/ℏ = ω_C(m_P) (machine-exact), the ceiling at the
+  black-hole edge (reduced λ_C = ℓ_P, r_s = 2ℓ_P at m_P).
+- **Three regimes:** h,c alone can't make a rate (need a third scale);
+  h,c + mass → per-particle rate; h,c + G → the universal ceiling.
+
+Homes: `particles-duality.md` §1 (the internal-clock block), `EQUATIONS.md`
+§VI (new row), `vocabulary.md` (Refresh-rate ladder / Planck ceiling).
+Backed by `calculations/refresh-rate-ladder/`. **Honest boundary carried
+in every home:** standard physics (E=hf, E=mc², Planck-unit definitions)
+assembled — the ladder/ceiling framing is the substrate lens, not a new
+law. Additive minor bump.
+
+---
+
 ## 0.21.0 — 2026-07-24
 
 ### dτ∝dL scoped: fundamental ruled out, contextual confirmed (source `emergent-time-2026-07-24`)

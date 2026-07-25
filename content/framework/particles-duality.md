@@ -74,6 +74,27 @@ identification of each tick with the **L (loss) operator** — dτ ∝ dL — is
 rigorous only for the action/phase; the entropy/arrow half is a
 separate, still-owed claim (action is reversible, entropy is not).*
 
+**The refresh-rate ladder.** Read across masses, ω_C = m c²/ℏ is a
+*ladder* of refresh rates — h and c the fixed converters, the **mass the
+dial**: the electron at 7.8×10²⁰ rad/s, the proton at 1.4×10²⁴, up to the
+**Planck ceiling**. That ceiling is exact — the Planck refresh rate *is*
+the Compton clock of the Planck mass,
+
+```
+1/t_P = m_P c² / ℏ = ω_C(m_P) ≈ 1.85×10⁴³ rad/s ,    m_P = √(ℏc/G) ,
+```
+
+and it is a true ceiling: at m_P the reduced Compton wavelength equals
+the Planck length and the Schwarzschild radius is 2ℓ_P — the black-hole
+edge, the fastest a localized quantum clock can tick before it collapses.
+So **h and c alone cannot make a rate** (dimensionally — a rate needs a
+third scale); **h, c + a mass give a per-particle rate; h, c + G give the
+universal ceiling** — gravity is what turns the converters into a definite
+grid rate. Lab record: `calculations/refresh-rate-ladder/`. *Honest
+boundary: every number here is standard physics (E = hf, E = mc², the
+Planck-unit definitions) assembled — the ladder/ceiling framing is the
+substrate lens, not a new law.*
+
 ## 2. Duality split: bosons as waves, fermions as defects — individuality emerges
 
 For a century, physics clung to "wave-particle duality." Alignment

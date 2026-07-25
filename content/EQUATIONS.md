@@ -178,13 +178,30 @@ notebook (`calculations/compton-clock/`,
 | **Mass of confined light** | M c² = 2E·sin(θ/2) (two photons); ΔM = U/c² (box) | Light going straight is massless; light tied into a standing wave carries rest mass — a fermion is confined radiation. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (invariant mass) |
 | **Proper time = action / phase** | S = −m c² τ;  phase = e^{−i m c² τ/ℏ} = e^{−i ω_C τ} | Aging is the free-particle action divided by −mc², and the count of internal Compton cycles; a photon's null path accumulates zero. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard — **but see the dτ∝dL split** |
 
-**dτ ∝ dL — the register split (honest).** The *action/phase* reading is
-exact. The framework's further identification of that increment with the
-**L (loss / entropy) operator** is a *separate* claim: action is
-time-reversible, entropy carries an arrow. So **dτ ∝ dS_action is
-rigorous; dτ ∝ d(entropy) is interpretive** and owes its own
-justification (candidate: the thermodynamics-of-clocks bound that a real
-clock must dissipate to tick). Recorded, not flattened.
+**dτ ∝ dL — the scoping (resolved 2026-07-24).** With **L = context-
+dependent energy loss** (the author's reading — dissipation, not
+thermodynamic entropy), dτ ∝ dL splits into a fundamental part that is
+exact and a whole-cloth part that is ruled out:
+
+- **Fundamental — dτ ∝ dS_action (EXACT).** Proper time *is* the
+  free-particle action / internal phase (the rows above). This stands.
+- **Fundamental — dτ ∝ d(loss) (RULED OUT).** Proper time itself is
+  reversible; a free/coherent system (the Compton phase clock) ages while
+  losing nothing. The thermodynamics-of-clocks candidate fails: the
+  thermodynamic uncertainty relation floors clock *precision*, not
+  elapsed proper time (entropy per tick = ln r → 0), and a coherent clock
+  evades it entirely — verified negative result,
+  `calculations/clock-entropy-bound/`.
+- **Contextual — dτ ∝ dL (TRUE but WEAK).** In a *dissipative* context a
+  resonator loses 2πE/Q per internal cycle, so cumulative energy loss is
+  linear in the cycle count (∝ proper time) with a **context-dependent**
+  slope; the lossless limit ages at zero loss —
+  `calculations/loss-vs-proper-time/`. Q-factor bookkeeping: it honors
+  "every real cycle bleeds a little" without deriving time from loss.
+
+Net: keep **dτ ∝ dS_action** as the fundamental relation; read **dτ ∝ dL**
+as a contextual/phenomenological statement (L = energy loss), never as a
+fundamental identity. Both registers recorded, not flattened.
 
 ---
 

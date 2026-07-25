@@ -4,6 +4,35 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.21.0 — 2026-07-24
+
+### dτ∝dL scoped: fundamental ruled out, contextual confirmed (source `emergent-time-2026-07-24`)
+
+Resolves the dτ∝dL entropy/loss question with two lab results — after the
+author clarified **L = context-dependent energy loss** (dissipation, not
+thermodynamic entropy):
+
+- **Fundamental dτ∝dL — RULED OUT.** Proper time is reversible; a
+  free/coherent system (the Compton phase clock) ages while losing
+  nothing. The thermodynamics-of-clocks candidate fails — the TUR floors
+  clock *precision*, not elapsed proper time (entropy/tick = ln r → 0),
+  and a coherent clock evades it. Verified negative result,
+  `calculations/clock-entropy-bound/`.
+- **Contextual dτ∝dL — CONFIRMED (weak).** A driven dissipative resonator
+  loses 2πE/Q per internal cycle, so cumulative loss is linear in cycle
+  count (∝ proper time) with a context-dependent slope; the lossless
+  limit ages at zero loss. `calculations/loss-vs-proper-time/`.
+- **Keep dτ∝dS_action** as the fundamental relation.
+
+`EQUATIONS.md` §VI dτ∝dL note rewritten to the full scoping;
+`vocabulary.md` +1 (Loss operator L · dτ∝dL scoping). PHILOSOPHY tenets
+untouched. **Process note:** the negative result's initial "closes the
+seam" framing was an overclaim, caught by an adversarial-verification
+pass (4 skeptic agents) **before** ingestion — so canon was never
+polluted. Additive minor bump.
+
+---
+
 ## 0.20.0 — 2026-07-24
 
 ### The triadic closure forces the Lorentzian signature (source `emergent-time-2026-07-24`)

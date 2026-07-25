@@ -83,6 +83,20 @@ And the ingestion directive:
    Register: rigorous algebra; physical spacetime identification
    exploratory. *Reached after the v0.19.0 ingestion, same thread.*
 
+5. **dτ∝dL scoped (v0.21.0).** With L = context energy loss (author's
+   clarification — dissipation, not thermodynamic entropy): the
+   **fundamental** dτ∝dL is **RULED OUT** (`calculations/clock-entropy-bound`,
+   verified negative — the thermodynamic uncertainty relation floors
+   clock *precision* not elapsed proper time; the coherent Compton clock
+   ages at zero loss); the **contextual** dτ∝dL is **TRUE but weak**
+   (`calculations/loss-vs-proper-time` — a dissipative resonator loses
+   2πE/Q per cycle, so loss ∝ cycle count with a context-set slope; the
+   lossless limit ages at zero loss). Keep **dτ∝dS_action** as the
+   fundamental relation. Ingested v0.21.0 (`EQUATIONS.md` §VI rewrite +
+   `vocabulary.md`). *The negative result's initial "closes the seam"
+   framing was an overclaim caught by an adversarial-verification pass
+   (4 skeptic agents) before ingestion — canon was never polluted.*
+
 ## 4. Canon disposition (what changed at v0.19.0)
 
 - `framework/particles-duality.md` §1–2 — fermion reframed to

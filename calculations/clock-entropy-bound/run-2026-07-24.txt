@@ -1,0 +1,81 @@
+# calculations run capture — topic: clock-entropy-bound
+# date: 2026-07-24 | corpus: v0.20.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 clock_entropy_bound.py
+#
+# PROVENANCE: (1) a first attempt used a DISCRETE-time walk and failed
+# ground-truth gate (2) (Q=1.78<2 — discrete-time violates the standard
+# TUR); corrected to continuous-time Poisson jumps. (2) The continuous-time
+# version's INTERPRETATION ("closes the seam / counting time requires loss")
+# was then REFUTED by an adversarial verification pass (4 skeptic agents,
+# run wf_797817ab-08d): the TUR floors PRECISION not proper time, and the
+# framework's own coherent Compton clock counts proper time at zero entropy.
+# This capture is the corrected run with the honest NEGATIVE interpretation.
+
+========================================================================
+ GROUND TRUTH (1) — Monte Carlo (Poisson) vs analytic
+========================================================================
+  r = k+/k- = 3.0, 200000 trajectories, T = 500.0
+        quantity    Monte Carlo       analytic    rel.err
+         drift v        2.00015        2.00000   7.57e-05
+      variance D        3.99308        4.00000   1.73e-03
+   entropy sigma        2.19739        2.19722   7.57e-05
+     TUR ratio Q        2.19326        2.19722   1.80e-03
+  max rel.err = 1.80e-03  (PASS; < 2e-2 statistical)
+
+========================================================================
+ GROUND TRUTH (2) — TUR bound Q >= 2 for THIS model class (analytic)
+========================================================================
+  min Q over r in (1, 50] = 2.000000  (bound is 2)
+  Q at r=1.000001 (near equilibrium) = 2.000000  -> saturates 2
+  Q >= 2 everywhere?  PASS
+  (NB: 'universal' only WITHIN continuous-time Markov jump processes.
+   The discrete-time walk gives Q=1.78<2; coherent/unitary clocks
+   give Q undefined / floor = 0. The floor is model-class-specific.)
+
+========================================================================
+ RESULT — the TUR floors PRECISION, not elapsed proper time
+========================================================================
+   r=k+/k-   drift v  entropy/time  entropy/TICK   precision         Q
+             (ticks)       (sigma) (sigma/v=ln r)     (v^2/D)
+      1.00    0.0000        0.0000        0.0000      0.0000 2 (limit)
+      1.50    0.5000        0.2027        0.4055      0.1000    2.0273
+      3.00    2.0000        2.1972        1.0986      1.0000    2.1972
+     10.00    9.0000       20.7233        2.3026      7.3636    2.8143
+     50.00   49.0000      191.6891        3.9120     47.0784    4.0717
+
+  KEY: entropy per ELAPSED tick = sigma/v = ln r  ->  0 as r -> 1.
+  There is NO positive entropy floor per unit of proper time counted.
+  The TUR's >= 2 k_B floor is per unit of PRECISION (v^2/D), a squared
+  signal-to-noise -- resolution of time, not amount of time.
+
+========================================================================
+ WHY THIS DOES NOT CLOSE dtau ∝ dL (the honest negative result)
+========================================================================
+  - Proper time itself is REVERSIBLE (the Compton phase clock,
+    proper-time-as-action): dtau ∝ dS_action exactly, zero entropy.
+  - Counting proper time per se has NO entropy floor: entropy/tick
+    = ln r is unbounded below (-> 0 at the reversible limit where the
+    framework's proper time lives). Only PRECISE counting is floored,
+    and precision is not proper time.
+  - COUNTEREXAMPLE from the framework's own physics: the Compton
+    phase clock e^{-i m c^2 tau/hbar} is coherent & unitary -- its
+    phase IS its reading, zero entropy, not a Markov process, so the
+    TUR does not apply. A real clock counting proper time at zero
+    dissipation. 'Realizing a clock requires loss' is FALSE.
+  - What was smuggled in: choosing a dissipative Poisson hopper (and
+    discarding the discrete walk that violated the bound) BUILT IN the
+    conclusion. Circular.
+
+  WHAT SURVIVES (narrow, true, and does no work for dtau ∝ dL):
+    IF a clock is realized as a classical dissipative Markov process,
+    its PRECISION costs >= 2 k_B per unit SNR^2. That is a real
+    fact about one realization class; it neither bounds proper time
+    nor identifies the substrate's L with dissipation.
+
+  VERDICT: the thermodynamics-of-clocks candidate FAILS to close
+  dtau ∝ dL. The entropy half remains OPEN. (Also: 'dissipated
+  entropy' presupposes a bath at temperature T that a fundamental
+  substrate does not obviously have.)
+
+done.

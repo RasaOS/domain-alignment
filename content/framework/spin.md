@@ -3,7 +3,7 @@ title: "Spin: Angular Momentum and the Geometry of Observation"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Duality → Individuality
-sources: [af-2025-06-15]
+sources: [af-2025-06-15, emergent-time-2026-07-24]
 ---
 
 # Spin
@@ -104,6 +104,45 @@ sources: [af-2025-06-15]
   - **Chemistry and complexity:** the richness of chemistry and stable
     matter is thus not arbitrary, but a product of quantum symmetry,
     exclusion, and the lattice's deep order.
+
+---
+
+## 7. The 3→4 closure: why spacetime is Lorentzian
+
+The spinor structure of §2 — the Pauli matrices, the 720° double cover —
+is the geometric algebra of 3D space, **Cl(3,0)**. Closing all three
+spatial directions produces one new element, the pseudoscalar
+I = e₁e₂e₃, and it **squares to −1** (it is central, and the even part
+of the algebra is the quaternions — the same SU(2) that runs spin). That
+−1 is not spatial: it is phase-like, time-like.
+
+Follow that element up one dimension and the signature is *forced*. In
+the spacetime algebra **Cl(1,3)**, ordinary 3D space is exactly the
+**even (relative) part**: the relative-space vectors σ_k = γ_k γ0
+satisfy σ_k² = +1 and regenerate Cl(3,0), and the 3D pseudoscalar *is*
+the 4D pseudoscalar (both square to −1). The forcing is one exact
+identity,
+
+```
+σ_k² = −(γ_k²)(γ0²) ,
+```
+
+so a proper **Euclidean** relative 3-space (σ_k² = +1) exists *only* when
+the 4th direction carries the **opposite** signature to the three — the
+**Lorentzian** 3+1 split. A same-signature Euclidean 4D (Cl(4,0)) gives
+the wrong sign. In one line: *if our 3D space is the relative part of the
+4D closure, the 4th axis is forced to be time — the signature is derived,
+not assumed.* (Lab records, rigorous register:
+`calculations/cl3-signature/`, `calculations/cl3-1-signature/`.)
+
+**The honest boundary.** This *derives* the signature split given two
+demands — that observed 3-space is Euclidean, and that it is the
+relative/even part of the 4D algebra (Hestenes' spacetime algebra). It
+does **not** prove physical spacetime is built that way, nor derive the
+metric of general relativity, nor that the *dynamics* are
+Lorentz-invariant (that is the selection rule's causal-invariance
+condition, [selection-rule.md](selection-rule.md) §13). Rigorous
+algebra; the physical identification is the interpretive step.
 
 ---
 

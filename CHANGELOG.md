@@ -4,6 +4,38 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.20.0 — 2026-07-24
+
+### The triadic closure forces the Lorentzian signature (source `emergent-time-2026-07-24`)
+
+Follow-up ingestion from the same 2026-07-24 thread — the Clifford-algebra
+strand, run after the v0.19.0 ingestion, resolved the open "why
+Lorentzian?" question:
+
+- **3D space (Cl(3,0), the Pauli algebra) is the even/relative part of 4D
+  spacetime (Cl(1,3)).** The relative-space vectors σ_k = γ_kγ0 satisfy
+  σ_k² = +1 and regenerate Cl(3,0); the 3D pseudoscalar = the 4D
+  pseudoscalar (both square to −1 — the same emergent element as
+  cl3-signature's I² = −1).
+- **The signature is forced.** From σ_k² = −(γ_k²)(γ0²), a Euclidean
+  relative 3-space exists only when the 4th axis has opposite signature
+  to the three — the Lorentzian 3+1 split, not Euclidean Cl(4,0). This
+  *derives* the signature split rather than assuming it.
+
+Homes: `spin.md` §7 (derivation + the honest two-assumption boundary),
+`EQUATIONS.md` §VII (pseudoscalar + signature-forcing rows — also the
+first registry record of cl3-signature's I² = −1), `vocabulary.md`
+(spacetime algebra / signature forcing). Backed by
+`calculations/cl3-1-signature/` (+ `calculations/cl3-signature/`).
+
+**Honest boundary:** rigorous algebra given two demands (observed 3-space
+Euclidean; it is the even/relative part of the 4D algebra); does NOT
+prove physical spacetime is built that way, nor derive the GR metric, nor
+Lorentz-invariant dynamics (that is the causal-invariance condition).
+Additive minor bump.
+
+---
+
 ## 0.19.0 — 2026-07-24
 
 ### Emergent-time / standing-wave ingestion (source `emergent-time-2026-07-24`)

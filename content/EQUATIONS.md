@@ -188,6 +188,20 @@ clock must dissipate to tick). Recorded, not flattened.
 
 ---
 
+## VII. Geometry — the 3→4 closure and the signature
+
+The 2026-07-24 thread's Clifford-algebra strand
+(`emergent-time-2026-07-24`; lab `calculations/cl3-signature/`,
+`calculations/cl3-1-signature/`). Rigorous algebra; the physical
+spacetime identification is exploratory.
+
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Triadic-closure pseudoscalar** | I = e₁e₂e₃ (Cl(3,0)); I² = −1, central | Closing the three spatial directions yields one new element that squares to −1 — a phase/time-like axis; the even part is the quaternions (SU(2)/spin). | [spin.md](framework/spin.md) §7 | rigorous · exact (Clifford 1878) |
+| **Signature forcing** | σ_k = γ_kγ0, σ_k² = −(γ_k²)(γ0²); Cl(3,0) = Cl⁺(1,3) | 3D space is the even part of 4D spacetime; a Euclidean relative 3-space is possible only if the 4th axis is timelike — the closure forces the Lorentzian 3+1 split, not Euclidean. | [spin.md](framework/spin.md) §7 | rigorous · derived **given the even-part construction** (does not prove spacetime realises it) |
+
+---
+
 ## Reconciliations
 
 Where the "same" object has more than one statement — tracked, not

@@ -71,6 +71,18 @@ And the ingestion directive:
    σ(H) form is causal-invariant iff H is Poincaré-invariant. Rigorous
    register (Wigner/Schur).
 
+4. **The triadic closure forces the Lorentzian signature (v0.20.0).**
+   3D space (Cl(3,0), the Pauli algebra) is exactly the even/relative
+   part of 4D spacetime (Cl(1,3)): σ_k = γ_kγ0 give a Euclidean 3-space
+   only when the 4th axis has opposite signature to the three —
+   Lorentzian, not Euclidean (σ_k² = −(γ_k²)(γ0²)). Derives the 3+1
+   split rather than assuming it; the emergent −1 (I² = −1 from
+   `calculations/cl3-signature/`) is the shared pseudoscalar of 3D space
+   and 4D spacetime. Backed by `calculations/cl3-1-signature/`. Ingested
+   at **v0.20.0** (`spin.md` §7, `EQUATIONS.md` §VII, `vocabulary.md`).
+   Register: rigorous algebra; physical spacetime identification
+   exploratory. *Reached after the v0.19.0 ingestion, same thread.*
+
 ## 4. Canon disposition (what changed at v0.19.0)
 
 - `framework/particles-duality.md` §1–2 — fermion reframed to

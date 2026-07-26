@@ -1,0 +1,45 @@
+# calculations run capture — topic: kk-tower-selection
+# date: 2026-07-26 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 kk_tower_selection.py
+
+========================================================================
+ GROUND TRUTH
+========================================================================
+  (1) free tower: max ||[P_random, H]|| over 300 subsets = 0.00e+00  -> [P,H]=0 for ANY subset (selects nothing) PASS
+  (2) context cos(3 theta): ||[P_(n mod 3), Hctx]|| = 0.00e+00 (conserved); ||[P_random, Hctx]|| = 1.99 (not) -> selects mod-3 PASS
+  (3) selected mode-set(R=1) == selected mode-set(R=1000)? True  -> selection is R-invariant PASS
+
+========================================================================
+ RESULT — the selection rule maps onto the tower, but is scale-free
+========================================================================
+  The extra dimension IS a cycle; its KK modes ARE the harmonics n,2n,3n...
+  So the selection rule lives here naturally:
+   - free tower  -> [P,H]=0 satisfied by every subset (no selection),
+   - with a context of periodicity M -> selects n mod M (gcd arithmetic),
+   - the (n,2n,3n) triad {n,2n,3n} sits inside the free tower at ANY R.
+
+  But every one of those outputs is a function of the DIMENSIONLESS n
+  (and M). R (a length) never enters:
+    R =     1.0:  selected n = [1, 4, 7, 10, 13]...  masses m_n = ['20.0000', '17.0000', '14.0000', '11.0000'] ...
+    R =  1000.0:  selected n = [1, 4, 7, 10, 13]...  masses m_n = ['0.0200', '0.0170', '0.0140', '0.0110'] ...
+  Same selected n-SET; only the physical masses rescale by 1/R.
+
+========================================================================
+ VERDICT — honest null, with the precise reason
+========================================================================
+  The selection rule does NOT fix R or N. Structural reason: it selects
+  RATIOS / dimensionless mode structure (which n; n mod M; n:2n:3n;
+  divisors) — so it is invariant under R -> lambda R and cannot pin a
+  dimensionful size R. It is likewise silent on N (it acts on a given
+  cycle's modes, not on how many cycles exist).
+
+  What a real mechanism would have to ADD: a dimensionful scale (an
+  energy/length the ratio-based rule doesn't carry). Until then,
+  'the selection rule fixes the extra dimension' is FALSE — and the
+  same scale-freedom kills any pure alignment-operator variant (an
+  orthogonal alignment R* is scale-free too). This is the honest edge
+  of the 'we have the answer' feeling: the pieces assemble into a
+  coherent picture whose computed content is a NULL, not a prediction.
+
+done.

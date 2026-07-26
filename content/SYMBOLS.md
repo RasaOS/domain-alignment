@@ -212,6 +212,25 @@ table remains the authority for reading legacy glyphs there.
 | **lim** | Limit | The destination of a process — where a sequence is heading, whether or not it arrives. | standard | standard |
 | **δU/δA\*** | Functional derivative | How the potential responds to a change of field — the self-interaction term's source. | [selection-rule.md](framework/selection-rule.md) §4 | standard |
 
+## IX. Internal clock, refresh ladder & spacetime algebra
+
+*Added 2026-07-25 (v0.21.0–v0.24.0). All mainstream physics — standard,
+unmarked; the framework files and EQUATIONS.md §VI/§VII carry these bare.*
+
+| Symbol | Name | Meaning | Canonical home | Status |
+|---|---|---|---|---|
+| **f_C, ω_C** | Compton frequency | The internal clock rate of rest mass, f_C = mc²/h (ω_C = mc²/ℏ) — de Broglie's 1924 internal clock; the rung a given mass ticks at. | [particles-duality.md](framework/particles-duality.md) §1 | standard |
+| **λ_C, ƛ_C** | (reduced) Compton wavelength | λ_C = h/mc, ƛ_C = ℏ/mc — the length the internal clock sets. (Labeled λ; the bare wavelength λ stays mainstream.) | [particles-duality.md](framework/particles-duality.md) §1 | standard |
+| **h, ℏ** | Planck constant (reduced) | The quantum of action; the energy↔rate converter (E = hf). Bare = mainstream. | standard usage | standard |
+| **ℓ_P, t_P, m_P, E_P** | Planck units | √(ℏG/c³), √(ℏG/c⁵), √(ℏc/G), √(ℏc⁵/G) — the refresh-rate ceiling: 1/t_P = m_P c²/ℏ = ω_C(m_P). | [particles-duality.md](framework/particles-duality.md) §1 | standard |
+| **G** | Newton's gravitational constant | The third scale that turns h, c into a definite rate (Planck units). Bare G = Newton's constant — the hat convention (Ĝ = Geometry) frees it. | standard usage | standard |
+| **M** | Invariant mass (of a system) | (Mc²)² = E² − (pc)²; two counter-propagating photons give Mc² = 2E. Bare M = invariant mass (the hat convention frees it from M̂ = Material). | [particles-duality.md](framework/particles-duality.md) §1 | standard |
+| **e₁, e₂, e₃** | Clifford basis vectors | The three orthonormal directions of 3D space in the geometric algebra Cl(3,0); eᵢ² = +1. | [spin.md](framework/spin.md) §7 | standard |
+| **I** (Clifford) | Pseudoscalar | I = e₁e₂e₃, the oriented volume of 3D space; I² = −1, central — the emergent "4th" of the triadic closure. (Collides with the identity operator I and ≠ imaginary unit i — see § Collisions.) | [spin.md](framework/spin.md) §7 | standard |
+| **Cl(p,q)** | Clifford algebra | The geometric algebra of signature (p,q): Cl(3,0) = 3D space, Cl(1,3) = spacetime; Cl(3,0) = Cl⁺(1,3) (even part). | [spin.md](framework/spin.md) §7 | standard |
+| **γ_μ** (γ0, γ_k) | Dirac matrices | The spacetime-algebra generators, γ_μ² = η_μμ. Indexed bare γ = mainstream Dirac (loss took the mark, γ_A). (See § Collisions.) | [spin.md](framework/spin.md) §7 | standard |
+| **σ_k** | Relative-space vectors | σ_k = γ_kγ0 — the Pauli-algebra basis that regenerates Cl(3,0) as spacetime's even part; σ_k² = +1. (Numeric index vs σ(H) spectrum — see § Collisions.) | [spin.md](framework/spin.md) §7 | standard |
+
 ---
 
 ## Collisions & disambiguation
@@ -307,6 +326,25 @@ silently duplicated (the notation counterpart of EQUATIONS.md
   stages. (This one *matches* mainstream convention — H is the
   Hamiltonian everywhere in physics — and that agreement is worth
   protecting.)
+- **I — identity vs pseudoscalar** (2026-07-25). I is the identity
+  operator (in I−P_D) *and* the Clifford pseudoscalar I = e₁e₂e₃ (§IX,
+  spin §7; I² = −1); neither is the imaginary unit i. Operator-algebra vs
+  geometric-algebra context decides.
+- **τ — decay time vs proper time** (2026-07-25). τ = 1/γ is the decay
+  time (§VI); τ in S_action = −mc²τ and e^{−iω_Cτ} is proper time (§IX).
+  The Compton / relativity context marks the proper-time reading.
+- **γ — loss vs Dirac matrices vs chirality** (2026-07-25). γ_A is the
+  loss rate (marked); the *indexed* bare γ_μ are the Dirac matrices
+  (§IX); the spectral triple's chirality grading γ is a third. Index /
+  context decide.
+- **σ — spectrum vs Pauli / relative-space** (2026-07-25). σ(H) is an
+  operator's spectrum (selection rule); the numerically-indexed σ_k are
+  the Pauli / relative-space vectors (§IX). Argument vs index
+  disambiguates.
+- **L — Loss operator vs length vs energy-loss scalar** (2026-07-25). L̂
+  is the Loss operator; L = λ/2 is a coherence-domain length
+  (resonance-equations); "energy loss L" in dτ ∝ dL is the dissipation
+  scalar (§VI). Mark / context decide.
 
 ### Collisions with mainstream notation
 

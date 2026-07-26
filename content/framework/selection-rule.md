@@ -3,7 +3,7 @@ title: "The Selection Rule: Formal Treatment of A₃₆₀"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Foundation (formal)
-sources: [selection-rule-2026-07-02, a360-outline-2026-07-01, alignment-selection-formulas-2026-07-06, contextual-rule-2026-07-06, emergence-pivot-2026-07-14]
+sources: [selection-rule-2026-07-02, a360-outline-2026-07-01, alignment-selection-formulas-2026-07-06, contextual-rule-2026-07-06, emergence-pivot-2026-07-14, emergent-time-2026-07-24]
 ---
 
 # The Selection Rule
@@ -406,6 +406,39 @@ conserves mod-12 because it has twelve sites
 ([resonant-cavity.md](resonant-cavity.md); the §9 experiment is
 unchanged — it tests whichever menu the apparatus's own symmetry
 declares).
+
+### The relativistic strengthening (2026-07-24)
+
+`[P, H] = 0` is **necessary but not sufficient** once the context is
+relativistic. A selection that commutes with time translations H can
+still fail to commute with **boosts** — and then it silently picks a
+preferred frame. The lab test (`calculations/causal-invariance/`) makes
+the split exact: selection by a *spatial* label (a fixed wavenumber set —
+the literal "harmonics of the spatial cycle") satisfies [P, H] = 0 yet
+leaks ~0.55 of its allowed set under a rapidity-1 boost, while selection
+by a *boost-invariant* label (a Poincaré Casimir such as m²) leaks
+**exactly zero**. So for any relativistic context the criterion
+strengthens:
+
+```
+[P, generators of the Poincaré group] = 0
+    ⇒  P is a function of the Casimirs (m², spin)      (Schur)
+```
+
+Two consequences. **(i)** A literal spatial D₃₆₀ is *not* causal-
+invariant — an operator-level reason it failed the emergence stress test
+(complementary to the closed-cycle-topology point in the Validation block
+above: [P,H] = 0 alone singles out no menu — the divisor set is the
+cycle's topology), and independent support for this pivot. **(ii)** The spectral form
+σ(H) is causal-invariant **iff the context operator H is itself
+Poincaré-invariant**, so its spectrum labels Casimirs — the pivot's
+direction is right, and this is the condition on it. This also resolves,
+in principle, the frame-rate objection
+(`calculations/planck-refresh-rate/`): a microscopic update tick can
+coexist with Lorentz invariance precisely when it is Casimir-labelled
+(equivalently, gauge/unobservable). *What is not shown:* that the
+substrate actually realises such a selection — only the exact condition
+any relativistic version must meet.
 
 ---
 

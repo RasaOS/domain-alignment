@@ -1,0 +1,35 @@
+# calculations run capture — topic: gravitational-clock
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required)
+# cmd: python3 gravitational_clock.py
+
+========================================================================
+ GROUND TRUTH
+========================================================================
+  (1) Earth surface: 1 - sqrt(1-r_s/R) = 6.9613e-10; weak field GM/Rc^2 = 6.9613e-10; known ~ 6.95e-10
+  (2) gamma(0.99995 c) = 100.001  (expect ~100)  (PASS)
+
+========================================================================
+ RESULT A — how deep is '1 hour = 10 years'?
+========================================================================
+  dilation ratio R = 10 yr / 1 hr = 87660.0
+  1 - r_s/r = 1/R^2 = 1.3014e-10
+  height above horizon: (r - r_s)/r_s = 1.3014e-10
+
+  Made physical for a few black holes (how many METERS above the horizon):
+              black hole     M [Msun]        r_s [m]   height above horizon
+       stellar (10 Msun)    1.000e+01     2.9533e+04          3.843e-06 m
+          Sagittarius A*    4.297e+06     1.2690e+10              1.651 m
+                    M87*    6.500e+09     1.9196e+13               2498 m
+
+========================================================================
+ RESULT B — 'fly out quickly': the twin / spaceship numbers
+========================================================================
+  v = 0.90000 c:  destination clock =  11.1111 yr   |  YOUR clock =  1768.99 days = 252.71 weeks   (gamma = 2.29)
+  v = 0.99000 c:  destination clock =  10.1010 yr   |  YOUR clock =   520.45 days =  74.35 weeks   (gamma = 7.09)
+  v = 0.99995 c:  destination clock =  10.0005 yr   |  YOUR clock =    36.53 days =   5.22 weeks   (gamma = 100.00)
+  Floor: destination time can never beat D/c = 10.00 yr (can't outrun light).
+  So 'quick' means quick for YOU (short proper time); the destination
+  calendar still reads years. You skip the years, you don't wait them.
+
+done.

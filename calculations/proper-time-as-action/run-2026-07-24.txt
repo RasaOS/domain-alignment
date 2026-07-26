@@ -1,0 +1,45 @@
+# calculations run capture — topic: proper-time-as-action
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required)
+# cmd: python3 proper_time_as_action.py
+
+========================================================================
+ GROUND TRUTH (1) — free action recovers Newtonian action as c->inf
+========================================================================
+       v/c  S_exact = -mc^2 T/gamma    -mc^2 T + (1/2)mv^2 T  rel.err on dynamical part
+     0.300            -7.810001e-14            -7.818686e-14                   2.36e-02
+     0.100            -8.146067e-14            -8.146170e-14                   2.51e-03
+     0.030            -8.183421e-14            -8.183422e-14                   2.25e-04
+     0.010            -8.186696e-14            -8.186696e-14                   2.50e-05
+     0.003            -8.187069e-14            -8.187069e-14                   2.25e-06
+
+  dynamical part -> (1/2)mv^2 T as beta->0 (error falls as beta^2): PASS
+
+========================================================================
+ GROUND TRUTH (2) — de Broglie wavelength of a 100 eV electron
+========================================================================
+  lambda_dB = h/p = 1.2264e-10 m  | known ~ 1.226e-10 m | rel.err = 3.47e-04  (PASS)
+
+========================================================================
+ RESULT — proper time = action / (m c^2) = internal phase / omega_C
+========================================================================
+  electron:  omega_C = m c^2 / hbar = 7.76344e+20 rad/s
+             f_C     = m c^2 / h    = 1.23559e+20 Hz
+
+   proper time tau  |S| = m c^2 tau [J s]  internal cycles N = f_C tau
+              1 ns            8.18711e-23                  1.23559e+11
+               1 s            8.18711e-14                  1.23559e+20
+              1 yr            2.58365e-06                  3.89923e+27
+
+  photon limit: null worldline -> dtau = 0 -> S = 0 -> N = 0 (zero phase, zero 'loss').
+
+========================================================================
+ de BROGLIE — the moving internal clock IS the matter wave
+========================================================================
+     v/c  lambda_dB=h/p [m]  phase vel c^2/v [m/s]  group vel [m/s]
+    0.01        2.42619e-10            2.99792e+10      2.99792e+06
+    0.10        2.41415e-11            2.99792e+09      2.99792e+07
+    0.50        4.20249e-12            5.99585e+08      1.49896e+08
+  (phase velocity c^2/v > c, group velocity = v < c: standard de Broglie.)
+
+done.

@@ -1,0 +1,44 @@
+# calculations run capture — topic: compton-clock
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required — stdlib only)
+# cmd: python3 compton_clock.py
+
+========================================================================
+ GROUND TRUTH — computed lambda_C  vs  CODATA-2018 published
+========================================================================
+  electron : computed = 2.426310e-12 m | CODATA = 2.426310e-12 m | rel.err = 2.11e-12
+  proton   : computed = 1.321410e-15 m | CODATA = 1.321410e-15 m | rel.err = 1.94e-14
+  neutron  : computed = 1.319591e-15 m | CODATA = 1.319591e-15 m | rel.err = 2.11e-13
+
+  max relative error = 2.11e-12  ->  PASS (gate < 1e-7)
+
+========================================================================
+ RESULTS — the internal clock of matter   f_C = m c^2 / h
+========================================================================
+  particle    m c^2[MeV]       f_C [Hz]   omega_C[rad/s]    lambda_C [m]       T_C [s]
+  electron      0.510999    1.23559e+20      7.76344e+20     2.42631e-12   8.09330e-21
+  muon        105.658376    2.55481e+22      1.60523e+23     1.17344e-14   3.91419e-23
+  proton      938.272088    2.26873e+23      1.42549e+24     1.32141e-15   4.40775e-24
+  neutron     939.565421    2.27186e+23      1.42745e+24     1.31959e-15   4.40168e-24
+
+  zitterbewegung (Dirac trembling, 2 m c^2 / hbar):
+    electron : f_zbw = 2.47118e+20 Hz    omega_zbw = 1.55269e+21 rad/s
+    muon     : f_zbw = 5.10962e+22 Hz    omega_zbw = 3.21047e+23 rad/s
+    proton   : f_zbw = 4.53746e+23 Hz    omega_zbw = 2.85097e+24 rad/s
+    neutron  : f_zbw = 4.54372e+23 Hz    omega_zbw = 2.85490e+24 rad/s
+
+========================================================================
+ INTERNAL-CLOCK TICK COUNT   (aging = counting Compton cycles)
+========================================================================
+  electron : 1.23559e+20 internal cycles per second of proper time   (3.89923e+27 per year)
+  muon     : 2.55481e+22 internal cycles per second of proper time   (8.06236e+29 per year)
+  proton   : 2.26873e+23 internal cycles per second of proper time   (7.15957e+30 per year)
+  neutron  : 2.27186e+23 internal cycles per second of proper time   (7.16944e+30 per year)
+
+  self-consistency:
+    electron : f_C*lambda_C = 2.997924580e+08 m/s (== c = 2.997924580e+08)   lambda_C/(2*pi*xbar) = 1.000000 (== 1)
+    muon     : f_C*lambda_C = 2.997924580e+08 m/s (== c = 2.997924580e+08)   lambda_C/(2*pi*xbar) = 1.000000 (== 1)
+    proton   : f_C*lambda_C = 2.997924580e+08 m/s (== c = 2.997924580e+08)   lambda_C/(2*pi*xbar) = 1.000000 (== 1)
+    neutron  : f_C*lambda_C = 2.997924580e+08 m/s (== c = 2.997924580e+08)   lambda_C/(2*pi*xbar) = 1.000000 (== 1)
+
+done.

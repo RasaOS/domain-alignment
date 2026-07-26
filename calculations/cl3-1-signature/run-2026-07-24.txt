@@ -1,0 +1,59 @@
+# calculations run capture — topic: cl3-1-signature
+# date: 2026-07-24 | corpus: v0.19.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 | scipy not installed (not required)
+# cmd: python3 cl3_1_signature.py
+
+========================================================================
+ GROUND TRUTH — Clifford relations of Cl(1,3): {g_mu,g_nu}=2 eta I
+========================================================================
+  {g_mu,g_nu} = 2 eta_{mu,nu} I  ->  PASS
+  signatures:  g0^2 = +I (True),  g_k^2 = -I (True)
+
+========================================================================
+ RESULT 1 — the 4D pseudoscalar squares to -1 (Lorentzian marker)
+========================================================================
+  omega = g0 g1 g2 g3 :  omega^2 == -I ?  True
+  (Dirac gamma5 = i*omega has gamma5^2 = +I: True)
+  general rule for n=4:  omega^2 = (-1)^q  -> q=3 gives -1 (Lorentzian);
+                          Euclidean Cl(4,0) has q=0 -> omega^2 = +1.
+
+========================================================================
+ RESULT 2 — 3D space IS the relative (even) part of spacetime
+========================================================================
+  relative-space vectors sigma_k = gamma_k gamma0:
+    sigma_k^2 == +I (Euclidean 3-space) ?  True
+    {sigma_i,sigma_j} = 2 delta_ij I  ->  True  (the sigma_k regenerate Cl(3,0), the Pauli algebra)
+    3D pseudoscalar sigma1 sigma2 sigma3 squares to -1 ?  True
+    == the 4D pseudoscalar omega ?  True  (same emergent element, shared by 3D and 4D)
+  => Cl(3,0) [3D space] = even subalgebra of Cl(1,3) [spacetime].
+
+========================================================================
+ RESULT 3 — THE FORCING: which 4D signature yields Euclidean 3-space?
+========================================================================
+  Identity (exact):  sigma_k^2 = -(gamma_k^2)(gamma0^2).
+  Observed 3-space is Euclidean iff sigma_k^2 = +1.
+
+      4D algebra   g_k^2    g0^2   sigma_k^2   relative 3-space
+    Cl(4,0) Eucl      +1      +1          -1    wrong-sign (no)
+         Cl(3,1)      +1      -1          +1     EUCLIDEAN (ok)
+         Cl(1,3)      -1      +1          +1     EUCLIDEAN (ok)
+         Cl(0,4)      -1      -1          -1    wrong-sign (no)
+
+  Only OPPOSITE signatures (3 space of one sign, time of the other)
+  = LORENTZIAN give a proper Euclidean relative 3-space. Same-sign
+  Euclidean/anti-Euclidean 4D do NOT. So: IF observed 3-space is the
+  relative (even) part of the 4D closure, the 4th direction is FORCED
+  to be timelike -> Lorentzian signature, not Euclidean.
+
+========================================================================
+ HONEST CAVEAT
+========================================================================
+  Rigorous: given (a) observed 3-space is Euclidean and (b) it is the
+  relative/even part of the 4D geometric algebra, the 4th signature is
+  forced Lorentzian. This DERIVES the signature split (3 vs 1), not
+  assumes it. NOT shown: that physical spacetime realizes this even-
+  part construction, nor the metric of GR, nor Lorentz-invariant
+  DYNAMICS (that is the separate causal-invariance result). Register:
+  rigorous algebra; the physical identification is exploratory.
+
+done.

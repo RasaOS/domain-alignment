@@ -1,0 +1,35 @@
+# calculations run capture — topic: planck-refresh-rate
+# date: 2026-07-24 | corpus: v0.18.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required)
+# cmd: python3 planck_refresh_rate.py
+
+========================================================================
+ GROUND TRUTH — computed Planck units vs published
+========================================================================
+  l_P (m)   : computed = 1.616255e-35 | published = 1.616255e-35 | rel.err = 1.51e-08
+  t_P (s)   : computed = 5.391246e-44 | published = 5.391247e-44 | rel.err = 1.02e-07
+  E_P (J)   : computed = 1.956082e+09 | published = 1.956100e+09 | rel.err = 9.39e-06
+
+  max rel.err = 9.39e-06  ->  PASS (gate < 1e-4; limited by G)
+
+========================================================================
+ RESULT — the implied universal refresh rate  (c = l_P / t_P)
+========================================================================
+  c from Planck units: l_P / t_P = 2.997925e+08 m/s  (== c = 2.997925e+08; exact by construction)
+  refresh rate 1/t_P = c/l_P = 1.85486e+43 Hz
+  Planck energy E_P = 1.2209e+19 GeV
+
+========================================================================
+ THE REAL TEST — does a fixed position-space tick survive LIV?
+========================================================================
+  Observational input (NOT computed here): Fermi-LAT GRB photon
+  time-of-flight bounds the LINEAR quantum-gravity scale at
+    E_QG,1  >  ~1.2 * E_Planck  = 1.465e+19 GeV.
+  => A naive fixed spatial lattice producing linear-order LIV *at* the
+     Planck scale is DISFAVORED by current data.
+  => The tick must be either (a) unobservable/gauge via causal
+     invariance, or (b) in MODE space, not position space, to avoid
+     a preferred frame. That discrimination is the open question,
+     NOT settled by this script.
+
+done.

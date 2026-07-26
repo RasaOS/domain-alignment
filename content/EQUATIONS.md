@@ -2,7 +2,7 @@
 title: Equation Registry — the corpus's math, indexed
 element: rasa.domain.alignment
 layer: core/index
-sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-2026-07-02, b360-harmonic-cycles-2026-07-06, emergence-pivot-2026-07-14]
+sources: [selection-rule-2026-07-02, b360-evi-2026-07-01, alignment-math-prompt-2026-07-02, b360-harmonic-cycles-2026-07-06, emergence-pivot-2026-07-14, emergent-time-2026-07-24]
 ---
 
 # Equation Registry
@@ -58,6 +58,7 @@ legacy notation until their renotation pass.
 | **Coherence index** | α_A,context = (1/\|D_{N(t)}\|)Σ\|aₙ\|² | How coherent the field is right now: the average energy per allowed harmonic in the current context. | [selection-rule.md](framework/selection-rule.md) §12 | rigorous · **new metric** |
 | **Divisor law · D₃₆₀** | 24 divisors {1,2,3,…,360} | Only the 24 whole numbers that divide 360 are permitted — the founding instance of the law, and the engineering modulus for devices; each context brings its own cycle. | [harmonic-law.md](framework/harmonic-law.md), [tables/base-60-harmonic-table.md](tables/base-60-harmonic-table.md) | interpretive · **founding instance** (universal claim withdrawn v0.17.0) |
 | **Emergence criterion** | [P, H] = 0 ⇔ P is a selection rule of context H | A filter is a genuine selection rule only if the context's own dynamics conserves it — the allowed menu emerges from the context's symmetry. | [selection-rule.md](framework/selection-rule.md) §13 | rigorous · **adopted** (von Neumann / Bloch; foundational post-pivot) |
+| **Causal-invariance strengthening** | relativistic context: [P, Poincaré] = 0 ⇒ P = f(Casimirs) | For a relativistic context, commuting with time is not enough — P must commute with boosts too, forcing selection by an invariant label (mass, spin); a spatial-harmonic menu is not Lorentz-safe. | [selection-rule.md](framework/selection-rule.md) §13 | rigorous · **adopted 2026-07-24** (Wigner / Schur) |
 | **Composition arithmetic** | conserved modulus = gcd(M₁,M₂); boundary set = D_{LCM(N₁,N₂)} | When contexts combine, their cycles do ratio arithmetic: shared structure survives at the gcd; interfaces speak the LCM. | [selection-rule.md](framework/selection-rule.md) §13, §11 | rigorous (gcd) / interpretive (LCM extension) · derived |
 
 ### The selection rule is an operator, not an equation
@@ -174,6 +175,70 @@ law paired with a device and a pass/fail line.
 
 ---
 
+## VI. Matter as a standing wave — the internal clock
+
+The 2026-07-24 thread (`emergent-time-2026-07-24`) hardened "matter is a
+*redirected* standing wave" into standard relativistic-QM handles —
+**rigorous register** (de Broglie / Dirac), reproduced in the lab
+notebook (`calculations/compton-clock/`,
+`calculations/trapped-light-mass/`, `calculations/proper-time-as-action/`).
+
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Compton clock** | f_C = m c²/h;  ω_C = m c²/ℏ | Rest mass is an internal vibration whose pitch is set by c and the mass — the heavier the particle, the higher its note; aging is counting these cycles. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (de Broglie 1924 / Dirac) |
+| **Mass of confined light** | M c² = 2E·sin(θ/2) (two photons); ΔM = U/c² (box) | Light going straight is massless; light tied into a standing wave carries rest mass — a fermion is confined radiation. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (invariant mass) |
+| **Proper time = action / phase** | S_action = −m c² τ;  phase = e^{−i m c² τ/ℏ} = e^{−i ω_C τ} | Aging is the free-particle action divided by −mc², and the count of internal Compton cycles; a photon's null path accumulates zero. | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard — **but see the dτ∝dL split** |
+| **Refresh-rate ladder / Planck ceiling** | ω_C = m c²/ℏ (all masses);  1/t_P = m_P c²/ℏ = ω_C(m_P),  m_P = √(ℏc/G) | Every internal refresh rate is a Compton clock — h, c the converters, mass the dial; the Planck frequency is the clock of the Planck mass, the ceiling at the black-hole edge (reduced λ_C = ℓ_P at m_P). | [particles-duality.md](framework/particles-duality.md) §1 | rigorous · standard (assembled; **not a new law**) |
+
+**dτ ∝ dL — the scoping (resolved 2026-07-24).** With **L = context-
+dependent energy loss** (the author's reading — dissipation, not
+thermodynamic entropy), dτ ∝ dL splits into a fundamental part that is
+exact and a whole-cloth part that is ruled out:
+
+- **Fundamental — dτ ∝ dS_action (EXACT).** Proper time *is* the
+  free-particle action / internal phase (the rows above). This stands.
+- **Fundamental — dτ ∝ d(loss) (RULED OUT).** Proper time itself is
+  reversible; a free/coherent system (the Compton phase clock) ages while
+  losing nothing. The thermodynamics-of-clocks candidate fails: the
+  thermodynamic uncertainty relation floors clock *precision*, not
+  elapsed proper time (entropy per tick = ln r → 0), and a coherent clock
+  evades it entirely — verified negative result,
+  `calculations/clock-entropy-bound/`.
+- **Contextual — dτ ∝ dL (TRUE but WEAK).** In a *dissipative* context a
+  resonator loses 2πE_A/Q per internal cycle, so cumulative energy loss is
+  linear in the cycle count (∝ proper time) with a **context-dependent**
+  slope; the lossless limit ages at zero loss —
+  `calculations/loss-vs-proper-time/`. Q-factor bookkeeping: it honors
+  "every real cycle bleeds a little" without deriving time from loss.
+
+Net: keep **dτ ∝ dS_action** as the fundamental relation; read **dτ ∝ dL**
+as a contextual/phenomenological statement (L = energy loss), never as a
+fundamental identity. Both registers recorded, not flattened.
+
+---
+
+## VII. Geometry — the 3→4 closure and the signature
+
+The 2026-07-24 thread's Clifford-algebra strand
+(`emergent-time-2026-07-24`; lab `calculations/cl3-signature/`,
+`calculations/cl3-1-signature/`). Rigorous algebra; the physical
+spacetime identification is exploratory.
+
+| Equation | Form | Reads as | Canonical home | Register · status |
+|---|---|---|---|---|
+| **Triadic-closure pseudoscalar** | I = e₁e₂e₃ (Cl(3,0)); I² = −1, central | Closing the three spatial directions yields one new element that squares to −1 — a phase/time-like axis; the even part is the quaternions (SU(2)/spin — the *rotation/spin* group, distinct from the gauge SU(2)_A of the spectral triple). | [spin.md](framework/spin.md) §7 | rigorous · exact (Clifford 1878) |
+| **Signature forcing** | σ_k = γ_kγ0, σ_k² = −(γ_k²)(γ0²); Cl(3,0) = Cl⁺(1,3) | 3D space is the even part of 4D spacetime; a Euclidean relative 3-space is possible only if the 4th axis is timelike — the closure forces the Lorentzian 3+1 split, not Euclidean. | [spin.md](framework/spin.md) §7 | rigorous · derived **given the even-part construction** (does not prove spacetime realises it) |
+
+**Distinct from the alignment-functional "triadic closure."** This 3→4 is the
+Clifford grade structure (three vectors → the pseudoscalar I, a 4th *algebraic*
+element); it is a **different object** from the alignment-functional triadic
+closure corrected in v0.20.4 (`calculations/triadic-simplex/` — n sectors give
+K_n / an (n−1)-simplex with **no** 4th vertex; the content is cyclic
+frustration). No contradiction — distinct constructions, the same
+"3-closes-to-4" seed read two ways.
+
+---
+
 ## Reconciliations
 
 Where the "same" object has more than one statement — tracked, not
@@ -213,9 +278,15 @@ silently duplicated:
   contextual/spectral form is the foundation, D₃₆₀ its **founding
   instance** (and the devices' engineering modulus). The legitimacy
   criterion is [P,H] = 0 ([selection-rule.md](framework/selection-rule.md)
-  §13). The two-register rule still governs registers; this particular
+  §13) — necessary, though [P,H] = 0 alone singles out no specific menu
+  (the divisor set is the closed cycle's topology; v0.20.5 dirac-selection).
+  The two-register rule still governs registers; this particular
   divergence is no longer open. The spectral triple stands unchanged —
   it builds *from* divisor projectors as its chosen context.
+  **Relativistic refinement (2026-07-24):** the σ(H) form is
+  causal-invariant iff H is Poincaré-invariant (its spectrum labels
+  Casimirs); a *spatial* D₃₆₀ is not — see `selection-rule.md` §13's
+  relativistic strengthening and `calculations/causal-invariance/`.
 - **Tier-3 "derived" rows — audited (v0.20.4).** Three structural-math rows
   swept (`calculations/{conserved-tensor,born-infeld-saturation,triadic-simplex}/`).
   (a) **selection-rule §6 T_μν** — the full-spectrum Noether tensor **is**

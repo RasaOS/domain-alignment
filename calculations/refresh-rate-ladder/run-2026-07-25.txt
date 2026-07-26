@@ -1,0 +1,55 @@
+# calculations run capture — topic: refresh-rate-ladder
+# date: 2026-07-25 | corpus: v0.21.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required — stdlib only)
+# cmd: python3 refresh_rate_ladder.py
+
+==========================================================================
+ GROUND TRUTH
+==========================================================================
+  (1) electron lambda_C = 2.426310e-12 m vs CODATA 2.426310e-12 m  (rel 2.1e-12)
+  (2) l_P = 1.616255e-35 m (rel 1.5e-08); t_P = 5.391246e-44 s (rel 1.0e-07)
+  (3) 1/t_P = 1.854859e+43 s^-1  ==  m_P c^2/hbar = 1.854859e+43 s^-1  (rel 0.0e+00)
+
+  ground-truth gate: PASS
+
+==========================================================================
+ THE LADDER — omega_C = m c^2 / hbar   (h, c converters; mass = dial)
+==========================================================================
+     particle         m c^2  omega_C [rad/s]      f_C [Hz]     m / m_P  rungs below
+     electron     0.511 MeV       7.7634e+20    1.2356e+20   4.185e-23        22.4x
+         muon     105.7 MeV       1.6052e+23    2.5548e+22   8.654e-21        20.1x
+       proton     938.3 MeV       1.4255e+24    2.2687e+23   7.685e-20        19.1x
+          tau     1.777 GeV       2.6995e+24    4.2964e+23   1.455e-19        18.8x
+      W boson     80.38 GeV       1.2211e+26    1.9435e+25   6.583e-18        17.2x
+        Higgs     125.2 GeV       1.9029e+26    3.0285e+25   1.026e-17        17.0x
+    top quark     172.6 GeV       2.6218e+26    4.1727e+25   1.413e-17        16.8x
+  Planck mass 1.221e+19 GeV       1.8549e+43    2.9521e+42   1.000e+00         0.0x
+
+==========================================================================
+ THE CEILING — the Planck rate IS the Compton clock of m_P
+==========================================================================
+  Planck refresh rate 1/t_P = omega_C(m_P) = 1.8549e+43 rad/s (exact).
+  m_P  = 2.1764e-08 kg   E_P = 1.2209e+19 GeV
+  at m_P: reduced lambda_C = hbar/(m_P c) = 1.6163e-35 m = l_P (0.0e+00 rel)
+          Schwarzschild r_s = 2 G m_P/c^2 = 3.2325e-35 m = 2 l_P (0.0e+00 rel)
+  exact crossover lambda_C = r_s at m = m_P/sqrt2 = 1.5390e-08 kg
+  => the Planck rate is the FASTEST a localized quantum clock can
+     tick before its Compton size meets its Schwarzschild size
+     (the black-hole edge). It is the ceiling of the ladder.
+
+==========================================================================
+ INTERPRETATION (honest)
+==========================================================================
+  One object, one dial: every internal refresh rate is a Compton clock
+  omega_C = m c^2/hbar. h and c are the fixed converters (energy<->rate,
+  mass<->energy); the MASS is the dial; and G sets the CEILING by
+  singling out m_P, whose Compton clock is the Planck frequency 1/t_P.
+  h,c alone cannot make a rate (need a 3rd scale); h,c+mass -> per-
+  particle rate; h,c+G -> the universal ceiling.
+
+  NOT a new law: this is E=hf and E=mc^2 (de Broglie) plus the Planck-
+  unit definitions, assembled. The substrate framing (refresh rate,
+  harmonic ladder n*f_C, the ceiling) is the lens; the physics is
+  standard. 'Harmonic' overtones would be integer multiples n*f_C.
+
+done.

@@ -4,6 +4,139 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.24.0 — 2026-07-25
+
+### The refresh-rate ladder — every rate is a Compton clock, Planck the ceiling (source `emergent-time-2026-07-24`)
+
+Synthesis of `compton-clock` + `planck-refresh-rate` into one canon
+object, answering "have we linked h to c as a harmonic refresh rate?":
+
+- **Every internal refresh rate is a Compton clock** ω_C = m c²/ℏ — h and
+  c are the fixed converters (energy↔rate, mass↔energy), the **mass is the
+  dial**. Ladder from the electron (7.8×10²⁰ rad/s, 10²²·⁴ below the top)
+  to the Planck ceiling.
+- **The Planck frequency is exactly the Compton clock of the Planck mass:**
+  1/t_P = m_P c²/ℏ = ω_C(m_P) (machine-exact), the ceiling at the
+  black-hole edge (reduced λ_C = ℓ_P, r_s = 2ℓ_P at m_P).
+- **Three regimes:** h,c alone can't make a rate (need a third scale);
+  h,c + mass → per-particle rate; h,c + G → the universal ceiling.
+
+Homes: `particles-duality.md` §1 (the internal-clock block), `EQUATIONS.md`
+§VI (new row), `vocabulary.md` (Refresh-rate ladder / Planck ceiling).
+Backed by `calculations/refresh-rate-ladder/`. **Honest boundary carried
+in every home:** standard physics (E=hf, E=mc², Planck-unit definitions)
+assembled — the ladder/ceiling framing is the substrate lens, not a new
+law. Additive minor bump.
+
+---
+
+## 0.23.0 — 2026-07-24
+
+### dτ∝dL scoped: fundamental ruled out, contextual confirmed (source `emergent-time-2026-07-24`)
+
+Resolves the dτ∝dL entropy/loss question with two lab results — after the
+author clarified **L = context-dependent energy loss** (dissipation, not
+thermodynamic entropy):
+
+- **Fundamental dτ∝dL — RULED OUT.** Proper time is reversible; a
+  free/coherent system (the Compton phase clock) ages while losing
+  nothing. The thermodynamics-of-clocks candidate fails — the TUR floors
+  clock *precision*, not elapsed proper time (entropy/tick = ln r → 0),
+  and a coherent clock evades it. Verified negative result,
+  `calculations/clock-entropy-bound/`.
+- **Contextual dτ∝dL — CONFIRMED (weak).** A driven dissipative resonator
+  loses 2πE/Q per internal cycle, so cumulative loss is linear in cycle
+  count (∝ proper time) with a context-dependent slope; the lossless
+  limit ages at zero loss. `calculations/loss-vs-proper-time/`.
+- **Keep dτ∝dS_action** as the fundamental relation.
+
+`EQUATIONS.md` §VI dτ∝dL note rewritten to the full scoping;
+`vocabulary.md` +1 (Loss operator L · dτ∝dL scoping). PHILOSOPHY tenets
+untouched. **Process note:** the negative result's initial "closes the
+seam" framing was an overclaim, caught by an adversarial-verification
+pass (4 skeptic agents) **before** ingestion — so canon was never
+polluted. Additive minor bump.
+
+---
+
+## 0.22.0 — 2026-07-24
+
+### The triadic closure forces the Lorentzian signature (source `emergent-time-2026-07-24`)
+
+Follow-up ingestion from the same 2026-07-24 thread — the Clifford-algebra
+strand, run after the v0.21.0 ingestion, resolved the open "why
+Lorentzian?" question:
+
+- **3D space (Cl(3,0), the Pauli algebra) is the even/relative part of 4D
+  spacetime (Cl(1,3)).** The relative-space vectors σ_k = γ_kγ0 satisfy
+  σ_k² = +1 and regenerate Cl(3,0); the 3D pseudoscalar = the 4D
+  pseudoscalar (both square to −1 — the same emergent element as
+  cl3-signature's I² = −1).
+- **The signature is forced.** From σ_k² = −(γ_k²)(γ0²), a Euclidean
+  relative 3-space exists only when the 4th axis has opposite signature
+  to the three — the Lorentzian 3+1 split, not Euclidean Cl(4,0). This
+  *derives* the signature split rather than assuming it.
+
+Homes: `spin.md` §7 (derivation + the honest two-assumption boundary),
+`EQUATIONS.md` §VII (pseudoscalar + signature-forcing rows — also the
+first registry record of cl3-signature's I² = −1), `vocabulary.md`
+(spacetime algebra / signature forcing). Backed by
+`calculations/cl3-1-signature/` (+ `calculations/cl3-signature/`).
+
+**Honest boundary:** rigorous algebra given two demands (observed 3-space
+Euclidean; it is the even/relative part of the 4D algebra); does NOT
+prove physical spacetime is built that way, nor derive the GR metric, nor
+Lorentz-invariant dynamics (that is the causal-invariance condition).
+Additive minor bump.
+
+---
+
+## 0.21.0 — 2026-07-24
+
+### Emergent-time / standing-wave ingestion (source `emergent-time-2026-07-24`)
+
+A working session (branch `claude/4d-emergent-triadic-closure`) walked
+the substrate's refresh-rate / standing-wave picture from intuition to
+**eight ground-truth-gated lab topics**, then directed three conclusions
+into canon. The corpus's **second conversational source**.
+
+**Three canon conclusions:**
+
+- **Fermion = redirected standing wave** (not a "crack"): the substrate's
+  own wave folded into a standing pattern that reads, from outside, as a
+  localized defect. `particles-duality.md` §1–2 reframed; new
+  internal-clock block (Compton clock f_C = mc²/h; mass of confined light
+  M c² = 2E; proper time = internal-cycle count) as the canonical home.
+  Backed by `calculations/compton-clock/` (reproduces CODATA Compton
+  wavelengths to ~1e-12) and `calculations/trapped-light-mass/`.
+- **dτ ∝ dL — rigorous half only.** Proper time = free-particle action
+  over −mc² = internal Compton-cycle count (S = −mc²τ) is exact; the
+  identification with the **L (loss/entropy)** operator is a *separate*,
+  still-owed claim (action is reversible, entropy has an arrow). Register
+  split logged in `EQUATIONS.md` §VI, not flattened. Backed by
+  `calculations/proper-time-as-action/`.
+- **Causal-invariance strengthening of the emergence criterion.**
+  `[P,H] = 0` is necessary but **not sufficient** for a relativistic
+  context: strengthen to `[P, Poincaré] = 0` ⇒ selection by a Casimir
+  (mass, spin). A spatial D₃₆₀ leaks ~0.55 of its set under a rapidity-1
+  boost while invariant-mass selection leaks 0 — the operator-level
+  reason hard D₃₆₀ failed the emergence stress test, and independent
+  support for the v0.17.0 pivot. `selection-rule.md` §13 + `EQUATIONS.md`
+  emergence-criterion row + Reconciliations. Backed by
+  `calculations/causal-invariance/`.
+
+**Lab notebook — eight new `calculations/` topics** (compton-clock,
+trapped-light-mass, proper-time-as-action, relativistic-rocket,
+gravitational-clock, planck-refresh-rate, cl3-signature,
+causal-invariance): five consistency-ledger (reproduce standard
+physics), three open differential seams (planck-refresh-rate LIV, cl3
+signature, the dτ∝dL entropy half). Committed `63f0492` / `f26fc8a`.
+
+**Also:** `vocabulary.md` Defect sharpened; new terms Compton clock,
+Causal invariance (Poincaré criterion). SOURCES.md +1. PHILOSOPHY tenets
+untouched (verbatim founding). Additive minor bump (new equation rows, a
+reframe, a strengthened criterion; calculations don't bump — the canon
+they motivate does).
 ## 0.20.5 — 2026-07-23
 
 ### Clarification — where the divisor selection lives (`dirac-selection` audit)

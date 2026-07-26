@@ -1,0 +1,53 @@
+# calculations run capture — topic: extra-dimensional-gravity
+# date: 2026-07-26 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required)
+# cmd: python3 extra_dimensional_gravity.py
+
+========================================================================
+ GROUND TRUTH
+========================================================================
+  Gauss in 3 space dims: sphere area ~ r^2 -> F ~ 1/r^2   (= Newton 1/r^2)
+  Gauss in 4 space dims: sphere area ~ r^3 -> F ~ 1/r^3   (short-range, N=1 extra)
+  Gauss in 5 space dims: sphere area ~ r^4 -> F ~ 1/r^4   (short-range, N=2 extra)
+  N=1 -> R = 2.941e+13 m = 196.6 AU  (must be astronomical) -> PASS
+  N=2 -> R = 2.409 mm            (must be sub-mm..cm) -> PASS
+
+========================================================================
+ RESULT — extra-dimension size R vs N (for M_* = 1 TeV)
+========================================================================
+    N    R (metres)        R (human)         status vs experiment
+    1     2.941e+13         196.6 AU EXCLUDED (celestial mechanics)
+    2     2.409e-03          2.41 mm   EXCLUDED (Eot-Wash sub-mm)
+    3     1.046e-08         10.46 nm below tabletop; collider/astro
+    4     2.180e-11      21803.52 fm   collider/astro bounds only
+    6     4.544e-14         45.44 fm   collider/astro bounds only
+    7     7.787e-15          7.79 fm   collider/astro bounds only
+
+========================================================================
+ THE DIFFERENTIAL PREDICTION (what makes this real physics)
+========================================================================
+  For r < R gravity would go as 1/r^(2+N) instead of 1/r^2 — a deviation
+  from Newton at short range. This is DIRECTLY TESTED by torsion-balance
+  experiments (Eot-Wash): 1/r^2 confirmed down to ~52 microns, NO
+  deviation seen. That bound:
+    N=2: R < 52 um  =>  M_* > 6.81 TeV (so a 1-TeV solution for N=2 is essentially excluded).
+  LHC (missing-energy gravitons, micro-black-holes) also found NOTHING,
+  pushing M_* to multi-TeV for low N. N>=3 (sub-nm R) evades tabletop but
+  is constrained by colliders + supernova cooling + neutron stars.
+
+========================================================================
+ WHY THIS IS THE HONEST FORM OF 'GRAVITY IS HIGHER THAN 4D'
+========================================================================
+  It makes gravity's ~10^36 weakness (see gravitoelectromagnetism) a
+  GEOMETRIC DILUTION: gravity spreads into extra-dimensional volume, so
+  its brane-projected 1/r^2 tail looks feeble even if the true scale M_*
+  ~ 1 TeV (same as the electroweak scale). Gravity 'higher-dimensional'
+  becomes a testable statement, not a metaphor.
+
+  HONEST STATUS: ADD is a real, serious framework — but UNCONFIRMED and
+  now DISFAVORED as a hierarchy fix: no 1/r^2 deviation (>52 um), no LHC
+  signal. It is NOT derived from '3 closes to 9' — N is a FREE PARAMETER,
+  chosen, not predicted. Register: rigorous model + real data; the
+  'substrate makes gravity higher-D' reading is exploratory.
+
+done.

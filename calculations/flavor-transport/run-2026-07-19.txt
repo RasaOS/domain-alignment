@@ -1,0 +1,399 @@
+# calculations run capture — topic: flavor-transport
+# date: 2026-07-19 | corpus: v0.20.0 | session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/flavor-transport/test_{e_equivalence,f_flavor125,g_theta23,h_masses,i_transport}.py
+
+############################################################
+## test_e_equivalence.py
+############################################################
+==========================================================================
+TEST E -- is triad-open (set) == degenerate fiber (operator)?
+==========================================================================
+
+GATE (a) cycle C_12 Laplacian vs 2-2cos(2pi k/N): err=1.11e-15
+GATE (b) D(72) box == P_4 [] P_3  Laplacian err=1.78e-15  adjacency err=8.88e-16
+GATE: PASS error=1.78e-15 (tol 1e-10)
+
+Family: 15 sets.  Per-set measurements (operator = triad graph):
+
+set                     |S|  f_tri  mmA  degfA  mmL  degfL   |Aut|  nonab
+-------------------------------------------------------------------------
+{1,2,3}                   3  0.333    1  0.000    1  0.000       2     no
+{1,2,5} (flavor)          3  0.000    1  0.000    2  0.333       2     no
+D(63) odd                 6  0.000    2  0.500    2  0.500       8    yes
+pow2 chain 1..256         9  0.000    1  0.000    1  0.000       2     no
+D(60)                    12  0.333    2  0.500    4  0.583      32    yes
+3-6-9 wedge              27  0.556    3  0.074    1  0.000       1     no
+D(360)                   24  0.500    2  0.500    4  0.542      32    yes
+D(720)                   30  0.533    2  0.500    4  0.567      32    yes
+D(1080)                  32  0.562    8  0.719    6  0.719     128    yes
+D(2160)                  40  0.600    4  0.600    2  0.500      32    yes
+D(2520)                  48  0.500    4  0.750    8  0.771    6144    yes
+box P4xP3 (D72)          12  0.500    1  0.000    2  0.083       4     no
+box 5x5 sq               25  0.640    5  0.480    4  0.440       8    yes
+box 11x11 sq            121  0.826   11  0.545   10  0.488    skip      ?
+box 12x7 nonsq           84  0.786    1  0.000    1  0.000    skip      ?
+
+==========================================================================
+CLAIM 1 -- correlation of f_triad with operator degeneracy
+==========================================================================
+
+  f_triad vs deg_fraction  ADJACENCY: Pearson r=+0.299  Spearman=+0.327
+  f_triad vs deg_fraction  LAPLACIAN: Pearson r=+0.123  Spearman=+0.035
+  (bridge predicts strong NEGATIVE r: triad-open -> degenerate)
+
+  COUNTEREXAMPLES (thresholds: open f<= 0.1, closed f>= 0.55):
+  [ADJ] triad-OPEN but NONDEGENERATE : ['{1,2,5} (flavor)', 'pow2 chain 1..256']
+  [ADJ] triad-CLOSED but DEGENERATE  : ['3-6-9 wedge', 'D(1080)', 'D(2160)', 'box 5x5 sq', 'box 11x11 sq']
+  [LAP] triad-OPEN but NONDEGENERATE : ['pow2 chain 1..256']
+  [LAP] triad-CLOSED but DEGENERATE  : ['D(1080)', 'D(2160)', 'box 5x5 sq', 'box 11x11 sq']
+
+  Biconditional broken BOTH ways?  ADJ=True  LAP=True
+  VERDICT (claim 1): FAIL -- triad-openness does NOT predict degeneracy; counterexamples exist in both directions -> the equivalence is FALSE as stated.
+
+==========================================================================
+CLAIM 2 -- degeneracy vs graph automorphisms (the real mechanism?)
+==========================================================================
+
+  log10|Aut| vs deg_fraction(adj): Pearson r=+0.839  Spearman=+0.906
+  log10|Aut| vs max_mult(adj)    : Pearson r=+0.512
+
+  Mechanism table (degeneracy vs non-abelian Aut):
+    {1,2,3}                f_tri=0.33  deg(adj)=False  nonabelian_Aut=False  agree=True
+    {1,2,5} (flavor)       f_tri=0.00  deg(adj)=False  nonabelian_Aut=False  agree=True
+    D(63) odd              f_tri=0.00  deg(adj)=True   nonabelian_Aut=True   agree=True
+    pow2 chain 1..256      f_tri=0.00  deg(adj)=False  nonabelian_Aut=False  agree=True
+    D(60)                  f_tri=0.33  deg(adj)=True   nonabelian_Aut=True   agree=True
+    3-6-9 wedge            f_tri=0.56  deg(adj)=True   nonabelian_Aut=False  agree=False   <-- mismatch
+    D(360)                 f_tri=0.50  deg(adj)=True   nonabelian_Aut=True   agree=True
+    D(720)                 f_tri=0.53  deg(adj)=True   nonabelian_Aut=True   agree=True
+    D(1080)                f_tri=0.56  deg(adj)=True   nonabelian_Aut=True   agree=True
+    D(2160)                f_tri=0.60  deg(adj)=True   nonabelian_Aut=True   agree=True
+    D(2520)                f_tri=0.50  deg(adj)=True   nonabelian_Aut=True   agree=True
+    box P4xP3 (D72)        f_tri=0.50  deg(adj)=False  nonabelian_Aut=False  agree=True
+    box 5x5 sq             f_tri=0.64  deg(adj)=True   nonabelian_Aut=True   agree=True
+
+  degeneracy(adj) <=> non-abelian Aut agreement: 12/13
+
+  Flavor set {1,2,5}: triad-graph max_mult=1 (nondegenerate); kappa-Dirac D_F eigs=[0.7598 0.9996 1.2406] min-gap=0.240 (nondegenerate).
+  => the model's 2D-∝I neutrino block is an ASSUMED input (Thm 1), NOT emergent from {1,2,5} triad-openness.
+
+  VERDICT (claim 2): PARTIAL -- degeneracy tracks graph SYMMETRY (non-abelian automorphisms / identical components), not triad-openness.
+
+==========================================================================
+CLAIM 3 -- honest verdict on the keystone bridge
+==========================================================================
+
+  Among triad-OPEN sets (f<= 0.1): degenerate=['D(63) odd']  nondegenerate=['{1,2,5} (flavor)', 'pow2 chain 1..256']
+  -> triad-openness alone does NOT determine degeneracy.
+
+  f_triad vs deg_fraction(adj) r = +0.299; log|Aut| vs deg_fraction(adj) r = +0.839
+  VERDICT (claim 3): CORRELATED-NOT-EQUAL
+  MECHANISM: both quantities can co-move because highly symmetric divisor sets tend to be triad-structured, but the CAUSE of degeneracy is the graph's non-abelian automorphism group, not triad-openness; counterexamples exist both ways.
+
+DONE.
+
+############################################################
+## test_f_flavor125.py
+############################################################
+======================================================================
+GATE: exact su(2) on the 5-fiber of D(360)
+======================================================================
+  |D(360)| = 24 (expect 24)
+  su(2) cyclic-relation residual = 0.000e+00 (consistent sign eps=-1)
+GATE: 5-fiber su(2) exactness  PASS  error=0.000e+00
+
+======================================================================
+CLAIM 1: is the generation triad {1,2,5} triad-OPEN (transport-type)?
+======================================================================
+  {1,2,5}: 3*1=3 in set? False | 3*2=6 in set? False | 3*5=15 in set? False
+  triad-closed fraction of {1,2,5} = 0/3 = 0.000   (closed elements: [])
+  triad-closed fraction of D(360) = 12/24 = 0.500
+  mult-closure<(1, 2, 5)> up to 360 (= {2^a 5^b}): [1, 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50, 64, 80, 100, 125, 128, 160, 200, 250, 256, 320]
+    any multiple of 3 present? False
+    triad-closed fraction = 0/22 = 0.000
+VERDICT 1: {1,2,5} triad-closed fraction = 0.000 -> TRIAD-OPEN (transport-type)
+  TENSION: the generation space {1,2,5} (matter generations) is itself a
+  TRANSPORT-type (triad-open) set. Under the bridge, matter generations
+  live in a 'transport' object -> the bridge does NOT cleanly place
+  charged leptons in a triad-CLOSED index set. Reported as a FAIL of the
+  bridge's central claim (stable=closed) at the generation-index level.
+  [c1_open=True]
+
+======================================================================
+CLAIM 2: does D_F{1,2,5} produce a NATURAL 2-fold near-degeneracy
+         (the mu-tau block the theta_23 obstruction needs)?
+======================================================================
+  distances: |1-2|=1, |1-5|=4, |2-5|=3
+  D_F (kappa=0.24) =
+    [1  0.24  0.00331776]
+    [0.24  1  0.013824]
+    [0.00331776  0.013824  1]
+  eigenvalues = [0.75977  0.999619 1.240611]
+  two smallest eigenvalue gaps = 0.239849, 0.240992
+  spectral width = 0.480841; smallest gap / width = 0.4988
+  smallest gap = 0.239849  vs kappa^2 = 0.0576
+VERDICT 2: NO natural near-degeneracy -> the mu-tau degenerate fiber must be IMPOSED by hand
+  The gaps are order kappa (~0.24), NOT small. The Thm-1 obstruction
+  (H_nu|_E proportional to I, a flat 2D eigenspace) is NOT a property of
+  D_F{1,2,5}; it is an extra assumption (near-degenerate NEUTRINO spectrum,
+  Delta m^2 small) layered on top. [natural_deg=False]
+
+======================================================================
+CLAIM 3: which generation-indexing triad best gives (a) the observed
+         charged-lepton mass RATIO hierarchy and (b) a natural 2-fold
+         near-degeneracy, under D_F=kappa^{|dist|}+diagonal?
+======================================================================
+  OBSERVED charged-lepton ratios: m_e/m_mu=4.8363e-03, m_mu/m_tau=5.9464e-02
+  (log10: -2.315, -1.226)
+
+  --- (a) mass-ratio hierarchy (model ratios from D_F eigenvalues) ---
+  {1,2,5}  dists=[1, 4, 3]  evals=[0.7598 0.9996 1.2406]
+           model m1/m2=0.7601 m2/m3=0.8057 (log -0.119,-0.094)  hier_err(log-L2 vs obs)=2.471
+  {1,2,3}  dists=[1, 2, 1]  evals=[0.6882 0.9424 1.3694]
+           model m1/m2=0.7302 m2/m3=0.6882 (log -0.137,-0.162)  hier_err(log-L2 vs obs)=2.425
+  {1,3,9}  dists=[2, 8, 6]  evals=[0.9424 1.     1.0576]
+           model m1/m2=0.9424 m2/m3=0.9455 (log -0.026,-0.024)  hier_err(log-L2 vs obs)=2.586
+  -> least-bad hierarchy match: {1,2,3} (hier_err=2.425); observed log-ratios are (-2.32,-1.23) i.e. spanning
+     ~2 decades, while ALL model ratios are order-1 (log ~0). None reproduce
+     the hierarchy: the steep lepton hierarchy needs H_vev tuning, not D_F.
+
+  --- (b) natural 2-fold near-degeneracy (smallest eigenvalue gap) ---
+  {1,2,5}  smallest gap=0.239849  gap/width=0.4988
+  {1,2,3}  smallest gap=0.254231  gap/width=0.3732
+  {1,3,9}  smallest gap=0.0576002  gap/width=0.5000
+  -> most-degenerate spectrum: {1,3,9} (smallest gap=0.0576002); this is because large index distances
+     -> tiny off-diagonal couplings -> D_F ~ I -> near-TRIPLE degeneracy,
+     an ARTIFACT of spacing, not a clean 2-fold mu-tau block.
+
+VERDICT 3: mass-ratio hierarchy: NONE of the three triads reproduces the
+  observed lepton ratios from D_F alone (best={1,2,3}, still order-1
+  vs observed ~1e-2..1e-3). Natural 2-fold degeneracy: {1,3,9} is
+  'most degenerate' but by near-triple collapse (spacing artifact), not a
+  clean isolated mu-tau pair. Bridge is NOT predictive at generation-index
+  level; it PERMITS a story only after H_vev tuning. -> PARTIAL/FAIL.
+
+======================================================================
+SUMMARY (bridge = stable/closed=leptons, transport/open=neutrinos)
+======================================================================
+  GATE 5-fiber su(2): PASS
+  C1 {1,2,5} triad-open (support {2,5}, no 3): frac=0.000 -> generation
+     space is transport-type; matter generations NOT in a closed index set
+     -> tension/FAIL for the bridge's stable=closed claim at index level.
+  C2 D_F{1,2,5} natural mu-tau degeneracy: NONE (gaps order kappa) ->
+     the transport/degenerate fiber must be IMPOSED, not derived -> FAIL.
+  C3 mass-ratio hierarchy from D_F: NONE of {1,2,5},{1,2,3},{1,3,9}
+     reproduces observed ratios without H_vev tuning -> PARTIAL/FAIL.
+
+
+############################################################
+## test_g_theta23.py
+############################################################
+========================================================================
+GATE: reproduce Thm-3 -- real-analytic, pi-periodic, unique min on the
+      fundamental domain, E(theta*)->0, theta* = H_e's orientation phi_e
+========================================================================
+  (i)   real-analytic (Fourier tail/DC = 7.74e-15)      -> True
+  (ii)  pi-periodic  (rel |E(t)-E(t+pi)| = 7.09e-16)
+  (iii) minima on [0,pi) = 1  (= the mu<->tau swap);  minima on fundamental [0,pi/2) = 1  (UNIQUE)
+  (iv)  E(theta*)/scale = 2.87e-20   (-> 0: sectors co-diagonalize)
+  (v)   theta* = 2.2847 rad ,  phi_e = 0.7139 ,  |match mod pi/2| = 8.46e-11
+  GATE: PASS
+  >> AT THE MINIMUM: PMNS mu-tau mixing psi = theta*-phi_e = +1.57e+00 rad
+     => folded theta_23 = 0.000 deg  (0 = MINIMAL, not 45).
+     The alignment functional co-diagonalizes the sectors -> NO genuine
+     mu-tau mixing.  'Near-maximal' is NOT where argmin lives.
+
+========================================================================
+CLAIM 0: take the premise LITERALLY -- H_nu|_E proportional to I (eps=0).
+========================================================================
+  range of E(theta) with exact degeneracy = 6.072e-18
+  range of E(theta) with eps-broken degen. = 6.168e+14
+  ratio (flat range / broken range) = 9.84e-33  (machine zero => FLAT)
+  => E(theta) is FLAT: every theta is an equal minimizer.
+  VERDICT claim-0: the mechanism, on its own stated premise, PREDICTS
+  NOTHING about theta_23 -- it PERMITS all values equally. PASS(flat)
+
+========================================================================
+CLAIM 1: ENSEMBLE (>=2000 draws) -- distribution of predicted theta_23
+========================================================================
+  N = 4000 draws of (H_e orientation phi, neutrino scale, eps)
+  folded theta_23:  mean = 0.000 deg , std = 0.000 deg , max = 0.000 deg
+  fraction within 45 +/- 10 deg (near-maximal) = 0.0000
+  fraction within 0..5 deg     (near-MINIMAL)  = 1.0000
+  |theta* - phi_e| mod swap (should be ~0 if theta* is set by H_e): mean = 6.11e-10 rad
+  histogram of folded theta_23 (deg, 0..45):
+    [ 0.0, 5.0)   4000  ############################################################
+    [ 5.0,10.0)      0  
+    [10.0,15.0)      0  
+    [15.0,20.0)      0  
+    [20.0,25.0)      0  
+    [25.0,30.0)      0  
+    [30.0,35.0)      0  
+    [35.0,40.0)      0  
+    [40.0,45.0)      0  
+  CLUSTERED near 45? False
+  VERDICT claim-1: FAIL -- theta_23 is driven to the MINIMAL corner (theta*=phi_e => mixing~0), never 45; the degeneracy does NOT predict maximal
+
+========================================================================
+CLAIM 2: sweep H_e's orientation phi_e -- theta* tracking & theta_23 origin
+========================================================================
+  neutrino sector FIXED; only H_e orientation phi_e varies over [0,pi/2).
+  residual |theta* - phi_e| (mod swap pi/2): max = 1.52e-09 rad
+    => theta* = phi_e to machine precision: theta* TRACKS H_e exactly 1:1.
+  physical theta_23 across sweep: mean = 4.437e-08 deg , max = 8.682e-08 deg   (pinned ~0)
+  d(theta_23)/d(phi_e)   = +1.006e-10 deg/deg  (flat at 0)
+  theta* tracks H_e 1:1? True   theta_23 pinned at minimal? True
+  VERDICT claim-2: PASS -- the free angle theta* is
+  INHERITED from the charged-lepton orientation (tracks phi_e 1:1);
+  the degeneracy contributes only the EXISTENCE of the freedom, and
+  alignment pins the physical mixing to ~0, never to 45.
+
+========================================================================
+CLAIM 3: HONEST VERDICT
+========================================================================
+  * Premise taken literally (H_nu|_E ~ I): E(theta) is FLAT -> theta_23
+    is completely UNCONSTRAINED. The mechanism only PERMITS.
+  * With any non-degeneracy eps>0 that gives the functional a slope,
+    argmin CO-DIAGONALIZES the sectors -> PMNS mu-tau block trivial ->
+    theta_23 -> ~0 (folded mean 3.50e-08 deg over 4000 draws), i.e.
+    MINIMAL mixing, the OPPOSITE of the observed near-maximal ~49 deg.
+  * theta* is set 1:1 by H_e's orientation (Claim 2); the degeneracy
+    supplies only the free angle, never its value.
+  * The observed theta_23~49 deg can be reproduced ONLY by feeding in a
+    specific relative H_e/H_nu orientation at ~45 deg -- an INPUT, a
+    consistency re-statement, not a prediction.
+
+  FINAL: the transport/degeneracy reading does NOT PREDICT near-maximal
+  theta_23. It PERMITS any value (flat), and the alignment functional, when
+  it selects at all, drives theta_23 to the MINIMAL corner. theta_23 is
+  inherited from the charged-lepton sector. BRIDGE CLAIM BROKEN.
+  VERDICT overall: FAIL (does not predict maximal; permits-only, and
+  argmin points at minimal). value INHERITED from H_e.
+
+############################################################
+## test_h_masses.py
+############################################################
+======================================================================
+GATE: (a) diagonal M -> masses = |diag| exactly; (b) 2x2 rotation = analytic arctan formula
+======================================================================
+  (a) |sv(diag d) - |d||_max          = 0.000e+00
+  (a) |D_F(kappa=0) - I|_max          = 0.000e+00
+  (b) analytic theta = 0.3754645312 rad ; R^T M R offdiag = 1.639e-17
+  (b) |tan(2th_analytic) - tan(2th_numpy)| = 6.661e-16
+GATE: PASS  err=(a 0.0e+00 / a0 0.0e+00 / offdiag 1.6e-17 / b 6.7e-16)
+
+Reference - spec's own claimed mixing (spectral-triple.md sec.5):
+  theta12 ~ kappa/2 = 6.875 deg | theta23 ~ kappa^3 = 0.792 deg | theta13 ~ kappa^4 = 0.190 deg
+  MEASURED PMNS: theta12=33.4 theta23=49.0 theta13=8.6 deg  (theta23 near-maximal)
+
+======================================================================
+CLAIM 1: kappa=0.24, v fit to masses (EXACT by construction, NOT a
+         win). 0-param output = mixing angles. Anywhere near PMNS?
+======================================================================
+  sweeping all 6 node<->mass assignments (best case for the model):
+    perm (0, 1, 2): fit_err=1.3e-16  t12=0.131 t23=0.000 t13=0.000 deg  chi2_vsPMNS=2861.8
+    perm (0, 2, 1): fit_err=1.3e-16  t12=0.002 t23=90.000 t13=0.008 deg  chi2_vsPMNS=2870.2
+    perm (1, 0, 2): fit_err=2.6e-16  t12=89.869 t23=0.000 t13=0.000 deg  chi2_vsPMNS=2861.8
+    perm (1, 2, 0): fit_err=1.3e-16  t12=89.998 t23=90.000 t13=0.008 deg  chi2_vsPMNS=2870.2
+    perm (2, 0, 1): fit_err=6.2e-20  t12=0.850 t23=89.158 t13=89.992 deg  chi2_vsPMNS=2746.0
+    perm (2, 1, 0): fit_err=6.2e-20  t12=89.262 t23=89.254 t13=89.992 deg  chi2_vsPMNS=2761.0
+  masses reproduced EXACTLY (fit_err=6.2e-20) -- expected, 3 params/3 masses, so NOT evidence.
+  BEST-CASE mixing over all assignments (by folded chi2): t12=0.850 t23=89.158 t13=89.992 deg
+  NOTE: raw angles land at ~0 or ~90 deg = axis-aligned or axis-SWAPPED,
+        both TRIVIAL relabelings. Folded nontriviality (dist to nearest
+        trivial rotation): model=1.700 deg vs PMNS=83.0 deg (=33.4+41+8.6).
+VERDICT CLAIM 1: FAIL  -- every fitted-mass solution is within 1.700 deg of a TRIVIAL (aligned/swapped) rotation; PMNS is 83 deg of genuine mixing away. The 0-parameter mixing output is essentially zero real mixing, not the large near-maximal PMNS pattern. folded_chi2=2746.0.
+
+======================================================================
+CLAIM 2: scan kappa in (0,1); after mass-fit (always exact), can any
+         kappa reproduce theta13=8.6 -- and does theta12/theta23 come
+         along, or is it tuned-for-one-miss-the-rest?
+======================================================================
+  kappa range scanned: 0.01 .. 0.99 (all 6 assignments each = best shot)
+  folded theta13 over the whole scan: max attainable = 0.046 deg (need 8.6)
+  best-theta13: kappa=0.990: t12=48.134 t23=47.606 t13=89.954 deg  (|fold(t13)-8.6|=8.554, fit_err=8.0e-18)
+     -> at that kappa: folded theta12=41.87 (need 33.4), folded theta23=42.39 (need 41.0) deg
+  best-3angle kappa=0.935: t12=52.878 t23=52.433 t13=89.960 deg  folded_chi2=98.9
+VERDICT CLAIM 2: FAIL  -- genuine (folded) theta13=8.6 CANNOT be reached at any kappa or assignment (best |miss|=8.554 deg; max attainable folded theta13 over the whole scan = 0.046 deg). The kappa-hop operator cannot even produce ONE PMNS-sized angle from fitted masses, let alone three.
+
+======================================================================
+CLAIM 3: spacing dependence. {1,2,5}(diffs 1,3,4) vs {1,2,3} & {0,1,2}
+         (equally spaced, diffs 1,1,2). Any spacing reproduce PMNS?
+======================================================================
+  {1,2,5}  best-of(kappa,assign): k=0.930 (2, 1, 0) -> t12=53.315 t23=52.877 t13=89.960 deg  chi2_vsPMNS=99.1
+  {1,2,3}  best-of(kappa,assign): k=0.810 (2, 1, 0) -> t12=53.125 t23=52.684 t13=89.965 deg  chi2_vsPMNS=99.0
+  {0,1,2}  best-of(kappa,assign): k=0.810 (2, 1, 0) -> t12=53.125 t23=52.684 t13=89.965 deg  chi2_vsPMNS=99.0
+  best spacing overall: {1,2,3} (k=0.810) t12=53.125 t23=52.684 t13=89.965 deg  chi2=99.0
+  chi2 spread across spacings at kappa=0.24 = 0.7 (does spacing matter? barely, but none lands near PMNS)
+VERDICT CLAIM 3: FAIL  -- NO spacing (even best-of kappa & all assignments) reproduces PMNS; best chi2=99.0 (perfect=0). The kappa-hop mass operator FAILS as a lepton mixing predictor regardless of node spacing.
+
+======================================================================
+SUMMARY: masses are fit trivially (3 params/3 masses); the 0-parameter
+mixing output is hierarchically SMALL (CKM-like), matching the spec's
+own theta12~k/2, theta23~k^3, theta13~k^4 claim -- and thereby MISSING
+the large, near-maximal PMNS angles. FALSIFIED as a lepton-mixing
+predictor: it permits at most one tuned angle, predicts none.
+======================================================================
+
+############################################################
+## test_i_transport.py
+############################################################
+========================================================================
+GATE: exact gcd/lcm facts + connectivity of the D(2520) prime-step graph
+========================================================================
+  gcd(360,63)                      =      9  (want      9)  OK
+  lcm(360,63)                      =   2520  (want   2520)  OK
+  gcd(63,126)                      =     63  (want     63)  OK
+  lcm(63,126)                      =    126  (want    126)  OK
+  |D(2520)|                        =     48  (want     48)  OK
+  |D(360)|                         =     24  (want     24)  OK
+  |D(63)|                          =      6  (want      6)  OK
+  |D(126)|                         =     12  (want     12)  OK
+  360 factorization 2^3*3^2*5      =    360  (want    360)  OK
+  2520 = 7*360                     =   2520  (want   2520)  OK
+  prime-step graph D(2520): |V|=48, |E|=116, component from 1 = 48  -> connected=True
+  GATE: PASS (facts_ok=True, connected=True)
+
+partition: |P (pure 2,3,5 = D(360))|=24, |Q (7-carrying)|=24
+
+------------------------------------------------------------------------
+CLAIM 1: is the mod-9 layer {1,3,9} a bottleneck (vertex cut) separating
+         the pure-{2,3,5} divisors from the 7-carrying divisors?
+------------------------------------------------------------------------
+  crossing (P<->Q) edges: 24  (all of form d--7d: True; perfect matching P<->Q: True)
+  crossing edges incident to mod-9 layer {1,3,9}: [(1, 7), (3, 21), (9, 63)]
+  remove {1,3,9}: does a pure-{2,3,5} divisor still reach a 7-divisor? True  (witness P->Q pair: (2, 7))
+  explicit path 4->28->14->7 (D(360)->D(63)) valid & avoids mod-9: True
+  min EDGE cut separating P from Q (unit-cap max-flow) = 24
+  min VERTEX cut = |perfect matching| = 24 (must delete one endpoint of each d--7d edge)
+  --> mod-9 layer is a vertex cut? False. It covers 3/24 = 0.125 of the interface.
+VERDICT [claim 1]: FAIL -- the mod-9 'interface' claim is FALSE: min cut=24 (not 3); paths cross 7 at ANY d in D(360) (e.g. 2->14), bypassing {1,3,9}. The shared interface is D(360) as a whole, not the mod-9 layer.
+
+------------------------------------------------------------------------
+CLAIM 2: is the 7-carrying region more triad-OPEN than the pure bulk?
+------------------------------------------------------------------------
+  f_triad(pure bulk D(360))  = 0.5000  (closed = 12/24; == D(60)? True)
+  f_triad(7-region 7*D(360)) = 0.5000  (closed = 12/24)
+  7-region is a scaled replica of D(360) (n->7n bijection preserves 2n/3n membership): True
+VERDICT [claim 2]: FAIL -- prediction was 'transport region MORE triad-open'. Reality: f_seven=0.500 vs f_bulk=0.500 -> EXACTLY EQUAL. The 7-region is an isomorphic copy of the bulk, not a more-open layer.
+
+------------------------------------------------------------------------
+CLAIM 3: does the factor of 2 rescue triadic closure of the carrier?
+------------------------------------------------------------------------
+  D(63)=3^2*7              |S|= 6  f_triad=0.0000  closed=[]
+  D(126)=2*3^2*7           |S|=12  f_triad=0.3333  closed=[1, 3, 7, 21]
+  D(252)=2^2*3^2*7         |S|=18  f_triad=0.4444  closed=[1, 2, 3, 6, 7, 14, 21, 42]
+  7-region in D(2520)      |S|=24  f_triad=0.5000  closed=[7, 14, 21, 28, 35, 42, 70, 84, 105, 140, 210, 420]
+  monotone 0 -> 0.333 -> 0.500 as factors of 2 accrue: True
+  NOTE: D(63) f=0 is FORCED by odd modulus (2n never divides an odd N), a definitional floor, not a dynamical gap: True
+VERDICT [claim 3]: PARTIAL -- adding the factor of 2 does raise f_triad (0 -> 0.333 -> 0.500), so the numbers PERMIT 'carrier binds only at the even junction'. But it does NOT independently PREDICT it: a triad {n,2n,3n} definitionally requires a doubling, so any odd-modulus realm is triad-open by tautology. 'Rescue' = restoring the 2n the definition demands, not a physical binding mechanism.
+
+========================================================================
+SUMMARY
+========================================================================
+  GATE                : PASS
+  Claim 1 (mod-9 cut) : FAIL  (min cut=24 vs |mod9|=3; bypass 2->14 exists)
+  Claim 2 (region open): FAIL  (f_seven=0.500 == f_bulk=0.500; scaled replica)
+  Claim 3 (2 rescues) : PARTIAL  (0 -> 0.333 -> 0.500; but tautological)
+========================================================================

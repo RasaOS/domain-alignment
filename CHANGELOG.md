@@ -4,7 +4,7 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
-## 0.22.0 — 2026-07-25
+## 0.24.0 — 2026-07-25
 
 ### The refresh-rate ladder — every rate is a Compton clock, Planck the ceiling (source `emergent-time-2026-07-24`)
 
@@ -30,7 +30,7 @@ law. Additive minor bump.
 
 ---
 
-## 0.21.0 — 2026-07-24
+## 0.23.0 — 2026-07-24
 
 ### dτ∝dL scoped: fundamental ruled out, contextual confirmed (source `emergent-time-2026-07-24`)
 
@@ -59,12 +59,12 @@ polluted. Additive minor bump.
 
 ---
 
-## 0.20.0 — 2026-07-24
+## 0.22.0 — 2026-07-24
 
 ### The triadic closure forces the Lorentzian signature (source `emergent-time-2026-07-24`)
 
 Follow-up ingestion from the same 2026-07-24 thread — the Clifford-algebra
-strand, run after the v0.19.0 ingestion, resolved the open "why
+strand, run after the v0.21.0 ingestion, resolved the open "why
 Lorentzian?" question:
 
 - **3D space (Cl(3,0), the Pauli algebra) is the even/relative part of 4D
@@ -91,7 +91,7 @@ Additive minor bump.
 
 ---
 
-## 0.19.0 — 2026-07-24
+## 0.21.0 — 2026-07-24
 
 ### Emergent-time / standing-wave ingestion (source `emergent-time-2026-07-24`)
 
@@ -137,6 +137,289 @@ Causal invariance (Poincaré criterion). SOURCES.md +1. PHILOSOPHY tenets
 untouched (verbatim founding). Additive minor bump (new equation rows, a
 reframe, a strengthened criterion; calculations don't bump — the canon
 they motivate does).
+## 0.20.5 — 2026-07-23
+
+### Clarification — where the divisor selection lives (`dirac-selection` audit)
+
+**Doc-sync patch** from the lab-notebook topic `calculations/dirac-selection/`
+(the question: does the Dirac operator *hold* the selection rule within it?).
+Verdict: **no — the selection is the closed cycle's topology, not the Dirac
+operator's spectrum.** A function on ℤ₃₆₀ can only have a period dividing 360, so
+realizable periods = exactly the divisors, multiplicity φ(d) (Σ=360, Gauss). The
+test also carries its controls: an open line selects nothing, and a random
+Hermitian operator has no sub-cycle structure (Fourier participation 181 vs the
+generator's 1) — so the divisor lattice needs *both* the closure and the cyclic
+symmetry, but not the Dirac operator specifically.
+
+- **spectral-triple.md §1 — clarification.** `D_geom = Φ̂` is the **number
+  operator** (grades the harmonics; its spectrum is the integers, not the divisor
+  set). The divisor selection is supplied by the **projector algebra** `A_geom`, a
+  diagonal input that commutes with `Φ̂` only trivially (the free-ring case §13
+  flags). So the triple **postulates** `D₃₆₀` and passes the ten axioms *with* it;
+  it does **not derive** the divisors from the Dirac operator. The intro's "`D₃₆₀`
+  is load-bearing mathematics, not numerology" now reads: a consistent input that
+  survives the axioms, not a structure the geometry selects (consistent with the
+  v0.17.0 pivot). The ten-axiom pass is unaffected.
+- **selection-rule.md §13 — corroborated.** `dirac-selection/` added to the
+  validation lab-records; the §13 free-ring caveat is independently reconfirmed —
+  an *arbitrary* Fourier-diagonal mask commutes with the ring generator too
+  (‖[P,S]‖ ~ 1e-15 for both divisor and random masks), so `[P,H]=0` singles out
+  nothing there.
+
+No equation status changes; the divisor law and the spectral triple stand as
+constructions — this only fixes *where* the selection is located.
+
+## 0.20.4 — 2026-07-20
+
+### Corrections — the Tier-3 sweep (three "rigorous · derived" rows audited)
+
+**Canon corrections** from three lab-notebook audits of the remaining
+`rigorous · derived` rows not already covered by other topics. Unlike the
+SM-number claims, these structural-math rows held up well — one clean pass and
+two precision fixes; no fabricated physics. The genuinely-derived cores
+(pairwise E_direct, the Noether tensor, the BI field-strength cap) are affirmed.
+
+- **selection-rule.md §6 — "conserved on-shell" qualified** (`calculations/conserved-tensor/`).
+  The full-spectrum tensor **is** a genuine Noether/Hilbert tensor, conserved
+  on-shell — the penalty (λ/2)‖(I−P_D)A‖² is an x-independent mass term, so the
+  fixed projector does **not** break translation invariance (verified vs the
+  plain-scalar KG anchor). This confirms it is the tensor to couple to gravity
+  (unlike the mode-intensity R^(A)). The *allowed-only* truncation (Σ over n∈D)
+  is conserved **iff [P_D,H]=0** — the emergence criterion (§13); qualified
+  accordingly. Near-pass / strengthening.
+- **selection-rule.md §7 — Born–Infeld claims split** (`calculations/born-infeld-saturation/`).
+  The BI kinetic caps the *field strength* |D_μA| ≤ Λ² (standard BI, derived),
+  but the amplitude is **not** capped by it (𝓛_BI depends only on D_μA;
+  ∂𝓛_BI/∂A=0). "Amplitudes saturate" is V_sat's separate *soft* mechanism (no
+  hard |aₙ|≤1); "T₀₀ capped" refined — the energy *density* diverges as
+  |D_μA|²→Λ⁴, the *total self-energy* stays finite. Small-field expansion passes.
+- **operator-system.md §3 — "n-simplex" corrected** (`calculations/triadic-simplex/`).
+  Minimizing E_△ gives the complete graph K_n = the 1-skeleton of an
+  **(n−1)-simplex**, so 3 sectors → a **triangle, not a tetrahedron** (the
+  "n sectors → n-simplex" claim was off by one and is trivial pairwise
+  bookkeeping — the frame cocycle holds by definition). The functional's real
+  content is **cyclic frustration** (min E_△ > 0 even at equal spectra). Pairwise
+  E_direct verified exact (von Neumann / Hoffman–Wielandt bound).
+
+**Registry:** `EQUATIONS.md` rows 53/127/150 re-read/re-statused + a new
+Reconciliations entry ("Tier-3 derived rows — audited"). CHANGELOG + rasa.json
+(0.20.3 → 0.20.4) + CLAUDE.md synced; the three calc records marked resolved.
+Patch bump (doc-sync / corrections; no new content).
+
+---
+
+## 0.20.3 — 2026-07-19
+
+### Corrections — the overclaim sweep (four audits: masses, gravity, couplings, Higgs)
+
+**Canon corrections** motivated by four lab-notebook audits (each built +
+ground-truth-validated + independently re-verified). All target the corpus's
+"we *derive* a specific Standard-Model number" claims; each restates the
+overclaim to match what the audit found. **The surviving machinery is
+untouched** — the ten Connes axioms, the SO(2) obstruction (Thm 1–2), the
+exact su(2)/U(1) fibers, the selection rule, composition, and Law 9.
+
+- **Yukawa masses = fit** (`calculations/yukawa-hierarchy/`). `spectral-triple.md`
+  §5's "hierarchical eigenvalues … purely from geometry" and "the SM mixing
+  hierarchy automatically" overstated a fit: on {1,2,5}, κ = 0.24 gives three
+  O(1) eigenvalues (~0.2-decade spread) vs the leptons' ~3.5 decades — κ
+  carries ≈6% of the hierarchy, the α VEV terms ≈94% (3 α + one scale fit 3
+  masses); δ_CP = φ₁₂+φ₂₃−φ₁₃ is a sum of three free phases (uniform — −87° a
+  choice); m₃ = 0.058 eV is a scale fit to √(Δm²_atm). §5 restated as a
+  consistency/fit construction (κ derives the mixing *ordering* only,
+  CKM-sized, fails PMNS). Code corroborates (O(1) ratios; δ read off; mixing
+  scored vs measured angles).
+- **Higgs Tr(H⁴) corrected** (`calculations/higgs-traces/`). For H a traceless
+  3×3, Tr(H⁴) = ½Tr(H²)² (Cayley–Hamilton), so §5's claimed quartic "triadic
+  coupling term 4|Δ₁₂Δ₂₃Δ₁₃|κ⁸" is spurious (a triple product is odd under
+  H→−H). The genuine triadic invariant is **cubic**: det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ =
+  ⅓Tr(H³) — noted as a Tr(H³) candidate. Tr(H²) verified exact and kept.
+- **Law 5 "fixes K=8π" → "matches"** (`calculations/gravity-coupling/`). 8π is
+  matched to Einstein's κ = 8πG, forced by the Newtonian limit (8π = 2, the
+  linearized G_tt = 2∇²Φ, × 4π, Poisson) — nothing harmonic enters; and the
+  coupled mode-intensity T^(A) is not the conserved §6 tensor. `alignment-laws.md`
+  Law 5 + Synthesis, `EQUATIONS.md:168`, `SYMBOLS.md` K, `vocabulary.md` synced.
+- **κ/λ/g "possibly linked" → coincidence** (`calculations/coupling-coincidence/`).
+  Three disjoint sectors (g = 1/√24 count, κ ≈ √(m_μ/m_τ) mass-fit, λ = sin θ_C
+  measured — the lepton-only triple has no quark sector, so λ can't be an
+  output); ~1-in-10 null. `spectral-triple.md` §4 parenthetical tightened.
+
+**Registry:** `EQUATIONS.md` gains two Reconciliations entries ("K = 8π —
+fixes vs matches", "Yukawa masses / δ_CP / Higgs Tr(H⁴)") and its Law-5 +
+A-SM rows re-statused. CHANGELOG + rasa.json (0.20.2 → 0.20.3) + CLAUDE.md
+synced. Patch bump (doc-sync / corrections; no new content).
+
+---
+
+## 0.20.2 — 2026-07-19
+
+### Correction — spectral-triple.md §4 (SU(3)_A is not derived from the lattice)
+
+**Canon correction** motivated by the lab notebook. `calculations/triad-first-tests/`
+(direct computation) plus a **source audit of the author's code**
+(`triad-first-tests/CODE-AUDIT.md`, repo `github.com/ChazzCoin/Yukawa-Emergence`)
+settled the two §4 flags raised at v0.20.0:
+
+- **SU(3)_A refuted.** §4 seeded color from "T₂: d↦2d, T₃: d↦3d, [T₂,T₃] ≠ 0
+  → 8 generators on a 3-dim rep." Refuted: on the 2-3 divisor box (ℂ⁴⊗ℂ³)
+  **[T₂,T₃] = 0 exactly** (and [T₂,T₃†] = 0); the honest Lie closure is
+  **su(2)⊕sp(2) ≅ so(5), dim 13**, and nothing selects su(3). The code audit
+  found **no raising-operator machinery at all** — repo divisor operators are
+  diagonal projectors (commuting), the flavor algebra is *"commutative … no
+  explicit SU(3) yet,"* and the only SU(3) present is a standard hardcoded
+  Gell-Mann set. So the emergent-SU(3) claim is **aspirational, not derived**.
+- **σ₃ orientation fixed.** The literal σ₃ = [T₅,T₅†] gives [σ₁,σ₂] = −2iσ₃
+  (sign as first written flipped; exact su(2) either way).
+
+**Edit.** `spectral-triple.md` §4 restated: **U(1)_A (phase) and SU(2)_A
+(5-fiber) derived exactly; SU(3)_A aspirational/not-derived**; the 12:1:6
+"divisor-class unification" flagged **conditional** on the missing color
+factor; a Correction block added. Synced: §7 comparison-table gauge row, the
+Synthesis paragraph, `vocabulary.md` (A-SM + Divisor-class unification entries),
+`EQUATIONS.md` (A-SM Lagrangian status cell + new Reconciliations entry
+"SU(3)_A — emergent vs not-derived"). **Unchanged:** §2's ten Connes axioms
+(separately code-verified — first/zero-order conditions to machine zero) and
+the SU(2)_A/U(1)_A factors. Provenance: `calculations/triad-first-tests/`
+(record + 4 scripts + run capture + `CODE-AUDIT.md`). Patch bump (doc-sync /
+correction; no new content).
+
+---
+
+## 0.20.1 — 2026-07-19
+
+### Correction — flavor-alignment.md §4 / Theorem 3 (θ₂₃ is a fit, not a derivation)
+
+**Canon correction** motivated by the lab notebook. The
+`calculations/flavor-transport/` battery (five falsification gates) plus a
+**source audit of the author's own code** (`CODE-AUDIT.md`, repo
+`github.com/ChazzCoin/Yukawa-Emergence`) showed that Theorem 3's claim —
+that the misalignment functional 𝓔(θ) = ‖[H_e,R(θ)H_νR(θ)†]‖² has its
+minimum at **near-maximal θ₂₃** — does not hold two ways: (i)
+mathematically, 𝓔 **vanishes at** simultaneous block-diagonalization, so
+its global minimum is the **aligned** configuration θ₂₃ → 0, and under the
+exact Theorem-2 premise H_ν|_E ∝ 𝟙 it is θ-**flat** (selects nothing); (ii)
+the implementation does **not** minimize 𝓔 — it relaxes a phase-harmonic
+misalignment energy Σₙ wₙ(1−cos n·Δφ) and fixes θ₂₃ by **scoring against the
+measured value** (`pmns_score` target 45°; cost ((θ₂₃−49°)/σ)²), yielding
+small CKM-like θ₂₃ (≈3–5°) when un-targeted.
+
+**Edit.** `flavor-alignment.md` §4 restated as a **consistency / fit
+construction** (intro + Synthesis lines synced); the "minimum = near-maximal
+mixing" reading **withdrawn**. **Theorems 1–2 are unchanged** — the SO(2)
+μ–τ obstruction and the unique linear operator A = αH_e + βH_ν stand.
+`EQUATIONS.md`: flavor row re-read (arrow "→ θ₂₃" dropped; value = fit) and
+status annotated; new **Reconciliations** entry ("θ₂₃ — derived vs fit —
+CORRECTED"). Provenance: `calculations/flavor-transport/` (record + 5
+scripts + run capture + `CODE-AUDIT.md`). Patch bump (doc-sync / correction;
+no new content).
+
+---
+
+## 0.20.0 — 2026-07-18
+
+### Law 9 — Protected Closure (the axiom set grows to nine)
+
+**New law** in `content/framework/alignment-laws.md` (eight → nine): a
+defect persists in proportion to its **linking** — only linked
+(dyadic-or-higher) closures carry conserved topological charge, formally
+**Q_top ≠ 0 ⇔ the defect is linked**; a single loop has Q_top = 0 and is
+unprotected (may shrink away with no charge barrier). Bridges Law 6
+(matter = quantized defect) and the persistence ⟺ closure reading of the
+selection law: closure buys persistence, *linking* buys protection.
+Interpretive law on a rigorous (topological) result; falsifiable (linked
+cores carry conserved integer charge and survive below the cutting
+threshold, unlinked loops decay).
+
+**Evidence base — the lab notebook** (`calculations/protected-closure/`,
+logged at v0.19.0, motivates this bump): validated Q_top ≠ 0 ⇔ linked on
+known ground truth — Gauss linking integral (unlink → 0 exact, Hopf →
+±1 to 4×10⁻⁵, (2,4)/(2,6) torus links → ∓2/∓3) + the field-theoretic
+Hopf invariant with the corpus's own 1/16π² prefactor (→1 for the Hopf
+map, 0 for trivial); tied by Whitehead's theorem (Q_top = linking of
+preimages). Honest caveat carried: the linking content is the 3D spatial
+Hopf/Whitehead invariant; the 4D θ-term reading of the registered
+4-index Q_top is a reading noted in the record.
+
+**Registry updates:** `EQUATIONS.md §V` gains the Law-9 row; `SYMBOLS.md`
+registers **Lk** (linking number) with a Q_top cross-link. CLAUDE.md
+version discipline + rasa.json (0.18.0 → 0.20.0) synced. Minor bump (new
+axiom; additive ingestion).
+
+---
+
+## 0.19.0 — 2026-07-18
+
+### The symbol registry
+
+**New index — `content/SYMBOLS.md`**: the notation sibling of
+EQUATIONS.md. One row per symbol — glyph · name · plain-sentence
+meaning · canonical home · status (canon / standard / mixed) — across
+eight sections (fields & states; phase & motion; selection & operators;
+energy & tensors; topology & charge; time, decay & sustainability;
+mathematical constants; operations & notation), plus a **Collisions &
+disambiguation** section logging every glyph that carries more than one
+registered meaning (φ phase vs golden ratio; P projector vs power; S
+drive vs action; λ penalty vs eigenvalue vs wavelength; γ loss vs
+chirality; A field vs operator vs index; D covariant derivative vs
+Drive vs divisor set; E, Q, m, H). Management rule: new documents check
+the registry before introducing a symbol; collisions are logged, never
+silent; a symbol is not registered until its meaning sentence is
+written. A second collision layer logs **collisions with mainstream
+notation** (S drive vs entropy; Q quality vs charge; R_μν resonance
+vs Ricci; h_μν mode weight vs metric perturbation; α, γ, σ, T, Λ,
+P, E) — verified row-by-row against known physics, with the Q
+convention (ω/γ energy-rate vs ω/2γ amplitude-rate) pinned.
+EQUATIONS.md gains the cross-link.
+
+**The A-mark (author-directed, same entry):** the registry adopts a
+**designation contract** — an unmarked glyph always carries its
+mainstream meaning; every Alignment-specific quantity wears the A-mark
+(subscript A for scalars/operators: S_A, γ_A, α_A, κ_A, λ_A, ρ_A, E_A,
+Λ_A, η_A; superscript (A) for indexed tensors: R^(A)_μν, h^(A)_μν(n),
+T^(A)_μν; hats for the six operators Ĝ M̂ Â L̂ D̂ B̂; 𝒜 for the
+alignment index; the golden ratio moves to ϕ, reserving φ for phase).
+Self-designating compounds (P_D, c_φ, D₃₆₀, Q_top …) stay bare. Full
+remap table in SYMBOLS.md § The A-mark. 
+
+**EQUATIONS.md renotated (same entry, third pass):** all six tables,
+the operator host-forms, and Reconciliations rewritten in designated
+notation — λ_A, γ_A, S_A (S_A,meas / S_A,align / S_A,n), κ_A, ρ_A,coh,
+E_A, Λ_A, η_A, α_A (all three normalizations), R^(A)_μν, h^(A)_μν(n),
+T^(A)_μν (mode-intensity form; the action-derived conserved T_μν stays
+bare by design), the hatted six operators, Â in the flavor row, 𝒜, and
+ϕ for the golden ratio. The geometric selector's basis functions are
+renotated φₙ(geometry) → uₙ(geometry) so φ stays phase-only (new
+SYMBOLS row); the A-vs-α naming collision in Reconciliations is marked
+resolved. Audited with per-replacement assertions; zero legacy
+leftovers. Framework files keep legacy notation pending their
+renotation pass.
+
+**Audit sweep (same entry, final pass):** a six-dimension fan-out audit
+(leftover marks · unregistered symbols · link validity · physics
+correctness · missing rows · cross-file consistency) with adversarial
+verification of every finding — 28 confirmed, no correctness or theory
+errors, all notation hygiene. Fixes applied: three leftover legacy
+marks in EQUATIONS.md Reads-as prose (λ→λ_A, Λ→Λ_A, γ/S→γ_A/S_A,
+restoring the file's zero-leftover guarantee); the lone bare T_μν row
+split into T_μν (action-derived, standard) + T^(A)_μν (mode-intensity,
+canon); the R_μν collision note's ad-hoc R^res_μν corrected to the
+registry's R^(A)_μν; ~16 unregistered symbols indexed (v, V/V_sat, J/
+J_defect, K, D₆₀, 𝓛, I, F_drive, k, U_int, D_F, c, √3, √5, and the
+flavor coefficients α/β) with two new collision bullets (α flavor
+coefficient, 𝒜 vs 𝒜_μ connection); and four canonical-but-unindexed
+equations added to EQUATIONS.md (energy power-balance, resonance field
+equation, triadic alignment functional, admissibility relation). All
+additions verified verbatim against their framework sources; all 19
+internal links resolve; table integrity checked.
+
+**Author decision applied — Γ_A:** the resonator energy-decay /
+phase-leakage coefficient (framework-legacy bare Γ, resonant-energy
+§2,§5) is registered as **Γ_A** — contract-consistent (a genuine
+Alignment loss quantity, the energy-rate sibling of γ_A, Γ_A = 2γ_A
+linearized), avoiding the mainstream lapse-rate Γ. Added to the remap
+table and used in the new power-balance equation row.
+
+Minor bump (new index structure, v0.13.0 precedent).
 
 ---
 

@@ -1,0 +1,126 @@
+=== RUN CAPTURE ============================================================
+date        : 2026-07-19
+corpus ver  : v0.20.3 (audit only — no ingestion; flags a correction for the author)
+session     : claude/alignment-tattoo-ideas-rmuxk9
+python      : Python 3.11.15
+sympy       : 1.14.0
+numpy       : 2.4.6
+command     : python3 calculations/born-infeld-saturation/born_infeld_saturation.py
+===========================================================================
+
+
+========================================================================
+0. GROUND TRUTH: standard Born-Infeld electrodynamics  L = b^2(1 - sqrt(1-E^2/b^2))
+========================================================================
+L(E)          = b**2*(1 - sqrt(-E**2/b**2 + 1))
+D = dL/dE      = E*b/sqrt(-E**2 + b**2)
+u = D*E - L    = b**3/sqrt(-E**2 + b**2) - b**2
+
+Reality of sqrt(1 - E^2/b^2)  =>  E^2 <= b^2  =>  E_max = b   [FIELD STRENGTH CAPPED]
+  E=0.9000b :  L=  0.5641   D=      2.0647   u=      1.2942
+  E=0.9900b :  L=  0.8589   D=      7.0179   u=      6.0888
+  E=0.9999b :  L=  0.9859   D=     70.7054   u=     69.7124
+lim_(E->b) L   -> b^2 (finite; BOUNDED)   |   D -> +inf, u -> +inf (DIVERGE, not capped)
+
+========================================================================
+0b. Point-charge self-energy (parametrize by sourced D, Gauss law D=q/4pi r^2)
+========================================================================
+u(D) = b^2(sqrt(1+D^2/b^2) - 1)  = b*(-b + sqrt(D**2 + b**2))
+large-D behaviour: D*b - b**2 + b**3/(2*D)  -> grows ~ b*D (linear), so u ~ 1/r^2 and ∫ r^2 u dr converges: FINITE self-energy
+numeric total self-energy (b=q=1, r in [1e-6,50]) = 0.3479  (finite; Maxwell would diverge)
+
+========================================================================
+1. CORPUS FORM: small-field (small-gradient) expansion of L_BI
+========================================================================
+L_BI(y) = Lambda**4*(1 - sqrt(1 - y/Lambda**4))
+series in y (y = |D_mu A|^2):
+    y/2 + y**2/(8*Lambda**4) + y**3/(16*Lambda**8)
+
+leading coefficient of y   = 1/2   -> leading term = (1/2)|D_mu A|^2   [correct sign]
+next coefficient of y^2    = 1/(8*Lambda**4)    -> +|D_mu A|^4 / (8 Lam^4)  (BI quartic correction)
+NOTE: leading term is (1/2)|D_mu A|^2.  A complex-scalar canonical kinetic is |D_mu A|^2
+      (coeff 1, no 1/2); for a REAL field the (1/2) is exactly right.  -> factor-2 nitpick.
+
+========================================================================
+2. CLAIM (A): FIELD-STRENGTH / GRADIENT cap
+========================================================================
+Reality of sqrt(1 - |D_mu A|^2/Lam^4)  =>  |D_mu A|^2 <= Lam^4  =>  |D_mu A| <= Lam^2.
+Conjugate momentum  Pi = dL_BI/d(|D_mu A|^2):
+   Pi = Lambda**2/(2*sqrt(Lambda**4 - y))   -> diverges as |D_mu A|^2 -> Lam^4  (identical structure to std BI D).
+VERDICT (A): the GRADIENT |D_mu A| IS genuinely capped at Lam^2.  TRUE (standard BI).
+
+========================================================================
+3. CLAIM (B): AMPLITUDE cap — does the BI KINETIC bound |A| or |a_n|?
+========================================================================
+dL_BI/dA (A appears only through D_mu A, not as a bare field value) = 0  -> 0.  The BI kinetic has NO bare-A term.
+
+Static, spatially-uniform configuration:  A(x) = A0 = const  =>  D_mu A = 0.
+Then L_BI kinetic = Lam^4(1 - sqrt(1-0)) = 0  for EVERY |A0|, however large.
+=> The BI kinetic places NO bound on the amplitude |A| (or |a_n|).
+VERDICT (B, BI kinetic): amplitude is UNBOUNDED by the Born-Infeld kinetic term.
+
+========================================================================
+4. V_sat = mu^4(1 - exp(-|A|^2/Astar^2)) — is THIS a hard amplitude cap?
+========================================================================
+V_sat(a)      = mu**4*(1 - exp(-a**2/A_***2))
+lim_(a->oo) V_sat = mu**4  (BOUNDED -> mu^4: the ENERGY saturates)
+dV_sat/da     = 2*a*mu**4*exp(-a**2/A_***2)/A_***2
+dV_sat/da is maximised at a = sqrt(2)*A_*/2 = A_*/sqrt(2)
+max restoring force  = sqrt(2)*mu**4*exp(-1/2)/A_* = sqrt(2)/e^(1/2) * mu^4/A_*  (FINITE, bounded!)
+lim_(a->oo) dV_sat/da = 0  (force -> 0: V_sat goes FLAT at large a)
+
+Static uniform EOM with a source/drive J:  dV_sat/da = J.
+Because dV_sat/da is bounded by a finite maximum, any J exceeding it has NO
+bounded solution: |A| runs away past A_*.  => V_sat is a SOFT, bounded restoring
+force, NOT a hard cap.  It does NOT reinstate |a_n| <= 1.
+
+========================================================================
+4b. Numeric: solve dV_sat/da = J for |A| (mu=1, A_*=1); show the runaway past F_max
+========================================================================
+F_max (mu=A_*=1) = 0.8578
+  J=0.2000:  solutions a=0.101, 1.680
+  J=0.5000:  solutions a=0.269, 1.277
+  J=0.8000:  solutions a=0.529, 0.901
+  J=0.8569:  solutions a=0.685, 0.730
+  J=0.9000:  NO bounded solution (runaway)
+  J=1.0000:  NO bounded solution (runaway)
+
+========================================================================
+5. Is T00 (energy DENSITY) capped?  T00 = 2 L'(X)|d0 A|^2 - L  for L=L(X), X=|D A|^2
+========================================================================
+T00(z) = Lambda**6/sqrt(Lambda**4 - z) - Lambda**4
+  z=0.9000Lam^4 :  L_BI=  0.6838   T00=      2.1623
+  z=0.9900Lam^4 :  L_BI=  0.9000   T00=      9.0000
+  z=0.9999Lam^4 :  L_BI=  0.9900   T00=     99.0000
+lim_(z->Lam^4) L_BI -> Lam^4 (BOUNDED)  |  T00 -> +inf (energy DENSITY DIVERGES, not capped)
+=> Like std BI: the LAGRANGIAN is bounded by Lam^4, but the energy DENSITY is NOT.
+   Finiteness in real BI comes from the SOURCED momentum (finite self-energy),
+   not from a literal cap on T00.  'T00 is capped without handwaving' overstates it.
+
+========================================================================
+SUMMARY
+========================================================================
+
+(A) FIELD-STRENGTH cap:  TRUE.  |D_mu A| <= Lam^2 forced by reality of the sqrt
+    (standard Born-Infeld); leading expansion = (1/2)|D_mu A|^2, correct maximal-field
+    structure. The BI ceiling caps the GRADIENT.
+
+(B) AMPLITUDE cap:       the BI kinetic does NOT bound |A| or |a_n| (depends only on
+    D_mu A; a uniform static field of any amplitude costs zero BI kinetic energy).
+    Amplitude behaviour is governed by the SEPARATE V_sat, with its own scales (mu, A_*),
+    NOT Lam.  And V_sat only SATURATES THE ENERGY (-> mu^4, flat): its restoring force is
+    bounded (max = sqrt(2/e) mu^4/A_*), so it does NOT cap |A| and does NOT reinstate the
+    hard |a_n| <= 1 it was introduced to replace.
+
+CONFLATION: the reads-as "caps field strength at a ceiling Lam, so amplitudes saturate"
+    fuses two different mechanisms with two different scales. The 'so' is a non-sequitur:
+    capping the gradient does not cause amplitude saturation.
+
+Secondary: (i) leading kinetic is (1/2)|D_mu A|^2 vs the §4 complex-scalar |D_mu A|^2
+    (factor-2 convention, exact for a real field); (ii) '+V_sat' sign vs the usual -V
+    potential convention; (iii) 'T00 capped without handwaving' overstates — the Lagrangian
+    is bounded but the energy density is not (finiteness is the sourced-momentum self-energy).
+
+VERDICT: PARTIAL (field strength genuinely capped by BI; 'amplitudes saturate' is V_sat's
+    job, a soft/bounded cap, not the BI ceiling -- the two are conflated).
+

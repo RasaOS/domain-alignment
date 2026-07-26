@@ -1,0 +1,71 @@
+# calculations run capture -- topic: conserved-tensor
+# date: 2026-07-19 | corpus: v0.20.3 | session branch: claude/alignment-tattoo-ideas-rmuxk9
+# python 3.11.15 | sympy 1.14.0 | numpy/scipy n/a (sympy only)
+# cmd: python3 calculations/conserved-tensor/conserved_tensor.py
+
+==========================================================================
+PART 1  Ground truth -- plain complex scalar (Noether anchor)
+==========================================================================
+  nu=t:  d^mu T_mu_nu  (off-shell) has 37 ops  ->  ON-SHELL (KG applied) = 0
+  nu=x:  d^mu T_mu_nu  (off-shell) has 37 ops  ->  ON-SHELL (KG applied) = 0
+  ANCHOR: d^mu T_mu_nu = 0 on-shell for a translation-invariant L ?  True
+
+==========================================================================
+PART 2  Two modes, FREE/decoupled -- allowed a (mass m) + forbidden b
+        (penalty gives b an effective mass^2 = m^2 + lambda)
+==========================================================================
+  penalty density (lambda/2)|b|^2 :  explicit x-derivative = 0
+    -> it depends on the FIELD b(t,x) only, with NO explicit x and NO derivatives:
+       a potential/mass-like term. Constant lambda => Lagrangian has no explicit x
+       => spacetime translation invariance intact (Noether hypothesis holds).
+  d^mu T^a_mu_nu = 0 on-shell (allowed sector, KG mass m)            ?  True
+  d^mu T^b_mu_nu = 0 on-shell (forbidden sector, penalty mass m^2+lam)?  True
+  => sum-over-ALLOWED tensor (the #6 form) is SEPARATELY conserved,
+     WITH the penalty present, because the forbidden sector decouples.
+     The penalty does NOT break conservation and does NOT break translation invariance.
+
+==========================================================================
+PART 3  Two modes with an UNWRAPPED cross-sector interaction
+        V = g*(abar*b + bbar*a)  -- momentum LEAKS across P_D
+==========================================================================
+  d^mu T^a_mu_nu on-shell, nu=t : g*(-b(t, x)*Derivative(abar(t, x), t) - bbar(t, x)*Derivative(a(t, x), t))
+  d^mu T^a_mu_nu on-shell, nu=x : g*(-b(t, x)*Derivative(abar(t, x), x) - bbar(t, x)*Derivative(a(t, x), x))
+  => sum-over-ALLOWED tensor NOT conserved when modes leak: div = source(g) != 0 ?  True
+  d^mu T^FULL_mu_nu on-shell, nu=t : 0
+  d^mu T^FULL_mu_nu on-shell, nu=x : 0
+  => the FULL tensor (all modes + interaction) IS conserved ?  True
+     Conservation requires the full spectrum; truncating to n in D drops the
+     leakage source -- unless the interaction never crosses P_D.
+
+==========================================================================
+PART 4  The emergence criterion  [P_D, H] = 0  is exactly the condition
+==========================================================================
+  [P_D, N] (number/translation generator, diagonal) =
+    [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  -> zero: P_D commutes with the translation generator.
+  [P_D, H_free] (decoupled context) =
+    [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  -> zero: allowed sector conserved.
+  [P_D, H_leak] (allowed<->forbidden coupling g) =
+    [[0, 0, 0], [0, 0, g], [0, -g, 0]]
+  -> nonzero when g != 0 ?  True  ==> [P_D,H] != 0 <=> allowed tensor leaks.
+
+==========================================================================
+SUMMARY
+==========================================================================
+  P1 Noether anchor (plain scalar) conserved on-shell ......... True
+  P2 penalty is x-independent, forbidden sector decouples,
+     allowed-only tensor conserved WITH penalty ............... True
+  P3 with cross-sector leak: allowed-only NOT conserved ....... True
+     full tensor (all modes) conserved ....................... True
+  P4 conservation of allowed tensor  <=>  [P_D,H]=0 (emergence) True
+
+  VERDICT: CONDITIONALLY CONSERVED.
+   * The fixed projector penalty does NOT break translation invariance
+     (it is a potential/mass term, no explicit x); the FULL Noether tensor
+     is conserved on-shell WITH the penalty.
+   * The #6 'sum over n in D' tensor is conserved iff the allowed and
+     forbidden sectors do not exchange momentum, i.e. iff [P_D,H]=0 --
+     which holds for the free theory and for the corpus's own
+     projector-wrapped interactions U[P_D A], and FAILS for any unwrapped
+     cross-sector coupling. The claim is right for the theory as built,
+     but 'conserved on-shell' is stated unconditionally where it is
+     conditional on P_D-closure -- the same [P_D,H]=0 the emergence pivot flagged.

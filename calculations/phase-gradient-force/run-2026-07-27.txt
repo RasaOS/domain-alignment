@@ -1,0 +1,67 @@
+# calculations run capture — topic: phase-gradient-force
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# testing: the framework's Phase Gradient Law F = -∇φ (EQUATIONS.md:126; interpretive·postulate)
+# calibrated after adversarial review (wf_df58dbdb): force law = restatement; quantization belongs to the phase-winding premise
+# cmd: python3 phase_gradient_force.py
+
+======================================================================
+ (A) THE FORCE LAW  F=-∇φ  — a RESTATEMENT of 'conservative force'
+======================================================================
+  φ=k/r  r= 0.5: -dφ/dr=+12.00000  k/r²=+12.00000  ok
+  φ=k/r  r= 1.0: -dφ/dr=+3.00000  k/r²=+3.00000  ok
+  φ=k/r  r= 2.0: -dφ/dr=+0.75000  k/r²=+0.75000  ok
+  φ=k/r  r= 5.0: -dφ/dr=+0.12000  k/r²=+0.12000  ok
+  φ=½κr² r= 0.5: -dφ/dr=-1.50000  -κr =-1.50000  ok
+  φ=½κr² r= 1.0: -dφ/dr=-3.00000  -κr =-3.00000  ok
+  φ=½κr² r= 2.0: -dφ/dr=-6.00000  -κr =-6.00000  ok
+  -> recovers inverse-square + Hooke. But that is what 'force from a scalar
+     potential' MEANS (∇×F=0). A restatement, not a prediction.
+
+ LIMIT — F=-∇φ is NOT the universal force law:
+  rotational F=(-y,x): ∮F·dℓ = +6.2832  (= 2π = 6.2832) ≠ 0,  curl = 2 ≠ 0  -> NOT -∇(any scalar)
+  likewise the magnetic Lorentz force qv×B (velocity-dependent) and kinetic
+  friction are non-conservative -> 'all force is -∇φ' is FALSE.
+
+======================================================================
+ (B) THE WINDING RELATION  q=∮∇φ·dℓ  — the real content (SEPARATE premise)
+======================================================================
+  φ here is a single-valued PHASE (angle mod 2π), NOT the energy potential
+  of (A). Single-valuedness of e^{iφ} ⇒ integer winding (topology π₁(S¹)=ℤ):
+    n=  1: ∮∇φ·dℓ = +6.28319   2πn = +6.28319   ok
+    n=  2: ∮∇φ·dℓ = +12.56637   2πn = +12.56637   ok
+    n=  3: ∮∇φ·dℓ = +18.84956   2πn = +18.84956   ok
+    n=  7: ∮∇φ·dℓ = +43.98230   2πn = +43.98230   ok
+    n= -4: ∮∇φ·dℓ = -25.13274   2πn = -25.13274   ok
+  This quantization is pure topology + the winding relation — the FORCE LAW
+  contributes nothing to it. It is imported standard physics, not derived here.
+
+ Is it real? (yes — measured; Onsager–Feynman / London):
+    superfluid circulation quantum κ=h/m = 9.9720e-08 m²/s  (meas ≈9.97e-8) ok
+    SC flux quantum               Φ0=h/2e = 2.0678e-15 Wb   (2.0678e-15)    ok
+
+======================================================================
+ SCALE & DIMENSIONS
+======================================================================
+  A dimensionless phase φ makes -∇φ a 1/length, NOT a force; a real force
+  needs an energy/amplitude coupling (the framework's own P=Ψ²∇φ carries a
+  κ|Ψ|² prefactor). The winding 2πn is dimensionless; the physical scales
+  κ=h/m, Φ0=h/2e come from h,m,e — inputs, not framework-derived. Scale-free.
+
+======================================================================
+ VERDICT — split, calibrated
+======================================================================
+  (A) F=-∇φ as a force law: a RESTATEMENT of 'conservative force' (∇×F=0).
+      Recovers inverse-square/Hooke by definition; carries no novel or
+      independently-falsifiable content; and is FALSE as a universal law
+      (rotational fields, magnetic Lorentz qv×B, friction are not -∇φ).
+  (B) The genuine physics near it — quantized circulation ∮∇φ·dℓ=2πn,
+      real & measured (κ=nh/m, Φ0=h/2e) — belongs to the SINGLE-VALUED-PHASE
+      premise + the winding relation q=∮∇φ·dℓ, is standard (Onsager–Feynman/
+      London), scale-free, and NOT a consequence of the force law.
+  Divisor note: nature allows ALL integer windings (multiply-quantized
+  vortices are observed in BECs / mesoscopic SCs; selection among integers
+  is ENERGETIC, not a divisor rule) — a divisor restriction holds only as
+  the framework's post-v0.17.0 CONTEXTUAL reading, and 'divisor' specifically
+  has no support from vortex physics.
+done.

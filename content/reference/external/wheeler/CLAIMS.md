@@ -7,12 +7,14 @@
 > verdicts), `water.pdf` (Neoplatonic φ number-metaphysics),
 > `ENERGYUNIFIED.pdf` (~95% dedup restatement — registered, not
 > re-ingested), and `Pythagoreanism.pdf` (Plato/pentagram number-
-> metaphysics — correct geometry, no falsifiable physics). **18 calcs on
-> the bench, every gate PASS:** the two formulas (W-A1 P=fC³, G-grav), the
-> precession/φ set (D1, C2, D2, C1, C4, H1), the physics checks (I1, J3,
-> I3, J2), the extras (water-bond-angle, atomic-radii, φ³-ferrocell,
-> decay-endpoints, diamagnetic-susceptibility), plus our own
-> `standing-wave-synthesis` (the corrected unified kernel). **Wheeler
+> metaphysics — correct geometry, no falsifiable physics). **22 calc
+> topics on the bench, every gate PASS:** the formulas (W-A1 P=fC³,
+> G-grav), the precession/φ set (D1, C2, D2, C1, C4, H1, golden-gnomon),
+> the physics checks (I1, J3, I3, J2), the extras (water-bond-angle,
+> atomic-radii, φ³-ferrocell, decay-endpoints, diamagnetic-susceptibility),
+> the **re-derivations** (charge-flux Q=Φ×Ψ, larmor ω=γeH→γB), plus two
+> framework topics — `standing-wave-synthesis` (the corrected unified
+> kernel) and `phase-gradient-force` (testing CKR's own F=−∇φ). **Wheeler
 > calc queue clear.**
 
 ## Sources (cite, do not redistribute)
@@ -315,7 +317,16 @@ Legend: **B**ucket ①②③④. Claims paraphrased.
 - ✅ **H3** `decay-chain-endpoints` — **corroboration: Wheeler correct.** All four endpoints check; A mod 4 is conserved (α ΔA=−4, β ΔA=0), fixing each series' landing nuclide.
 - ✅ **W-A5/H5** `wheeler-capacitance-vs-susceptibility` — Bi is the strongest common-metal diamagnet but pyrolytic graphite beats it; χ is the orbital-electron response, neutron-independent (not "dielectric inertia").
 
-**The Wheeler calc queue is now clear — 18 topics on the bench, every gate PASS.**
+**Re-derivation layer** (turn his formulas into correct units — "keep the kernel, discard the formula"):
+- `wheeler-atom-formula` P=fC³ → **P=f** (Compton E=hf)
+- `aether-elasticity-density-G` G=elasticity/density → **c²** (medium wave speed)
+- `charge-flux-rederivation` Q=Φ×Ψ → **action, not charge** (Gauss Q=ε₀Φ_E; E/B = F_μν)
+- `larmor-precession-rederivation` ω=γeH → **ω=γB** (γ already holds e; B not H)
+- all consolidated in `standing-wave-synthesis` (matter/light/medium unified by c and h).
+
+**Framework tests (CKR's own equations, not Wheeler):** `phase-gradient-force` — F=−∇φ is a restatement of conservative force (not universal); the real content (quantized circulation) belongs to the winding relation, scale-free. Candidate canon SPLIT flagged for author ruling.
+
+**The Wheeler calc queue is clear — 20 Wheeler topics + 2 framework topics on the bench, every gate PASS.**
 
 ---
 

@@ -1,0 +1,94 @@
+# run capture — defect-gravity-and-transmutation
+# date: 2026-07-27T20:37:31Z
+# host: Darwin 25.5.0 arm64   python: Python 3.13.7   numpy: 2.4.4
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98   git-sha: bd70f70 (pre-commit)
+# note: HEAVILY calibrated after adversarial verification wf_f853b615-9d4 (task w3gq1kmo2, 4 lenses):
+#       over-sell caught (my both-ways bias). Corrections: label ANALOG/EFFECTIVE (coupling=moduli=input);
+#       flag 2+1 as degenerate (no gravitons/attraction); phason DEFECT sources torsion not the MODE;
+#       transmutation RELOCATES the wall (needs μ; ratios only); DSI = RG LIMIT CYCLE not β=0 fixed point;
+#       the phason Goldstone shift symmetry BLOCKS transmutation (answered NO, not open). Salvage: φ³
+#       Efimov-type limit-cycle scale RATIO (dimensionless, framework's turf) — a ratio, not G.
+# cmd: python3 defect_gravity_and_transmutation.py
+# ------------------------------------------------------------------------
+============================================================================
+ 1. DEFECTS → an ANALOG Riemann–Cartan GEOMETRY (kinematics; not fundamental gravity)
+============================================================================
+  DISCLINATION → CURVATURE (warp): Frank angle δ=1.0472; cone angle 2π−δ=5.2360;
+    ∫K dA = holonomy = 1.0472 = δ. [ok]
+  DISLOCATION → TORSION (twist): edge dislocation u=(b/2π)θ; closure ∮du=1.0000=b
+    (Burgers = translational holonomy = torsion). [ok]
+  ⇒ emergent RIEMANN–CARTAN geometry — but ANALOG/EFFECTIVE: it is the geometry PHONONS feel
+    (same tier as acoustic metrics / BEC analog gravity), the medium obeys ELASTICITY not an
+    Einstein–Hilbert action, and the effective coupling = the elastic MODULI (already a
+    dimensionful INPUT). So this delivers gravity's KINEMATIC shape, NOT its dynamics or strength.
+  PHASON: a phason DEFECT (perp-space dislocation) SOURCES generalized torsion — but the
+    smooth phason MODE is a diffusive Goldstone field, NOT itself torsion (don't conflate).
+    Frame-dragging would be analog gravitomagnetism (moving medium → off-diagonal g_0i) —
+    plausible but NOT computed here.
+
+============================================================================
+ 2. The 2+1 mass map δ=8πGm — real, but the DEGENERATE dimension; fixes only G·m
+============================================================================
+  2+1 GR (Deser–Jackiw–'t Hooft): point mass ⇒ conical deficit δ=8πG m ⇒ a disclination = a mass.
+    m=δ/(8πG)=0.04167 (G=1); round-trip δ=1.0472. [ok]
+  CAVEAT (decisive): 2+1 GR is DEGENERATE — topological, NO propagating gravitons, and a point
+    mass gives a locally-FLAT cone with NO Newtonian attraction. The one place 'gravity' is made
+    concrete is the dimension where gravity does NOT gravitate. 3+1 Einstein–Cartan (propagating
+    gravitons; algebraic torsion sourced by SPIN, not a diffusive phason) is a separate, harder,
+    untouched problem.
+  THE WALL: in 2+1, G has dimension 1/mass, so δ=8πG·m fixes only the DIMENSIONLESS product G·m.
+    Splitting it into G and m needs ONE input mass scale. Geometry gives G·m free; never G alone.
+
+============================================================================
+ 3. THE STRENGTH is BLOCKED two ways (transmutation relocates; the phason can't run)
+============================================================================
+  (a) TRANSMUTATION RELOCATES, doesn't break. Λ = μ·exp(−1/(b0 g)) still contains μ (a
+      dimensionful reference INPUT). Dimensional transmutation TRADES a dimensionless coupling
+      for Λ as the one free parameter — QCD does NOT predict Λ_QCD's value (it's measured); only
+      RATIOS (m_p/Λ) are predicted. So a running coupling gives G in units of an input scale — a
+      dimensionless RATIO — never a scale-free G. Same wall, relocated (μ is set by hand below):
+        b0=0.1, g=0.5: Λ/μ = exp(−1/(b0 g)) = 2.0612e-09   (Λ scales WITH the input μ)
+        b0=0.3, g=0.5: Λ/μ = exp(−1/(b0 g)) = 1.2726e-03   (Λ scales WITH the input μ)
+        b0=0.5, g=0.8: Λ/μ = exp(−1/(b0 g)) = 8.2085e-02   (Λ scales WITH the input μ)
+      (Illustrates the FORMULA only — contributes NO evidence about the substrate.)
+
+  (b) φ-SELF-SIMILARITY is a LIMIT CYCLE, not a fixed point — and the PHASON can't transmute.
+      x→φ³x=4.236·x is DISCRETE scale invariance (DSI), NOT continuous/conformal. DSI does
+      NOT mean β=0 — it is an RG LIMIT CYCLE (log-periodic running; Efimov physics). A limit
+      cycle pins a scale RATIO, not an absolute scale:
+      log-period ln(φ³)=1.4436; a log-periodic observable cos(2π ln x/ln φ³) repeats
+      under x→φ³x: values at x=1,φ³,φ⁶ = [1. 1. 1.] (identical). [ok]
+      ⇒ the DISCRETE RATIO φ³ is fixed (a prediction), but the ABSOLUTE scale = the phase/anchor
+        = an INPUT (exactly like Efimov's ratio 22.7 vs its three-body parameter).
+      AND THE PHASON CAN'T RUN A SCALE ANYWAY: it is the GOLDSTONE of broken internal (E⊥)
+      translation ⇒ SHIFT SYMMETRY w→w+c ⇒ derivative-only, IRRELEVANT couplings, no potential.
+      Transmutation needs a MARGINALLY-relevant coupling (QCD's gauge coupling); the phason's own
+      symmetry FORBIDS that operator, and its dynamics is diffusive (D an input). (Internal check:
+      §1 uses phason=Goldstone dislocation; a Goldstone does NOT run like a gauge coupling.)
+
+============================================================================
+ VERDICT — NO. The wall is UNBROKEN; the strength route is BLOCKED (not 'one calc away')
+============================================================================
+  STRUCTURE: real but ANALOG/EFFECTIVE and KINEMATIC only. CKR's warp/twist = curvature/torsion
+  of a defect-sourced Riemann–Cartan geometry felt by phonons — genuine condensed-matter physics,
+  same tier as acoustic metrics. But NO dynamics (elasticity ≠ Einstein–Hilbert), NO strength
+  (coupling = elastic moduli = input), and its one concrete case (2+1) is the dimension where
+  gravity doesn't gravitate. Frame-dragging is plausible analog gravitomagnetism, uncomputed.
+
+  STRENGTH: BLOCKED two independent ways. (a) Dimensional transmutation only RELOCATES the wall
+  (Λ still needs μ; only dimensionless ratios are predicted, never an absolute scale). (b) The
+  φ-self-similarity is a DISCRETE-scale LIMIT CYCLE (pins the ratio φ³, not a scale), and the
+  phason's Goldstone shift symmetry FORBIDS the marginally-relevant coupling transmutation needs
+  (derivative-only/irrelevant; diffusive). So the earlier 'one open question — does the phason
+  β-function run?' is largely ANSWERED NO by the phason's own defining symmetry. Deriving a
+  scale-free G is not one calculation away; it is structurally blocked — consistent with the
+  scale-freedom theorem (only dimensionless quantities are reachable).
+
+  THE ONE HONEST SALVAGE: the φ³ discrete-scale RATIO is an Efimov-type LIMIT-CYCLE prediction —
+  DIMENSIONLESS, and on the framework's home turf (φ). A ratio the framework could genuinely own
+  (e.g. a log-periodic signature in some observable, discrete-scale factor φ³ ≈ 4.236) — but a
+  RATIO, not G. That is the real, non-over-sold lead: not 'gravity from sound', but 'a log-periodic
+  φ³ discrete-scale signature'. (Computed assessment, not a canon ruling.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

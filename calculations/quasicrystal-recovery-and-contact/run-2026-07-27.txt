@@ -1,0 +1,149 @@
+# run capture — quasicrystal-recovery-and-contact
+# date: 2026-07-27T18:12:30Z
+# host: Darwin 25.5.0 arm64
+# python: Python 3.13.7
+# numpy: 2.4.4  (scipy: not installed)
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98
+# git-sha: ad387d8 (pre-commit; script uncommitted at run time)
+# note: calibrated after adversarial verification wf_c4bdf2d8-64a (task wmttx1ixk, 4 lenses + synth):
+#       fixed E1 (φⁿℤ[φ]=ℤ[φ], φ a unit → nesting is on the model SET φⁿΛ); split the phason into
+#       FORCED existence (genuine) vs SPECULATIVE identity (name=0 weight; inertia-vs-diffusion
+#       falsifier); softened B1 realization (chosen not forced) + the 'first contact' overclaim.
+# cmd: python3 quasicrystal_recovery_and_contact.py
+# ------------------------------------------------------------------------
+========================================================================
+ A. RECOVERY — what 'divide the cycle' BECOMES on the quasicrystal
+========================================================================
+  DIVISOR framework: cycle ℤ/360, 360=2³·3²·5.
+    sub-cycles = subgroups of ℤ/360 ↔ divisors of 360 (Lagrange): 24 of them.
+    they form a DIVISOR LATTICE = product of CHAINS of length 4,3,2 (one axis per prime;
+    the divisibility poset of 2³·3²·5, 24 nodes, rank-3). [ok]
+
+  QUASICRYSTAL: self-similar sub-structure = the model-SET chain φⁿ·Λ (φΛ ⊂ Λ):
+    φ is a UNIT of ℤ[φ] — N(φ)=φ·φ'=-1, φ⁻¹=φ−1 (ok) — so the
+    MODULE does NOT nest (φⁿ·ℤ[φ]=ℤ[φ] ∀n); the NESTING lives on the point SET Λ.
+    it is a SINGLE-generator (rank-1) inflation orbit ×φ (integer ×φ³ on the primitive
+    icosahedral E∥, see six-d-embedding §4a), contrasted with the multi-prime grid.
+    (caveat: the FAITHFUL algebraic analog of the divisor grid is the ℤ[φ] IDEAL monoid,
+     which DOES branch on ℤ[φ]'s primes; the single φ-branch is the PHYSICAL inflation
+     self-similarity, a defensible choice for a physics substrate — not a forced collapse.)
+
+  RECOVERED: the IDEA of nested, self-similar sub-structure ('cycles within cycles'),
+             as the φⁿΛ inflation chain.
+  DROPPED:   the specific integers — 360, the count 24, Base-60 — have NO analog in the
+             φ-inflation orbit (geometric, not arithmetic). That numerology does not
+             survive as fundamental; it was an artifact of choosing the modulus 360.
+
+    |I (rotations)| = 60 = {2: 2, 3: 1, 5: 1}  — its primes are the icosahedral axis orders
+    |I_h (full)| = 120 = {2: 3, 3: 1, 5: 1}  — its primes are the icosahedral axis orders
+  ⇒ {2,3,5} appears on BOTH sides but for UNRELATED reasons: in 360 as a composite
+    circle-number's factors, in the icosahedron as rotation-axis orders. A same-primes
+    COINCIDENCE, not a carryover — and near-trivial: 2 and 3 sit in almost every finite
+    symmetry group; only 5 (five-fold) is a genuine quasicrystal signature. 360 itself
+    (2³·3²·5, its 24 divisors, Base-60) does NOT survive.
+
+========================================================================
+ B. CONTACT WITH REALITY — realization, τ-scaling, and the PHASON
+========================================================================
+  B1 REALIZATION (honest: contact-via-import, NOT a novel prediction):
+     under bridge (i)'s minimal-symmetry-breaking reduction, the framework is realized AS
+     a standard icosahedral quasicrystal (six-d-embedding: 6 five-fold axes, |cos|=1/√5).
+     Icosahedral was CHOSEN in that reduction, not forced by 'divide the cycle' — so the
+     framework lands on *a* realized i-QC, not uniquely on THE i-QC. That structure is REAL:
+     Al-Mn (Shechtman '84), Al-Pd-Mn, Al-Cu-Fe, Zn-Mg-Ho, Cd-Yb. The DIVISOR lattice matches
+     NO known physical substrate — so the framework's endpoint is at least physically
+     realizable, which the divisor framework's never was. (Realization ≠ prediction.)
+
+  B2 τ-SCALING (a faithfulness check on the import — same category as B1, not a prediction):
+     real i-QC diffraction is SELF-SIMILAR under scaling by τ=φ=1.6180 (textbook, measured).
+     |k∥| shells (sample): [1.07, 1.236, 1.902, 2.0, 2.268, 2.351]
+     the integer-inflation EIGENVALUE on E∥ is φ³=4.2361 (six-d §4a verified φ³∈GL(6,ℤ);
+     φ,φ² are NOT integer maps — so ×φ³ is minimal for THIS primitive/P-type module. Real
+     high-quality F-type i-QCs [Al-Pd-Mn, Al-Cu-Fe] invert by ×φ; the TYPE-INDEPENDENT
+     statement is the τ=φ self-similarity of peak POSITIONS). [ok]
+
+  B3 THE PHASON (a genuine structural lead — split into what's forced vs what's speculative):
+     E∥ ⊥ E⊥: the physical and internal axes are ORTHOGONAL, u∥·u⊥ = +0.0e+00 (EXACT —
+     this is the load-bearing fact). k∥ and k⊥ are thus INDEPENDENT coordinates ⇒ the
+     substrate carries TWO phase fields, not one. [ok]
+     (the signed corr(k∥,k⊥)=+0.000 is ≈0 BY CONSTRUCTION — a symmetric-sampling
+      identity, cov ∝ cs·(Var n−Var m)=0 — an illustration of the orthogonality, not a test.)
+     phonon: peak phase shifts ∝ k∥ (physical displacement, acoustic ω→0, PROPAGATING).
+     phason: peak phase shifts ∝ k⊥ (window rearrangement) — DIFFUSIVE/over-damped at long
+             wavelength (ω~−iDk², NOT propagating). MEASURED signature: phason strain
+             broadens/shifts weak (large-k⊥) peaks (diffuse scattering); seen in real i-QCs.
+     the two responses are independent (corr=-0.000). [ok]
+     A PERIODIC / DIVISOR lattice has k⊥≡0 (no internal space) ⇒ NO phason. (Phasons exist in
+     ALL aperiodic/superspace crystals, so 'unique' is UNIQUE vs the periodic/divisor lattice,
+     the relevant comparison here — not 'unique to quasicrystals' among aperiodic structures.)
+
+  (i) FORCED / GENUINE STRUCTURAL CONTACT: adopting the i-QC substrate makes E⊥ non-optional,
+      so a SECOND, independent, internal phase-like field (the phason) exists as a THEOREM —
+      real, measured, and impossible on the divisor lattice. That is a genuine, falsifiable
+      structural difference between the two substrate choices, independent of any naming.
+  (ii) SPECULATIVE / the identity 'framework's phase = phason' (flagged, NOT asserted):
+      the framework is a phase theory (force=∇φ, mass=phase inertia). BUT the two 'phases' are
+      DIFFERENT OBJECTS: the phason's phase is the perp-space phase of the DENSITY MODULATION
+      (where atoms sit in the window); the framework's is a QUANTUM/WAVE phase. The 'phase'+
+      '-on' name carries ZERO evidential weight. The framework's single phase maps more
+      naturally to the PHONON; the phason is a SECOND phase the framework did not contain or
+      demand — inherited from the substrate, not predicted.
+      CONCRETE FALSIFIER (the real test): mass=phase-inertia most naturally implies a
+      PROPAGATING mode, but measured phasons are DIFFUSIVE/over-damped — a direct tension.
+      A genuine test = DERIVE a specific phason property (elastic-constant ratio, diffusive
+      dispersion, k⊥-coupling) from a framework axiom and check it against the measured phason
+      hydrodynamics. That derivation does NOT exist yet — so this is a lead, not a result.
+
+========================================================================
+ C. LEDGER — same honesty applied to the new substrate
+========================================================================
+  SCALE-FREEDOM IS UNCHANGED: the quasicrystal substrate is still scale-free. φ, the
+  self-similar ratios, the symmetry, the phason are all DIMENSIONLESS structure — no mass,
+  no length, no coupling drops out. Switching substrates does NOT escape the wall; it
+  reorganizes the house. (A real i-QC has a lattice constant; the framework still can't
+  predict it — that needs an input, exactly as before.)
+
+  WHAT THE SWITCH BUYS:
+   · RIGOR — the persistence law is a theorem (model-set diffraction), not a postulate.
+   · COHERENCE — one law, not two opposed ones; φ is the substrate's signature, not an add-on.
+   · REALIZATION — the substrate is realizABLE as a real, observed structure (i-QCs); the
+     divisor lattice is not a known physical substrate. (Realization, not prediction.)
+   · A PROSPECTIVE FALSIFIABLE HANDLE — the phason is a real, measured excitation the
+     framework's phase ontology COULD map onto. The framework does NOT predict it (it is
+     inherited from the adopted substrate, B1's status), and the identity is untested with
+     a live hurdle (inertia⇒propagating vs measured phasons diffusive). This is the first
+     PLACE the theory could touch data — a candidate contact, NOT contact already made.
+  WHAT IT COSTS:
+   · the 360 / 24 / Base-60 divisor numerology does NOT survive as fundamental (recovered
+     only as the crystalline/rational limit, and the specific integers drop). {2,3,5}
+     survives as the icosahedral alphabet; 360 does not.
+
+========================================================================
+ VERDICT (calibrated after adversarial verification)
+========================================================================
+  RECOVERY: the quasicrystal recovers the IDEA of self-similar nesting — as the model-SET
+  inflation chain φⁿΛ (NOT the module ℤ[φ], which doesn't nest: φ is a unit) — and DROPS the
+  360/24/Base-60 numerology (no analog in a geometric φ-orbit). {2,3,5} recurs only as a
+  same-primes coincidence (icosahedral axis orders), not a carryover; 360 does not survive.
+
+  CONTACT: honest and bounded. The substrate is physically REALIZABLE (real i-QCs exist;
+  the divisor lattice is not a known physical substrate) and reproduces the measured τ=φ
+  self-similarity — but both are contact-via-IMPORT (bridge (i) chose icosahedral), not
+  predictions, and the switch does NOT escape scale-freedom (no mass/length/coupling).
+
+  THE PHASON — split honestly: the EXISTENCE of a second internal phase field is FORCED by
+  the substrate, real, and measured (genuine structural contact the divisor lattice can't
+  match). The IDENTITY 'framework's phase = phason' is SPECULATIVE — the two 'phases' are
+  different objects (density-modulation vs quantum/wave), the name carries no weight, and
+  there is a live falsifier (inertia⇒propagating vs measured phasons diffusive). It is the
+  first PLACE the theory could touch data — a candidate contact, not contact made.
+
+  NET: the switch buys rigor + coherence + realizability + a PROSPECTIVE falsifiable handle;
+  it costs the divisor numerology; it does not break the scale-freedom wall. THE SHARP NEXT
+  TEST is concrete: derive a phason property (elastic-constant ratio, diffusive dispersion)
+  from a framework axiom and check it against measured i-QC phason hydrodynamics.
+  (Computed assessment, not a canon ruling — the substrate + the phason identification are
+   CKR's to decide.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

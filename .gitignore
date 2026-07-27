@@ -8,3 +8,9 @@
 
 # Temp install artifacts
 .claude/rasa.lock.json
+
+# Third-party reference sources — cited, NEVER redistributed (copyright).
+# The claims-ledger + analysis are tracked; the source files are not.
+content/reference/external/**/*.pdf
+content/reference/external/**/*.epub
+content/reference/external/**/sources/

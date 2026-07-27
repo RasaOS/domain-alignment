@@ -1,0 +1,61 @@
+# calculations run capture — topic: bismuth-proton-neutron-golden-ratio
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger H1/H3 (bismuth golden-ratio p/n balance; +1 proton -> polonium)
+# cmd: python3 bismuth_proton_neutron_golden_ratio.py
+
+======================================================================
+ GROUND TRUTH
+======================================================================
+  Bismuth-209: Z=83  N=126  A=209
+  nucleon bookkeeping  Z+N == A : 83+126 == 209  -> PASS
+  golden-ratio identity  phi^2 == phi+1 : 2.6180340 == 2.6180340  -> PASS
+  golden-ratio identity  1/phi == phi-1 : 0.6180340 == 0.6180340  -> PASS
+  phi = 1.6180340   1/phi = 0.6180340
+
+======================================================================
+ TEST 1 — is any Bi-209 nucleon ratio golden (phi or 1/phi)?
+======================================================================
+  ratio   expr           value   closest    target   miss %
+  ------------------------------------------------------------
+  N/Z     126/83       1.51807       phi   1.61803    6.18%
+  Z/N     83/126       0.65873     1/phi   0.61803    6.58%
+  A/N     209/126      1.65873       phi   1.61803    2.52%
+  A/Z     209/83       2.51807       phi   1.61803   55.63%
+  N/A     126/209      0.60287     1/phi   0.61803    2.45%
+
+  closest miss: N/A (126/209) = 0.60287 vs 1/phi -> off by 2.45%
+  any ratio within 1% of phi or 1/phi? NO  (min miss 2.45% > 1%)
+
+======================================================================
+ TEST 2 — decay-series endpoints (accurate context)
+======================================================================
+  Thorium series              Th-232  ->  Pb-208
+  Uranium series               U-238  ->  Pb-206
+  Actinium series              U-235  ->  Pb-207
+  Neptunium series (older)    Np-237  ->  Bi-209
+  Neptunium series (modern)   Np-237  ->  Tl-205
+  Wheeler is correct on these: the three natural series end
+  on lead isotopes (Pb-206/207/208); the neptunium series
+  terminates at Bi-209 (older texts) / Tl-205 (modern).
+
+======================================================================
+ TEST 3 — why polonium (Z=84) is unstable
+======================================================================
+  Po instability is a NUCLEAR fact: the Q-value / binding-
+  energy balance turns favorable for alpha decay past the
+  N=126 shell closure. No 'dielectric inertia saturation'
+  term appears anywhere in nuclear physics; the label adds
+  no predictive content over the measured Q-values.
+
+======================================================================
+ VERDICT
+======================================================================
+  Nuclear numbers RIGHT, golden-ratio balance WRONG.
+  Z=83 / N=126 / A=209 are correct and the decay-endpoint
+  facts (-> Pb; Np series -> Bi-209 / Tl-205) are accurate,
+  but NO proton/neutron/mass ratio is golden:
+    126/83 = 1.518   83/126 = 0.659   209/126 = 1.659
+  all miss phi (1.618) and 1/phi (0.618) by 2.5-6.6%.
+  Polonium's instability is a nuclear Q-value, not
+  'dielectric saturation'.

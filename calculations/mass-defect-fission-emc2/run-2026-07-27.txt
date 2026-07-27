@@ -1,0 +1,62 @@
+# calculations run capture — topic: mass-defect-fission-emc2
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger I3: E=mc² is false, no matter converts to energy, blast is 'released inertia'
+# cmd: python3 mass_defect_fission_emc2.py
+
+======================================================================
+TEST 1  D + T  ->  He-4 + n   (mass defect vs measured Q)
+======================================================================
+  reactants  m_D + m_T      = 5.03015105812 u
+  products   m_He4 + m_n    = 5.01126817001 u
+  mass defect  Delta_m      = 0.01888288811 u   (mass IS lost: > 0)
+  Delta_m * (MeV/c^2 per u) = 17.58930 MeV
+  measured Q                = 17.59000 MeV
+  relative error            = 0.0040 %   (gate: < 1%)
+======================================================================
+TEST 2  direction of conversion
+======================================================================
+  Delta_m = 0.01888288811 u > 0  ->  the products weigh LESS than the
+  reactants. The missing mass (0.018883 u) is exactly the energy
+  released, via E = Delta_m * c^2 = 17.589 MeV.
+  Matter was converted to energy. This is not 'released inertia'
+  with mass conserved -- the scale reads less afterward.
+======================================================================
+TEST 3  fission context  (U-235, ~200 MeV per atom)
+======================================================================
+  energy per fission        = 200.0 MeV
+  -> mass lost per fission  = 0.214709 u
+  m(U-235) ~= A             = 235 u   (mass number, definitional)
+  Delta_m / m               = 0.0914 %
+  ground-truth Delta_m / m  = 0.09 %
+  A ~0.09% real mass loss per atom, multiplied over Avogadro-many
+  atoms, is the entire yield of a fission device. Small fraction,
+  enormous absolute energy -- because c^2 is a huge number.
+======================================================================
+TEST 4  units of c^2  (dimensional analysis)
+======================================================================
+  [c]   = m / s            (c is a SPEED)
+  [c^2] = (m/s)^2 = m^2/s^2  (a speed-squared, NOT a velocity)
+  [E]   = [m][c^2] = kg * m^2/s^2 = joule.  Dimensionally exact.
+  In this notebook the u -> MeV/c^2 factor already carries the c^2,
+  so the '/c^2' in the mass unit and the '*c^2' in E = m c^2 cancel:
+  that is precisely why Delta_m[u] * 931.494 lands directly in MeV.
+  'c^2 as a terminal velocity' is a category error -- a squared
+  speed is not a speed.
+======================================================================
+GATE
+======================================================================
+  [OK] Delta_m = 0.018883 u > 0
+  [OK] D+T predicted Q 17.589 MeV matches measured 17.59 MeV (<1%)
+  [OK] fission Delta_m/m 0.0914% matches ~0.09%
+======================================================================
+VERDICT
+======================================================================
+  Mass IS converted; E = mc^2 confirmed.
+  D+T -> He-4 + n mass defect Delta_m = 0.0189 u gives
+  Delta_m * c^2 = 17.59 MeV, matching the measured Q = 17.59 MeV
+  to 0.004% (< 1%). Fission's ~200 MeV/atom is a real
+  Delta_m/m = 0.091% (~0.09%) mass loss. c^2 is m^2/s^2, a
+  speed-squared, not a velocity. Wheeler's 'released inertia, no
+  mass converted' claim (ledger I3) is directly refuted by the
+  measured mass defect. CLAIM I3: REFUTED.

@@ -1,0 +1,44 @@
+# calculations run capture — topic: golden-gnomon-triangle
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Pythagoras, Plato and the Golden Ratio' (2021) — Fig 6/10 '1-1-Φ Pythagorean triangle'
+# cmd: python3 golden_gnomon_triangle.py
+
+======================================================================
+ GROUND TRUTH — the unit-leg 108-36-36 golden gnomon
+======================================================================
+  φ = 1.6180340   1/φ = 0.6180340
+  base   = 2·sin54° = 1.6180340
+  height = cos54°   = 0.5877853
+  area   = ½·sin108°= 0.4755283
+  gates: base==φ? True   area==½sin108°? True
+
+======================================================================
+ WHEELER'S FIVE LABELS vs the true gnomon (legs=1, apex=108°)
+======================================================================
+  base = φ               true=1.6180340   Wheeler=1.6180340   [MATCH]
+  height = 1/φ           true=0.5877853   Wheeler=0.6180340   [OFF 4.89%]
+  area = 0.5             true=0.4755283   Wheeler=0.5000000   [OFF 4.89%]
+  angles 108-36-36        true=108/36/36        Wheeler=108/36/36   [MATCH]
+  sloping legs = 1        true=1                Wheeler=1           [MATCH]
+
+======================================================================
+ THE OVER-DETERMINATION — the five labels cannot all hold
+======================================================================
+  (a) area=0.5 with legs=1  ->  ½·sin(apex)=0.5  ->  apex=90.0°  (needs 90°, contradicts 108°)
+  (b) base=φ AND height=1/φ  ->  legs=1.01807 (not 1),  apex=105.25° (not 108°); its area = ½·φ·(1/φ) = 0.5 exactly
+      so 'area 0.5' + 'height 1/φ' describe a DIFFERENT triangle (legs 1.018, apex 105.25°).
+
+======================================================================
+ VERDICT
+======================================================================
+  Partly right, over-determined. Wheeler's base (φ) and angles
+  (108-36-36) are EXACTLY correct for the golden gnomon. But its
+  true height is cos54° = 0.5878 (not 1/φ = 0.618) and its true area
+  is ½·sin108° = 0.4755 (not 0.5) — both ~4.89% off. The five golden
+  labels {legs=1, base=φ, height=1/φ, area=0.5, apex=108°} cannot
+  coexist: area=0.5 (legs=1) needs a 90° apex, and height=1/φ with
+  base=φ needs legs=1.018 / apex=105.25°. Same over-determination as
+  the field-formula (C1): individually-meaningful φ values pinned
+  onto one figure whose constraints conflict.
+done.

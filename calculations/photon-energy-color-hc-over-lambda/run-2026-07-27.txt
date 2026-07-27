@@ -1,0 +1,79 @@
+# calculations run capture — topic: photon-energy-color-hc-over-lambda
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger rows J2/J4
+# cmd: python3 photon_energy_color_hc_over_lambda.py
+
+====================================================================
+TEST 1  Wheeler eV -> wavelength (lambda = hc/E) -> visible color
+        hc = 1239.841984 eV*nm
+====================================================================
+  E (eV)   lambda (nm)  round nm  expect    color   
+  ----------------------------------------------------
+  2.95     420.2854     420       420       violet  
+  2.64     469.6371     470       470       blue    
+  2.34     529.8470     530       530       green   
+  2.14     579.3654     579       579       yellow  
+  2.00     619.9210     620       620       orange  
+  1.77     700.4757     700       700       red     
+
+====================================================================
+TEST 2  Round-trip lambda -> E reproduces Wheeler's own numbers
+        (E = hf and hf = hc/lambda via c = f*lambda are the SAME law)
+====================================================================
+  expect nm  E=hc/lam eV  Wheeler eV   |diff| eV 
+  ------------------------------------------------
+  420        2.9520       2.95         0.0020    
+  470        2.6380       2.64         0.0020    
+  530        2.3393       2.34         0.0007    
+  579        2.1414       2.14         0.0014    
+  620        1.9997       2.00         0.0003    
+  700        1.7712       1.77         0.0012    
+
+  max round-trip discrepancy: 0.0020 eV (Wheeler quotes 2-3 sig figs)
+  -> Wheeler AFFIRMS the exact photon relation E = hf = hc/lambda
+     that he elsewhere calls 'a lie'. Self-contradiction.
+
+====================================================================
+TEST 3  Photoelectrons are directly measured (refutes 'no electrons')
+====================================================================
+  Einstein photoelectric equation:  K_max = h*f - W = hc/lambda - W
+  Stopping potential:               e*V_stop = K_max  =>
+                                    V_stop[V] = K_max[eV] (numerically)
+
+  Illustrative metal (W ~ 2.28 eV, e.g. sodium; NOT a gated constant):
+  lambda(nm)   E_ph(eV)     K_max(eV)      V_stop(V)   
+  --------------------------------------------------
+  420          2.95         0.67           0.67        
+  470          2.64         0.36           0.36        
+  530          2.34         0.06           0.06        
+  579          2.14         (below thr.)   -           
+  620          2.00         (below thr.)   -           
+  700          1.77         (below thr.)   -           
+
+  Photoelectrons are detected as a current, counted (rate scales with
+  intensity), and energy-analyzed via the stopping potential; Millikan
+  (1916) confirmed K_max = hf - W and measured h this way. The electron
+  is not inferred -- it is collected. 'No electrons emitted' is false.
+
+====================================================================
+VERDICT
+====================================================================
+Correct numbers, self-contradictory stance.
+
+All six of Wheeler's energies map via E = hc/lambda (hc = 1239.84 eV*nm)
+to the right visible colors, in order:
+    2.95 eV -> 420 nm violet
+    2.64 eV -> 470 nm blue
+    2.34 eV -> 530 nm green
+    2.14 eV -> 579 nm yellow
+    2.00 eV -> 620 nm orange
+    1.77 eV -> 700 nm red
+
+Wheeler thereby AFFIRMS the exact photon relation E = hf = hc/lambda that
+he elsewhere calls 'a lie' -- the round-trip lambda -> E reproduces his own
+numbers to < 0.01 eV. And photoelectrons are directly detected, counted,
+and energy-analyzed (stopping potential; Millikan's K_max = hf - W),
+refuting the claim that 'no electrons are emitted'.
+
+GATE PASSED.

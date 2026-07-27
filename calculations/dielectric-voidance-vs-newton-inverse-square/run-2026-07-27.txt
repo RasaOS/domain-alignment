@@ -1,0 +1,68 @@
+# calculations run capture — topic: dielectric-voidance-vs-newton-inverse-square
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger row I1 (Newton's law as 'Dielectric Voidance' M1M2/d^2, G dropped; 'missing 3/4' at 2r)
+# cmd: python3 dielectric_voidance_vs_newton_inverse_square.py
+
+======================================================================
+TEST 1  --  Dimensional analysis: can G be dropped?
+======================================================================
+  dim( M1*M2 / d^2 )   = ((2, -2, 0)) = kg^2 * m^-2
+  dim( force, SI )     = ((1, 1, -2)) = kg * m * s^-2
+  --> M1*M2/d^2 has force dimensions?  False
+  --> the two dimensions DIFFER?       True
+
+  Restoring the constant:
+  dim( G )             = ((-1, 3, -2)) = kg^-1 * m^3 * s^-2
+  dim( G*M1*M2 / r^2 ) = ((1, 1, -2)) = kg * m * s^-2
+  --> WITH G, dimensions equal a force? True
+      (G is precisely the mass^-1 * length^3 * time^-2 factor that
+       converts kg^2/m^2 into kg*m*s^-2 — it is required, not droppable.)
+
+  Numerical (1 kg, 1 kg, 1 m):
+    M1*M2/d^2         = 1   [kg^2/m^2]   (a NUMBER, not a force)
+    real F = G*M1M2/r^2 = 6.674e-11   [N]
+    ratio (dv / F)    = 1.49835e+10x   (off by 1/G — the dropped constant)
+
+======================================================================
+TEST 2  --  The 'missing 3/4 of the force' at doubled distance
+======================================================================
+  F(r)   = 6.674e-11 N
+  F(2r)  = 1.6685e-11 N
+  F(2r)/F(r)              = 0.25   (inverse-square: exactly 1/4)
+  1 - F(2r)/F(r)         = 0.75   (the '3/4' — how much fell off)
+
+  General inverse-square falloff  F(k*r)/F(r) = 1/k^2 :
+         k    F(k*r)/F(r) fraction dropped
+         1              1                0
+         2           0.25             0.75
+         3       0.111111         0.888889
+         4         0.0625           0.9375
+
+  Reading: the 1/4 IS the force present at 2r. The 3/4 is not a
+  quantity that went anywhere — it is the ordinary amount an
+  inverse-square force has decreased by. There is nothing left over
+  to be 'mediated in counterspace.'
+
+======================================================================
+GATE
+======================================================================
+  [ground truth] dim(G*M1*M2/r^2) == force ................ PASS
+  [ground truth] F(1kg,1kg,1m) == G = 6.674e-11 N ..... PASS
+  [claim test]   dim(M1*M2/d^2) != dim(force) ............. PASS (G required)
+  [claim test]   F(2r)/F(r) == 0.25 exactly .............. PASS (no 3/4 missing)
+
+======================================================================
+VERDICT
+======================================================================
+  Wheeler's 'Dielectric Voidance' is Newton's law with its constant
+  removed, and the 'missing three-fourths' is a misreading of 1/r^2.
+
+  * M1*M2/d^2 has units kg^2 * m^-2, NOT force (kg * m * s^-2).
+    Dropping G is dimensionally impossible; numerically it is off by
+    1/G ~ 1.5e10. G is required, not droppable.
+  * F(2r)/F(r) = 1/4 EXACTLY. The 1/4 IS the force at doubled
+    distance; the 3/4 is simply how far an inverse-square force has
+    already fallen. Nothing is missing, and nothing is 'mediated in
+    counterspace' — only the ordinary inverse-square falloff.
+======================================================================

@@ -1,0 +1,50 @@
+# calculations run capture — topic: golden-angle-vs-field-geometry
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger C2 (golden angle 137.5077 vs 137.52788; field geometry)
+# cmd: python3 golden_angle_field_geometry.py
+
+====================================================================
+ GROUND TRUTH — the golden angle
+====================================================================
+  360/φ²  = 360(2−φ) = 137.50776°   [PASS]
+  φ = 1.6180339887
+
+====================================================================
+ TEST 1 — are Wheeler's two values the same golden angle?
+====================================================================
+  137.5077  − golden = -0.00006°   -> matches golden angle
+  137.52788 − golden = +0.02012°   -> DOES NOT match (off by 0.020°)
+  the two Wheeler values differ by 0.02018° — internally inconsistent
+  a φ of 1.617916 would be needed for 137.52788 (true φ=1.618034)
+
+====================================================================
+ TEST 2 — a magnetic DIPOLE has no fixed field-line angle
+====================================================================
+  Dipole field direction vs radial: α(θ) = atan( tanθ / 2 )
+  θ (colatitude)   α (field vs radial)
+      10.0°             5.04°
+      30.0°            16.10°
+      45.0°            26.57°
+      60.0°            40.89°
+      80.0°            70.57°
+      89.0°            88.00°
+  -> α sweeps 0°→90° continuously; NO single 137.5° angle appears.
+
+====================================================================
+ TEST 3 — cross-domain reality check
+====================================================================
+  phyllotaxis  : 137.5° IS real (auxin-driven divergence)      [Wheeler right here]
+  spiral galaxy: measured arm pitch angles ~10–40°  ≠ 137.5°   [claim fails]
+  dipole field : continuous α(θ), shape-DEPENDENT (bar≠ring)   [claim fails]
+
+====================================================================
+ VERDICT
+====================================================================
+  137.5077° IS the golden angle (real, and real in phyllotaxis).
+  But 137.52788° is NOT (off 0.020°) — Wheeler's own two values
+  disagree. A magnetic dipole's field-line angle varies continuously
+  and depends on magnet shape, so there is no universal 137.5°
+  magnetic spacing; galaxy pitch angles (10–40°) refute the
+  'same angle everywhere' claim. Real constant, misapplied.
+done.

@@ -1,0 +1,91 @@
+# calculations run capture — topic: wheeler-capacitance-vs-susceptibility
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler — ledger W-A5/H5: bismuth "most dielectric/highest capacitance" via dielectric inertia / neutron excess
+# cmd: python3 wheeler_capacitance_vs_susceptibility.py
+
+TOPIC: wheeler-capacitance-vs-susceptibility
+CLAIM (W-A5/H5): bismuth is the universe's most diamagnetic / 'most
+dielectric, highest capacitance' element, caused by 'dielectric
+inertia / neutron excess'.
+
+======================================================================
+TEST 1 -- rank materials by diamagnetic strength |chi_v|
+======================================================================
+  rank material                            chi_v (x10^-6)
+  1    pyrolytic graphite (perp planes)            -450.0
+  2    bismuth                                     -166.0
+  3    gold                                         -34.0
+  4    copper                                        -9.6
+  5    water                                         -9.0
+
+  Most diamagnetic common METAL : bismuth (chi_v = -166.0e-6)
+  Overall most diamagnetic       : pyrolytic graphite (perp planes) (chi_v = -450.0e-6)
+  graphite/bismuth |chi| ratio   : 2.71x
+  => Bi is the strongest diamagnet among common metals, and IS the
+     standard choice for diamagnetic levitation -- but pyrolytic
+     graphite (a carbon allotrope) exceeds it, so 'most in the
+     universe' is false.
+
+======================================================================
+TEST 2 -- does diamagnetism track neutron excess? (mechanism test)
+======================================================================
+  Diamagnetism is the orbital-electron response (Larmor precession /
+  Landau term). The Langevin molar susceptibility is
+
+      chi_molar = -(mu0 * N_A * e^2 / 6 m_e) * sum_i <r_i^2>
+
+  Its ONLY inputs are the electron count (Z) and the electronic mean-
+  square radii <r^2>. No neutron number N appears anywhere. Hence all
+  isotopes of one element share the same molar chi (a measured fact).
+  'Neutron excess' cannot be the cause.
+
+  material                             Z    A  N=A-Z  excess N-Z  |chi_v|
+  pyrolytic graphite (perp planes)     6   12      6           0    450.0
+  bismuth                             83  209    126          43    166.0
+  gold                                79  197    118          39     34.0
+  copper                              29   63     34           5      9.6
+
+  order by |chi_v|      : pyrolytic graphite (perp planes) > bismuth > gold > copper
+  order by neutron excess: bismuth > gold > copper > pyrolytic graphite (perp planes)
+
+  Counterexample: the STRONGEST diamagnet (carbon-12) has neutron
+  excess = 0 (N=Z=6), yet |chi_v|=450 -- larger than
+  bismuth's |chi_v|=166 despite bismuth's excess = 43.
+  The two orderings are inverted at the top => neutron excess does
+  NOT drive diamagnetism. 'Dielectric inertia / neutron excess' fails.
+
+======================================================================
+TEST 3 -- the real kernel Wheeler lands on
+======================================================================
+  TRUE : bismuth is an outlier diamagnet -- the strongest among common
+         metals -- and is the textbook material for room-temperature
+         diamagnetic levitation (pyrolytic graphite is the other).
+  FALSE: 'most dielectric in the universe' (graphite beats it), and
+         'caused by neutron excess' (mechanism is orbital electrons).
+  Superconductors are PERFECT diamagnets (chi = -1) via a different
+  (Meissner) mechanism -- another way 'most diamagnetic' fails.
+
+======================================================================
+GATE -- assertions against supplied ground truth
+======================================================================
+  [PASS] |chi_graphite| > |chi_Bi| > |chi_Au| > |chi_Cu|
+  [PASS] |chi_Bi| > |chi_water| (Bi beats water)
+  [PASS] Bi is the most diamagnetic common metal
+  [PASS] pyrolytic graphite exceeds Bi ('not even the max')
+  [PASS] strongest diamagnet (C) has LESS neutron excess than Bi
+
+======================================================================
+VERDICT
+======================================================================
+  Real kernel, wrong mechanism, and not even the maximum.
+
+  Bismuth IS the most diamagnetic common metal (chi_v ~ -166e-6, the
+  standard levitation material), but pyrolytic graphite is more
+  diamagnetic (chi_v ~ -450e-6), so 'most in the universe' is false.
+  Diamagnetic susceptibility is the orbital-electron (Larmor/Landau)
+  response -- chi proportional to <r^2>, independent of neutron number
+  (isotopes share chi) -- so 'dielectric inertia / neutron excess' is
+  not the cause. True outlier, standard mechanism.
+
+  GATE: PASS (5/5)

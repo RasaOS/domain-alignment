@@ -1,0 +1,59 @@
+# calculations run capture — topic: decay-chain-endpoints
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler — ledger H3: decay-series endpoints (a corroboration — Wheeler is right here)
+# cmd: python3 decay_chain_endpoints.py
+
+======================================================================
+DECAY-CHAIN ENDPOINTS — Wheeler ledger H3 (corroboration test)
+======================================================================
+
+Conservation law under test:
+  alpha decay: dA = -4, dZ = -2
+  beta-minus : dA = +0, dZ = +1
+  => only alpha changes A, and always by 4  =>  A mod 4 conserved
+
+----------------------------------------------------------------------
+TEST 1 — A mod 4 conserved start->end; integer alpha/beta counts
+----------------------------------------------------------------------
+series               start  A%4     end  A%4  n_a  n_b  match
+Thorium  (4n)       Th-232    0  Pb-208    0    6    4    YES
+Uranium  (4n+2)      U-238    2  Pb-206    2    8    6    YES
+Actinium (4n+3)      U-235    3  Pb-207    3    7    4    YES
+Neptunium(4n+1)     Np-237    1  Bi-209    1    7    4    YES
+
+  residue classes covered: [0, 1, 2, 3]  (complete {0,1,2,3}: True)
+
+----------------------------------------------------------------------
+TEST 2 — endpoints are the (near-)stable heavy nuclide of the class
+----------------------------------------------------------------------
+   Th-232  ->   Pb-208   [Pb-208 stable (doubly magic Z=82, N=126)]
+    U-238  ->   Pb-206   [Pb-206 stable (magic Z=82)]
+    U-235  ->   Pb-207   [Pb-207 stable (magic Z=82)]
+   Np-237  ->   Bi-209   [Bi-209 t_1/2 ~ 1.9e19 yr (effectively stable; older tables)]
+   Bi-209  ->   Tl-205   [Tl-205 stable (modern neptunium endpoint)]  (one further alpha: n_a=1, n_b=0)
+    Bi-209 and Tl-205 both in class 1 (A%4): True; single-alpha step consistent: True
+
+======================================================================
+GATE (ground-truth checks)
+======================================================================
+  [PASS] each start & endpoint share A mod 4 = series class
+  [PASS] four series cover residue classes {0,1,2,3} exactly
+  [PASS] Th-232(0)->Pb-208(0)
+  [PASS] U-238(2)->Pb-206(2)
+  [PASS] U-235(3)->Pb-207(3)
+  [PASS] Np-237(1)->Bi-209(1)
+  [PASS] Bi-209(1)->Tl-205(1) modern single-alpha step
+
+  GATE PASS — all ground-truth checks hold
+
+======================================================================
+VERDICT
+======================================================================
+Correct — a genuine Wheeler corroboration. All four series
+endpoints check out (Th-232->Pb-208, U-238->Pb-206,
+U-235->Pb-207, Np-237->Bi-209/Tl-205), and the reason is exact:
+alpha decay changes A by 4 and beta by 0, so A mod 4 is conserved
+— each series is one residue class mod 4 and lands on that class's
+most-stable heavy nuclide. No 'dielectric' content; standard
+nuclear physics, stated accurately.

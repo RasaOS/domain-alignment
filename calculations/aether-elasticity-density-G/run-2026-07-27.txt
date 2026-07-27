@@ -1,0 +1,47 @@
+# calculations run capture — topic: aether-elasticity-density-G
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler — 'gravity = elasticity/density ratio of the Aether' (manifesto v2 pt 8 / book Gravity ch.)
+# cmd: python3 aether_G_dimensional.py
+
+======================================================================
+ CLAIM (v2 pts 1,4,8):  G  =  elasticity / density  of the Aether
+======================================================================
+  elasticity (modulus)     : m^-1·kg^1·s^-2
+  density                  : m^-3·kg^1
+  elasticity / density     : m^2·s^-2
+  velocity^2  (for compare): m^2·s^-2
+  G                        : m^3·kg^-1·s^-2
+
+ GROUND TRUTH
+  (1) elasticity/density == velocity^2 ?  True   [PASS]  -> it is a SPEED squared, not G
+  (2) G differs from elasticity/density?  True   [PASS]
+  (3) bridge factor dimension            : m^1·kg^-1   [PASS]  -> you must supply a length/mass
+
+======================================================================
+ NUMERICAL BRIDGE — what scale must you smuggle in?
+======================================================================
+  elastic-aether value  elasticity/density = c^2 = 8.988e+16 m^2/s^2
+  (a SPEED^2 — historically THIS is how the elastic aether gave the
+   speed of light, MacCullagh/Maxwell; it is not a coupling constant)
+  required length/mass factor  L/M = G / (elasticity/density) = 7.426e-28 m/kg
+  G / c^2                                                     = 7.426e-28 m/kg
+  (4) required L/M == G/c^2 ?  True   [PASS]
+      -> the 'missing scale' is exactly G/c^2 (the geometrized
+         mass->length conversion). You need G to obtain G. CIRCULAR.
+
+======================================================================
+ VERDICT
+======================================================================
+  'G = elasticity/density of the Aether' is dimensionally impossible.
+  elasticity/density is a VELOCITY SQUARED (m^2/s^2) — it is the aether
+  wave-speed^2 (the classic elastic-aether formula for c^2, and the
+  same K/rho that sets a superfluid's sound speed c_s^2), NOT the
+  gravitational coupling G (m^3/kg/s^2).
+
+  To convert that speed^2 into G you must multiply by a length/mass
+  scale, and the required scale is exactly G/c^2 — so the derivation
+  presupposes G. This is the session's scale-freedom theorem again:
+  a dimensionful coupling cannot be built from scale-free medium
+  ratios without inserting a scale, and here the inserted scale IS G.
+done.

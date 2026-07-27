@@ -4,6 +4,43 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.26.0 — 2026-07-27
+
+### The Standard Model Parameter Registry — a living gap-map (`content/tables/sm-parameters.md`)
+
+An honest, adversarially-verified registry of **every hard-input parameter
+of physics** (30: the SM's ~19 + the neutrino sector + G + Λ) — what each is
+exactly, its measured value, and precisely what Alignment Theory does with
+it. Built to answer "can anything we have eliminate SM parameters?" and to
+track the holes as we go.
+
+- **Headline: 0 of 30 eliminated.** The framework's contribution is
+  overwhelmingly ontological **relabel** (20/30 — force = phase gradient,
+  mass = phase inertia, "there is a medium"). Only **6 partial-fit** handles
+  exist (m_e/m_μ/m_τ + the 3 CKM angles), all *ordering-direction only* via a
+  κ≈0.24 fit to the lepton masses (κ carries ~6% of the hierarchy; the mass
+  audit's own verdict is "≈zero predictive content"). **4 untouched**
+  (θ_QCD, PMNS θ₁₂/θ₁₃, Majorana phases).
+- **The neutrino sector is where the framework visibly *fails*** — the large
+  PMNS angles are missed by construction (θ₁₃ off by >2 orders of magnitude,
+  max 0.046° vs 8.6°). Recorded as honestly as any win.
+- **Everything dimensionful is barred** by the scale-freedom theorem (G, Λ,
+  v, every mass) — permanently input, only relabeled.
+- **Plug-able targets identified** (dimensionless only): λ (sign-constrained
+  only), θ_QCD (unaddressed), the PMNS angles (a correct large-angle
+  mechanism would overturn a failure), and α (if the symmetry work reaches
+  the EM sector).
+
+Living document: each future dimensionless handle (K₂/K₁, φ³, α-mechanism)
+updates the affected row. Verified by a 12-agent both-directions workflow
+(`wf_a8076bc8-4d9`): the verify pass downgraded 7 rows for over-credit (6
+quark masses + PMNS θ₂₃) and upgraded 2 for under-credit (g₃, Λ). Synthesis
+of the already-corrected corpus + calc ledger; adds no new theory claim.
+Additive minor bump. (0.25.0 is authored on a divergent worktree — "notation
+demotion"; this line skips to 0.26.0 to avoid the collision.)
+
+---
+
 ## 0.24.0 — 2026-07-25
 
 ### The refresh-rate ladder — every rate is a Compton clock, Planck the ceiling (source `emergent-time-2026-07-24`)

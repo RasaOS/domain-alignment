@@ -70,6 +70,13 @@ tautological gates. The rebuilt calc separates:
   vector-dim-6 (cardinal: 6≠14) are **different-type objects**; the shared
   glyph 6 is a coincidence, not a bridge. Do **not** identify NCG's internal
   space with E⊥.
+  > **Addendum (scouting sweep `wf_5f9dcc74-77f`, 2026-07-28) — the door closes
+  > harder.** The framework's *actual* internal space is **E⊥ ≅ T³ → KO-dim 3**,
+  > not 6; the "6" only appears if you use the *ambient* superspace T⁶, which
+  > wrongly folds the 3 physical axes back in. Every invariant differs (commutative
+  > C(T³) vs the finite noncommutative A_F = ℂ⊕ℍ⊕M₃(ℂ); 2-component spinors vs a
+  > 96-state labelling; KO-3 vs KO-6). So the coincidence needed the *wrong* space
+  > to even arise — the identification is dead, not merely quarantined.
 - **§5 (TIER C, cited) — gravity is induced.** The spectral action
   `Tr f(D/Λ)` heat-kernel-expands; its **a₂·Λ²** (Seeley–DeWitt) term *is*
   the Einstein–Hilbert action ⇒ **G ~ 1/Λ²**, gravity's strength fixed by an

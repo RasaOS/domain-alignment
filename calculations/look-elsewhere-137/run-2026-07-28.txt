@@ -1,0 +1,35 @@
+==============================================================================
+env: 3.13.7 | numpy 2.4.4
+basis {pi,e,phi}+1..12, ops {sqrt,+,-,*,/,^}, cost<= 6
+==============================================================================
+
+family size: 220,535 distinct values
+
+HITS near alpha^-1 = 137.035999084:
+   within 0.1%  :    22 distinct formulas
+   within 0.01% :     2 distinct formulas
+   within 0.001%:     0 distinct formulas
+
+NAMED near-hits (relative error vs CODATA):
+   12 + sqrt(5^6 + 9)                 = 137.0359948   rel err 3.11e-08
+   4*pi^3 + pi^2 + pi                 = 137.0363038   rel err 2.22e-06
+   Wyler (9/8pi^4)(pi^5/1920)^.25     = 137.0360824   rel err 6.08e-07
+   Eddington integer 137              = 137.0000000   rel err 2.63e-04
+
+NULL — 4000 random targets uniform in [120,155]:
+   within 0.1%  : 137 has   22 hits ->   80th percentile of the null  (null mean 19.1)  BULK — not special
+   within 0.01% : 137 has    2 hits ->   71th percentile of the null  (null mean 1.9)  BULK — not special
+   within 0.001%: 137 has    0 hits ->   86th percentile of the null  (null mean 0.2)  BULK — not special
+
+local density near 137: 970 values in [130,145] = 65/unit.
+expected hits within 0.1% = 2*(0.1%*137)*density = 18  (vs actual 22) -> hit count is DENSITY, not the digits.
+
+==============================================================================
+VERDICT: a simple formula hitting 137 is EXPECTED by chance (137 sits in the
+bulk of the null; the count is set by how densely simple formulas tile the
+number line there, not by the digits 137.036). So 'we found a formula for
+alpha' carries ~zero evidential weight. Deriving an ABSOLUTE dimensionless
+constant from pure math is a guaranteed coincidence; only STRUCTURE that
+RELATES parameters and reduces their count (GUT unification, Koide) is
+falsifiable physics. Widening the basis/cost only INCREASES the hits.
+==============================================================================

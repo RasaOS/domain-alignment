@@ -1,0 +1,60 @@
+================================================================================
+env: 3.13.7 | numpy 2.4.4
+================================================================================
+
+######################################################################
+N=12: divisor set [1, 2, 3, 4, 6, 12]  (M=6)
+######################################################################
+
+  g=0.3:  ensemble n=80 (triads 0-9, compactness 0.25-1.00), energy drift <2e-10
+     regression: entropy = 0.108 + +0.1086*triads + -0.013*compactness  (resid std 0.179)
+     DIVISOR: entropy=0.751, triads=7, compactness=0.50; predicted 0.862 -> residual z = -0.62 sigma
+     >>> ON the confound line -> hint was triad-density+compactness (TIE)
+        control {1..M}           [1, 2, 3, 4, 5, 6]: entropy=0.768 (triads=9, comp=1.00)
+        control sub-divisors(2N) [2, 4, 6, 8, 12, 24]: entropy=0.744 (triads=7, comp=0.25)
+
+  g=0.6:  ensemble n=80 (triads 0-9, compactness 0.25-1.00), energy drift <6e-09
+     regression: entropy = 0.013 + +0.1082*triads + +0.104*compactness  (resid std 0.186)
+     DIVISOR: entropy=0.753, triads=7, compactness=0.50; predicted 0.822 -> residual z = -0.37 sigma
+     >>> ON the confound line -> hint was triad-density+compactness (TIE)
+        control {1..M}           [1, 2, 3, 4, 5, 6]: entropy=0.763 (triads=9, comp=1.00)
+        control sub-divisors(2N) [1, 2, 3, 6, 8, 24]: entropy=0.105 (triads=4, comp=0.25)
+
+  g=1.0:  ensemble n=80 (triads 0-9, compactness 0.26-1.00), energy drift <7e-08
+     regression: entropy = 0.127 + +0.1013*triads + -0.002*compactness  (resid std 0.182)
+     DIVISOR: entropy=0.755, triads=7, compactness=0.50; predicted 0.834 -> residual z = -0.43 sigma
+     >>> ON the confound line -> hint was triad-density+compactness (TIE)
+        control {1..M}           [1, 2, 3, 4, 5, 6]: entropy=0.777 (triads=9, comp=1.00)
+        control sub-divisors(2N) [2, 3, 4, 6, 8, 12]: entropy=0.773 (triads=7, comp=0.50)
+
+######################################################################
+N=24: divisor set [1, 2, 3, 4, 6, 8, 12, 24]  (M=8)
+######################################################################
+
+  g=0.3:  ensemble n=80 (triads 1-15, compactness 0.25-0.89), energy drift <5e-10
+     regression: entropy = 0.262 + +0.0589*triads + -0.168*compactness  (resid std 0.178)
+     DIVISOR: entropy=0.739, triads=11, compactness=0.33; predicted 0.853 -> residual z = -0.64 sigma
+     >>> ON the confound line -> hint was triad-density+compactness (TIE)
+        control {1..M}           [1, 2, 3, 4, 5, 6, 7, 8]: entropy=0.776 (triads=16, comp=1.00)
+        control sub-divisors(2N) [1, 2, 3, 4, 8, 12, 24, 48]: entropy=0.581 (triads=8, comp=0.17)
+
+  g=0.6:  ensemble n=80 (triads 0-16, compactness 0.26-1.00), energy drift <2e-08
+     regression: entropy = 0.207 + +0.0492*triads + +0.070*compactness  (resid std 0.179)
+     DIVISOR: entropy=0.750, triads=11, compactness=0.33; predicted 0.772 -> residual z = -0.12 sigma
+     >>> ON the confound line -> hint was triad-density+compactness (TIE)
+        control {1..M}           [1, 2, 3, 4, 5, 6, 7, 8]: entropy=0.784 (triads=16, comp=1.00)
+        control sub-divisors(2N) [1, 2, 4, 6, 12, 16, 24, 48]: entropy=0.721 (triads=7, comp=0.17)
+
+  g=1.0:  ensemble n=80 (triads 2-16, compactness 0.25-1.00), energy drift <3e-07
+     regression: entropy = 0.411 + +0.0651*triads + -0.468*compactness  (resid std 0.171)
+     DIVISOR: entropy=0.745, triads=11, compactness=0.33; predicted 0.972 -> residual z = -1.32 sigma
+     >>> ON the confound line -> hint was triad-density+compactness (TIE)
+        control {1..M}           [1, 2, 3, 4, 5, 6, 7, 8]: entropy=0.781 (triads=16, comp=1.00)
+        control sub-divisors(2N) [1, 2, 3, 4, 6, 8, 12, 48]: entropy=0.123 (triads=10, comp=0.17)
+
+================================================================================
+READ: the decisive number is the DIVISOR residual z across g. Consistently
+z < -1.5 (divisor more coherent than triad-count+compactness predict) = a real
+divisor-specific effect. z ~ 0 across g = the ~1σ hint was the confound; TIE;
+Alignment's selection adds no coherence beyond commensurate triad-density.
+================================================================================

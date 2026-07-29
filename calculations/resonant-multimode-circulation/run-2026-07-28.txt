@@ -1,0 +1,36 @@
+==============================================================================
+env: 3.13.7 | numpy 2.4.4
+==============================================================================
+VALIDATE single triad [1, 2, 3]: 2 triad, RELATIVE energy drift 3.2e-11 (must be ~0), entropy 0.435 (>0 = energy exchanged) -> PASS
+
+N=12: divisor set [1, 2, 3, 4, 6, 12]
+  M=6 modes, 7 resonant triads, invariant drift 1.1e-08
+  DIVISOR      time-avg spectral entropy = 0.7509 +/- 0.0204  (0=coherent,1=thermal)
+  RANDOM[1..N] time-avg entropy = 0.6076 +/- 0.2038  (n=8 sets)
+  MATCHED-TRIAD non-divisor entropy = 0.7900 +/- 0.0327  (n=8 sets, triads~7)
+  >>> DIVISOR vs MATCHED-TRIAD null: Delta(entropy) = +0.0391  (divisor MORE coherent)
+  SIDON(triad-free) [165, 313, 324, 326, 352, 400]: 0 triads, entropy = 0.0814 (sanity: should be ~0)
+
+N=24: divisor set [1, 2, 3, 4, 6, 8, 12, 24]
+  M=8 modes, 11 resonant triads, invariant drift 5.4e-08
+  DIVISOR      time-avg spectral entropy = 0.7493 +/- 0.0152  (0=coherent,1=thermal)
+  RANDOM[1..N] time-avg entropy = 0.5753 +/- 0.2727  (n=8 sets)
+  MATCHED-TRIAD non-divisor entropy = 0.7889 +/- 0.0458  (n=8 sets, triads~11)
+  >>> DIVISOR vs MATCHED-TRIAD null: Delta(entropy) = +0.0396  (divisor MORE coherent)
+  SIDON(triad-free) [29, 91, 99, 151, 163, 264, 323, 397]: 0 triads, entropy = 0.0971 (sanity: should be ~0)
+
+N=60: divisor set [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]
+  M=12 modes, 20 resonant triads, invariant drift 1.4e-07
+  DIVISOR      time-avg spectral entropy = 0.7361 +/- 0.0176  (0=coherent,1=thermal)
+  RANDOM[1..N] time-avg entropy = 0.5039 +/- 0.2398  (n=8 sets)
+  MATCHED-TRIAD non-divisor entropy = 0.7665 +/- 0.0404  (n=8 sets, triads~20)
+  >>> DIVISOR vs MATCHED-TRIAD null: Delta(entropy) = +0.0304  (divisor MORE coherent)
+  SIDON(triad-free) [31, 41, 105, 166, 189, 191, 233, 238, 247, 266, 353, 396]: 0 triads, entropy = 0.1237 (sanity: should be ~0)
+
+==============================================================================
+READ: headline = DIVISOR vs MATCHED-TRIAD null. TIE => divisor structure adds
+nothing beyond triad density (constructive heuristic, not new physics -- the
+selection-vs-engine wall). Divisor MORE thermal => 'more coherent modes better'
+is actively wrong (Chirikov). Divisor MORE coherent => a real, flagged lead.
+Sidon must be ~0 (no triads = no coupling = stays put) or the metric is broken.
+==============================================================================

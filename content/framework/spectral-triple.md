@@ -100,6 +100,15 @@ clusters were proposed to generate the full gauge structure. **Two of
 the three factors hold; the color factor does not derive as stated**
 (corrected v0.20.2 — see the note that closes this section):
 
+> **Context note (v0.17.0).** The exponent box (a≤3, b≤2, c≤1) and the
+> flavor points {1,2,5} are the **ℤ₃₆₀ founding-instance** structure
+> (360 = 2³·3²·5), not a modulus-free abstraction. The surviving SU(2)_A
+> depends specifically on **5 appearing to the first power** (c≤1 makes
+> d↔5d a Z₂ doublet; a context modulus carrying 5² would give Z₃ and
+> break it). So §4 rides on 360 as a fixed *founding-instance* modulus —
+> a legitimate named context under v0.17.0, not the withdrawn universal
+> claim; a different context modulus selects a different fiber structure.
+
 - **SU(2)_A from the 5-fiber — holds (exact).** d ↔ 5d is a Z₂ doublet;
   σ₁ = T₅+T₅†, σ₂ = i(T₅−T₅†), σ₃ = [T₅,T₅†] close an **exact su(2)**
   (residual 0, machine precision). Orientation fix: the literal

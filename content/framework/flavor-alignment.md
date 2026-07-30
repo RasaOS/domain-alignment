@@ -100,7 +100,9 @@ the aligned corner (θ₂₃ → 0) — the opposite of the observed ≈49°.
 **What fixes θ₂₃ in the implementation** (`github.com/ChazzCoin/Yukawa-Emergence`,
 source audit → `calculations/flavor-transport/`): the quantity the code
 relaxes is a **phase-harmonic misalignment energy** on the divisor-360
-circle, E = Σₙ wₙ(1 − cos(n·Δφ)) — a circle-alignment penalty, not the
+circle (the code's ℤ₃₆₀ engineering modulus for the lepton phases, not
+flavor space's own cycle), E = Σₙ wₙ(1 − cos(n·Δφ)) — a circle-alignment
+penalty, not the
 commutator 𝓔 — and the atmospheric angle is then selected by **scoring
 against the measured value**: `pmns_score(…, target=(θ₁₂,θ₁₃,θ₂₃) =
 (33.4°, 8.6°, 45.0°))` ranked by closeness, with a cost

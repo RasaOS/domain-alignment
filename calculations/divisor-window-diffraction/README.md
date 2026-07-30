@@ -126,6 +126,24 @@ derives no scale — the scale-freedom wall is untouched. And the spectrum-densi
 numbers are threshold-limited; the *unbounded* claim rests on the theorem, the
 numerics only exhibit >24.
 
+## Contextual note (added 2026-07-30, on CKR's challenge)
+
+CKR flagged that comparing a *quasicrystal's* spectrum against **D₃₆₀** imports
+the wrong context: per the emergence pivot (v0.17.0) selection is contextual —
+"the cycle is the context's own" — and ℤ₃₆₀'s divisors are the *cyclic/periodic*
+context's answer, not the golden context's. He is right. Two clarifications that
+leave the verdict intact but fix the framing: **(1)** the load-bearing result is
+*finite-vs-dense*, not *360-vs-dense* — by the ℤ-module theorem an aperiodic
+model set's Bragg support is dense/infinite against **any** finite cycle (there
+is no finite *golden* cycle either; the φ-orbit is φⁿ for all n). So D₃₆₀ was
+only a concrete stand-in for "a finite founding instance," and the conclusion is
+cycle-agnostic. **(2)** The *contextually correct* object for the golden
+quasicrystal is the **ℤ[φ]-unit / φ-inflation orbit**, which is exactly where
+`fourier-module-selection` found the **bright** peaks — i.e. the golden context's
+selection lives in the **amplitudes** (window-set intensities), not the dense
+positions. That is the subject of the follow-on topic
+[`window-amplitude-law`](../window-amplitude-law/README.md).
+
 ## Canon disposition
 
 No `content/` edit is forced — this **corroborates** existing canon rather than

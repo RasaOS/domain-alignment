@@ -46,6 +46,38 @@ calculations/
    version (it is lab provenance, like `reference/`); the canon changes
    it motivates do.
 
+## Projectors declare their context (the D₃₆₀ rule)
+
+Every selection projector, allowed-mode set, or divisor mask in a
+calculation **must name the context it belongs to.** The founding
+instance **D₃₆₀** (the 24 divisors of 360) is the **ℤ₃₆₀ context only** —
+the ring-test / Base-60 engineering modulus. It is **not** a universal,
+context-free selector: the universal claim was **withdrawn at v0.17.0**
+("the cycle is the context's own"); each context's allowed set emerges
+from its own symmetry via **[P,H] = 0**, composed across contexts by
+**gcd/LCM**.
+
+- **Allowed:** D₃₆₀ as an explicitly-labeled context ("in the ℤ₃₆₀
+  context", "the founding modulus"), as a negative control, or as a
+  caveated finite-cycle stand-in — say so in the frontmatter *and* a code
+  comment.
+- **Forbidden (the bug this rule catches):** applying D₃₆₀ (or
+  `divisor_lattice([(2,3),(3,2),(5,1)])`, or `χ₃₆₀`, or a 360-modulus
+  ring) to a context whose own cycle is **not** 360 — a quasicrystal
+  (context = the golden φ-orbit / ℤ[φ] units), a triad (ℤ₃), a KK tower
+  (its own modulus), spacetime, or a generic quantum problem — without
+  first deriving *that* context's allowed set. The same rule catches
+  **any** hardcoded universal projector (a fixed N, a fixed divisor set,
+  a fixed mask applied context-free) whether or not the number is 360.
+- **Not a projector, always fine:** 360 as **degrees** (360°, the golden
+  angle 360/φ²), a Base-60 numeric fact, a time unit (3600 s, 365.25 d),
+  the φ-digit strings (0.2360, 4.2360), a git hash, or the corpus **track
+  names** A360/B360/D360/S360/E360/R360.
+
+A projector without a named context does not ship. *(Rule added
+2026-07-30 after the `divisor-window-diffraction` import-the-wrong-cycle
+slip; audit: `projector-360-audit` workflow.)*
+
 ## Index
 
 | Topic | Date | Status | Question | Verdict |

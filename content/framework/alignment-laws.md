@@ -20,6 +20,23 @@ rigorous-register document in the corpus — every law is equipped with a
 concrete experiment that can say *no*. Canonical equation homes are in
 [../EQUATIONS.md](../EQUATIONS.md); this file is the laws' home.
 
+> **Context note (v0.17.0 — the D₃₆₀ in every law below is the *founding
+> instance*, not a universal claim).** Each law is written on the ℤ₃₆₀
+> founding cycle for concreteness: D₃₆₀ = the 24 divisors of 360, the
+> ring-test / Base-60 engineering modulus. The **universal** reading was
+> **withdrawn at v0.17.0** — selection is contextual ("the cycle is the
+> context's own"), so the context-general form of every "n ∈ D₃₆₀" below
+> is **n ∈ D_{N(t)} / σ(H)**: the allowed set of *that* context, fixed by
+> its own symmetry (**[P,H] = 0**) and composed across contexts by
+> **gcd/LCM**. D₃₆₀ is **never** applied to a context whose own cycle is
+> not 360 — a quasicrystal's is the golden φ-orbit / ℤ[φ] units;
+> spacetime's (Law 5), a triad's, a KK tower's are their own. This aligns
+> the laws with [../EQUATIONS.md](../EQUATIONS.md) (rows A₃₆₀, Ŝ₃₆₀,
+> Divisor law — already tagged "founding instance; universal claim
+> withdrawn v0.17.0"). *Drift caught 2026-07-30 by
+> `calculations/gravity-coupling` + `divisor-window-diffraction`;
+> doc-sync consistency patch, no axiom changed.*
+
 ---
 
 ## The nine laws

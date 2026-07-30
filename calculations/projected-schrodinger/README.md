@@ -19,6 +19,19 @@ register: rigorous (numerical validation)
 
 # What the selection-rule projector does to Schrödinger's equation
 
+> **Context relabel (added 2026-07-30).** This topic (v0.16.1, *pre*-pivot)
+> applies the **fixed** ±D₃₆₀ mask to a quantum pendulum (Mathieu) — a
+> context whose own cycle is **not** 360. Per the projector-context rule
+> (`calculations/README.md`), D₃₆₀ here is the **ℤ₃₆₀ context's** mask, not
+> a universal law; a generic dynamical problem has its own emergent allowed
+> set fixed by its own symmetry ([P,H] = 0). **The math is unaffected** —
+> hard `P_D Ĥ P_D` is a Hermitian Galerkin truncation and the §12 soft rule
+> is non-unitary *for any fixed mask*; read the pendulum run as "what an
+> arbitrary fixed mode-mask does," not "nature obeys D₃₆₀." The physical
+> claim that a fixed table is *the* law was refuted downstream in
+> `calculations/emergence-stress-test` (fixed P_D₃₆₀ commutes with no
+> generic context). No re-run needed; framing relabeled.
+
 ## Question
 
 After the registry reframed the selection rule as an operator with host

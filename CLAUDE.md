@@ -37,6 +37,17 @@ search for resonance); scale is forever relative; and the same
 harmonic law extends through water and consciousness to civilization.
 Full statement: `content/PHILOSOPHY.md`.
 
+**Projector-context rule (enforced 2026-07-30).** D₃₆₀ (the divisors of
+360) is the **ℤ₃₆₀ context and the Base-60 engineering modulus only** —
+never a universal or cross-context selector (universal claim withdrawn
+v0.17.0). Every calculation and every equation states its context and
+derives the allowed set from *that* context's symmetry ([P,H] = 0;
+gcd/LCM composition): a quasicrystal's cycle is the golden φ-orbit / ℤ[φ]
+units, and spacetime's / a triad's / a KK tower's are their own — never
+imported ±D₃₆₀. Degrees (360°), φ-digit strings, time units, and the
+`D360`/`E360`… track names are not projectors. Lab-notebook form of the
+rule: `calculations/README.md` § "Projectors declare their context".
+
 **The corpus has six tracks** (see `content/CORPUS.md`): A360 theory ·
 B360 Base-60 math · D360 device design · S360 system design · E360
 resonant energy · R360 resonant language. Each ingested document

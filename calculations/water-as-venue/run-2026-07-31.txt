@@ -1,0 +1,134 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4 | branch claude/4d-emergent-triadic-closure-2ebb98
+date 2026-07-31 | corpus v0.20.5 | cmd: python3 water_as_venue.py
+water-as-venue (REWORKED) — can water host a discriminating observable?
+==============================================================================
+
+(A) GROUND TRUTH (independent validations; identities labelled as such)
+    A1 Doppler FWHM/nu for H2O @296K: 2.904e-06 vs standard formula 2.904e-06: PASS
+    A2 |D_60|=12, |D_360|=24; first forbidden index = 7 for BOTH: PASS
+    A3 Debye peak 1/(2*pi*tau) = 19.24 GHz vs lit ~19.4: PASS
+    IDENTITY (not a gate): Q_Debye = 1/(2*sqrt(3)) = 0.2887 for ANY Debye lineshape — tautological; the
+    first draft counted it as a passed gate. It only says a relaxation is
+    not a resonance.
+
+(B) THE VENUE SPEC — corrected
+    B1 A penalty is detectable (RESOLVED test) if the linewidth is narrower
+       than the allowed/forbidden spacing. To identify WHICH n is gapped up
+       to N you need Q >~ N; but to DISCRIMINATE at all you only need to
+       resolve the FIRST forbidden tooth: n = 7 for both D_60 and
+       D_360. So the honest bar is Q >~ 7, not Q >~ 60/360.
+    B2 CORPUS-INTERNAL CHECK (replaces the first draft's strawman): the
+       corpus's OWN Coherence Domain Law is L = lambda/2 of the DRIVING
+       wave, 'e.g. Schumann' (resonance-equations.md; EQUATIONS.md).
+       In water at 7.83 Hz the index is sqrt(eps_s) = 8.85, so
+       lambda = 4.324e+06 m and L = lambda/2 = 2.162e+06 m (2162 km).
+       The coherence-domain literature the corpus CITES gives L ~ 1e-7 m
+       (~100 nm, set by the ~12 eV transition). Ratio: 2.2e+13x.
+    -> the corpus's own law, applied to its own example driver, contradicts
+       its own cited source by ~13 orders. This is a corpus-internal
+       inconsistency (doc-sync flag), stronger and fairer than testing
+       water's intrinsic 1-30 Hz spectrum — which the corpus never claims
+       (its D_60 menu is a BRAINWAVE claim; water is 'the local meter'),
+       and which canon retired at v0.17.0 anyway.
+
+(C) LIQUID WATER, VIBRATIONAL SECTOR — resolution is NOT the blocker
+    band              Q_envelope   Q_homogeneous  vs bar Q>7
+    H-bond stretch           1.7               —  fails
+    libration                2.0               —  fails
+    HOH bend                18.3          31-155  CLEARS
+    OH stretch               9.1          29-128  CLEARS
+    envelope Qmax = 18.3 > 7 -> CLEARS the discriminating bar (PASS)
+    and the ENVELOPE widths are inhomogeneous upper bounds; homogeneous
+    widths (2D-IR / photon echo, T2 ~ 100-400 fs) give Q ~ 29-128, which
+    clears even the full D_60 bar. 2D-IR and echo methods strip
+    inhomogeneous broadening outright.
+    => THE FIRST DRAFT'S CENTRAL NEGATIVE IS WITHDRAWN. Liquid water's
+       vibrational sector is NOT too damped to discriminate. What it
+       actually lacks is an INDEX: a disordered liquid has no discrete
+       integer cycle for a divisor to act on (spec item 2), which is a
+       different — and stronger — objection than damping.
+
+(D) NEW RESULT: an integrated (Q-INDEPENDENT) bound on lambda
+    If the penalty displaces forbidden modes out of a band, the surviving
+    oscillator strength is |D_N|/N — no resolution required (f-sum rule):
+      N=  12: surviving fraction |D_N|/N = 0.500  -> integrated DEFICIT 50%
+      N=  60: surviving fraction |D_N|/N = 0.200  -> integrated DEFICIT 80%
+      N= 360: surviving fraction |D_N|/N = 0.067  -> integrated DEFICIT 93%
+    MEASURED: standard force fields and AIMD reproduce liquid water's IR/
+    Raman band intensities to TENS OF PERCENT (CITED). An 80-93% integrated
+    deficit is excluded by that agreement.
+    -> This BOUNDS lambda in liquid water's vibrational sector using data
+       that already exists, with zero resolution and zero new hardware —
+       turning the first draft's flattest negative into an actual number.
+       (Caveat: the bound presumes an index n exists to be gapped; see C.)
+
+(E) WATER SECTOR CENSUS against the spec
+    E1 LIQUID vibrational: Q ok (C). FAILS spec-2 — a disordered liquid has
+       no discrete nature-imposed integer index for a divisor to act on.
+    E2 PROTON SPIN: Q ~ 5e9 (T2 ~ 3 s) — but Larmor is CONTINUOUS in an
+       EXPERIMENTER-set field, so there is no discrete cycle (spec-2) and
+       the experimenter sets the scale (spec-3). By the framework's OWN
+       [P,H]=0 criterion, a free spin in a uniform field predicts NO
+       selection. => a NULL CATEGORY: neither a find (as the draft claimed)
+       nor a defeat. Demoted.
+    E3 DILUTE WATER VAPOUR — THE SECTOR THE DRAFT MISSED, and the only one
+       meeting spec items 1 AND 2:
+         Q(Doppler-limited, 296K) = 3.44e+05; ~1e3-2e4 at 1 atm; ~1e7 at 1 mbar
+         => clears even the full D_360 bar by 1e3x
+         discrete NATURE-imposed integer labels (v, J, K_a, K_c) fixed by
+         the molecule's own C_2v symmetry — not by the experimenter (spec-3)
+       BUT (decisive, CITED): HITRAN-class water line lists are essentially
+       COMPLETE and reproduced by a standard effective Hamiltonian with NO
+       missing lines. So if CKR names an N acting on J or v, that test is
+       ALREADY RUN AND ALREADY NEGATIVE. The VENUE is live; the obvious
+       projector choices are not.
+
+(F) ORTHO/PARA — water DOES carry an integer-indexed selection rule
+    Nuclear-spin permutation symmetry forbids half the K_a-K_c parities to
+    each isomer, with 3:1 (ortho:para) statistical weights. So the draft's
+    'where water has coherence it demonstrably has none [no selection]' is
+    WRONG. Water has a real, exact, integer-indexed selection rule.
+    The point that survives: it is FULLY STANDARD (Fermi statistics + C_2v),
+    predicted with no free parameter, and it is a PARITY rule, not a divisor
+    rule. It is an existence proof that arithmetic selection operates in
+    water — and simultaneously an example of the likelihood-ratio-1 trap:
+    the framework would 'explain' something already exactly explained.
+
+==============================================================================
+VERDICT: gates PASS.
+WATER IS NOT THE OBSTACLE — AND THAT IS THE FINDING.
+Corrected ranking of what actually blocks a discriminating test:
+  (1) BINDING, THEORY-SIDE, VENUE-INDEPENDENT: the framework has not named
+      the CYCLE — which integer index, and which N — for ANY water context,
+      and lambda is a free parameter so no suppression MAGNITUDE is
+      predicted. Null -> 'lambda small'; signal -> 'some other physics'.
+      Likelihood ratio 1 in both directions, in every venue. This is the
+      amplitude/orientation wall arriving in a new venue.
+  (2) NO DISCRETE INDEX IN A LIQUID: a disordered room-temperature liquid
+      supplies no integer cycle for a divisor to act on. (This, NOT damping,
+      is why bulk liquid water fails — the draft had the wrong reason.)
+  (3) ENGINEERED-VS-NATURAL: if the experimenter's DSP applies the filter,
+      standard physics predicts the identical outcome.
+  RESOLUTION IS NOT A BLOCKER (withdrawn): water clears the honest Q>7 bar,
+  homogeneous linewidths clear even Q>60, and integrated sum-rule signatures
+  need no resolution at all.
+WHAT WATER ACTUALLY OFFERS (both directions, honestly booked):
+  + Its VAPOUR-phase rotational spectrum clears the Q spec by 1e3x with a
+    genuinely discrete, nature-imposed integer index — the best-qualified
+    venue found anywhere in this investigation. (But HITRAN completeness
+    means the obvious J/v projectors are already excluded.)
+  + An integrated sum-rule BOUND on lambda in the liquid is available today
+    from existing IR/Raman intensity agreement — a real number, no hardware.
+  + Ortho/para proves integer selection rules do operate in water.
+  - None of this is discriminating until the framework names the index, the
+    N, and a predicted magnitude.
+THE ONE SEAM LEFT OPEN (and scale-freedom does NOT block it): a
+PRE-REGISTERED DIMENSIONLESS RATIO — e.g. the predicted A(7)/A(6) at fixed
+drive and distance, stated BEFORE the run. Adjacent-n ratios share the
+absorption and cascade baseline to first order, so most systematic
+uncertainty cancels. A ratio is dimensionless, so the scale-freedom theorem
+permits it. Absent such a ratio, NO venue — water, cavity, ion trap, or
+Mossbauer — can ever be discriminating. 'Water' was never the load-bearing
+word; the missing input is the theory's.
+==============================================================================

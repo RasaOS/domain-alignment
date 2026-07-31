@@ -1,0 +1,62 @@
+### drive-running-fixed-point — run capture 2026-07-30
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7 | numpy: 2.4.4
+### cmd: python3 calculations/drive-running-fixed-point/drive_running_fixed_point.py
+
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+drive-running-fixed-point — does a running drive force a scale/value?
+============================================================================
+
+(A1) ASYMPTOTIC FREEDOM → dimensional transmutation forces a SCALE
+    beta=-b0 g^3 (b0=0.5), g0=0.3 at mu0=1.0
+    analytic transmuted scale  Lambda = mu0 exp(-1/(2 b0 g0^2)) = 1.4945e-05
+    numeric flow blows up near  mu ~ 1.4944e-05   (matches)
+    -> a dimensionless coupling + running GENERATES a scale Lambda (rel. to mu0).
+       GATE: PASS  (BUT: the scale is relative to mu0 —
+       the transmutation trap: a RATIO forced, an absolute scale still needs mu0.)
+
+(A2) BANKS-ZAKS → a nontrivial fixed point forces a dimensionless VALUE
+    beta=-b0 g^3 + b1 g^5 (b0=0.8, b1=0.5)  ->  g* = sqrt(b0/b1) = 1.26491
+    IR flow from g=0.5 g*: ends at g = 1.26491
+    IR flow from g=1.5 g*: ends at g = 1.26491
+    -> the IR flow is ATTRACTED to g* from both sides: a FORCED dimensionless
+       value (the conformal-window mechanism; asymptotic safety does the UV
+       analog and fixed the Higgs mass). GATE: PASS
+
+(B1) THE TRAP: if you CHOOSE beta, the fixed point sits ANYWHERE you want
+      desired g*    chosen (b0,b1)          g*=sqrt(b0/b1)   matches target?
+        0.30        b0= 0.090, b1=1.000         0.30000          True
+        1.00        b0= 1.000, b1=1.000         1.00000          True
+        2.50        b0= 6.250, b1=1.000         2.50000          True
+        7.00        b0=49.000, b1=1.000         7.00000          True
+    -> the fixed-point LOCATION g*=sqrt(b0/b1) is whatever you choose (b0,b1) to
+       make it — ANY value, exactly. So 'we found a fixed point' when you pick
+       beta is the RG numerology trap: zero information, like the 137 null. A
+       legitimate fixed point must have beta DERIVED from structure, not chosen.
+
+(B2) DOES THE FRAMEWORK DERIVE A BETA? — its selection is scale-INDEPENDENT
+    context N=360: allowed set = 24 divisors, identical at every scale (d(allowed)/d(ln mu) = 0): running present? False
+    context N=2160: allowed set = 40 divisors, identical at every scale (d(allowed)/d(ln mu) = 0): running present? False
+    -> the divisor/selection structure is KINEMATIC: a fixed allowed-set per
+       context, with NO intrinsic scale-dependence. There is no beta function to
+       test. To make it run you must ADD a rule (a context flow N=N(mu), or a
+       coupling flow beta(g)) — which the framework does NOT specify. So any
+       running is an INPUT, and (by B1) choosing it to have a fixed point is
+       numerology. The framework cannot FORCE a fixed point.
+
+============================================================================
+VERDICT: GATES PASS.
+The ROUTE is real (Part A, validated): a running coupling forces a scale by
+transmutation [Lambda=mu0 exp(-1/2b0g0^2)] and a dimensionless VALUE at a
+Banks-Zaks fixed point [g*=sqrt(b0/b1)] — exactly how asymptotic safety fixed
+the Higgs. BUT the FRAMEWORK does not supply it: its selection is KINEMATIC (a
+fixed allowed-set per context, scale-independent), so it has NO intrinsic
+running and NO beta to test. You can ADD a running, but it is an input — and
+(B1) choosing it to land a fixed point at any value is the RG numerology trap,
+zero information. So: give the drive a running and test for a fixed point ->
+the mechanism works, the framework doesn't force one, and a forced fixed point
+would require a DERIVED beta (a genuine scale-dependent dynamics) the framework
+does not have. This precisely locates the last missing piece: not a number to
+guess, but a DERIVED running. Kinematics (selection) it has; dynamics (a beta
+function) it lacks — and the beta function is exactly what forces the scale.
+============================================================================

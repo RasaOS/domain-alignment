@@ -41,18 +41,37 @@ concrete experiment that can say *no*. Canonical equation homes are in
 
 ## The nine laws
 
-### Law 1 — Harmonic Selection (A₃₆₀)
+### Law 1 — Harmonic Selection (sub-cycle form)
 
-- **Axiom:** reality supports only harmonics whose index divides 360
-  (n ∈ D₃₆₀); all fields are superpositions of allowed modes.
-- **Equations:** Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx}; projector
-  Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx}; permitted-only energy density
-  T₀₀(x) = Σ_{n∈D₃₆₀} |aₙ(x)|² h₀₀^(n).
-- **Falsifiable:** a phase-array/cavity driven at a **forbidden** index
-  shows no persistent line above noise; divisor modes light up
+> **Restated v0.27.0 (the sub-cycle correction).** The pre-v0.27.0 form —
+> "reality supports only harmonics whose index divides N (n ∈ D_N)" — is
+> **withdrawn as a mode set**: D_N is not closed under mode addition, not
+> closed under negation (so its projector maps a real field to a complex
+> one), and not Aut(ℤ_N)-invariant (so it violates the reflection symmetry
+> and fails Law 2's own [P,H] = 0 criterion). See
+> [harmonic-law.md](harmonic-law.md) for the full correction note.
+
+- **Axiom:** a context of cycle N carries **d(N) sectors**, one per divisor
+  m | N. Within sector m, reality supports exactly the harmonics the
+  sub-cycle divides — n ∈ V_m = { n : m | n } = m·ℤ_N. All fields are
+  superpositions of that sector's allowed modes; a surviving field has
+  period N/m (a commensurate superstructure).
+- **Equations:** Ψ(x) = Σ_{n∈V_m} aₙe^{inx}; projector
+  P̂_m[f] = Σ_{n∈V_m} aₙe^{inx}; permitted-only energy density
+  T₀₀(x) = Σ_{n∈V_m} |aₙ(x)|² h₀₀^(n).
+- **Why V_m and not D_N:** V_m is a *subgroup*, hence closed under mode
+  mixing (so a nonlinear vertex cannot generate forbidden modes), real,
+  and symmetry-protected — it is the fixed-point set of translation by
+  N/m. Closure under mode addition singles out **exactly d(N)** such sets,
+  one per divisor: the divisors index the sectors.
+- **Falsifiable:** a phase-array/cavity driven at a mode **outside** the
+  sector shows no persistent line above noise; in-sector modes light up
   immediately. **Device:** 12-element ring (Utron) or 8-cavity Casimir
-  array, drive pattern φ_k = 2πnk/N. **Pass:** forbidden modes
-  < −40 dBc. **Fail:** any reproducible non-divisor peak.
+  array, drive pattern φ_k = 2πnk/N. **Pass:** out-of-sector modes
+  < −40 dBc. **Fail:** any reproducible out-of-sector peak.
+  *(Honest scope, v0.27.0: this is now the standard commensurate-lock-in
+  signature — a positive result confirms the repaired law and standard
+  physics equally. See `calculations/sub-cycle-repair-vs-corpus/`.)*
   (The field-theory of this law: [selection-rule.md](selection-rule.md).)
 
 ### Law 2 — Contextual Selection (dynamic eigenbasis)

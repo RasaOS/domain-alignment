@@ -4,6 +4,75 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.27.0 — 2026-08-01
+
+### The sub-cycle correction — the founding law, repaired
+
+**Author ruling (CKR, 2026-08-01): take the sound law.** The corpus's single
+law is restated:
+
+> **"Only harmonics the sub-cycle divides persist."**
+
+The allowed set is no longer the divisors of the cycle but the **multiples of
+a sub-cycle** — `V_m = { n : m | n } = m·ℤ_N`, one sector per `m | N`.
+
+**Why it was forced.** As a *mode set*, `D_N` fails three independent tests,
+all coinciding at N ≤ 2 (verified exhaustively, `calculations/derive-n-from-symmetry/`):
+
+- **not closed under mode addition** — a pointwise nonlinear vertex convolves,
+  i.e. *adds* mode indices, so `U_int[P_D A]` cannot work: the projected field's
+  own self-interaction repopulates forbidden modes at the first vertex;
+- **not closed under negation** `n → −n` — and reality means `a₋ₙ = āₙ`, so the
+  old projector maps a **real** field to a complex one (max|Im| = 0.683 on ℤ₁₂);
+- **not Aut(ℤ_N)-invariant** — at benzene (N = 6) `‖[P_D, H]‖ ≈ 3e-15` but
+  `‖[P_D, σᵥ]‖ = 2.000`: it violates the reflection symmetry and so fails the
+  theory's **own** `[P,H] = 0` criterion against the full symmetry group.
+
+**What is vindicated.** The divisors were always the right organizing structure
+— as the **index**, not the content. Closure under mode addition (exactly what a
+nonlinear vertex demands) is *not* vacuous and singles out **exactly d(N)
+admissible allowed sets, one per divisor** — verified exhaustively over all 2^N
+subsets (ℤ₆ → 4, ℤ₈ → 4, ℤ₁₂ → 6); they are precisely the subgroups `m·ℤ_N`, and
+each is a **symmetry-protected sector** (the modes invariant under translation
+by N/m). The **gcd/LCM composition axiom survives exactly** and is upgraded from
+assertion to theorem: `V_m₁ ∩ V_m₂ = V_lcm`, `V_m₁ + V_m₂ = V_gcd` (verified over
+all pairs of divisors of 360).
+
+**What it costs.** Every specific allowed set changes. **D₃₆₀'s 24 members are no
+longer the allowed modes — 24 is now the number of *sectors*** (one per divisor),
+and sector m has 360/m modes. Predictions keyed to `k | N` re-key to `k ≡ 0 mod m`
+(the first forbidden index moves 7 → 1; an arithmetic signature becomes a periodic
+comb). And the repaired law **is** a commensurate superstructure — Bloch folding,
+CDW lock-in, umklapp selection, ℤ_N discrete time crystals: correct, physically
+real, and **already known**. The theory trades novelty for soundness; that trade
+was the author's explicit ruling.
+
+### Files
+
+- `content/framework/harmonic-law.md` — the law restated; full correction note;
+  §1 Harmonic redefined; §3 Alignment Formula rewritten (`Σ_{n∈V_m}`), the "24"
+  relocated to sectors.
+- `content/PHILOSOPHY.md` — the manifesto law + a sub-cycle paragraph beside the
+  emergence-pivot paragraph.
+- `content/framework/selection-rule.md` — correction note; §3 projector `P_D → P_m`;
+  **new §3a** deriving why the projector must be a subgroup projector (the
+  three-property table).
+- `content/framework/alignment-laws.md` — **Law 1 restated** in sub-cycle form,
+  with the old form explicitly withdrawn and the falsification test's scope
+  honestly narrowed (it is now the standard commensurate-lock-in signature).
+- `content/EQUATIONS.md` — registry banner + three rows restated (Alignment
+  Formula, projector `Ŝ₃₆₀ → P̂_m`, divisor law → sector law).
+- `content/CORPUS.md`, `content/vocabulary.md`, `content/framework/README.md`,
+  `resonance-alphabet.md`, `living-substrate.md` — law restatement propagated.
+- `CLAUDE.md` — the domain contract's one-paragraph theory summary.
+
+**Provenance:** `calculations/derive-n-from-symmetry/` (the trilemma + the three
+kill-shots) and `calculations/sub-cycle-repair-vs-corpus/` (the repair verified,
+composition preserved, cost quantified) — both adversarially verified
+(wf_55d7e597, 3 lenses, unanimous needs-correction incorporated).
+
+---
+
 ## 0.26.0 — 2026-07-27
 
 ### The Standard Model Parameter Registry — a living gap-map (`content/tables/sm-parameters.md`)

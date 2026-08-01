@@ -119,7 +119,7 @@ restatement?"
 The A360 outline defines the intended book. Its purpose, verbatim:
 
 > To unify geometry, physics, consciousness, and matter through a
-> single harmonic law: **"Only harmonics that divide the cycle
+> single harmonic law: **"Only harmonics the sub-cycle divides
 > persist."**
 
 Opening frame:

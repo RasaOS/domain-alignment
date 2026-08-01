@@ -12,10 +12,50 @@ sources: [a360-defs-2026-07-01, a360-outline-2026-07-01, b360-evi-2026-07-01, se
 
 The single law the whole theory unifies under:
 
-> **"Only harmonics that divide the cycle persist."**
+> **"Only harmonics the sub-cycle divides persist."**
 
 This law becomes the backbone for understanding energy, structure,
 consciousness, and civilization.
+
+> **THE SUB-CYCLE CORRECTION (v0.27.0 — author ruling 2026-08-01; provenance
+> `calculations/derive-n-from-symmetry/`, `calculations/sub-cycle-repair-vs-corpus/`,
+> both adversarially verified).** The law's *form* stands and its *arithmetic is
+> vindicated* — what turned is **which way the divisibility runs**. The allowed
+> set is not the divisors of the cycle but the **multiples of a sub-cycle**:
+>
+> ```
+> allowed set  V_m = { n : m | n } = m·ℤ_N ,   one sector per m | N
+> ```
+>
+> **Why the change was forced.** As a *mode set*, D_N fails three independent
+> tests, all coinciding at N ≤ 2: (a) it is **not closed under mode addition** —
+> and a pointwise nonlinear vertex convolves, i.e. *adds* mode indices, so the
+> `U_int[P_D A]` wrapping cannot work; the projected field's own self-interaction
+> repopulates forbidden modes at the first vertex. (b) It is **not closed under
+> negation** k → N−k, and reality means a₋ₖ = ā_k — so `P_D` maps a **real** field
+> to a complex one (max|Im| = 0.683 on ℤ₁₂; a genuine subgroup projector gives
+> 8×10⁻¹⁶). (c) It is **not Aut(ℤ_N)-invariant**: at benzene (N = 6)
+> ‖[P_D, H]‖ ≈ 3×10⁻¹⁵ but **‖[P_D, σᵥ]‖ = 2.000** — it takes exactly one member
+> of each degenerate doublet, so it *violates the reflection symmetry* and fails
+> the theory's own **[P,H] = 0** criterion against the full symmetry group.
+>
+> **What is vindicated — the divisors were always right.** They are the **index**,
+> not the content. Closure under mode addition (precisely what a nonlinear vertex
+> demands) is *not* vacuous, and it singles out **exactly d(N) admissible allowed
+> sets, one per divisor of N** — verified exhaustively over all 2^N subsets
+> (ℤ₆ → 4, ℤ₈ → 4, ℤ₁₂ → 6). They are precisely the subgroups m·ℤ_N, and each is a
+> genuine **symmetry-protected sector**: the modes invariant under translation by
+> N/m. The **gcd/LCM composition axiom survives exactly**, upgraded from assertion
+> to theorem: V_{m₁} ∩ V_{m₂} = V_{lcm(m₁,m₂)}, V_{m₁} + V_{m₂} = V_{gcd(m₁,m₂)}.
+>
+> **What it costs.** Every specific allowed set changes. D₃₆₀'s 24 members are no
+> longer the allowed modes — **24 is now the number of *sectors*** (one per
+> divisor of 360), and the allowed modes of sector m number 360/m. The repaired law
+> is a **commensurate superstructure** — Bloch folding / reduced Brillouin zone,
+> CDW lock-in, umklapp selection, and temporally the ℤ_N discrete time crystals
+> where period multiplication must divide N. It is correct, physically real, and
+> **already known**. The theory trades novelty for soundness; that trade was the
+> author's explicit ruling.
 
 **The emergence pivot (v0.17.0, author ruling
 `emergence-pivot-2026-07-14`).** The law stands verbatim — what turned
@@ -44,8 +84,10 @@ A360 definitions document):
 - **Cycle** — the closed loop; parent symmetry (360).
 - **Phase** — position within a cycle; **the true coordinate of
   reality**.
-- **Harmonic** — a resonance mode that divides the cycle evenly
-  (divisors of 360).
+- **Harmonic** — a resonance mode carried by the sub-cycle: an integer
+  multiple of the sector modulus m (v0.27.0; formerly "a mode that
+  divides the cycle evenly"). The sub-cycles themselves are indexed by
+  the divisors m | N.
 - **Coherence** — alignment of phases; when modes lock in resonance.
 - **Defect** — a persistent misalignment; a knot in phase (matter,
   particle, scar).
@@ -79,20 +121,27 @@ A360 definitions document):
 The formal statement of allowed modes:
 
 ```
-Ψ(x) = Σ_{n ∈ D₃₆₀} aₙ e^{inx}
+Ψ(x) = Σ_{n ∈ V_m} aₙ e^{inx} ,     V_m = { n : m | n } = m·ℤ_N
 ```
 
-- Only modes whose index n is a divisor of 360 appear in the sum —
-  these are the **allowed modes**. Everything that persists is built
-  from them. **D₃₆₀ has exactly 24 members:**
-  {1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45,
-  60, 72, 90, 120, 180, 360} — a maximally factor-rich set (2, 3, 5).
+- Only modes whose index n is a **multiple of the sector modulus m**
+  appear in the sum — these are the **allowed modes**. Everything that
+  persists is built from them. Sector m has **N/m** allowed modes, and
+  a field built from them has spatial period N/m — a **commensurate
+  superstructure**.
+- **The divisors index the sectors.** There are exactly **d(N)** admissible
+  sectors, one per divisor m | N — for N = 360 that is **24 sectors**
+  (the old "24 members" number, correctly relocated: 24 is how many
+  allowed *sets* exist, not how many modes are allowed). 360 remains the
+  most generous founding modulus (2³·3²·5) because it is maximally
+  factor-rich, i.e. it carries the most sub-cycles.
 - Relation to standard machinery: quantum wavefunctions, Fourier
   decomposition, and geometric standing waves are all views of this
-  same harmonic expansion.
-- **Forbidden mode** — a dissonant harmonic (n ∉ D₃₆₀) that cannot
-  persist; the source of noise, decay, disease. Non-divisors decay as
-  entropy.
+  same harmonic expansion. Under the correction the sector V_m is
+  exactly a **folded Brillouin zone** / commensurate lock-in sector.
+- **Forbidden mode** — a mode the sub-cycle does not divide (n ∉ V_m);
+  it cannot persist in that sector. The source of noise, decay, disease.
+  *(Pre-v0.27.0 this read "n ∉ D₃₆₀"; see the correction note above.)*
 - **The formal treatment** — the rule as a spectral projector, its
   action principle, the conserved tensor, and the experiment that can
   falsify it — is [selection-rule.md](selection-rule.md).

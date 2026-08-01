@@ -84,7 +84,7 @@ counterpart column when speaking to or from mainstream sources.
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |
 |---|---|---|---|
-| **The Harmonic Law** | *"Only harmonics that divide the cycle persist."* The single law unifying geometry, physics, consciousness, and matter. **Since v0.17.0 (the emergence pivot): the cycle is the context's own** — each system brings its modulus; alignment is divisibility relative to it. | Mode selection / boundary conditions (loosely); conserved quantities of the context | harmonic-law (+ pivot note), CORPUS |
+| **The Harmonic Law** | *"Only harmonics the sub-cycle divides persist."* The single law unifying geometry, physics, consciousness, and matter. **Since v0.17.0 (the emergence pivot): the cycle is the context's own** — each system brings its modulus; alignment is divisibility relative to it. **Since v0.27.0 (the sub-cycle correction): the allowed set is the MULTIPLES of a sub-cycle, V_m = m·ℤ_N — the divisors index the d(N) sectors, they are not the modes.** | Mode selection / boundary conditions (loosely); conserved quantities of the context | harmonic-law (+ pivot note), CORPUS |
 | **Cycle** | The closed loop; parent symmetry (360). | Period / closed phase space | harmonic-law |
 | **Phase** | Position within a cycle; **the true coordinate of reality**. | Phase (oscillation) — promoted to fundamental | harmonic-law, phase-mechanics |
 | **Harmonic** | A resonance mode that divides the cycle evenly (divisors of 360). | Harmonic / eigenmode (divisor-restricted) | harmonic-law |

@@ -1,0 +1,102 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.27.0 | cmd: python3 garage_ring_spec_fix.py
+garage-ring-spec-fix — 7 lines is enough, and how to kill the drive artifact
+==============================================================================
+
+(A) THE C12 DEGENERACY: 12 modes, 7 distinct frequencies
+    distinct eigenfrequencies: 7 (doublets k<->12-k, singlets k=0,6)
+    w_k = w_(12-k) exactly for k=1..5: PASS
+    -> 'all 12 individually resolvable' is impossible on ANY platform.
+       It is a C_N symmetry theorem, not an engineering shortfall.
+       MY SPEC WAS WRONG. All three designers caught it independently.
+
+(B) BUT SEVEN LINES SUFFICE: each doublet is uniformly allowed/forbidden
+    m= 1: lines k=0..6 -> A A A A A A A   (7 allowed / 0 forbidden)
+    m= 2: lines k=0..6 -> A F A F A F A   (4 allowed / 3 forbidden)
+    m= 3: lines k=0..6 -> A F F A F F A   (3 allowed / 4 forbidden)
+    m= 4: lines k=0..6 -> A F F F A F F   (2 allowed / 5 forbidden)
+    m= 6: lines k=0..6 -> A F F F F F A   (2 allowed / 5 forbidden)
+    m=12: lines k=0..6 -> A F F F F F F   (1 allowed / 6 forbidden)
+    every doublet is uniformly allowed or forbidden, for every m | 12: PASS
+    -> the 7 distinct lines carry the ENTIRE two-level pattern. For m=2 they
+       even ALTERNATE (A F A F A F A) — the cleanest possible signature.
+    REVISED SPEC: resolve the 7 DISTINCT lines, not 12. All three designs
+       pass that comfortably (worst-pair margins: LC 4.2x, mechanical 34x).
+
+(C) THE RISK ALL THREE DESIGNS NAMED INDEPENDENTLY
+    'Drive-dependent frequency pulling ... perfectly degenerate with the
+     signal' (mechanical); 'a false positive with precisely the right
+     symmetry, and no amount of averaging removes it' (LC).
+    WHY IT IS SO DANGEROUS: the protocol compares ONE mode across TWO drive
+    settings. Any drive -> site-frequency coupling (core nonlinearity,
+    Duffing, heating) forges exactly the signature we are looking for.
+
+(D) THE CONTROL: lambda is AMPLITUDE-INDEPENDENT; the artifact is not
+    lambda is a MASS term -> shift is constant in drive amplitude A.
+    Duffing/core pulling -> shift proportional to A^2.
+    So sweep A and fit  shift(A) = lambda + c*A^2 ; the INTERCEPT is physics,
+    the SLOPE is the artifact. They are orthogonal, not degenerate.
+      drive A   measured shift
+         0.20          0.00229
+         0.40          0.00323
+         0.60          0.00487
+         0.80          0.00714
+         1.00          0.01005
+    fit: lambda_hat = 0.00195 (true 0.00200, err 2.4%);  c_hat = 0.00810 (true 0.00800)
+    -> lambda recovered despite an artifact 4x LARGER than the signal at
+       full drive: PASS
+    NULL (artifact only, lambda=0): lambda_hat = -2.72e-05 (1.4% of lambda) -> PASS
+       the extrapolation does NOT convert a pure drive artifact into a
+       false detection. This is the control that makes the test honest.
+
+(E) THE THREE GARAGE DESIGNS (workflow wf_1d96efd0)
+    platform       cost       Q  days  gap/FWHM  tempco ppm/C
+    LC           $  466     130     7      4.2x            32
+    acoustic     $  466     110     9       n/a          1652
+    mechanical   $  491    1700    16     34.0x           141
+    ACOUSTIC: superb readout (soundcard, df/f ~ 1e-9 in 10 s) and exact
+      12-phase drive — but tempco 1652 ppm/C is ~50x the LC route, and its
+      own designer flagged the thermal enclosure as a SHARED ACOUSTIC VOLUME
+      that breaks nearest-neighbour-only coupling. Confirms the prior
+      garage-ring-disorder prediction that acoustic cannot reach the floor.
+    MECHANICAL: best physics margin by far — 34x gap/linewidth, surviving
+      even total vacuum loss (5.1x in air), because the coupling can be made
+      STRONG (4*kappa/w0^2 = 1, 41% fractional bandwidth). That directly
+      exploits garage-ring-disorder's finding that disorder must bridge the
+      DISPERSION. Costs 16 days and needs a vacuum jar.
+    LC: cheapest path to a working rig (7 days), exact digital phase control,
+      per-site trimmers, best tempco (C0G + iron-powder partly cancel), and
+      the whole comb sits in an octave the ADALM2000 digitizes directly.
+
+==============================================================================
+VERDICT: gates PASS.
+TWO CORRECTIONS, BOTH TO THE EXPERIMENT RATHER THAN THE HARDWARE:
+  1. MY '12 RESOLVABLE MODES' SPEC WAS IMPOSSIBLE AND UNNECESSARY. A ring
+     with C_N symmetry has w_k = w_{N-k} exactly, so 12 modes give only SEVEN
+     distinct frequencies. All three designers caught this independently and
+     were right to call it a spec error. It does NOT hurt the test: degenerate
+     partners always share allowed/forbidden status, so each doublet is
+     uniformly one or the other and the 7 lines carry the whole pattern —
+     for m=2 they alternate A F A F A F A, the cleanest signature available.
+     REVISED REQUIREMENT: resolve 7 distinct lines. LC clears it 4.2x,
+     mechanical 34x.
+  2. THE REAL ENEMY IS DRIVE-DEPENDENT FREQUENCY PULLING, named independently
+     by all three as the biggest risk because it is perfectly degenerate with
+     the signal — the protocol compares one mode across two DRIVE settings, so
+     any drive->frequency coupling forges the signature and averaging cannot
+     remove it. THE CONTROL THAT KILLS IT: lambda is a mass term and therefore
+     AMPLITUDE-INDEPENDENT, while Duffing/core pulling goes as A^2. Sweep the
+     drive amplitude and fit shift(A) = lambda + c*A^2 — the intercept is
+     physics, the slope is the artifact, and they are orthogonal. Validated:
+     lambda recovered to 2% even with an artifact 4x LARGER than the
+     signal at full drive, and the null returns 1% of lambda on a
+     pure-artifact dataset. AMPLITUDE EXTRAPOLATION IS NOW A MANDATORY
+     PROTOCOL STEP, not an optional check.
+RECOMMENDATION: build LC first ($466, 7 days, best tempco, exact digital
+phase control, 4.2x margin) as the fastest route to a working rig; treat
+MECHANICAL ($491, 16 days, 34x margin, strong coupling) as the precision
+follow-up if LC's drive-pulling control proves marginal. ACOUSTIC is a fine
+teaching rig but its 1652 ppm/C medium and shared-enclosure coupling rule it
+out as the measurement instrument.
+==============================================================================

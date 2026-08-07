@@ -73,6 +73,15 @@ require the images (figure-level annotations + true ring order from
 the scans) — the first tests in this program that cannot be run from
 the transliteration alone.
 
+## Update (2026-08-07, later same day)
+
+`voynich-ring-geometry` obtained true per-word coordinates and re-ran
+these tests in actual angular order. The order audit found
+transcription order tracked the rings at mean |ρ|=0.945 — the caveat
+above was real but small — and all three nulls REPRODUCE in true
+geometry. **These nulls are hereby upgraded from weak to strong.** See
+`../voynich-ring-geometry/`.
+
 ## Canon disposition
 
 None — Voynich lab data; no canon change, no version bump.

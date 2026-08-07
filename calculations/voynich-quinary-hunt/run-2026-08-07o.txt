@@ -1,0 +1,53 @@
+# run capture — voynich-quinary-hunt
+# date: 2026-08-07T08:55:58Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-quinary-hunt/quinary_hunt.py
+
+========================================================================
+voynich-quinary-hunt: does any glyph act as 'five'?
+========================================================================
+[GT] anchors exact: PASS
+
+[GT] synthetic corpus: base 1:7129  2:3596  3:2415  4:1761
+X      tier-n     rho  inversions   combined freq (values ascending)
+v        5744   -1.00           0   7129  3596  2415  1761  1712  1559  1348  1125
+z        7310   -0.93           1   7129  3596  2415  1761  3547  1726  1134  903
+[GT] detector: best=v rho=-1.00 inv=0; control z rho=-0.93 inv=1  PASS
+
+------------------------------------------------------------------------
+THE HUNT — I-register (n-family cardinals), tier value 5
+
+real corpus: base 1:8  2:94  3:503  4:51
+X      tier-n     rho  inversions   combined freq (values ascending)
+k         124   -0.37           4   8  94  503  51  3  48  70  3
+r         106   -0.33           4   8  94  503  51  0  26  79  1
+ch         89   -0.31           4   8  94  503  51  12  18  58  1
+s         247   -0.17           4   8  94  503  51  3  72  165  7
+d        1136    0.25           4   8  94  503  51  20  214  882  20
+
+best candidate: 'k' rho=-0.37 inversions=4
+bar (calibrated on the detector BEFORE unblinding): rho <= -0.9 AND inversions == 0
+candidates clearing the bar: NONE
+
+------------------------------------------------------------------------
+SECONDARY — E-register tier (X + e-run = 4+k)
+
+real corpus (E): base 1:30  2:31  3:26
+X      tier-n     rho  inversions   combined freq (values ascending)
+cth       111   -0.60           2   30  31  26  94  16  1
+o          86   -0.26           2   30  31  26  20  44  21
+ch       2243   -0.09           2   30  31  26  1865  365  13
+sh       1578   -0.09           2   30  31  26  1245  321  12
+t         162   -0.09           2   30  31  26  100  57  5
+k         321   -0.03           3   30  31  26  142  158  20
+
+best E-tier candidate: 'cth' rho=-0.60 inversions=2
+
+========================================================================
+PRE-REGISTERED READINGS: TIER FOUND if some X reaches the
+detector's regime (rho<=-0.8, <=1 inversion); else NO TIER ->
+bounded-index system confirmed (no arithmetic above 4 and 3).
+========================================================================

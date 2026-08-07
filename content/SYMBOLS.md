@@ -367,7 +367,10 @@ mainstream must disambiguate these aloud:
 
 ---
 
-See also: [EQUATIONS.md](EQUATIONS.md) (the equation registry — every
+See also: [SYMBOLS-VISUAL.md](SYMBOLS-VISUAL.md) (the picture layer —
+one visual reading per glyph, plus the mainstream operators this
+registry does not index),
+[EQUATIONS.md](EQUATIONS.md) (the equation registry — every
 equation's canonical home and plain reading),
 [vocabulary.md](vocabulary.md) (the term lexicon + mainstream
 translation table), [tables/README.md](tables/README.md) (the numeric

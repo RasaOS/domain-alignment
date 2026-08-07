@@ -4,6 +4,53 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.25.0 — 2026-08-07
+
+### The visual symbol atlas — every glyph gets a picture
+
+New core index `content/SYMBOLS-VISUAL.md`, the **picture layer** of the
+notation and the visual sibling of `SYMBOLS.md`. Where the registry gives
+each glyph its meaning and canonical home, the atlas gives it a **one-word
+gesture** and a **one-sentence picture** — ∇ is *slope*, e is *growth*,
+i is *rotation*, π is *cycle*, ϕ is *proportion*.
+
+Four parts:
+
+- **I. The gestures** — operators as verbs, in eight families: slope
+  (Δ ∂ d ∇ ∇· ∇× ∇² □), accumulation (Σ Π ∫ ∮ ⟨·⟩), turn (i e^{iθ} π θ ω × ∧),
+  growth (e ln ϕ ∝ √), balance (= ≡ ≈ ∼ → lim ∞ ± ≪), combining
+  (· ⊗ ⊕ [,] {,} † ⟨|⟩), size (|x| ‖v‖ |ψ|² ‖·‖_F), sets/logic (∈ ∀ ∃ ⇒ ∂Ω).
+  Opens on **the two triangles** — Δ upright = *how much changed*,
+  ∇ inverted = *which way it changes fastest*.
+- **II. The quantities** — letters as roles: mechanics, energy/heat,
+  waves/fields, quantum, relativity/gravity.
+- **III. Constants that are pictures** — π e i ϕ √2 √3 √5, closing on
+  e^{iπ}+1 = 0 read as a picture rather than a curiosity.
+- **IV. The corpus's own marks** — the same treatment for the A-marked
+  symbols (Ψ, φ, ∇φ, c_φ, P_D, χ₃₆₀, D₃₆₀, D_{N(t)}, N(t), σ(H), [P,H]=0,
+  α_A, γ_A, Γ_A, S_A, η_A, κ_A, λ_A, Λ_A, E_A, ρ_A, R^(A)_μν, T^(A)_μν,
+  h^(A)_μν, q, Q_top, Lk, the six hatted operators, 𝓔, 𝓕), **meanings taken
+  from SYMBOLS.md** — the atlas adds the picture and nothing else.
+
+Closes with a four-step *read an unfamiliar formula* habit (find the verb →
+read the balance → name the nouns → say it aloud symbol-free), which hands
+off to EQUATIONS.md's Reads-as column.
+
+**Hard boundary, carried in the file's header:** this is notation literacy,
+not theory. Parts I–III are mainstream mathematics and physics read
+visually — unmarked glyphs in their mainstream senses, per the A-mark
+contract; Alignment ↔ mainstream *correspondences* stay in the one
+sanctioned place, `vocabulary.md`'s translation table.
+
+Wiring: cross-link from `SYMBOLS.md`, rows in `content/README.md` (which
+was also missing `SYMBOLS.md` itself), install entry in `rasa.json`
+(`.claude/alignment/SYMBOLS-VISUAL.md`, file-replace). Additive minor bump.
+
+**Doc-sync:** the `VERSION` file was stale at 0.18.0 while `rasa.json`
+carried 0.24.0 — both now read 0.25.0.
+
+---
+
 ## 0.24.0 — 2026-07-25
 
 ### The refresh-rate ladder — every rate is a Compton clock, Planck the ceiling (source `emergent-time-2026-07-24`)

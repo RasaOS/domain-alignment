@@ -1,0 +1,36 @@
+# run capture — voynich-line-boundary
+# date: 2026-08-07T22:19:15Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-line-boundary/line_boundary.py
+
+========================================================================
+voynich-line-boundary: does the closer handoff cross the break?
+========================================================================
+[GT] anchors exact: PASS (206 pages, 4117 paragraph lines)
+[GT] detector 'flow': cross z=+8.9 excess_last=0.0699 excess_2nd=-0.0018 ratio=8.97 (want fire+ratio>2): PASS
+[GT] detector 'state': cross z=+4.3 excess_last=0.0165 excess_2nd=0.0183 ratio=0.90 (want fire+ratio<1.5): PASS
+[GT] detector 'iid': cross z=+0.3 excess_last=0.0027 excess_2nd=0.0007 ratio=0.35 (want quiet): PASS
+
+------------------------------------------------------------------------
+R1  WITHIN-LINE REACH: MI(closer_t; first-unit_{t+k})
+   k=1: pairs= 28589  MI=0.1753 null=0.0062±0.0006  excess=0.1691  z=+298.4
+   k=2: pairs= 24720  MI=0.0126 null=0.0054±0.0006  excess=0.0073  z=+13.1
+   k=3: pairs= 20907  MI=0.0091 null=0.0064±0.0007  excess=0.0027  z=+4.0
+
+------------------------------------------------------------------------
+R2  CROSS-BREAK + R3 DISCRIMINATOR (null = within-page shuffles)
+   last word -> next-line first: pairs=3670  n=599  r=328  m=653  y=1516  l=434  s=140
+      MI=0.8247 null=0.8013±0.0096  z=+2.4  p_perm=0.0080
+   2ND-last word -> next-line first: pairs=3680  MI=0.7521 null=0.7410±0.0097  z=+1.1
+   B-variant last -> next-line SECOND word: pairs=3645  MI=0.7845 null=0.7539±0.0098  z=+3.1
+   discriminator ratio excess_last/excess_2nd = 2.10   (excess_last=0.0234, excess_2nd=0.0111; cross excess vs within-line k=1 excess: 0.14x)
+
+========================================================================
+PRE-REGISTERED READINGS: FLOW if R2 z>=3 AND ratio>=1.5;
+STATE SEAM if R2 z>=3 but ratio<1.5; SEALED RECORDS if R2 z<2
+(both variants).
+   R2 z=+2.4 (B-variant +3.1)   ratio=2.10
+========================================================================

@@ -1,0 +1,57 @@
+# run capture — voynich-state-scribes
+# date: 2026-08-07T05:24:03Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-state-scribes/state_scribes.py
+
+========================================================================
+voynich-state-scribes: does the state track the writer?
+========================================================================
+[GT] anchors exact: PASS; stream n=6783
+pages >=20 bits with a hand assignment: 48 (28 excluded lacking $H)
+hand page-counts: {'1': 1, '2': 32, '3': 4, '4': 1, '5': 2, 'X': 6, 'Y': 2}
+[GT] eta2 on synthetic random values: 0.119 (null 0.127±0.057, p=0.48) — PASS
+
+------------------------------------------------------------------------
+S1  VARIANCE BY HAND
+eta^2(page-state | hand) = 0.204  null 0.128±0.059  p=0.1110
+   hand 1: n= 1 pages  mean p(E)=0.727  sd=0.000  range [0.73,0.73]
+   hand 2: n=32 pages  mean p(E)=0.723  sd=0.185  range [0.32,1.00]
+   hand 3: n= 4 pages  mean p(E)=0.506  sd=0.175  range [0.33,0.79]
+   hand 4: n= 1 pages  mean p(E)=0.900  sd=0.000  range [0.90,0.90]
+   hand 5: n= 2 pages  mean p(E)=0.543  sd=0.257  range [0.29,0.80]
+   hand X: n= 6 pages  mean p(E)=0.573  sd=0.117  range [0.46,0.76]
+   hand Y: n= 2 pages  mean p(E)=0.516  sd=0.215  range [0.30,0.73]
+
+------------------------------------------------------------------------
+S2  CONFOUNDS: same pages, competing groupings
+   eta^2 by hand     = 0.204  (null 0.129±0.061, p=0.1270, k=7)
+   eta^2 by section  = 0.255  (null 0.104±0.055, p=0.0170, k=6)
+   eta^2 by language = 0.021  (null 0.022±0.026, p=0.3720, k=2)
+   hand x section page counts:
+      hand 1: {'H': 1}
+      hand 2: {'H': 12, 'B': 20}
+      hand 3: {'T': 1, 'C': 3}
+      hand 4: {'P': 1}
+      hand 5: {'H': 2}
+      hand X: {'S': 6}
+      hand Y: {'S': 2}
+
+------------------------------------------------------------------------
+S3  BOUNDARY JUMPS AND CARRY
+   hand-change            n=  32  jump=0.2725  null=0.1533±0.0228  z=+5.2
+   page-turn (same hand)  n= 171  jump=0.2012  null=0.1537±0.0093  z=+5.1
+   adjacent-page carry within-hand  n= 40  r=+0.335
+
+------------------------------------------------------------------------
+S4  WITHIN-HAND RANGE vs BINOMIAL NOISE
+   hand 2: pages=32  sd(p)=0.185  binomial-noise sd=0.066±0.010  z=+12.4  OVERDISPERSED
+
+========================================================================
+PRE-REGISTERED READINGS: STATE=SCRIBE if hand absorbs variance,
+levels separate, jumps align with hand changes, carry dies across
+hands, and within-hand spread ~ binomial noise. STATE=SYSTEM if
+single hands reproduce the multi-level range.
+========================================================================

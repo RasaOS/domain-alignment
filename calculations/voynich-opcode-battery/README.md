@@ -97,6 +97,19 @@ not yet run — blocked-host corpus access; literature values (~3.5+
 b/ch for comparable character models on Latin) quoted from memory, not
 computed here.
 
+## Correction (2026-08-07)
+
+`voynich-line-format` re-ran T3 with fair controls (the vertical
+statistic takes a max over 3 candidates; the baseline here was a single
+pair) and **overturns the "columnar field structure" reading**: the
+d=1 similarity decomposes into a 0.339 global word-grammar floor +
+0.069 *page-vocabulary* effect + only **+0.015 true column alignment**,
+and the cross-page same-position excess is +0.001. T3's *observations*
+(flat curve, horizontal ≈ baseline) stand; the columnar *mechanism*
+claimed for them does not — the effect is page-local vocabulary, and
+the line's real positional structure is at its **edges** (glyph-class
+level). See `../voynich-line-format/`. Run capture untouched.
+
 ## Canon disposition
 
 None — Voynich lab data; no canon files touched, no version bump.

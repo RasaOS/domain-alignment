@@ -1,0 +1,113 @@
+# run capture — voynich-line-format
+# date: 2026-08-07T03:36:36Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-line-format/line_format.py
+
+========================================================================
+voynich-line-format: S1 distance curve + S2 column map
+========================================================================
+[GT] lev tests PASS; full-corpus anchors EXACT (863/469/211); paragraph subset: daiin=834 aiin=425 dain=207 (34485 tokens, 4117 paragraph lines)
+
+------------------------------------------------------------------------
+S1  SIMILARITY vs LINE DISTANCE
+single-pair baselines: random same-page 0.2188 | cross-page same-j 0.1949 | cross-page random-j 0.1936
+cross-page positional excess (same-j minus random-j): +0.0013
+MAX-OF-3 baselines: cross-page 0.3389 | same-page 0.4082 (page-vocabulary effect: +0.0692)
+
+  d       n   all-pos   excess    interior  within-unit  cross-unit
+  1   30777    0.4024  +0.1837      0.4071       0.4029      0.3525
+  2   28685    0.3970  +0.1782      0.4015       0.3976      0.3721
+  3   27124    0.3980  +0.1792      0.4026       0.3987      0.3791
+  4   25387    0.3929  +0.1741      0.3974       0.3930      0.3908
+  5   23793    0.3927  +0.1740      0.3970       0.3929      0.3899
+  6   22313    0.3894  +0.1707      0.3923       0.3898      0.3840
+  7   20842    0.3914  +0.1726      0.3964       0.3913      0.3926
+  8   19497    0.3899  +0.1711      0.3950       0.3899      0.3901
+  9   18173    0.3922  +0.1734      0.3957       0.3930      0.3828
+ 10   16964    0.3917  +0.1729      0.3964       0.3918      0.3899
+ 11   15835    0.3882  +0.1694      0.3915       0.3879      0.3917
+ 12   14887    0.3945  +0.1757      0.3997       0.3948      0.3911
+linear slope of curve: -0.00077 per line (total drop d=1->12: +0.0079)
+DECOMPOSITION of the d=1 similarity 0.4024 (max-of-3):
+   global floor (cross-page max3)        0.3389
+   + page vocabulary (same-page max3)    +0.0692
+   + line-neighbourhood clustering       -0.0205   (shuffled-within-line d=1: 0.3876)
+   + true column alignment               +0.0148   (real d=1: 0.4024)
+[GT] within-line shuffle null computed on identical line stock
+
+------------------------------------------------------------------------
+S2  COLUMN MAP (position x glyph-class)
+
+first-glyph class x position-from-START   chi2=2964 dof=50 p=0.0e+00  V=0.131
+            0      1      2      3      4     5+
+B       0.32-  1.56+  1.20   1.15   1.05   0.93 
+E       0.48   0.80   0.98   1.27   0.90   1.16 
+F       0.25-  0.83   0.98   1.02   1.09   1.23 
+G       2.83+  0.77-  0.83   0.75-  0.75-  0.73-
+GB      0.24-  1.42+  1.50+  1.38+  1.25+  0.79-
+I       0.00   0.65   1.32   1.37   0.73   1.26 
+M       1.60+  0.60-  0.72-  0.85   0.93   1.08 
+Q       0.84   0.88   1.24   1.15   1.12   0.94 
+T       0.00   0.00   0.61   0.00   0.68   2.01 
+V       0.93   0.86   0.88   0.91   0.98   1.12 
+X       0.44   1.14   0.98   1.20   1.28   1.00 
+   (obs/exp ratios; +/- marks >=1.25x enrichment/depletion, n>=20)
+
+last-glyph class x position-from-END   chi2=851 dof=45 p=2.6e-149  V=0.070
+           L0     L1     L2     L3     L4    L5+
+B       0.41   1.03   0.83   0.65   1.39   1.20 
+E       0.11   0.64   1.52   0.79   0.84   1.30+
+F       0.73-  1.02   1.09   1.03   1.00   1.04 
+G       0.41   0.99   0.84   1.04   1.46+  1.08 
+GB      1.79   0.60   1.83   1.27   0.00   0.84 
+I       1.05   1.05   2.14   2.22   0.00   0.59 
+Q       0.00   0.00   0.00   0.00   4.74   1.17 
+T       1.63+  1.12   0.85   0.93   0.86   0.88 
+V       0.92   0.94   0.99   1.01   1.06   1.02 
+X       5.79+  0.31   0.11   0.33   0.35   0.43-
+   (obs/exp ratios; +/- marks >=1.25x enrichment/depletion, n>=20)
+
+pillar-family x position-from-START   chi2=640 dof=20 p=1.1e-122  V=0.068
+             0      1      2      3      4     5+
+n        1.22   0.88   0.99   1.01   1.00   0.97 
+r        1.40+  1.09   0.88   0.89   0.88   0.96 
+m        0.15-  0.32-  0.43-  0.62-  0.70-  1.76+
+i-open   0.00   0.00   1.07   0.00   2.37   1.46 
+none     0.89   1.04   1.05   1.04   1.04   0.99 
+   (obs/exp ratios; +/- marks >=1.25x enrichment/depletion, n>=20)
+
+pillar-family x position-from-END   chi2=3193 dof=20 p=0.0e+00  V=0.152
+            L0     L1     L2     L3     L4    L5+
+n        0.90   1.20   0.92   1.03   0.95   1.00 
+r        0.54-  1.08   1.16   1.04   0.90   1.08 
+m        5.84+  0.68-  0.47-  0.39-  0.30-  0.22-
+i-open   1.05   1.05   2.14   2.22   0.00   0.59 
+none     0.93   0.95   1.01   1.01   1.06   1.02 
+   (obs/exp ratios; +/- marks >=1.25x enrichment/depletion, n>=20)
+
+word length x position-from-START   chi2=710 dof=40 p=1.5e-123  V=0.064
+            0      1      2      3      4     5+
+1       0.76-  0.80-  0.95   0.94   0.93   1.17 
+2       0.35-  1.05   0.79-  0.82   0.93   1.29+
+3       1.07   0.73-  0.85   0.88   0.95   1.14 
+4       0.64-  1.15   0.98   1.01   1.02   1.06 
+5       0.99   1.03   1.02   1.07   0.98   0.98 
+6       1.17   1.02   1.01   1.02   1.03   0.93 
+7       1.21   0.95   1.22   1.03   1.06   0.87 
+8       1.46+  0.94   1.04   0.92   1.05   0.89 
+9       2.07+  0.84   0.81   0.94   0.88   0.84 
+   (obs/exp ratios; +/- marks >=1.25x enrichment/depletion, n>=20)
+
+[GT] within-line shuffle null (first-class x position): V=0.0264 (real 0.131)
+
+row axis: p/f-containing word rate: unit-initial lines 0.262 (n_lines=260) vs rest 0.041
+
+========================================================================
+PRE-REGISTERED READINGS:
+  S1 curve: excess d=1 +0.1837, slope -0.00077/line, cross-page same-j excess +0.0013
+     -> flat + cross-page excess = manuscript-wide positional typing; decay = copy memory
+  S2 column map: V(first x posF)=0.131  V(last x posB)=0.070  V(family x posF)=0.068/0.152(B)  V(len x posF)=0.064
+========================================================================

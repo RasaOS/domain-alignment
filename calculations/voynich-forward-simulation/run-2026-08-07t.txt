@@ -1,0 +1,36 @@
+# run capture — voynich-forward-simulation
+# date: 2026-08-07T10:03:17Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-forward-simulation/forward_simulation.py
+
+========================================================================
+voynich-forward-simulation: the machine writes; what resists?
+========================================================================
+[GT] anchors exact: PASS
+[GT] renderer round-trip on real words: 2262/2262 (100.0%) PASS
+fitted echo rate (consecutive identical words): 0.0096
+[GT] battery self-check top100: 0.437 vs published 0.424 PASS
+[GT] battery self-check bpc: 2.158 vs published 2.14 PASS
+[GT] battery self-check addr_rep: 0.072 vs published 0.0698 PASS
+
+------------------------------------------------------------------------
+statistic           REAL   M0 gram  M1 +dial  M2 +echo   status
+bpc                2.158     2.142     2.109     2.103   REPRODUCED
+top100             0.437     0.426     0.444     0.443   REPRODUCED
+topword            0.024     0.019     0.018     0.018   RESISTS
+ttr2000            0.485     0.496     0.480     0.480   REPRODUCED
+countdist     0.02/0.29/0.66/0.020.02/0.29/0.67/0.020.02/0.30/0.66/0.020.02/0.29/0.66/0.03   fitted (slots)
+addr_rep           0.072     0.048     0.054     0.061   fitted (M2)
+pagevocab          0.061     0.019     0.026     0.016   RESISTS
+m_final_x          5.911     0.972     0.942     1.043   RESISTS
+gal_init_x         2.214     1.035     0.963     1.018   RESISTS
+
+========================================================================
+PRE-REGISTERED READING: statistics REPRODUCED by a generator
+not containing them as fitted parts belong to the machine;
+statistics that RESIST all three localize structure beyond the
+measured mechanism (formatting, word-memory, or meaning).
+========================================================================

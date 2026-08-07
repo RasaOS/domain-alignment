@@ -1,0 +1,261 @@
+# run capture — voynich-page-interpreter
+# date: 2026-08-07T05:40:32Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-page-interpreter/page_interpreter.py
+
+========================================================================
+voynich-page-interpreter: disassemble + run f1r
+========================================================================
+[GT] parser spot-checks: PASS
+[GT] anchors exact: PASS
+
+PART A — corpus coverage: 33483/37843 tokens conform (88.5%)
+top nonconformant words: [('cheky', 65), ('checkhy', 47), ('chodaiin', 44), ('choky', 39), ('choty', 37), ('sheky', 36), ('sheckhy', 35), ('chedaiin', 32)]
+[GT] shuffled-unit null coverage: 58.1% (must be far below real)
+
+DISASSEMBLY — f1r: 28 lines, 205 words
+; line 1
+   fachys       [mode:f] [open:a] [tr:chy] [close:s]
+   ykal         [op:y] [mode:k] [open:a] [close:l]
+   ar           [open:a] [I-val:1] [close:r]
+   ataiin       [op:a] [mode:t] [open:a] [I-val:3] [close:n]
+   shol         [mode:sh] [open:o] [close:l]
+   shory        [mode:sh] [open:o] [tr:r] [close:y]
+   cthres       [mode:cth] [tr:re] [close:s]   <NONCONFORMANT>
+   y            [op:y]
+   kor          [mode:k] [open:o] [I-val:1] [close:r]
+   sholdy       [mode:sh] [open:o] [tr:ld] [close:y]
+; line 2
+   sory         [op:sory]
+   ckhar        [mode:ckh] [open:a] [I-val:1] [close:r]
+   or           [open:o] [I-val:1] [close:r]
+   y            [op:y]
+   kair         [mode:k] [open:a] [I-val:2] [close:r]
+   chtaiin      [mode:ch+t] [open:a] [I-val:3] [close:n]
+   shar         [mode:sh] [open:a] [I-val:1] [close:r]
+   are          [op:ar] [E-val:1]
+   cthar        [mode:cth] [open:a] [I-val:1] [close:r]
+   cthar        [mode:cth] [open:a] [I-val:1] [close:r]
+   dan          [op:d] [open:a] [I-val:1] [close:n]
+; line 3
+   syaiir       [op:sy] [open:a] [I-val:3] [close:r]
+   sheky        [mode:sh] [E-val:1] [tr:k] [close:y]   <NONCONFORMANT>
+   or           [open:o] [I-val:1] [close:r]
+   ykaiin       [op:y] [mode:k] [open:a] [I-val:3] [close:n]
+   shod         [mode:sh] [open:o] [close:d]
+   cthoary      [mode:cth] [open:a] [tr:r] [close:y]
+   cthes        [mode:cth] [E-val:1] [close:s]
+   daraiin      [op:dar] [open:a] [I-val:3] [close:n]
+   sa           [op:sa]
+; line 4
+   o            [op:o]
+   oiin         [open:o] [I-val:3] [close:n]
+   oteey        [op:o] [mode:t] [E-val:2] [close:y]
+   oteos        [op:o] [mode:t] [E-val:1] [tr:o] [close:s]
+   roloty       [op:rolo] [mode:t] [open:y]
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+   otaiin       [op:o] [mode:t] [open:a] [I-val:3] [close:n]
+   or           [open:o] [I-val:1] [close:r]
+   okan         [op:o] [mode:k] [open:a] [I-val:1] [close:n]
+; line 5
+   dair         [op:d] [open:a] [I-val:2] [close:r]
+   y            [op:y]
+   chear        [mode:ch] [E-val:1] [tr:a] [close:r]
+   cthaiin      [mode:cth] [open:a] [I-val:3] [close:n]
+   cphar        [mode:cph] [open:a] [I-val:1] [close:r]
+   cfhaiin      [mode:cfh] [open:a] [I-val:3] [close:n]
+; line 6
+   ydaraishy    [op:ydar] [open:a] [I-val:1] [tr:sh] [close:y]   <NONCONFORMANT>
+; line 7
+   odar         [op:od] [open:a] [I-val:1] [close:r]
+   o            [op:o]
+   y            [op:y]
+   shol         [mode:sh] [open:o] [close:l]
+   cphoy        [mode:cph] [open:y]
+   oydar        [op:oyd] [open:a] [I-val:1] [close:r]
+   sh           [mode:sh]
+   s            [op:s]
+   cfhoaiin     [mode:cfh] [open:a] [I-val:3] [close:n]
+   shodary      [mode:sh] [open:o] [tr:dar] [close:y]
+; line 8
+   yshey        [op:y] [mode:sh] [E-val:1] [close:y]
+   shody        [mode:sh] [open:o] [tr:d] [close:y]
+   okchoy       [op:o] [mode:k+ch] [open:y]
+   otchol       [op:o] [mode:t+ch] [open:o] [close:l]
+   chocthy      [mode:ch] [open:o] [tr:cth] [close:y]   <NONCONFORMANT>
+   oschy        [op:os] [mode:ch] [open:y]
+   dain         [op:d] [open:a] [I-val:2] [close:n]
+   chor         [mode:ch] [open:o] [I-val:1] [close:r]
+   kos          [mode:k] [open:o] [close:s]
+; line 9
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+   shos         [mode:sh] [open:o] [close:s]
+   cfhol        [mode:cfh] [open:o] [close:l]
+   shody        [mode:sh] [open:o] [tr:d] [close:y]
+; line 10
+   dain         [op:d] [open:a] [I-val:2] [close:n]
+   os           [op:os]
+   teody        [mode:t] [E-val:1] [tr:od] [close:y]
+; line 11
+   ydain        [op:yd] [open:a] [I-val:2] [close:n]
+   cphesaiin    [mode:cph] [E-val:1] [tr:saii] [close:n]   <NONCONFORMANT>
+   ol           [op:ol]
+   s            [op:s]
+   cphey        [mode:cph] [E-val:1] [close:y]
+   ytain        [op:y] [mode:t] [open:a] [I-val:2] [close:n]
+   shoshy       [mode:sh] [open:o] [tr:sh] [close:y]
+   cphodales    [mode:cph] [open:o] [tr:dale] [close:s]   <NONCONFORMANT>
+; line 12
+   oksho        [op:o] [mode:k+sh] [open:o]
+   kshoy        [mode:k+sh] [open:y]
+   otairin      [op:o] [mode:t] [open:a] [I-val:2] [tr:ri] [close:n]   <NONCONFORMANT>
+   oteol        [op:o] [mode:t] [E-val:1] [tr:o] [close:l]
+   okan         [op:o] [mode:k] [open:a] [I-val:1] [close:n]
+   shodain      [mode:sh] [open:o] [tr:dai] [close:n]   <NONCONFORMANT>
+   sckhey       [op:s] [mode:ckh] [E-val:1] [close:y]
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+; line 13
+   shoy         [mode:sh] [open:y]
+   ckhey        [mode:ckh] [E-val:1] [close:y]
+   kodaiin      [mode:k] [open:o] [tr:daii] [close:n]   <NONCONFORMANT>
+   cphy         [mode:cph] [open:y]
+   cphodaiils   [mode:cph] [open:o] [tr:daiil] [close:s]   <NONCONFORMANT>
+   cthey        [mode:cth] [E-val:1] [close:y]
+   she          [mode:sh] [E-val:1]
+   oldain       [op:old] [open:a] [I-val:2] [close:n]
+   d            [op:d]
+; line 14
+   dain         [op:d] [open:a] [I-val:2] [close:n]
+   oiin         [open:o] [I-val:3] [close:n]
+   chol         [mode:ch] [open:o] [close:l]
+   odaiin       [op:od] [open:a] [I-val:3] [close:n]
+   chodain      [mode:ch] [open:o] [tr:dai] [close:n]   <NONCONFORMANT>
+   chdy         [mode:ch] [tr:d] [close:y]
+   okain        [op:o] [mode:k] [open:a] [I-val:2] [close:n]
+   dan          [op:d] [open:a] [I-val:1] [close:n]
+   cthy         [mode:cth] [open:y]
+   kod          [mode:k] [open:o] [close:d]
+; line 15
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+   shckhey      [mode:sh+ckh] [E-val:1] [close:y]
+   ck           [op:c] [mode:k]   <NONCONFORMANT>
+   eor          [E-val:1] [tr:o] [close:r]
+   chor         [mode:ch] [open:o] [I-val:1] [close:r]
+   shey         [mode:sh] [E-val:1] [close:y]
+   kol          [mode:k] [open:o] [close:l]
+   chol         [mode:ch] [open:o] [close:l]
+   chol         [mode:ch] [open:o] [close:l]
+   kor          [mode:k] [open:o] [I-val:1] [close:r]
+   chal         [mode:ch] [open:a] [close:l]
+; line 16
+   sho          [mode:sh] [open:o]
+   chol         [mode:ch] [open:o] [close:l]
+   shodan       [mode:sh] [open:o] [tr:da] [close:n]
+   kshy         [mode:k+sh] [open:y]
+   kchy         [mode:k+ch] [open:y]
+   dor          [op:d] [open:o] [I-val:1] [close:r]
+   chodaiin     [mode:ch] [open:o] [tr:daii] [close:n]   <NONCONFORMANT>
+   sho          [mode:sh] [open:o]
+   kchom        [mode:k+ch] [open:o] [I-val:1] [close:m]
+; line 17
+   ycho         [op:y] [mode:ch] [open:o]
+   tchey        [mode:t+ch] [E-val:1] [close:y]
+   chokain      [mode:ch] [open:o] [tr:kai] [close:n]   <NONCONFORMANT>
+   sheo         [mode:sh] [E-val:1] [close:o]
+   pshol        [mode:p+sh] [open:o] [close:l]
+   dydyd        [op:dydyd]
+   cthy         [mode:cth] [open:y]
+   daicthy      [op:d] [open:a] [I-val:1] [tr:cth] [close:y]   <NONCONFORMANT>
+; line 18
+   yto          [op:y] [mode:t] [open:o]
+   shol         [mode:sh] [open:o] [close:l]
+   she          [mode:sh] [E-val:1]
+   kodshey      [mode:k] [open:o] [tr:dshe] [close:y]   <NONCONFORMANT>
+   cphealy      [mode:cph] [E-val:1] [tr:al] [close:y]
+   dasain       [op:das] [open:a] [I-val:2] [close:n]
+   dain         [op:d] [open:a] [I-val:2] [close:n]
+   ckhyds       [mode:ckh] [open:y] [tr:d] [close:s]
+; line 19
+   dchar        [op:d] [mode:ch] [open:a] [I-val:1] [close:r]
+   shcthaiin    [mode:sh+cth] [open:a] [I-val:3] [close:n]
+   okaiir       [op:o] [mode:k] [open:a] [I-val:3] [close:r]
+   chey         [mode:ch] [E-val:1] [close:y]
+   rchy         [op:r] [mode:ch] [open:y]
+   potol        [mode:p] [open:o] [tr:to] [close:l]   <NONCONFORMANT>
+   cthols       [mode:cth] [open:o] [tr:l] [close:s]
+   dloct        [op:dloc] [mode:t]   <NONCONFORMANT>
+   a            [op:a]
+; line 20
+   shok         [mode:sh] [open:o] [close:k]   <NONCONFORMANT>
+   chor         [mode:ch] [open:o] [I-val:1] [close:r]
+   chey         [mode:ch] [E-val:1] [close:y]
+   dain         [op:d] [open:a] [I-val:2] [close:n]
+   ckhey        [mode:ckh] [E-val:1] [close:y]
+; line 21
+   otol         [op:o] [mode:t] [open:o] [close:l]
+   daiiin       [op:d] [open:a] [I-val:4] [close:n]
+; line 22
+   cpho         [mode:cph] [open:o]
+   shaiin       [mode:sh] [open:a] [I-val:3] [close:n]
+   shokcheey    [mode:sh] [open:o] [tr:kchee] [close:y]   <NONCONFORMANT>
+   chol         [mode:ch] [open:o] [close:l]
+   tshodeesy    [mode:t+sh] [open:o] [tr:dees] [close:y]   <NONCONFORMANT>
+   shey         [mode:sh] [E-val:1] [close:y]
+   pydeey       [mode:p] [open:y] [tr:dee] [close:y]   <NONCONFORMANT>
+   chy          [mode:ch] [open:y]
+   ro           [op:ro]
+; line 23
+   chol         [mode:ch] [open:o] [close:l]
+   dain         [op:d] [open:a] [I-val:2] [close:n]
+   cthal        [mode:cth] [open:a] [close:l]
+   dar          [op:d] [open:a] [I-val:1] [close:r]
+   shear        [mode:sh] [E-val:1] [tr:a] [close:r]
+   kaiin        [mode:k] [open:a] [I-val:3] [close:n]
+   dar          [op:d] [open:a] [I-val:1] [close:r]
+   shey         [mode:sh] [E-val:1] [close:y]
+   cthar        [mode:cth] [open:a] [I-val:1] [close:r]
+; line 24
+   kaiin        [mode:k] [open:a] [I-val:3] [close:n]
+   shoaiin      [mode:sh] [open:a] [I-val:3] [close:n]
+   okol         [op:o] [mode:k] [open:o] [close:l]
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+   far          [mode:f] [open:a] [I-val:1] [close:r]
+   cthol        [mode:cth] [open:o] [close:l]
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+   ctholdar     [mode:cth] [open:o] [tr:lda] [close:r]
+; line 25
+   ycheey       [op:y] [mode:ch] [E-val:2] [close:y]
+   okay         [op:o] [mode:k] [open:y]
+   oky          [op:o] [mode:k] [open:y]
+   daiin        [op:d] [open:a] [I-val:3] [close:n]
+   okchey       [op:o] [mode:k+ch] [E-val:1] [close:y]
+   kokaiin      [mode:k] [open:o] [tr:kaii] [close:n]   <NONCONFORMANT>
+   dal          [op:dal]
+; line 26
+   shody        [mode:sh] [open:o] [tr:d] [close:y]
+   koshey       [mode:k] [open:o] [tr:she] [close:y]   <NONCONFORMANT>
+   cthy         [mode:cth] [open:y]
+   okchey       [op:o] [mode:k+ch] [E-val:1] [close:y]
+   keey         [mode:k] [E-val:2] [close:y]
+   keey         [mode:k] [E-val:2] [close:y]
+   dal          [op:dal]
+   chtor        [mode:ch+t] [open:o] [I-val:1] [close:r]
+; line 27
+   chol         [mode:ch] [open:o] [close:l]
+   chok         [mode:ch] [open:o] [close:k]   <NONCONFORMANT>
+   choty        [mode:ch] [open:o] [tr:t] [close:y]   <NONCONFORMANT>
+   chotey       [mode:ch] [open:o] [tr:te] [close:y]   <NONCONFORMANT>
+; line 28
+   dchaiin      [op:d] [mode:ch] [open:a] [I-val:3] [close:n]
+
+PART B — VM trace (INTERPRETIVE): 205 steps, net rotation +515 deg (+1.43 turns)
+per-line net rotation: L1:+25  L2:+50  L3:+40  L4:+40  L5:+40  L6:+5  L7:+25  L8:+10  L9:+15  L10:+5  L11:+10  L12:+20  L13:-5  L14:+55  L15:+10  L16:+10  L17:-5  L18:+10  L19:+30  L20:+5  L21:+20  L22:+10  L23:+30  L24:+65  L25:+0  L26:-20  L27:+0  L28:+15
+trace written: trace-f1r.svg
+
+========================================================================
+Register note: PART A is measured grammar; PART B is one
+hypothesized semantics — a re-expression, not evidence.
+========================================================================

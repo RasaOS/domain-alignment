@@ -1,0 +1,65 @@
+# run capture — voynich-wheel-cells
+# date: 2026-08-07T09:38:16Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-wheel-cells/wheel_cells.py
+
+========================================================================
+voynich-wheel-cells: W1 segmentation | W2 class order | W3 a/o | W4 counts
+========================================================================
+[GT] anchors exact + ring parse (lengths [17, 17, 17, 18]): PASS
+
+------------------------------------------------------------------------
+W1  SEGMENTATION SCAN (pre-registered score: mean pairwise
+    agreement over max(k, len) positions — overhang = mismatch)
+   k=13: mean pairwise agreement = 0.872
+   k=14: mean pairwise agreement = 0.881
+   k=15: mean pairwise agreement = 0.889  <- 'exclude last 2' hypothesis
+   k=16: mean pairwise agreement = 0.896
+   k=17: mean pairwise agreement = 0.850  <- full quadrant
+   variant positions (any disagreement): 8, 9, 13, 17
+
+------------------------------------------------------------------------
+W2  CLASS ORGANIZATION of the ring sequence
+   Q1 cells:     o   l   d   r   v   x   k   k   f UNK169   t   r UNK170 UNK171   y   c UNK172
+   classes:    des clo clo clo rar rar gal gal gal unk gal clo unk unk clo ben unk
+[GT] blocked-arrangement detector: runs=6 z=-5.8 (must be < -2): PASS
+   observed class runs: 11  null 14.3±1.4  z=-2.3  P(runs<=obs)=0.032
+
+------------------------------------------------------------------------
+W3  GLOBAL-VARIABLE TEST: machinery profile of every glyph
+   glyph  freq     bits   fixity  top-slot      (median bits 1.72)
+       i   11708    0.14    0.60  medial      
+       h   17813    0.31    0.54  medial      
+       n    6128    0.35    0.99  final       
+       q    5414    0.56    0.99  initial     
+       y   17614    0.68    0.86  final       
+       a   14253    0.70    0.44  medial         <- mixed role
+       c   13277    0.83    0.52  initial     
+       e   20009    0.88    0.73  medial      
+       o   25369    1.05    0.60  medial         <- GLOBAL-MACHINERY
+       d   12940    1.51    0.67  medial      
+       k   10906    1.64    0.56  medial      
+       l   10492    1.79    0.56  final       
+       r    7431    2.09    0.75  final       
+       t    6921    2.29    0.62  medial      
+       s    7364    2.68    0.62  initial     
+       m    1114    3.87    0.94  final       
+       p    1627    3.98    0.65  medial      
+       f     503    5.78    0.70  medial      
+
+------------------------------------------------------------------------
+W4  COUNT MATCHING (observations only)
+   text-side inventories: I-slots=4  E-slots=3  slots total=7  material modes=4  gallows=4  benched=4  closers=7  core addresses (95%)=26  live addresses=49  seen addresses=78
+   wheel-cell hypotheses: readable/quadrant=13  'exclude last 2'=15  exclude last 1=16  full quadrant=17  4x13=52  4x15 (=60)=60  4x17=68
+   exact matches: NONE
+   honest line: no text-side inventory equals 60; the base-60
+   reading of 4x15 finds no independent echo in the text stats.
+
+========================================================================
+PRE-REGISTERED READINGS: W1 differences <0.05 -> ring alone
+cannot settle k; W2 z<-2 -> class-organized; W3 criteria as
+stated; W4 exact matches are observations, never claims.
+========================================================================

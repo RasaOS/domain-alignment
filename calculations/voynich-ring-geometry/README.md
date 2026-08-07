@@ -78,6 +78,15 @@ follow-on.
 
 **What this does NOT show:** meanings; R5 is a lead, not a result.
 
+## Correction (2026-08-07, later same day)
+
+`voynich-suffix-radius` ran the R5 lead through per-page
+stratification and **it did not survive** (pooled p=0.21; direction a
+coin flip across pages, 6/12). The inner-r/m vs outer-y pattern was a
+page-composition artifact of pooling. R5 is withdrawn as a lead; the
+angular nulls of this topic stand unaffected. See
+`../voynich-suffix-radius/`.
+
 ## Canon disposition
 
 None — Voynich lab data; no canon change, no version bump. Supersedes

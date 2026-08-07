@@ -1,0 +1,69 @@
+# run capture — voynich-numeral-concordance (documentary render)
+# date: 2026-08-07T19:52:08Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15
+# sources: Hill 1915 (64 tables, standard ref); Smith & Karpinski 1911; CKR's computus wheel (in-session image, NOT committed); Tranchedino/Albertoni ledger attestations (ciphermysteries.com, voynichportal.com); Voynich roles from this notebook's topics
+# command: python3 calculations/voynich-numeral-concordance/concordance.py
+
+==============================================================================
+voynich-numeral-concordance: pre-1500 digits x computus wheel x Voynich
+==============================================================================
+
+DIGIT 0  [strong]  -> SHAPE MATCH, role reassigned
+   documented form [H]: plain circle
+   computus wheel  [W]: circles visible in ring numbers (Claude)
+   Voynich cousin  [V]: o   role: designator / opener — global machinery (1.05 bits)
+
+DIGIT 1  [strong]  -> SHAPE MATCH, role reassigned
+   documented form [H]: single vertical stroke (minim)
+   computus wheel  [W]: strokes visible (Claude)
+   Voynich cousin  [V]: i   role: the index stroke — lowest-information glyph (0.14 bits)
+
+DIGIT 2  [n/a]  -> NO MATCH
+   documented form [H]: z-like form
+   computus wheel  [W]: z-forms visible in e.g. 12/20 (Claude)
+   Voynich cousin  [V]: -   role: no clean EVA cousin
+
+DIGIT 3  [n/a]  -> NO MATCH
+   documented form [H]: 3/ezh-like form
+   computus wheel  [W]: visible (Claude)
+   Voynich cousin  [V]: -   role: no clean EVA cousin
+
+DIGIT 4  [strong]  -> SHAPE MATCH, role reassigned
+   documented form [H]: LOOPED, bottom-crossed ('bow-tie'/half-8) — the standard pre-1500 four
+   computus wheel  [W]: CKR: sequence-anchored, follows 3 repeatedly; loop-forms at 4-positions (Claude, resolution-limited)
+   Voynich cousin  [V]: q (the '4'-shape; '4o' attested in Tranchedino/Albertoni keys)   role: the LINK operator (q-starved labels, z=-12.8)
+
+DIGIT 5  [low]  -> UNDETERMINED
+   documented form [H]: h-like / hooked form (notoriously unlike modern 5)
+   computus wheel  [W]: not resolvable at chat resolution
+   Voynich cousin  [V]: -   role: no clean EVA cousin
+
+DIGIT 6  [low]  -> WEAK / NO MATCH
+   documented form [H]: near-modern 6 / G-like
+   computus wheel  [W]: visible (Claude, weak)
+   Voynich cousin  [V]: -   role: no clean EVA cousin
+
+DIGIT 7  [low]  -> SPECULATIVE shape echo
+   documented form [H]: caret- or hook-form
+   computus wheel  [W]: not resolvable at chat resolution
+   Voynich cousin  [V]: v (rare glyph; f57v key-ring cell 5)   role: rare/'escape' class, line-final biased
+
+DIGIT 8  [strong]  -> SHAPE MATCH, role reassigned
+   documented form [H]: double loop, near-modern (stable early)
+   computus wheel  [W]: clear 8s in rings (Claude)
+   Voynich cousin  [V]: d   role: crust machinery (Currier transcribed it AS '8': 8aiin=daiin)
+
+DIGIT 9  [strong]  -> SHAPE MATCH, role reassigned — TRIPLE-ROLE GLYPH (digit / -us sign / Voynich closer)
+   documented form [H]: near-modern 9, tail / g-like
+   computus wheel  [W]: CKR: g-shape = 9 in counting runs; AND the wheel's own months panel writes 'Embolism9' (-us abbreviation) with the SAME shape — digit and abbreviation on one page
+   Voynich cousin  [V]: y (and rare g)   role: the E-closer (final fixity 0.86)
+
+------------------------------------------------------------------------------
+SUMMARY: 5/10 digits with strong Voynich shape-cousins (0, 1, 4, 8, 9);
+every strong match has its VALUE role reassigned to a MACHINE
+role in the Voynich; the wheel itself demonstrates the era's
+multi-role glyph culture (9-shape = digit AND -us sign on the
+same page).
+==============================================================================

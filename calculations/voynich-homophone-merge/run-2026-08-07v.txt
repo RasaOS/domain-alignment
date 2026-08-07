@@ -1,0 +1,33 @@
+# run capture — voynich-homophone-merge
+# date: 2026-08-07T10:16:47Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz + latin-bigrams.json (Vulgate, sha256 inside)
+# command: python3 calculations/voynich-homophone-merge/homophone_merge.py
+
+========================================================================
+voynich-homophone-merge: the guarded split-half attack
+========================================================================
+[GT] anchors exact: PASS; 4117 lines, 34485 tokens
+[GT] MI identities: PASS
+Latin letter scale: MI=0.469 bits  Hcond=3.521
+
+POWER CONTROL — planted homophonic cipher of Latin-chain text
+   planted cipher:    MI_B=0.420  Hcond_B=2.983  repeat_B=0.0634  classes=21
+   planted shuffled:  MI_B=0.020  Hcond_B=1.613  repeat_B=0.6199  classes=21
+   POWER = 0.399 bits recovered through the mask (need >= 0.20 to proceed): PASS
+
+THE REAL CORPUS
+   real:              MI_B=0.005  Hcond_B=0.292  repeat_B=0.9423  classes=21
+   real shuffled:     MI_B=0.007  Hcond_B=0.521  repeat_B=0.8894  classes=21
+
+------------------------------------------------------------------------
+PRE-REGISTERED VERDICT (all on validation half B)
+   C1 MI gain over shuffle: -0.003 bits (bar >=0.20, Latin scale 0.47) FAIL
+   C2 Hcond in [3.0,4.0]: 0.292 FAIL
+   C3 unigram TV vs Latin <=0.10: 0.844 FAIL
+   C4 repeat rate <=0.10: 0.9423 FAIL
+
+   VERDICT: NOT SUPPORTED
+========================================================================

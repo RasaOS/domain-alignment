@@ -1,0 +1,59 @@
+# run capture — voynich-genre-battery
+# date: 2026-08-09T19:28:16Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21) + ../voynich-space-redundancy/latin-excerpt.txt.gz (source sha256 5bba9f75c068…3df31) + procedural-excerpt.txt.gz (cltk/lat_text_latin_library @ 76229acaf02efd1964ac32009408a90b6f279758)
+# command: python3 calculations/voynich-genre-battery/genre_battery.py
+
+========================================================================
+voynich-genre-battery: genre effect or system effect?
+========================================================================
+[GT] anchors exact: PASS; sampled to 22073 tokens each (VOYNICH=22048, NARRATIVE=21969, PROCEDURAL=22073): PASS
+[GT] C detector (planted): excess=0.8588 z=+1829.1: PASS
+[GT] C detector (iid): excess=0.0004 z=+0.6: PASS
+[GT] A detector: sealed absorbed=0.993, ambiguous=-0.009: PASS
+
+------------------------------------------------------------------------
+THE SIX AXES (identical machinery per corpus)
+
+   VOYNICH
+     A space absorbed          0.750
+     B top-6 closer share      0.942
+     C handoff excess MI       0.1778 (z=+182.9)
+     D edge-typing excess MI   0.0899 (z=+248.1)
+     E over-cut R-P            +0.126 (P=0.784 R=0.911)
+     F echo /1000 pairs        10.04
+
+   NARRATIVE (Vulgate)
+     A space absorbed          0.373
+     B top-6 closer share      0.784
+     C handoff excess MI       0.0289 (z=+27.7)
+     D edge-typing excess MI   0.0120 (z=+50.3)
+     E over-cut R-P            +0.054 (P=0.862 R=0.916)
+     F echo /1000 pairs        0.53
+
+   PROCEDURAL (Apic+Cato)
+     A space absorbed          0.397
+     B top-6 closer share      0.803
+     C handoff excess MI       0.0387 (z=+34.5)
+     D edge-typing excess MI   0.0111 (z=+42.8)
+     E over-cut R-P            +0.054 (P=0.848 R=0.902)
+     F echo /1000 pairs        0.20
+
+------------------------------------------------------------------------
+LAMBDA per axis: (procedural - narrative)/(voynich - narrative)
+   A: narrative=0.3733  procedural=0.3966  voynich=0.7503   lambda=+0.06
+   B: narrative=0.7835  procedural=0.8035  voynich=0.9417   lambda=+0.13
+   C: narrative=0.0289  procedural=0.0387  voynich=0.1778   lambda=+0.07
+   D: narrative=0.0120  procedural=0.0111  voynich=0.0899   lambda=-0.01
+   E: narrative=0.0537  procedural=0.0537  voynich=0.1262   lambda=+0.00
+   F: narrative=0.5323  procedural=0.2016  voynich=10.0448   lambda=-0.03
+
+   median lambda over 6 axes = +0.03
+
+========================================================================
+PRE-REGISTERED READINGS: SYSTEM EFFECT if median lambda <=0.25;
+GENRE EFFECT if >=0.5; MIXED otherwise.
+   median lambda = +0.03
+========================================================================

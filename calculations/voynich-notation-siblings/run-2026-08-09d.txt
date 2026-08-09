@@ -1,0 +1,71 @@
+# run capture — voynich-notation-siblings
+# date: 2026-08-09T20:08:08Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21) + ../voynich-space-redundancy/latin-excerpt.txt.gz (source sha256 5bba9f75c068…3df31) + music-excerpt.txt.gz (josquin-research-project/jrp-scores @ 7bca1f080e2cde0b7d6ee77c208013364fe539ba) + llull/cipher generated in-script (seed 360)
+# command: python3 calculations/voynich-notation-siblings/notation_battery.py
+
+========================================================================
+voynich-notation-siblings: which notation family is it near?
+========================================================================
+[GT] anchors exact PASS; llull deterministic PASS; cipher round-trip exact on 100 lines PASS
+[GT] sampled to 34485 tokens each: PASS ({'VOYNICH': 34485, 'NARRATIVE (Vulgate)': 34479, 'MUSIC (Josquin kern)': 34479, 'LLULL (volvelle)': 34479, 'CIPHER (homophonic)': 34479})
+[GT] C detector (planted): excess=0.8742 z=+1915.7: PASS
+[GT] C detector (iid): excess=-0.0003 z=-0.4: PASS
+[GT] A detector: sealed=0.992 ambiguous=0.004: PASS
+
+------------------------------------------------------------------------
+THE SIX AXES (identical machinery per corpus)
+
+   VOYNICH
+     A space absorbed          0.754
+     B top-6 closer share      0.943
+     C handoff excess MI       0.1765 (z=+276.7)
+     D edge-typing excess MI   0.0918 (z=+341.2)
+     E over-cut R-P            +0.104 (P=0.803 R=0.907)
+     F echo /1000 pairs        9.58
+
+   NARRATIVE (Vulgate)
+     A space absorbed          0.381
+     B top-6 closer share      0.784
+     C handoff excess MI       0.0295 (z=+46.9)
+     D edge-typing excess MI   0.0114 (z=+76.4)
+     E over-cut R-P            +0.058 (P=0.880 R=0.937)
+     F echo /1000 pairs        0.37
+
+   MUSIC (Josquin kern)
+     A space absorbed          0.995
+     B top-6 closer share      0.772
+     C handoff excess MI       0.0414 (z=+79.4)
+     D edge-typing excess MI   0.0484 (z=+59.2)
+     E over-cut R-P            +0.002 (P=0.997 R=0.999)
+     F echo /1000 pairs        42.99
+
+   LLULL (volvelle)
+     A space absorbed          -0.119
+     B top-6 closer share      0.669
+     C handoff excess MI       0.3485 (z=+787.4)
+     D edge-typing excess MI   0.0103 (z=+77.4)
+     E over-cut R-P            +0.000 (P=0.000 R=0.000)
+     F echo /1000 pairs        0.00
+
+   CIPHER (homophonic)
+     A space absorbed          0.351
+     B top-6 closer share      0.268
+     C handoff excess MI       0.0087 (z=+13.2)
+     D edge-typing excess MI   0.0074 (z=+52.3)
+     E over-cut R-P            -0.143 (P=0.471 R=0.328)
+     F echo /1000 pairs        0.00
+
+------------------------------------------------------------------------
+LAMBDA per axis: (candidate - narrative)/(voynich - narrative)
+   MUSIC (Josquin kern)     A=+1.65  B=-0.07  C=+0.08  D=+0.46  E=-1.20  F=+4.63   median=+0.27  -> FOREIGN
+   LLULL (volvelle)         A=-1.35  B=-0.73  C=+2.17  D=-0.01  E=-1.24  F=-0.04   median=-0.38  -> FOREIGN
+   CIPHER (homophonic)      A=-0.08  B=-3.25  C=-0.14  D=-0.05  E=-4.33  F=-0.04   median=-0.11  -> FOREIGN
+
+========================================================================
+PRE-REGISTERED READINGS per candidate: NEAR-SIBLING median>=0.7;
+PARTIAL 0.3-0.7; FOREIGN <0.3. The per-axis profile is the
+finding either way.
+========================================================================

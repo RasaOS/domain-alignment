@@ -42,9 +42,23 @@ visually — unmarked glyphs in their mainstream senses, per the A-mark
 contract; Alignment ↔ mainstream *correspondences* stay in the one
 sanctioned place, `vocabulary.md`'s translation table.
 
+**The rendered edition.** `docs/visual-symbol-atlas.html` — a self-contained
+page carrying the same content with **seventeen drawn plates**: Δ against ∇ ·
+∂ into ∇ · divergence against curl · the Laplacian's neighbour gap · Σ becoming
+∫ · ∮ as a round trip with its winding unrolled · the unit circle holding
+i, π, θ and Euler · e's subtangent of exactly 1 · the golden spiral over its
+Fibonacci squares · dot against cross · ⊗ against ⊕ · the commutator's unclosed
+square · the metric's stretched grid · the selection sieve · 8-divides-360
+against 7-does-not · linked against unlinked rings · time's spiral. Hand-authored
+inline SVG throughout — no libraries, no external requests, fonts embedded.
+Build source and reproduction steps in `docs/atlas/` (generator, stylesheet,
+font conversion + subsetting). **Repo-side only** — deliberately not in the
+install manifest; consumers get the markdown.
+
 Wiring: cross-link from `SYMBOLS.md`, rows in `content/README.md` (which
 was also missing `SYMBOLS.md` itself), install entry in `rasa.json`
-(`.claude/alignment/SYMBOLS-VISUAL.md`, file-replace). Additive minor bump.
+(`.claude/alignment/SYMBOLS-VISUAL.md`, file-replace), and a pointer from
+`SYMBOLS-VISUAL.md` to the rendered page. Additive minor bump.
 
 **Doc-sync:** the `VERSION` file was stale at 0.18.0 while `rasa.json`
 carried 0.24.0 — both now read 0.25.0.

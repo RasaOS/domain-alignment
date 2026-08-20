@@ -17,6 +17,7 @@ the choice locked — this README replaces it).
 | `framework/` | The twenty-seven concept files carrying the theory (see `framework/README.md`). | `.claude/alignment/framework/` |
 | `tables/` | Operational reference tables — the Energy Variable Index, the Base-60 Harmonic Table, the Resonance Constants, and the Universal Harmonic Table. | `.claude/alignment/tables/` |
 | `reference/` | Provenance: `sources/SOURCES.md` ledger + the first-party source documents. | *(repo-side only, opt-in)* |
+| *(repo `docs/`)* | The rendered Visual Symbol Atlas — `visual-symbol-atlas.html` (seventeen drawn plates) + `atlas/` build source. | *(repo-side only, never installed)* |
 | `skills/`, `rules/`, `agents/` | Empty toolkit scaffold — a future toolkit layer (e.g. an explain-through-Alignment skill, a document-ingestion skill) sits here. | *(opt-in until populated)* |
 | `output-style-enforcement/` | Inherited domain-core v1.1.0 enforcement pattern (unchanged). | per rasa.json |
 

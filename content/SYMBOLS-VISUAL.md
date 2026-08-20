@@ -13,6 +13,16 @@ The **picture layer** of the notation — the visual sibling of
 **picture**: the one image or motion the symbol encodes, so a formula
 can be read as a shape before it is read as arithmetic.
 
+**Rendered edition.** This file has a drawn companion —
+[`docs/visual-symbol-atlas.html`](../docs/visual-symbol-atlas.html), a
+self-contained page carrying the same content plus **seventeen plates**: the
+two triangles, divergence against curl, Σ becoming ∫, the unit circle, e's
+subtangent, the golden spiral, the commutator's unclosed square, the metric's
+stretched grid, the selection sieve, 8-divides-360 against 7-does-not, the
+linked rings, and time's spiral. Build notes in
+[`docs/atlas/README.md`](../docs/atlas/README.md). Repo-side only — it does not
+install into consumers.
+
 **Two columns do the work.** *One word* is the glyph compressed to a
 single gesture — ∇ is **slope**, e is **growth**, i is **rotation**,
 π is **cycle**, ϕ is **proportion**. *The picture* is that gesture drawn

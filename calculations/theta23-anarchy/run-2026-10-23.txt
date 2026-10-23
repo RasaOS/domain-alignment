@@ -1,0 +1,59 @@
+# calculations run capture - topic: theta23-anarchy
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-anarchy/anarchy_gate.py   (python3 = crew venv)
+
+# D9 gate: de Gouvea-Murayama anarchy KS statistic (hep-ph/0301050, arXiv:1204.1249)
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+G0  Haar U(3) sampler and the induced measure (dGM12 Eq 3)
+  [PASS] E|U_ij|^2 = 1/3 (all 9 entries): max dev 1.51e-04 (5 se = 1.18e-03)
+  [PASS] E|U_ij|^4 = 1/6 (all 9 entries): max dev 1.39e-04 (5 se = 9.87e-04)
+  [PASS] unitarity of the draws: max |U U^+ - 1| 2.0e-15
+  [PASS] sin^2 th12 flat on [0,1] (KS vs uniform, N = 1000000): p = 0.803
+  [PASS] cos^4 th13 flat on [0,1] (KS vs uniform, N = 1000000): p = 0.947
+  [PASS] sin^2 th23 flat on [0,1] (KS vs uniform, N = 1000000): p = 0.540
+  [PASS] delta/(2pi) + 1/2 flat on [0,1] (KS vs uniform, N = 1000000): p = 0.866
+  [PASS] pairwise correlations of (s12^2, c13^4, s23^2, delta) vanish: max |r| 1.78e-03 (5/sqrt N = 5.00e-03)
+  [PASS] bi-invariance: V U W (fixed Haar V, W) keeps the three flat marginals: min KS p = 0.140
+  [PASS] vectorized extraction = theta23-sum-rules extract() on 2000 Haar draws: max 3.9e-14
+  [PASS] round trip on a PDG matrix (U_e3 = s13 e^{-i delta}): 8.9e-16
+
+G1  closed forms: Prob(u1 u2 u3 <= e) = e(1 - ln e + ln^2 e / 2), Prob(u1 u2 <= e) = e(1 - ln e)
+  [PASS] P2 closed form vs quadrature (6 values of e): max rel 4.2e-16
+  [PASS] P3 closed form (dGM03 Eq 15, dGM12 Eq 4) vs quadrature (6 values of e): max rel 1.9e-16
+
+G2  dGM03 (hep-ph/0301050)
+  [PASS] Eq 13 = product of Eqs 10-12 through Eq 6: max rel 2.3e-14
+  [PASS] Eq 16: 8 s12^2 s23^2 x 2 = 2.4 at s12^2 = 0.3, s23^2 = 0.5: 2.400000000000000
+  [PASS] 64% at the CHOOZ bound s13^2 = 0.05: eps = 0.117000, P(KS) = 0.6373
+  [PASS] CKM: P(KS) over the Table I box < 6e-6: max (upper corner) eps = 3.566e-08, P = 5.891e-06; lower corner P = 1.314e-06
+  [PASS] Eq 18 P_1d = 4(s13^2 - s13^4/2) = 2 min(c13^4, 1 - c13^4) (Eq 7 on the flat variable): max 1.4e-16
+  [info] dGM03 P_1d at s13^2 = 0.05: 0.1950
+
+G3  dGM12 (arXiv:1204.1249)
+  [PASS] eps3 = 0.054 at Eq 2 central (0.312, 0.52, 0.023): eps3 = 0.054478
+  [PASS] P3KS = 44% at Eq 2 central: P3KS = 0.4437
+  [info] dGM12 '> 24% inside 3 sigma' (Fig 1 read-off; inputs not all stated): corner (s12^2, s23^2, s13^2) = (0.27, 0.64, 0.011): eps3 = 0.01701, P3KS = 0.2275 -> NOT REPRODUCED under this reading
+  [info] sensitivity of the box minimum to the Daya Bay 3 sigma edge: s13^2 = 0.01: P3KS = 0.2144
+  [info] sensitivity of the box minimum to the Daya Bay 3 sigma edge: s13^2 = 0.011: P3KS = 0.2275
+  [info] sensitivity of the box minimum to the Daya Bay 3 sigma edge: s13^2 = 0.012: P3KS = 0.2400
+  [info] s13^2 edge at which the corner P3KS = 24% (s12^2 0.27, s23^2 0.64): 0.01200
+  [info] Daya Bay 3 sigma edge from sin^2 2th13 (stat+syst in quadrature): sin^2 2th13 = 0.0417 -> s13^2 = 0.01054: corner P3KS = 0.2215
+  [info] corner with the unfolded s23^2 edge 0.39 (if the fold of 0.64 to 0.36 were not applied): s13^2 = 0.011: P3KS = 0.2390
+  [info] dGM12 P3KS maximum in the box (s12^2 0.36, s23^2 0.5, s13^2 0.035): 0.5928
+  [info] dGM12 Eq 6 P2KS(12,23) at Eq 2 central: eps2 = 0.5990, P2KS = 0.9060
+  [info] dGM12 Eq 6 P2KS(12,13) at Eq 2 central: eps2 = 0.0567, P2KS = 0.2196
+  [info] dGM12 Eq 6 P2KS(13,23) at Eq 2 central: eps2 = 0.0873, P2KS = 0.3002
+
+G4  end to end: the statistic is a Haar p-value (fraction of Haar draws with eps(U) <= eps0)
+  [PASS] Haar fraction = P3KS at dGM12 central: 0.44398 vs 0.44366 (4 se = 0.00199)
+  [PASS] Haar fraction = P3KS at dGM03 s13^2 = 0.05: 0.63696 vs 0.63734 (4 se = 0.00192)
+  [PASS] Haar fraction = P3KS at dGM12 box corner: 0.22700 vs 0.22749 (4 se = 0.00168)
+  [PASS] Haar fraction = P3KS at e = 0.01: 0.16181 vs 0.16209 (4 se = 0.00147)
+  [PASS] eps(U) over 1e6 Haar draws has CDF P3 (KS): p = 0.850
+  [info] what the statistic contains: three mixing angles only (s12^2, c13^4, s23^2); delta, Majorana and unphysical phases marginalized (dGM12 below Eq 5); no mass or mass-ratio input (dGM03: 'We have nothing to say about the value of the neutrino masses')
+  [info] octant: dGM12 Eq 5 folds th23 with min(s23^2, c23^2): the statistic is octant-blind by construction
+
+SUMMARY: ALL CHECKS PASS
+# exit 0

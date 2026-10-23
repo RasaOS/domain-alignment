@@ -1,0 +1,57 @@
+# calculations run capture - topic: theta23-harmonic-frame
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-frame/harmonic_frame_gate.py   (python3 = crew venv, numpy/scipy as stamped)
+
+# T3b gate: Haar SO(3), 2D compression, R = 1 vs T3, T0 frame-label fact
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+G1  Haar SO(3) vs the rotation-angle density (1 - cos t)/pi
+   analytic: norm 1.000000000000; mean 126.4756 deg (= pi/2 + 2/pi: 126.4756); E[t^2] 5.289868 rad^2 (= pi^2/3 + 2: 5.289868); median 132.3465 deg
+   CDF at 120 deg = 0.391002 (spec quoted median 120 deg)
+  [PASS] density normalised: 0.0e+00
+  [PASS] mean = pi/2 + 2/pi (closed form); spec's 126.47 deg is this truncated: 126.4756 deg
+  [PASS] E[t^2] = pi^2/3 + 2 (closed form): 5.289868133696
+  [PASS] median: CDF(median) = 1/2: 132.3465 deg (spec quoted 120 deg; CDF(120 deg) = 0.3910)
+  [PASS] quaternion: orthogonal, det +1 (n=200000): 2.2e-15, 2.2e-15
+  [PASS] quaternion: KS vs (t - sin t)/pi: D = 0.00300, p = 0.054
+  [PASS] quaternion: sample mean within 4 se: 126.5792 deg vs 126.4756 (se 0.0828)
+  [PASS] quaternion: sample E[t^2] within 1%: 5.29515 vs 5.28987
+  [PASS] quaternion: sample median within 0.5 deg of analytic: 132.4578 deg vs 132.3465
+  [PASS] QR: orthogonal, det +1 (n=50000): 1.6e-15, 1.3e-15
+  [PASS] QR: KS vs (t - sin t)/pi: D = 0.00291, p = 0.791
+  [PASS] QR: sample mean within 4 se: 126.5071 deg vs 126.4756 (se 0.1655)
+  [PASS] QR: sample E[t^2] within 1%: 5.29084 vs 5.28987
+  [PASS] QR: sample median within 0.5 deg of analytic: 132.3727 deg vs 132.3465
+  [PASS] left invariance: angle(R) vs angle(R0 R), two-sample KS: D = 0.00223, p = 0.699
+
+G2  2D compression: chi on E for Haar R vs uniform on (-45, 45]
+  [PASS] n = (0, 1, 0.817035): KS chi vs U(-45,45]: D = 0.00165, p = 0.646; P(|chi|<1 deg) = 0.02244 (uniform 0.02222)
+  [PASS] n = (0, 1, 2): KS chi vs U(-45,45]: D = 0.00234, p = 0.223; P(|chi|<1 deg) = 0.02236 (uniform 0.02222)
+  [PASS] n = (0, 7, 3): KS chi vs U(-45,45]: D = 0.00150, p = 0.759; P(|chi|<1 deg) = 0.02251 (uniform 0.02222)
+  [PASS] n = (1, -0.3, 0.5): KS chi vs U(-45,45]: D = 0.00119, p = 0.940; P(|chi|<1 deg) = 0.02188 (uniform 0.02222)
+
+G3  R = 1 reproduces T3 (r* and chi(r)), all four variants, delta 0/180
+  [PASS] r* root of chi_general(R=1) = T3 rstar: max 2.2e-16
+  [PASS] T3 rstar = T3 capture's printed r* (10 dp): max 4.8e-11
+  [PASS] chi(r), R=1 general route = T3 chi_of, r in [-3,3] (601 pts): max 2.8e-14 deg
+
+G4  T0's fact: rotations inside E move the PDG angles as frame labels
+   R23 (nu2-nu3) phi=  0: (th12, th13, th23) = (33.70, 8.50, 48.50)   T0: (33.7, 8.5, 48.5)
+   R23 (nu2-nu3) phi= 10: (th12, th13, th23) = (34.53, 2.88, 56.82)   T0: (34.53, 2.88, 56.82)
+   R23 (nu2-nu3) phi= 30: (th12, th13, th23) = (33.72, 8.42, 73.37)   T0: (33.72, 8.42, 73.37)
+   R23 (nu2-nu3) phi= 60: (th12, th13, th23) = (26.06, 23.66, 79.63)   T0: (26.06, 23.66, 79.63)
+   R23 (nu2-nu3) phi= 90: (th12, th13, th23) = (10.18, 33.28, 47.13)   T0: (10.18, 33.28, 47.13)
+  [PASS] R23 (nu2-nu3) reproduces T0 table to its 2 dp: max |diff| 0.0e+00
+   R12 (nu1-nu2) phi=  0: (th12, th13, th23) = (33.70, 8.50, 48.50)   T0: (33.7, 8.5, 48.5)
+   R12 (nu1-nu2) phi= 10: (th12, th13, th23) = (43.70, 8.50, 48.50)   T0: (43.7, 8.5, 48.5)
+   R12 (nu1-nu2) phi= 30: (th12, th13, th23) = (63.70, 8.50, 48.50)   T0: (63.7, 8.5, 48.5)
+   R12 (nu1-nu2) phi= 60: (th12, th13, th23) = (86.30, 8.50, 48.50)   T0: (86.3, 8.5, 48.5)
+   R12 (nu1-nu2) phi= 90: (th12, th13, th23) = (56.30, 8.50, 48.50)   T0: (56.3, 8.5, 48.5)
+  [PASS] R12 (nu1-nu2) reproduces T0 table to its 2 dp: max |diff| 0.0e+00
+  [PASS] R12: |U_a3| unchanged (T0: 0.000e+00): 0.0e+00
+  [PASS] R23: d(th12, th13, th23)/dphi all nonzero at phi = 0: [ 0.1243 -0.5548  0.8412] deg/deg
+
+======================================================================
+GATE PASSED: every check. T3b question not run (pending the lead).
+# exit status: 0

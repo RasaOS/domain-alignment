@@ -1,0 +1,61 @@
+# calculations run capture - topic: theta23-anarchy (VALIDATOR, item #47: independent reproduction of the D9 gate and scored part)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-anarchy/validate-anarchy.py   (python3 = crew venv files/venv/bin/python)
+
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+V-GATE  Haar sampler, KS, the statistic
+  1000000 draws: unitarity 4.7e-15; max |E|U|^2 - 1/3| 2.75e-04 (5 se 1.2e-03); max |E|U|^4 - 1/6| 2.16e-04 (5 se 1.3e-03)
+  [PASS] column-sphere Haar: unitary, U(3) moments 1/3 and 1/6 within 5 se
+  [PASS] angle extraction round trip on a PDG matrix (U_e3 = s13 e^{-i delta}): 4.4e-16
+  own KS vs uniform (1e6 draws): s12^2: D 0.00058, p 0.887; c13^4: D 0.00078, p 0.570; s23^2: D 0.00119, p 0.115; delta/2pi + 1/2: D 0.00104, p 0.226
+  own KS controls: uniform sample p 0.795; u^1.01 sample p 3.7e-16 (must reject)
+  [PASS] Haar marginals flat (own KS p > 0.01); KS control accepts uniform, rejects u^1.01
+  [PASS] P3(e) closed form = MC fraction of u1 u2 u3 <= e (5 values), within 4 se: max 1.81 se
+  dGM03 (s12^2 0.3, s23^2 0.5, s13^2 0.05): eps3 0.117000 (= Eq 13 form 0.117000), P3 0.6373 (capture 0.6373)
+  dGM12 Eq 2 central (0.312, 0.52, 0.023): eps3 0.054478 (capture 0.054478), P3 0.4437 (capture 0.4437)
+  [PASS] dGM03 64%: P3 = 0.6373 and eps = 0.117000
+  [PASS] dGM12 44%: eps3 = 0.054478, P3 = 0.4437
+  [PASS] data-regime eps3 = general folded product at dGM03, dGM12 and the four NuFIT best fits: 6.9e-18
+  Haar fraction eps3(U) <= eps0 (own sampler): dGM12 central 0.44412 vs P3 0.44366; dGM03 0.63717 vs P3 0.63734 (se 0.00048)
+  [PASS] Haar fraction = P3 at dGM12 central and dGM03 (4 se)
+
+V-(1)  p_H at the NuFIT 6.0 best fits (relayed table)
+  NO IC19: eps3 0.04690 (capture 0.04690); p_H closed form 0.4099 (capture 0.4099); Haar MC fraction 0.4103 +- 0.0005
+  NO IC24: eps3 0.05071 (capture 0.05071); p_H closed form 0.4273 (capture 0.4273); Haar MC fraction 0.4277 +- 0.0005
+  IO IC19: eps3 0.04736 (capture 0.04736); p_H closed form 0.4121 (capture 0.4121); Haar MC fraction 0.4124 +- 0.0005
+  IO IC24: eps3 0.04879 (capture 0.04879); p_H closed form 0.4187 (capture 0.4187); Haar MC fraction 0.4190 +- 0.0005
+  [PASS] p_H at the four best fits = capture (4 dp) and = own Haar MC fraction (4 se): MC misses: none
+
+V-(2)  BF_RA(sigma) on the Valencia 2020 grids (Valencia 2020 2D chi^2, not NuFIT 6.0)
+  [PASS] the four Valencia files used match SHA256SUMS-files.txt
+  calculator's sigma grid assignments: ['SIGMAS = np.arange(0.5, 10.0001, 0.5)']
+  [PASS] sigma is a fixed pre-set grid (one assignment, literal 0.5..10 step 0.5; no data-derived width)
+  NO: sigma  BF_joint (MC +- rel se) [capture]  |  BF_th23 [capture]
+  NO   0.5   4.3686e-01 +- 3.7e-03 [4.380e-01]  |  0.5887 +- 2.0e-03 [0.5898]
+  NO   1.0   5.9063e-01 +- 3.8e-03 [5.923e-01]  |  0.8132 +- 2.0e-03 [0.8148]
+  NO   2.0   1.0653e+00 +- 3.8e-03 [1.070e+00]  |  2.2313 +- 2.2e-03 [2.2384]
+  NO   3.0   1.2821e+00 +- 3.8e-03 [1.286e+00]  |  3.3329 +- 2.2e-03 [3.3397]
+  NO   5.0   1.1527e+00 +- 3.9e-03 [1.156e+00]  |  3.3438 +- 2.2e-03 [3.3508]
+  NO   7.0   9.4339e-01 +- 3.9e-03 [9.457e-01]  |  2.7896 +- 2.3e-03 [2.7927]
+  NO  10.0   7.2636e-01 +- 4.0e-03 [7.296e-01]  |  2.1225 +- 2.4e-03 [2.1266]
+  NO: max |ln BF - capture| / (4 se + 5e-3): joint 0.25, th23-only 0.25 (<= 1 passes); BF_joint range 0.437-1.287 at sigma 3.5; th23-only 0.589-3.528
+  [PASS] NO: BF_joint and BF_th23 within 4 MC se + 5e-3 in ln of the capture at all 20 sigma
+  NO: sigma -> inf limit (uniform th23, uniform delta): BF_joint 0.6355, BF_th23 0.6394; BF_th23 at sigma 30/100/1000 deg: 0.8777, 0.6631, 0.6359; density ratio (2/pi)/sin 90 = 0.6366
+  [PASS] NO: large-sigma BF tends to the uniform-th23 limit (not 1): BF_th23(1000 deg) within 2% of the limit, limit < 0.8
+  IO: sigma  BF_joint (MC +- rel se) [capture]  |  BF_th23 [capture]
+  IO   0.5   1.0195e+00 +- 4.1e-03 [1.017e+00]  |  0.4403 +- 2.0e-03 [0.4405]
+  IO   1.0   1.5318e+00 +- 4.2e-03 [1.528e+00]  |  0.6622 +- 2.1e-03 [0.6624]
+  IO   2.0   4.9754e+00 +- 4.4e-03 [4.957e+00]  |  2.1415 +- 2.3e-03 [2.1403]
+  IO   3.0   7.7092e+00 +- 4.4e-03 [7.652e+00]  |  3.3011 +- 2.2e-03 [3.2924]
+  IO   5.0   7.7299e+00 +- 4.4e-03 [7.738e+00]  |  3.3335 +- 2.3e-03 [3.3379]
+  IO   7.0   6.4070e+00 +- 4.4e-03 [6.410e+00]  |  2.7853 +- 2.3e-03 [2.7878]
+  IO  10.0   4.8243e+00 +- 4.6e-03 [4.793e+00]  |  2.1267 +- 2.4e-03 [2.1250]
+  IO: max |ln BF - capture| / (4 se + 5e-3): joint 0.33, th23-only 0.19 (<= 1 passes); BF_joint range 1.019-8.190 at sigma 4.0; th23-only 0.440-3.514
+  [PASS] IO: BF_joint and BF_th23 within 4 MC se + 5e-3 in ln of the capture at all 20 sigma
+  IO: sigma -> inf limit (uniform th23, uniform delta): BF_joint 0.6467, BF_th23 0.6433; BF_th23 at sigma 30/100/1000 deg: 0.8814, 0.6647, 0.6434; density ratio (2/pi)/sin 90 = 0.6366
+  [PASS] IO: large-sigma BF tends to the uniform-th23 limit (not 1): BF_th23(1000 deg) within 2% of the limit, limit < 0.8
+
+ALL CHECKS PASSED  [31 s]
+# exit 0

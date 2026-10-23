@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-6, item #41)
 authors: [CKR (direction), Claude (calculator-6, implementation)]
 status: ongoing (gate complete; scored run done for the runnable part: best-fit p_H on NuFIT 6.0, BF curve on Valencia 2020 grids; 3σ-box p_H pending)
 version-context: "v0.27.1 → none (lab provenance only)"
-scripts: [anarchy_gate.py, anarchy_scored.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt]
+scripts: [anarchy_gate.py, anarchy_scored.py, validate-anarchy.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Haar U(3) moments E|U_ij|² = 1/3, E|U_ij|⁴ = 2/(n(n+1)) = 1/6; bi-invariance of Haar; de Gouvêa–Murayama hep-ph/0301050 Eqs 6, 8–16, 18 and text (64% at sin²θ₁₃ = 0.05; CKM < 6e-6 from its Table I); de Gouvêa–Murayama arXiv:1204.1249 Eqs 3–9 and text (ε₃ = 0.054, P₃ᴷˢ = 44% at its Eq 2; > 24% inside 3σ, Fig 1); Schwetz–Tórtola–Valle arXiv:1108.1376v3 Table 1 (3σ ranges); Daya Bay arXiv:1203.1669 abstract (sin²2θ₁₃ = 0.092 ± 0.016 ± 0.005); the product-of-uniforms CDF vs scipy quadrature; scored run: Valencia 2020 grid checksums and nodes, evidence integrator vs closed forms (Gaussian L × truncated-normal prior; Gaussian L × Haar sin 2θ), prior normalizations]
 verdict: "GATE PASSED except one figure read-off: the statistic is reproduced exactly (64% → 0.6373, ε₃ 0.054478, 44% → 0.4437, CKM max 5.89e-6 < 6e-6) and is exactly a Haar p-value (MC fraction = P₃ᴷˢ within 4 se at four ε); dGM12's '> 24% inside 3σ' is NOT reproduced under our reading of its unlabelled Fig 1 edges (box minimum 0.2275; 24% needs a sin²θ₁₃ edge ≥ 0.0120). Statistic = three angles only, phases marginalized, no mass ratio, octant-blind. SCORED (item #45): Haar is not disfavoured at p = 0.410 / 0.427 / 0.412 / 0.419 (NuFIT 6.0 NO IC19 / NO IC24 / IO IC19 / IO IC24 best fits); BF of a μ–τ-reflection-centred prior over Haar on Valencia 2020 2D χ² (not NuFIT 6.0), σ 0.5–10°: joint (θ₂₃, δ) NO 0.44–1.29, IO 1.02–8.15; θ₂₃-only 0.59–3.53 (NO), 0.44–3.51 (IO); 3σ-box p_H pending."
@@ -202,6 +202,43 @@ NO 0.590–3.532, IO 0.441–3.509 (max at 4.0°). No σ is singled out; the cur
 wrong for these priors: as σ → ∞ the truncated normal tends to uniform in θ₂₃ (2/π per rad), not to Haar
 (sin 2θ₂₃), so the large-σ limit is not 1 (at 45° the density ratio is 0.6366; capture). The pre-registered
 definitions and grid are unchanged; only that descriptive sentence was wrong.
+
+**Independent reproduction (validator-2, item #47).** `validate-anarchy.py` (`run-2026-10-23-validate.txt`, exit 0,
+all checks PASS) imports no calculator code.
+
+*Own route:*
+- Haar U(3) by a column-by-column sphere construction, not QR.
+- Own KS implementation, with controls: it accepts a uniform sample and rejects u^1.01 at p 3.7e-16.
+- P3 checked against a Monte Carlo of three uniforms.
+- p_H as the Haar fraction with ε(U) ≤ ε(data), the statistic's definition.
+- Monte Carlo evidences for the BF, using direct prior sampling and an own bilinear interpolator, against the
+  calculator's trapezoid quadrature.
+
+*Gate.* The Haar moments are 1/3 and 1/6, and s12², c13⁴, s23², δ are flat (KS p 0.115–0.887). Then:
+- **dGM03:** ε = 0.117000, P3 = 0.6373. This equals dGM03 Eq 13's form 8 s12² s23² (2 s13² − s13⁴).
+- **dGM12:** ε3 = 0.054478, P3 = 0.4437.
+- **Haar fractions:** 0.6372 and 0.4441, within 4 se of P3.
+
+*(1) p_H.* The closed forms 0.4099 / 0.4273 / 0.4121 / 0.4187 reproduce to 4 dp. The own Haar fractions are
+0.4103 / 0.4277 / 0.4124 / 0.4190 (± 0.0005).
+
+*(2) BF curves, Valencia 2020 2D χ², not NuFIT 6.0.* The four files' SHA256 match. All 20 σ, both lines, agree
+in ln BF within 4 MC se + 5e-3 (max 0.33 of that band). Joint NO 0.437–1.287 and IO 1.019–8.190; θ₂₃-only NO
+0.589–3.528 and IO 0.440–3.514.
+
+*Corrected large-σ statement: confirmed.*
+- The σ → ∞ limit (θ₂₃ uniform on [0°, 90°], δ uniform) gives BF_joint 0.636 (NO) and 0.647 (IO), and BF_θ₂₃
+  0.639 (NO) and 0.643 (IO).
+- BF_θ₂₃ at σ = 1000° reaches the limit, 0.636 and 0.643.
+- So the curve tends to ≈ 0.64 (the uniform/Haar density ratio near 45° is 0.6366), not to 1.
+
+*σ is not from data.* `anarchy_scored.py` has a single σ assignment, the literal grid `np.arange(0.5, 10.0001,
+0.5)`.
+
+*Dry-run history (not captured).* The first dry run failed the two Haar-fraction checks, from a test-construction
+error of mine. I applied the data-regime formula 2s12² · 2min · 2(1 − c13⁴) to Haar draws. The general statistic
+folds each flat variable as 2 min(x, 1 − x), and the capture checks that the two forms are equal at every data
+point used (6.9e-18). The BF and p_H closed-form results were the same in that run.
 
 **Interpretation (scored).** What the numbers show: with the dGM statistic, the NuFIT 6.0 best-fit angles are typical
 of a Haar-random U(3): p_H = 0.41–0.43 in all four variants, slightly below the 44% dGM12 found on 2012 data. Read

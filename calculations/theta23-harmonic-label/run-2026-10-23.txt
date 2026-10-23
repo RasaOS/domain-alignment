@@ -1,0 +1,58 @@
+# calculations run capture - topic: theta23-harmonic-label
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-label/harmonic_label_gate.py   (python3 = crew venv, numpy/scipy as stamped)
+
+# T3 gate: sub-cycle law facts, N = 1..200 (independent route)
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# (N, m | N) pairs tested: 1098
+
+G1  subgroup closure (set level)
+  [PASS] V_m closed under + (and contains 0): failures 0 of 1098
+  [PASS] V_m closed under negation: failures 0 of 1098
+  [PASS] D_N fails + for every N in 3..200 (control): 198 of 198 fail
+  [PASS] D_N fails negation for every N in 3..200 (control): 198 of 198 fail
+
+G2  P_V keeps a real field real; P_V = translation-average projector
+  [PASS] max |Im P_V x| over real x, all (N,m): 1.42e-15
+  [PASS] max |Im P_V| (matrix), all (N,m): 2.87e-16
+  [PASS] P_V idempotent, all (N,m): 7.82e-16
+  [PASS] FFT-mask P_V = (1/m) sum_j T^(jN/m), all (N,m): 7.82e-16
+
+G3  Aut(Z_N)-invariance
+  [PASS] a·V_m = V_m for every unit a: failures 0 of 58589 (N,m,a) triples
+  [PASS] ||[P_V, Pi_a]|| (Frobenius), every unit a: max 1.10e-14
+  [PASS] D_N not Aut-invariant for every N in 3..200 (control): 198 of 198 fail
+
+G4  gcd/LCM composition
+  [PASS] V_m1 ∩ V_m2 = V_lcm, N <= 200: N failing: 0; pairs 8254
+  [PASS] V_m1 + V_m2 = V_gcd, N <= 200: N failing: 0
+  [PASS] both laws, all pairs m1,m2 | 360 (Z_360 context): meet True, join True, pairs 576
+
+G5  exhaustive subset search: subsets closed under + = the d(N) subgroups
+  [PASS] Z_6: 64 subsets: 4 closed, d(6) = 4, equal to {m·Z_6}: True
+  [PASS] Z_8: 256 subsets: 4 closed, d(8) = 4, equal to {m·Z_8}: True
+  [PASS] Z_9: 512 subsets: 3 closed, d(9) = 3, equal to {m·Z_9}: True
+  [PASS] Z_10: 1024 subsets: 4 closed, d(10) = 4, equal to {m·Z_10}: True
+  [PASS] Z_12: 4096 subsets: 6 closed, d(12) = 6, equal to {m·Z_12}: True
+
+G6  the reference topic's quoted numbers
+  [PASS] Z_12 D_N real-field max|Im| = 0.683 (quoted): 0.682684
+  [PASS] Z_12 V_3 real-field max|Im| at roundoff (quoted 7.9e-16): 2.67e-17
+  [PASS] benzene ||[P_D, sigma_v]|| = 2.000 (quoted): 2.000000
+  [PASS] benzene ||[P_V2, sigma_v]|| at roundoff (quoted 9.3e-16): 1.57e-16
+     m  |V_m|  |D_360 ∩ V_m|   quoted
+     1    360             24   360/24
+     2    180             18   180/18
+     3    120             16   120/16
+     5     72             12   72/12
+     8     45              6   45/6
+    15     24              8   24/8
+    24     15              4   15/4
+    60      6              4   6/4
+  [PASS] Z_360 table (|D_360| = 24, |V_m|, overlaps): all match
+  [PASS] d(360) = 24 sectors: d(360) = 24
+
+======================================================================
+GATE PASSED: every check. T3 question not run (pending the lead).
+# exit status: 0

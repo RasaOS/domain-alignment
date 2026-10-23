@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-4, items #18 gate and #19 T3 qu
 authors: [CKR (direction), calculator-4 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_label_gate.py, t3_question.py, validate-t3-question.py, validate-t3-signed.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt, run-2026-10-23-t3-validate.txt, run-2026-10-23-t3-signed.txt]
+scripts: [harmonic_label_gate.py, t3_question.py, validate-t3-question.py, validate-t3-signed.py, validate-t3-qnull.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt, run-2026-10-23-t3-validate.txt, run-2026-10-23-t3-signed.txt, run-2026-10-23-t3-qnull.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [T3: PDG round trip; ε-term eigenframe = (ν₂, ν₃) for any masses; analytic χ = eigh χ; closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) gives χ = 0; Lagrange interpolation (Φ̂ = p(H_e), exact rationals); GATE: subgroups of the cyclic group ℤ_N are exactly m·ℤ_N, one per divisor m | N (closed under + and negation; a·mℤ_N = mℤ_N for every unit a); subgroup lattice of ℤ_N, mℤ_N ∩ m'ℤ_N = lcm(m,m')ℤ_N and mℤ_N + m'ℤ_N = gcd(m,m')ℤ_N; a Fourier mask symmetric under k → −k gives a real projector; the projector onto translation-invariant functions is the group average (1/m)Σ_j T^{jN/m}; the quoted numbers of calculations/sub-cycle-repair-vs-corpus/run-2026-08-01.txt (Z_12 D_N max|Im| 0.683, benzene ‖[P_D,σ_v]‖ 2.000, the D_360 ∩ V_m overlap table, d(N) closed-subset counts 4/4/6)]
 verdict: "Gate passed. T3 fails as a data-fixed θ₂₃ mechanism. (b) fails: no canon assigns lepton harmonics, so the labels are a free input (question logged for Chazz). r* is not at a distinguished small-denominator rational: null P(q_min ≤ data) = 0.55–1.00 (reading B) and 0.44–0.95 (reading A). Landing in the NuFIT 3σ window is generic for linear labels in reading A with canonical residues (4.8–6.5%, 7 of 8 cells ≥ 5%; corrected from "6 of 8", recounted in run-2026-10-23-t3-signed.txt). With signed residues it is 2.6–3.3% (0 of 8), so this leg depends on the residue convention; the verdict rests on (b) and the small-denominator null, which do not. In reading B the octant follows sign(cos δ), not the labels. Structural: D3 acts only through the θ₁₃ tilt of E (r* = 1 for every θ₂₃ at θ₁₃ = 0). Convention-free: one label set fixes a single ratio r = (n_τ − n_e)/(n_μ − n_e), and no single r aligns both pairs (r*₂₃ = 0.82 / 1.22 vs r*₁₂ = −0.59 to −1.47 at δ = 0 / 180; the best single r leaves ≥ 31.4° misalignment on one pair in every cell, run-2026-10-23-t3-signed.txt). The sign remark (canonical-residue linear and cos labels have r ≥ 0 and cannot reach r*₁₂ < 0) is secondary."
@@ -457,3 +457,12 @@ python3 calculations/theta23-harmonic-label/validate-t3-question.py   # validato
 - (b) The PART 6 headline is now the convention-free joint-alignment obstruction.
 
 No capture was edited.
+- (d) PART 5 centred-window null, own route (`validate-t3-qnull.py` → `run-2026-10-23-t3-qnull.txt`, exit 0).
+  - Method: Stern–Brocot simplest-rational q_min (checked against brute force on 3000 intervals); reading-B
+    r-images by sampling plus golden-section; reading-A components by monotone inversion; 2001 centres in place of
+    1001.
+  - Agreement: q_min equals the capture in all 18 rows. With the calculator's window convention (data-relative
+    offsets), P(q_min ≤ data) agrees to ≤ 5e-4 in every row.
+  - With symmetric windows of the same width, P changes by up to 0.27 (e.g. NO IC19 δ 180 reading A: 0.95 →
+    0.67). The minimum over all rows and both conventions is 0.441.
+  - **The P values do not move materially, and the verdict's "never < 0.05" holds under both conventions.**

@@ -1,0 +1,44 @@
+# calculations run capture - topic: theta23-harmonic-label (VALIDATOR, PART 5 centred-window null by an independent route, item #26)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-label/validate-t3-qnull.py
+
+parsed capture: reading B 10 rows, reading A 8 rows
+  parsed 10 + 8 -> PASS
+simplest-rational vs brute-force q search on 3000 random intervals: True
+  Stern-Brocot q_min equals brute force -> PASS
+
+================================================================================
+reading B
+================================================================================
+  NO IC19 d  0 3sig: q_min 11 (capture 11); P (calculator's offsets) 0.8781 (capture 0.8781, diff -0.0000); P (symmetric windows) 0.8781; median null q_min 11 / 11
+  NO IC19 d  0 1sig: q_min 49 (capture 49); P (calculator's offsets) 0.5472 (capture 0.5475, diff -0.0003); P (symmetric windows) 0.5472; median null q_min 39 / 39
+  NO IC19 d180 3sig: q_min 9 (capture 9); P (calculator's offsets) 0.9955 (capture 0.9950, diff +0.0005); P (symmetric windows) 0.8781; median null q_min 9 / 9
+  NO IC19 d180 1sig: q_min 55 (capture 55); P (calculator's offsets) 0.8916 (capture 0.8911, diff +0.0005); P (symmetric windows) 0.8916; median null q_min 32 / 32
+  NO IC24 d  0 3sig: q_min 11 (capture 11); P (calculator's offsets) 0.9365 (capture 0.9361, diff +0.0004); P (symmetric windows) 0.9380; median null q_min 11 / 11
+  NO IC24 d180 3sig: q_min 9 (capture 9); P (calculator's offsets) 0.9380 (capture 0.9381, diff -0.0001); P (symmetric windows) 0.9380; median null q_min 9 / 9
+  IO IC19 d  0 3sig: q_min 11 (capture 11); P (calculator's offsets) 1.0000 (capture 1.0000, diff +0.0000); P (symmetric windows) 1.0000; median null q_min 11 / 11
+  IO IC19 d180 3sig: q_min 9 (capture 9); P (calculator's offsets) 0.9850 (capture 0.9850, diff +0.0000); P (symmetric windows) 1.0000; median null q_min 9 / 9
+  IO IC24 d  0 3sig: q_min 11 (capture 11); P (calculator's offsets) 1.0000 (capture 1.0000, diff +0.0000); P (symmetric windows) 1.0000; median null q_min 11 / 11
+  IO IC24 d180 3sig: q_min 9 (capture 9); P (calculator's offsets) 0.8781 (capture 0.8781, diff -0.0000); P (symmetric windows) 1.0000; median null q_min 9 / 9
+
+================================================================================
+reading A
+================================================================================
+  NO IC19 d  0: monotone piece r in [0.3170, 1.3170] (theta23' 24.15-73.60); 3sig r [0.790439, 0.920005] q_min 5 (capture 5); P (offsets) 0.5687 over 2001 centres (capture 0.5684, diff +0.0003); P (symmetric) 0.5687
+  NO IC19 d180: monotone piece r in [0.7180, 1.7180] (theta23' 27.99-71.80); 3sig r [1.184594, 1.352184] q_min 3 (capture 3); P (offsets) 0.9475 over 2001 centres (capture 0.9471, diff +0.0004); P (symmetric) 0.6727
+  NO IC24 d  0: monotone piece r in [0.3202, 1.3202] (theta23' 20.50-73.59); 3sig r [0.744562, 0.844070] q_min 4 (capture 4); P (offsets) 0.7176 over 2001 centres (capture 0.7173, diff +0.0003); P (symmetric) 0.4878
+  NO IC24 d180: monotone piece r in [0.7221, 1.7221] (theta23' 26.52-68.42); 3sig r [1.104252, 1.261084] q_min 4 (capture 4); P (offsets) 0.4568 over 2001 centres (capture 0.4565, diff +0.0003); P (symmetric) 0.6157
+  IO IC19 d  0: monotone piece r in [0.3157, 1.3157] (theta23' 24.20-73.62); 3sig r [0.789093, 0.914325] q_min 5 (capture 5); P (offsets) 0.5402 over 2001 centres (capture 0.5405, diff -0.0003); P (symmetric) 0.5402
+  IO IC19 d180: monotone piece r in [0.7197, 1.7197] (theta23' 28.02-71.87); 3sig r [1.186338, 1.347627] q_min 3 (capture 3); P (offsets) 0.9345 over 2001 centres (capture 0.9341, diff +0.0004); P (symmetric) 0.6747
+  IO IC24 d  0: monotone piece r in [0.3164, 1.3164] (theta23' 23.69-73.58); 3sig r [0.791613, 0.902474] q_min 5 (capture 5); P (offsets) 0.4413 over 2001 centres (capture 0.4416, diff -0.0003); P (symmetric) 0.4993
+  IO IC24 d180: monotone piece r in [0.7199, 1.7199] (theta23' 27.86-71.43); 3sig r [1.187803, 1.335043] q_min 3 (capture 3); P (offsets) 0.7986 over 2001 centres (capture 0.7982, diff +0.0004); P (symmetric) 0.5737
+
+  max |P - capture|: reading B 0.0005, reading A 0.0004
+  min P over all rows and both conventions: 0.4413
+  q_min equal to the capture in every row -> PASS
+  P (calculator's convention) within 0.05 of the capture in every row -> PASS
+  no row has P < 0.05 under either window convention (the verdict's claim) -> PASS
+
+ALL CHECKS PASSED
+# exit 0

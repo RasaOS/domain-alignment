@@ -32,6 +32,45 @@ null of random complex-symmetric m_ν with the measured masses.
 **This record is the gate only (item #13).** It reproduces the three literature
 results the T2 question stands on. The question itself waits for the lead.
 
+## T2 question — written before the run (item #15, 2026-10-23)
+
+Object: Harrison–Scott μ–τ **reflection** on complex-symmetric m_ν, S m S = m* (GL Eq. 10). This is not the μ–τ
+permutation of T1. Seed: θ₂₃ = 45°, δ = ±90°, θ₁₃ free at its data value. E = ν₂–ν₃ lifted to data; the
+obstruction is its ε → 0 limit, stated as such. Inputs allowed: masses, Δm², θ₁₂, θ₁₃.
+NuFIT 6.0 central values (relayed): NO IC19 θ₂₃ 48.5 / δ 177; NO IC24 43.3 / 212; IO IC19 48.6 / 285;
+IO IC24 47.9 / 274. Copied from the paper crew's transcription `analysis/data/nufit6_central.csv`
+(flavor-paper worktree), which also gives θ₁₂, θ₁₃ and Δm² per variant.
+
+Planned parts (`t2_question.py`, capture `run-2026-10-23-t2.txt`):
+1. **(a)–(c), ε → 0.** Degenerate pair m₂ = m₃ on the data U.
+   - Count the frame freedom left by H_ν ({G ∈ u(3): [G, D²] = 0}) and by m_ν ({G: GᵀD + DG = 0}), degenerate and lifted.
+   - Compute dθ₂₃/dφ along the m_ν-allowed direction as a function of the ν₂–ν₃ relative Majorana phase
+     (same CP parity ψ = 0, opposite ψ = π, scan).
+   - For a reflection-symmetric m, test whether the m_ν-allowed direction preserves the reflection (commutes with
+     X = U†SU*) and whether θ₂₃ stays 45° along it.
+   - Same for the solar pair (R2a).
+2. **(d) required breaking.** For each variant, m_lightest ∈ {0, 0.001, 0.005, 0.01, 0.02, 0.03, 0.05} eV, and CP
+   parities (α₂₁, α₃₁) ∈ {0, π}², plus a continuous minimum over α:
+   - ρ = min over flavour rephasings of ‖m − S m* S‖ / (2‖m‖), the size of the reflection-odd part;
+   - its orientation: the fractions of ‖odd‖² in Im m_ee, Im m_μτ, (m_μμ − m_ττ*), (m_eμ − m_eτ*);
+   - its split: ρ with only θ₂₃ at data (δ kept at the nearer of ±90°) vs only δ at data (θ₂₃ kept at 45°).
+
+   Σm_ν is reported per row.
+3. **(d) null, (b) orientation.**
+   - Null: reflection-symmetric seed (data masses, θ₁₂, θ₁₃; θ₂₃ = 45°; δ = ±90°; each CP-parity pattern) plus a random
+     reflection-odd δm of matched norm (ρ = the required ρ at that point). Measure P(measured octant), P(θ₂₃ inside
+     the variant's 3σ range), and the distribution of δ.
+   - Data-oriented probe: the one data-fixed reflection-odd direction available, the charged-lepton (τ-Yukawa)
+     splitting, δm from m → E m E with E = diag(1, 1, e^{−η}) (the exact constant-P flow validated in gate B), η of
+     either sign. Measure the θ₂₃ − 45° sign per CP-parity pattern and the |η| that reaches data θ₂₃.
+4. **(e)** Anything scorable without θ₂₃ input: δ = ±90° vs data, and the |m_ee| discrete set from trivial CP
+   parities. No 0νββ bound has been relayed, so |m_ee| is listed but not scored.
+
+**Refuted if** (R1-plan T2 + criteria): no data-fixed orientation, i.e. θ₂₃ is fixed only by the stated reflection
+input and the deviation needs breaking whose orientation is free; or the required breaking is no better placed than
+the matched-norm null (octant ~ 50%); or the only data-fixed direction (τ Yukawa) gives a sign set by a free choice
+(sign of η / CP parities).
+
 ## Method
 
 `majorana_gate.py` (numpy + scipy, deterministic, rng seed 20261023, exit 1 on any failed check).

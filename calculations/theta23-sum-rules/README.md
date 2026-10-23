@@ -8,9 +8,9 @@ session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7)
 authors: [CKR (direction), calculator-5 (implemented)]
 status: ongoing (gate complete; D7 scored question pending the 2D χ² tables)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [sum_rules_gate.py]
-runs: [run-2026-10-23.txt]
-requires: [python3, numpy, scipy]
+scripts: [sum_rules_gate.py, validate-sum-rules.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
+requires: [python3, numpy, scipy, sympy (validator script only)]
 ground-truth: [Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
 verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; NOT reproduced: MS order-1 Eq 36 (definition of Γ_δ needed). D7 scored question pending."
 canon: [files/R2-plan.md 'D7 (+ D11 PART)' and 'Plan-check answers'; drew from calculations/theta23-harmonic-label (NUFIT table), theta23-majorana-phase (μ–τ reflection); no content/ change]
@@ -113,6 +113,28 @@ the critical points are (45°, ±90°). The test is δ = ±90° vs each variant'
 **Refutation.** A rule is not special on θ₂₃ if p_min × N_trials ≥ 0.05 on the 2D line, or if the 2D score is
 unavailable (then "not testable with 1D ranges"). (b) passes by construction (no continuous θ₂₃ input beyond θ₁₃,
 δ); the test is (e).
+
+## Independent reproduction (validator-4, item #39)
+
+`validate-sum-rules.py` -> `run-2026-10-23-validate.txt` (exit 0). Different route from the gate: the TM1/TM2
+conditions (|U_e1|² = 2/3 & |U_μ1|² = 1/6; |U_e2|² = 1/3 & |U_μ2|² = 1/3) are imposed on the PDG matrix and K is
+derived symbolically with sympy (constant term A0 equals the target identically; A1/A2 = +K for TM1, −K for TM2,
+equal to AR Eqs 24/16 to 9e-16 at seven x values); θ₂₃(δ) is then solved from that equation and checked against the
+original moduli on the PDG matrix (2e-16) with exactly one root in (0°, 90°) in 80 cases. Hand numbers reproduced to the
+printed precision on a 4e6-point δ grid: K = 2.1981 / 2.1861 / 2.1801 / 2.1772; TM1 θ₂₃ at best-fit δ 32.78 / 34.40 /
+48.39 / 45.92°; uniform-δ fractions 0.2405 / 0.2149 / 0.2309 / 0.2062 (TM2 0.5840 / 0.4986 / 0.5632 / 0.4749; tolerance
+5e-4, set by grid step). Haar by polar factor (not QR): window fraction 0.1675 vs 0.1667 analytic (4 se = 0.0024), flat
+in sin²θ₂₃. Petcov Eq 30 checked from first principles (U = R₁₂(θ_e)ᵀ Ψ R₂₃(−π/4) R₁₂(θ_ν), 1200 draws, four θ₁₂^ν): formula
+= extracted cos δ to 2e-14; Eq 31 gives −0.08508; GRA/GRB/HG 0.2725 / −0.1614 / 0.4382. μ–τ point exact. MS order 2 Eq 43
+agrees to 2.3e-4. **Not reproduced, same as the gate:** MS order-1 Eq 36 (45 Γ placement/argument combos probed, best
+deviation 0.0102 against a scale of 0.025); TM²/TM³ remain an inference (my check shares it, so it is not independent).
+**Additions to the gate:** the δ each window requires, which the plan-check answer 3 asks for and the gate capture lacks
+(see the validator capture; TM1 lies inside the NO IC19 window only for δ ∈ (64.7°, 108.0°) ∪ (252.0°, 295.3°); best-fit δ
+is outside the windows for both NO variants and inside for both IO variants, for TM1 and TM2). **Pre-registration check
+against R2-plan.md 'Plan-check answers':** items 1, 2, 3, 4, 5, 6, 9, 10 present; gaps: (3) the "δ each window requires" is not
+in the gate capture (now supplied here); (9) the manager's precision (270° inside all four δ 3σ ranges, 90° outside) is not
+written into the D11 paragraph; (10) the plan answer's list also names CSD(n) and modular models, which the record defers
+to other topics (stated, acceptable). Haar conditioned on θ₁₃ ∈ (8.0°, 9.2°): 0.1599 on 4885 samples (consistent with 0.167 within 1.4 se).
 
 ## Canon disposition
 

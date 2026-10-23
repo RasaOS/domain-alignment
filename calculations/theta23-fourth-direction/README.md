@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-5, item #31 / R1-T4)
 authors: [CKR (direction), calculator-5 (implemented)]
 status: complete (gate #31, T4 question #32 run)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [fourth_direction_gate.py, t4_question.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t4.txt]
+scripts: [fourth_direction_gate.py, t4_question.py, validate-t4.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t4.txt, run-2026-10-23-t4-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [unitarity of a product of unitary rotations; fourth-column closed form (s14, c14 s24, c14 c24 s34, c14 c24 c34) from R34 R24 R14 acting on e4; reduction to the standard PDG 3x3 PMNS when s14 = s24 = s34 = 0; row/column unitarity of U ⇒ N N† = 1 − |u4><u4|; the SBL two-term amplitude identity (3-flavour phases = 0 ⇒ P = 4|U_α4|^2|U_β4|^2 sin^2)]
 verdict: "Gate passed. D4 fails: (a) exactly, since a 4D mass-state operator is inert on E (P_E Q4 P_E = 0 to 2.7e-17); (b) since H_e(4) needs the free x, which moves psi0 by a median 4.1 deg over x = 0..10 m_tau^2 in the PrGlo17 box. The operator that is non-inert (Q_act, 2-53x the eps-term) picks a frame that lands theta23 in the 3-sigma window at 0.57-1.03x the random-frame rate, never above the pre-registered 2x."
@@ -179,6 +179,55 @@ d enters PART B only). The capture is the run after those fixes.
 **Verdict.** D4 fails as a data-fixed θ23 mechanism: (a) exactly for mass-state operators, (b) via the free x, and the operator that works as a frame-setter does not beat a random frame. The "alive" condition (a non-inert operator oriented by measured fourth-column elements with a null fraction above 2× random) is not met.
 
 **Open questions for Chazz:** *is η in the relational class, and does the theory define H_e on the sterile direction (x)?*
+
+**Independent reproduction (validator-2, item #33; scope: the gate + PART A, per the lead's note; PART B and C4
+not reproduced).** `validate-t4.py` (`run-2026-10-23-t4-validate.txt`, exit 0, all checks PASS) imports no
+calculator code.
+
+*Exact layer.* Sympy is not installed in the crew venv, so every identity is checked in exact rational
+arithmetic. Rotations use Pythagorean-rational cos/sin and phases use unit Gaussian rationals, so each matrix is
+exactly unitary and a residual is exactly 0 or not. Each identity is tested at 12 random rational points.
+
+- **Gate (complex δ13, δ14, δ24).** Exactly 0:
+  - U U† = U†U = 1;
+  - the fourth-column moduli equal the closed form, with closure sum 1;
+  - the reduction to an own closed-form PDG PMNS ⊕ 1;
+  - N N† = 1 − |u4⟩⟨u4| and N†N = 1 − |s⟩⟨s|;
+  - Tr N N† = 3 − Σ|U_a4|²;
+  - the SBL amplitude at Δm21 = Δm31 = 0, P = 4|U_e4|²|U_μ4|² sin²(φ4/2).
+- **Gate, finite Δm.** Own draws with the same spec give 3.9e-5 / 2.4e-4 / 9.7e-4 / 1.6e-3 at L/E ≤ 0.2 / 0.5 / 1 /
+  2 km/GeV, against the capture's 4.9e-5 / 3.2e-4 / 1.1e-3 / 1.3e-3. These are maxima over random draws, so they
+  agree within the pre-set factor 2.
+- **PART A (real case).** Exactly 0:
+  - A1: P_E Q4 P_E = 0.
+  - A2: columns 1 and 4 are unchanged under the 2–3 rotation, and (U_s2, U_s3) rotates by R(t). The label-level
+    |N_μ3/N_τ3| changes, which is an exact inequality at 12 of 12 points.
+  - A3/C1: Tr(H_e(4)H_ν(t)) = K0 + (d/2)(−D cos 2t + 2h₂₃ sin 2t) exactly. This is the record's
+    const − (d/2) Amp cos 2(t + ψ₀) with ψ₀ = ½ atan2(2h₂₃, D), and **the minus sign is confirmed** in the
+    convention ν₂(t) = c ν₂ − s ν₃. There is no cos 4t term.
+  - D = D0 + x(s₂² − s₃²) and h₂₃ = h0₂₃ + x s₂s₃.
+  - The x-slope condition for constant ψ₀, h0₂₃(s₂² − s₃²) − D0 s₂s₃ = 0, is identically minus the condition
+    that s is an eigenvector of h0. So "s = 0 or s an eigenvector of h0" is exactly the condition (ψ₀ constant
+    mod 90°; constant outright for the same-sign eigenvector). For generic s, ψ₀ moves (12 of 12).
+  - C2: words in P_1, P_4 are scalar on E, n = 3..6.
+  - C3: the active projector onto span(n₂, n₃) is unchanged.
+
+*Float layer (own builder and sampler, seed 33).*
+- **Null region.** The 200000-draw box reproduces the sampled |U_a4|² to 5.6e-17, and its edges are the record's
+  literature-table PrGlo17 3σ intervals (0.011–0.032, 0.0016–0.0051, 0–0.071). It matches the stated inputs.
+- **x-leverage.** |ψ₀(x = 10 m_τ²) − ψ₀(0)| has median 3.82°, 90% 13.08° and max 16.60° over 200000 draws. The
+  capture's 2000-draw values are 4.11° / 12.98° / 16.31°. The capture lies inside the 5–95% spread of a 2000-draw
+  estimate, which is [3.49, 4.24] for the median and [12.91, 13.22] for the 90% quantile, so the difference is MC
+  noise.
+- **C5.** A random complex-Hermitian η compresses non-scalar in all 5000 draws, with eigenframe angle 13–76° (5–95%).
+
+**Finding (x scale).** The pre-registration scans x over [0, 5] eV². The run scans x in units of m_τ² (0–10 m_τ²),
+a change from the pre-registration that the record does not state. At the pre-registered scale the leverage
+vanishes. From the validated closed form for dψ₀/dx, |ψ₀(5 eV²) − ψ₀(0)| has median 8.6e-19° and max 5.1e-18°. A
+1° median shift needs x ≈ 1.8 m_τ² (linear order). The structural (b) failure stands, since x is undefined and
+ψ₀ depends on it for generic s. The quoted magnitude ("median 4.1°") holds only if H_e(4)'s sterile entry is of
+order m_τ² or larger, which is a choice and not an input. Logged with the existing open question for Chazz:
+*does the theory define H_e on the sterile direction (x), and at what scale?*
 
 ## Canon disposition
 

@@ -8,11 +8,11 @@ session: crew/flavor-obstruction-lab (calculator-4, items #18 gate and #19 T3 qu
 authors: [CKR (direction), calculator-4 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_label_gate.py, t3_question.py, validate-t3-question.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt, run-2026-10-23-t3-validate.txt]
+scripts: [harmonic_label_gate.py, t3_question.py, validate-t3-question.py, validate-t3-signed.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt, run-2026-10-23-t3-validate.txt, run-2026-10-23-t3-signed.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [T3: PDG round trip; ε-term eigenframe = (ν₂, ν₃) for any masses; analytic χ = eigh χ; closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) gives χ = 0; Lagrange interpolation (Φ̂ = p(H_e), exact rationals); GATE: subgroups of the cyclic group ℤ_N are exactly m·ℤ_N, one per divisor m | N (closed under + and negation; a·mℤ_N = mℤ_N for every unit a); subgroup lattice of ℤ_N, mℤ_N ∩ m'ℤ_N = lcm(m,m')ℤ_N and mℤ_N + m'ℤ_N = gcd(m,m')ℤ_N; a Fourier mask symmetric under k → −k gives a real projector; the projector onto translation-invariant functions is the group average (1/m)Σ_j T^{jN/m}; the quoted numbers of calculations/sub-cycle-repair-vs-corpus/run-2026-08-01.txt (Z_12 D_N max|Im| 0.683, benzene ‖[P_D,σ_v]‖ 2.000, the D_360 ∩ V_m overlap table, d(N) closed-subset counts 4/4/6)]
-verdict: "Gate passed. T3 fails as a data-fixed θ₂₃ mechanism. (b) fails: no canon assigns lepton harmonics, so the labels are a free input (question logged for Chazz). r* is not at a distinguished small-denominator rational: null P(q_min ≤ data) = 0.55–1.00 (reading B) and 0.44–0.95 (reading A). Landing in the NuFIT 3σ window is generic for linear labels in reading A (4.8–6.5%, 6 of 8 cells ≥ 5%). In reading B the octant follows sign(cos δ), not the labels. Structural: D3 acts only through the θ₁₃ tilt of E (r* = 1 for every θ₂₃ at θ₁₃ = 0). Linear and cos labels cannot align the solar pair at all, because r ≥ 0 while r*₁₂ < 0."
+verdict: "Gate passed. T3 fails as a data-fixed θ₂₃ mechanism. (b) fails: no canon assigns lepton harmonics, so the labels are a free input (question logged for Chazz). r* is not at a distinguished small-denominator rational: null P(q_min ≤ data) = 0.55–1.00 (reading B) and 0.44–0.95 (reading A). Landing in the NuFIT 3σ window is generic for linear labels in reading A with canonical residues (4.8–6.5%, 7 of 8 cells ≥ 5%; corrected from "6 of 8", recounted in run-2026-10-23-t3-signed.txt). With signed residues it is 2.6–3.3% (0 of 8), so this leg depends on the residue convention; the verdict rests on (b) and the small-denominator null, which do not. In reading B the octant follows sign(cos δ), not the labels. Structural: D3 acts only through the θ₁₃ tilt of E (r* = 1 for every θ₂₃ at θ₁₃ = 0). Convention-free: one label set fixes a single ratio r = (n_τ − n_e)/(n_μ − n_e), and no single r aligns both pairs (r*₂₃ = 0.82 / 1.22 vs r*₁₂ = −0.59 to −1.47 at δ = 0 / 180; the best single r leaves ≥ 31.4° misalignment on one pair in every cell, run-2026-10-23-t3-signed.txt). The sign remark (canonical-residue linear and cos labels have r ≥ 0 and cannot reach r*₁₂ < 0) is secondary."
 canon: [drew from content/framework/selection-rule.md "Sub-cycle correction (v0.27.0)" and §3a, content/framework/spectral-triple.md §1 (Φ̂|n⟩ = n|n⟩, the phase/number operator), calculations/sub-cycle-repair-vs-corpus/ (reproduced), calculations/mirror-orientation-null/ (the observable lesson); test design from files/R1-plan.md T3 = D3; no content/ change]
 register: rigorous for the gate and for T3 PART 0–2 (exact linear algebra and closed forms on stated inputs); exploratory for T3 PART 3–7 (the null distribution depends on the stated label range N ≤ 60, canonical residues and the 0.5° θ₁₃ column, all choices); the T3 test design (E, criteria (a)–(e), the label scan as null, the observable below) is the manager's operationalization in R1-plan.md plus this record's proposal, not canon
 ---
@@ -302,9 +302,23 @@ every N above the labels: N plays no role for linear labels. **Divisor angles:**
 share with n_μ | N and n_τ | N is 0.0112 over all tuples, and 0.000–0.011 among the
 3σ hits. No enrichment.
 
-**Solar pair (PART 6).** Linear and C: 0.0000 of tuples within 3° of θ₁₂, median
-|Δθ₁₂| 29–31°. S: 0.006–0.045 within 1°. Rotating ν₁–ν₂ leaves θ₁₃, θ₂₃ fixed to
-≤ 7e-15.
+**Solar pair (PART 6). Headline (convention-free; validator, `run-2026-10-23-t3-signed.txt`).** Any label set
+(n_e, n_μ, n_τ), with any residue convention, acts on every pair only through the single ratio
+r = (n_τ − n_e)/(n_μ − n_e). The same holds for C and S through their own single ratios. Aligning both pairs needs
+r = r*₂₃ and r = r*₁₂ at once:
+
+| | δ = 0 | δ = 180° |
+|---|---|---|
+| r*₂₃ | +0.8157 … +0.8202 | +1.2180 … +1.2221 |
+| r*₁₂ | −0.9905 … −1.4653 | −0.5907 … −0.8784 |
+| best single r: min over r of max(\|χ₂₃\|, \|χ₁₂\|) | 31.68 … 32.17° | 31.43 … 32.02° |
+
+At r*₂₃ the solar misalignment is \|χ₁₂\| = 34.5–34.6°. **No label set orients both pairs.**
+
+Secondary (convention-dependent): the capture's scan shows linear and C labels at 0.0000 within 3° of θ₁₂ (median
+\|Δθ₁₂\| 29–31°), and S at 0.006–0.045 within 1°. With canonical residues, linear r ≥ 0 cannot reach r*₁₂ < 0. With
+signed residues, linear labels reach \|Δθ₁₂\| < 1° in 0.006–0.024 of tuples (< 3°: 0.024–0.042). Rotating ν₁–ν₂
+leaves θ₁₃ and θ₂₃ fixed to ≤ 7e-15.
 
 ## T3: interpretation
 
@@ -315,8 +329,9 @@ share with n_μ | N and n_τ | N is 0.0112 over all tuples, and 0.000–0.011 am
 2. **r\* is not distinguished.** Its q_min (11 / 9 in reading B, 3–5 in reading A)
    sits at the median of the centred-window null (P = 0.44–1.00, never < 0.05).
    The data frame lands where any frame would find a rational of that denominator.
-3. **Window-landing is generic for linear labels in reading A** (4.8–6.5%; ≥ 5% in
-   6 of 8 cells). For C and S, and for reading B, it is below 5%. That is not a
+3. **Window-landing is generic for linear labels in reading A, with canonical residues** (4.8–6.5%; ≥ 5% in
+   7 of 8 cells; "6 of 8" corrected by the validator's recount of the capture, both tables). With signed residues
+   (validator) it is 2.6–3.3%, 0 of 8 cells, so this leg is convention-dependent. For C and S, and for reading B, it is below 5%. That is not a
    pass: it reflects how narrow the r-interval is, and that interval's
    denominators are typical (item 2).
 4. **The four-variant criterion does not refute** (PART 7: assignments hit all four).
@@ -338,11 +353,11 @@ small-denominator null.
   octant in the real-U approximation. The data δ also leaves an imaginary
   obstruction of 0.6–11.4° (PART 2), so the real-SO(2) score is an approximation
   there.
-- **Sign obstruction on the solar pair.** r*₁₂ < 0 in every cell. Canonical-residue
-  linear labels have r ≥ 0, and r_C = sin²(a_τ/2)/sin²(a_μ/2) ≥ 0 for any
-  representatives. So linear (with residues 0..N−1) and cos labels cannot orient
-  ν₁–ν₂ at all. One label set cannot orient both pairs in the C form. In the linear
-  form it would need r*₂₃ ≈ 0.82 and r*₁₂ ≈ −1 at once, which a single r cannot be.
+- **No single label set orients both pairs (convention-free).** One ratio r has to equal r*₂₃ ≈ 0.82 / 1.22 and
+  r*₁₂ ≈ −1.0 / −0.6 (δ 0 / 180) at once. The best compromise leaves ≥ 31.4° on one pair (validator,
+  `run-2026-10-23-t3-signed.txt`). Secondary: r*₁₂ < 0 in every cell, so canonical-residue linear labels (r ≥ 0)
+  and cos labels (r_C = sin²(a_τ/2)/sin²(a_μ/2) ≥ 0, convention-free) cannot orient ν₁–ν₂ at all, while signed
+  linear residues can (0.6–2.4% within 1°).
 
 **What they do not show:**
 - Nothing about labels the canon might fix. A canon assignment would be a new
@@ -350,9 +365,15 @@ small-denominator null.
 - Reading A uses the data E (built with data θ₂₃), so its θ₂₃′ is not a prediction
   free of θ₂₃. Reading B is. Its θ₂₃ in-window rates (≤ 0.33%) reflect r-interval
   width, not specialness.
-- Linear Φ̂ is not ℤ_N-invariant. The canonical-residue choice sets r ≥ 0. Symmetric
-  representatives (allowing r < 0) were not run, and would change the linear solar
-  pair result only.
+- Linear Φ̂ is not ℤ_N-invariant. The canonical-residue choice sets r ≥ 0. Signed residues were run by the
+  validator (`validate-t3-signed.py`):
+  - reading-A 3σ: 2.6–3.3%, against 4.8–6.5% with canonical residues;
+  - reading-A octant: 0.48–0.76;
+  - reading B: roots for 0.71 of tuples, in-3σ 0.15–0.17%, and the octant still set by sign(cos δ) at 1.0000;
+  - four-variant criterion still met (A 1.3% / 1.3%, B 0.17% / 0.15%; smallest r 4/5, 9/11, 5/4, 11/9);
+  - q_min and its null: unchanged by construction (they depend only on θ₂₃ windows).
+
+  Conclusions unchanged except the 3σ-generic leg (item 3) and the secondary solar sign remark.
 - The "|Δθ₁₃′| < 0.5°" column and the θ₁₂ shares are descriptive. No NuFIT θ₁₃ or
   θ₁₂ window was relayed.
 - NuFIT values are relayed (the paper-crew transcription via T2's script), not
@@ -427,3 +448,12 @@ pip install -r calculations/requirements.txt
 python3 calculations/theta23-harmonic-label/harmonic_label_gate.py
 python3 calculations/theta23-harmonic-label/validate-t3-question.py   # validator, ~3 min
 ```
+
+**Follow-up checks (validator-2, item #20, manager), `validate-t3-signed.py` → `run-2026-10-23-t3-signed.txt`
+(exit 0).**
+- (c) Recount: the linear reading-A 3σ column is ≥ 5% in **7 of 8** cells in both the all-labels and the pooled
+  tables. The verdict's "6 of 8" was a miscount and is corrected; the 3σ & |Δθ₁₃′| < 0.5° column is 0 of 8.
+- (a) Signed residues: numbers in "What they do not show"; the verdict holds on (b) and q_min.
+- (b) The PART 6 headline is now the convention-free joint-alignment obstruction.
+
+No capture was edited.

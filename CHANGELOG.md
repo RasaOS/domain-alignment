@@ -4,6 +4,33 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.27.1 — 2026-10-23
+
+### Doc-sync — the θ₂₃ restatement reaches the vocabulary and the framework index
+
+Patch (doc-sync, no new claim). The existing ruling (CKR, 2026-07-19,
+recorded in `calculations/flavor-transport/CODE-AUDIT.md:85`: "§4 is
+restated as a consistency/fit construction; Theorems 1–2 stand", v0.20.1)
+had not reached two summary lines, which still said the functional *fixes*
+θ₂₃:
+
+- `content/vocabulary.md` — *Alignment energy functional (flavor)* row
+  restated to `flavor-alignment.md` §4: minimum = aligned configuration
+  (θ₂₃ → 0); flat on the exact Theorem-2 premise; θ₂₃ fixed in the code by
+  scoring against the measured angle (fit, not derived).
+- `content/framework/README.md` — flavor-alignment row: Theorems 1–2
+  resolve the residual SO(2); Theorem 3 restated as a consistency/fit
+  construction.
+
+Left untouched: `flavor-alignment.md` (title and §4, already correct) and
+the `EQUATIONS.md` Reconciliations note (historical record of the
+correction).
+
+**`VERSION` file:** it read 0.18.0 (not updated since v0.18.0; `rasa.json`
+and tags carried 0.19.0–0.27.0). Set to 0.27.1 to match `rasa.json`.
+
+---
+
 ## 0.27.0 — 2026-08-01
 
 ### The sub-cycle correction — the founding law, repaired

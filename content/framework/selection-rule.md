@@ -13,7 +13,7 @@ saturation, and the experiment that can falsify it*
 
 This file is the mathematical hardening of
 [harmonic-law.md](harmonic-law.md): the same law — *only harmonics
-that divide the cycle persist* — stated so it is (i) dynamically
+the sub-cycle divides persist* (v0.27.0) — stated so it is (i) dynamically
 stable, (ii) Lorentz/gauge-respecting, and (iii) equipped with a
 conserved, well-defined stress–energy. It is the corpus's "Alignment
 Equations" material (the book outline's Appendix A).
@@ -93,19 +93,46 @@ withdrawn — the allowed set is contextual/emergent, and D₃₆₀ is its
 founding instance. The formal criterion is §13; the ruling is
 `emergence-pivot-2026-07-14`.
 
+**Sub-cycle correction (v0.27.0):** the allowed set is the **multiples
+of a sub-cycle**, V_m = m·ℤ_N (one sector per m | N), *not* the divisors
+D_N. Throughout this file read **P_m** (projector onto V_m) wherever the
+older **P_D** appears; the equations are unchanged in form. This is not
+cosmetic — it is what makes the formalism consistent (see §3a). Full
+correction note: [harmonic-law.md](harmonic-law.md); provenance
+`calculations/derive-n-from-symmetry/`, `calculations/sub-cycle-repair-vs-corpus/`.
+
 ## 3. The field theory: projector on an internal phase fiber
 
-Make the 360-cycle an **internal angle** θ ∈ [0, 2π) — not spacetime —
-and project dynamics onto the divisor modes:
+Make the cycle an **internal angle** θ ∈ [0, 2π) — not spacetime —
+and project dynamics onto the sector's modes:
 
 ```
 A(x,θ) = Σ_{n∈ℤ} aₙ(x) e^{inθ},   x ∈ ℝ^{3,1}
 
-P_D A = Σ_{n∈D} aₙ(x) e^{inθ}     (I − P_D) kills off-key modes
+P_m A = Σ_{n∈V_m} aₙ(x) e^{inθ}    (I − P_m) kills off-sector modes
+                                    V_m = { n : m | n } = m·ℤ_N
 ```
 
-Contextual version: P_{D(N(x,t))}. This keeps **Lorentz invariance**
-in x^μ and puts the 360-filter in an internal U(1)-like fiber.
+Contextual version: P_{m(x,t)}. This keeps **Lorentz invariance**
+in x^μ and puts the harmonic filter in an internal U(1)-like fiber.
+
+### 3a. Why the projector must be a subgroup projector (v0.27.0)
+
+The correction is forced by three properties the old divisor projector
+lacks and P_m has — each verified numerically
+(`calculations/sub-cycle-repair-vs-corpus/`):
+
+| Requirement | why it is needed | P_D (old) | **P_m (now)** |
+|---|---|---|---|
+| closed under mode addition | a pointwise vertex **convolves** = adds indices, so §4's `U_int[P A]` wrapping only works if the allowed set is closed | fails ∀ N>2 | **holds ∀ m\|N** |
+| closed under n → −n | reality means a₋ₙ = āₙ | fails ∀ N>2 | **holds** |
+| Aut(ℤ_N)-invariance | else the projector violates the context's own reflection symmetry, contradicting §13's [P,H] = 0 | fails (benzene: ‖[P_D,σᵥ]‖ = 2.000) | **holds** (9×10⁻¹⁶) |
+
+Because V_m is a subgroup, `U_int[P_m A]` is genuinely closed: the
+projected field's self-interaction **cannot** generate off-sector modes —
+the nonlinear-closure requirement of §4 is satisfied structurally rather
+than by fiat. And V_m is the fixed-point set of translation by N/m, so
+the sector is **symmetry-protected**, not stipulated.
 
 ## 4. Action principle
 

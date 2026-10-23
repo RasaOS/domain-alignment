@@ -1,0 +1,101 @@
+# calculations run capture — topic: icosahedral-235-selection
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy 2.4.4 | scipy not used
+# chasing the {2,3,5} lead: is the substrate prime set forced by icosahedral/E8, or selected by extremal principles?
+# calibrated after adversarial review (wf_137b7d0b): conditional-forcing framing; HCN independent route; E8 doesn't escape 3-D; irreducible-maximality
+# cmd: python3 icosahedral_235_selection.py
+
+======================================================================
+ 1. (2,3,5) is the LAST finite triangle group; 5 enters only there
+======================================================================
+  finite non-dihedral triangle groups (1/p+1/q+1/r > 1): [(2, 3, 3), (2, 3, 4), (2, 3, 5)]
+  (2,3,6): 1/2+1/3+1/6 = 1.000 (Euclidean) ; (2,3,7): 0.976 (first hyperbolic)
+  distinct primes: (2,3,3)→{2,3}, (2,3,4)→{2,3} (4=2²), (2,3,5)→{2,3,5}
+  => the prime 5 appears ONLY at the icosahedral (2,3,5) — the maximal case. [ok]
+
+======================================================================
+ 2. {2,3,5} = axis orders of A5 (icosahedral), the maximal finite SO(3)
+======================================================================
+  |A5| = 60 (icosahedral rotations) ; element orders = [1, 2, 3, 5]
+  finite SO(3) subgroups: C_n, D_n (UNBOUNDED order, but reducible/axial) + the
+  irreducible polyhedral ones: tetra |A4|=12 < octa |S4|=24 < icosa |A5|=60.
+  => A5 is the maximal finite subgroup acting IRREDUCIBLY on R³ (C_n/D_n are larger
+     but axial); its prime axis orders = {2,3,5}. [ok]
+  (note: |2I|=120 = SL(2,5) [binary, perfect] is a DIFFERENT group from the full
+   icosahedral I_h ≅ A5×C2 [also order 120]; McKay uses 2I.)
+
+======================================================================
+ 3. binary icosahedral 2I ↔ E8 (McKay correspondence)
+======================================================================
+  2I irrep dims (= affine-E8 marks): [1, 2, 3, 4, 5, 6, 4, 2, 3]   (# = 9 = affine-E8 nodes)
+  Σ dim  = 30  (= h(E8) = 30)
+  Σ dim² = 120  (= |2I| = 120)
+  => the 3 exceptional groups map to E6,E7,E8 (tetra,octa,icosa); E8 is the
+     maximal exceptional, and it is the ICOSAHEDRAL / {2,3,5} one. [ok]
+
+======================================================================
+ 4. the icosahedron lives in ℚ(√5): prime 5 ↔ φ ↔ 5-fold
+======================================================================
+  12 vertices (0,±1,±φ) cyclic ; min edge length = 2.000000 ; each vertex has 5 neighbours (5-fold)
+  φ = 1.618034, φ² = 2.618034, φ+1 = 2.618034  (φ²=φ+1: True)
+  => 5 is the prime whose √ gives φ; the icosahedron is inherently 5-fold. [ok]
+
+======================================================================
+ 5. an INDEPENDENT route to {2,3,5}: divisor-richness (HCN theory)
+======================================================================
+  Highly-composite numbers (each a new record for divisor count) & their primes:
+        1 =                   d=  1  primes=[]
+        2 = 2^1               d=  2  primes=[2]
+        4 = 2^2               d=  3  primes=[2]
+        6 = 2^1·3^1           d=  4  primes=[2, 3]
+       12 = 2^2·3^1           d=  6  primes=[2, 3]
+       24 = 2^3·3^1           d=  8  primes=[2, 3]
+       36 = 2^2·3^2           d=  9  primes=[2, 3]
+       48 = 2^4·3^1           d= 10  primes=[2, 3]
+       60 = 2^2·3^1·5^1       d= 12  primes=[2, 3, 5]
+      120 = 2^3·3^1·5^1       d= 16  primes=[2, 3, 5]
+      180 = 2^2·3^2·5^1       d= 18  primes=[2, 3, 5]
+      240 = 2^4·3^1·5^1       d= 20  primes=[2, 3, 5]
+      360 = 2^3·3^2·5^1       d= 24  primes=[2, 3, 5]
+      720 = 2^4·3^2·5^1       d= 30  primes=[2, 3, 5]
+      840 = 2^3·3^1·5^1·7^1   d= 32  primes=[2, 3, 5, 7]
+     1260 = 2^2·3^2·5^1·7^1   d= 36  primes=[2, 3, 5, 7]
+     1680 = 2^4·3^1·5^1·7^1   d= 40  primes=[2, 3, 5, 7]
+     2520 = 2^3·3^2·5^1·7^1   d= 48  primes=[2, 3, 5, 7]
+  Primes enter in ORDER: 2 (at 2), 3 (at 6), 5 (at 60), 7 (at 840). So a divisor-rich
+  modulus with exactly 3 primes MUST be {2,3,5} — and 360, 2160 are exactly that.
+  This selects {2,3,5} with ZERO symmetry input — purely 'the smallest primes'.
+
+======================================================================
+ THE FORCING QUESTION — calibrated (post review wf_137b7d0b)
+======================================================================
+  The MATH side is a theorem-grade CONDITIONAL forcing (NOT a coincidence — McKay/
+  ADE/icosahedron↔E8 is one of the most canonical webs in mathematics):
+    {discrete + 3-D (or SU(2)) + maximal-IRREDUCIBLE symmetry} ⇒ icosahedral ⇒ {2,3,5}.
+  The failure is entirely FRAMEWORK-SIDE — it earns none of the premises and never
+  bridges group→substrate:
+
+  GAP 1 (why maximal — and a TENSION): nothing forces 'maximal finite symmetry';
+     worse, the framework's OWN tenet is 'perfect symmetry at rest' = CONTINUOUS
+     (full SO(3)), NOT a finite maximal subgroup — so the premise is in mild tension
+     with its own axiom. And v0.17.0 already WITHDREW universal-{2,3,5} (selection is
+     contextual), so 'is {2,3,5} forced' is partly moot.
+  GAP 2 (symmetry → substrate): axis orders {2,3,5} of a rotation GROUP ≠ modulus
+     primes {2,3,5} of a divisor-lattice SUBSTRATE. This bridge is unbuilt.
+  E8 does NOT escape the 3-D circularity: E8→{2,3,5} runs through McKay = finite
+     subgroups of SU(2)=Spin(3), re-importing 3-D; 'maximal E8' alone points at rank
+     8 / dim 248, NOT the primes.
+
+  THE HONEST RESOLUTION: {2,3,5} is selected TWICE, INDEPENDENTLY — (A) maximal
+  irreducible 3-D symmetry (icosahedral) and (B) divisor-richness (HCN, §5) — and
+  both land on {2,3,5} for the SAME banal reason: they are the three SMALLEST primes,
+  and both 'maximal' principles extremize toward small primes. The convergence is
+  REAL but not mysterious; and neither, as the framework stands, DERIVES the substrate.
+
+  VERDICT: a genuine CONDITIONAL forcing whose premises are unearned postulates (one
+  in tension with the framework's own axiom) atop an unbuilt group→lattice bridge —
+  and 'not yet a derivation' is over-determined by the framework's own emergence pivot.
+  What's worth building stays sharp: (i) earn 'maximal/exceptional' as a principle,
+  (ii) build the symmetry→lattice map. {2,3,5}→3-D remains chosen — for TWO good
+  reasons that are really one: the smallest primes.
+done.

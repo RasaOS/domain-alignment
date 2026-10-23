@@ -1,0 +1,84 @@
+=== run: self-consistency-engine ===
+date: 2026-07-28T02:55:23Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: 14c3318
+======================================================================
+==========================================================================
+ §1  The REAL structure — Koide's unexplained relation Q = 2/3
+==========================================================================
+  charged-lepton mass ratios: m_mu/m_tau = 0.05946,  m_e/m_mu = 0.004836
+  Koide Q = (Σm)/(Σ√m)² = 0.666660   vs   2/3 = 0.666667
+  [ok ] Koide's relation holds: Q = 2/3 to <0.1% (the real, UNEXPLAINED lepton structure)  |Q−2/3| = 6.18e-06
+  ⇒ THIS (Q=2/3) is what a real engine would have to output. None of the five
+    framework-native feedback loops produced it (verified sweep, §5).
+
+==========================================================================
+ §2  The lepton masses are NOT a clean geometric ladder
+==========================================================================
+  a 1-param geometric ladder predicts m_e/m_mu = (m_mu/m_tau)² = 0.003536
+  measured m_e/m_mu = 0.004836  →  miss = 26.9%  (measured is 1.37× the prediction)
+  [ok ] a 1-parameter geometric fixed point CANNOT reproduce both ratios (miss > 20%)  geometric miss on 2nd ratio = 26.9%
+  ⇒ ANY 1-param self-consistent ladder needs a 2nd knob to hit both ratios ⇒ a FIT.
+
+==========================================================================
+ §3  The self-consistency 'closure' values match neither ratio nor κ
+==========================================================================
+  closure fixed points a gap/recursion produces (the 'ugly numbers'):
+    golden   (r+r²=1)      r = 0.6180
+    1/phi^2  (renorm)      r = 0.3820
+    silver   (r=1/(2+r))   r = 0.4142
+  targets: m_mu/m_tau = 0.0595,  kappa = √(m_mu/m_tau) = 0.2439
+  [ok ] no closure value is within 20% of κ (min miss shown)  closest to κ misses by 57%
+  [ok ] no closure value is within 20% of m_mu/m_tau  closest to r1 misses by 542%
+  ⇒ self-consistency DOES make ugly numbers — but not the RIGHT ones.
+
+==========================================================================
+ §4  A live minimal eigenvalue self-consistency loop → trivial fixed point
+==========================================================================
+  the self-consistent leading eigenvector is near-UNIFORM (a ≈ [0.29  0.421 0.29 ])
+  best over a full 1-coupling scan: ratios (0.4460, 0.1291) vs targets (0.0595, 0.004836)
+  [ok ] the eigenvalue loop's fixed point is trivial/wrong — cannot reach the hierarchy (2nd ratio collapses toward equal)  best 2nd ratio 0.129 ≫ target 0.0048 (stuck near-uniform, not hierarchical)
+  ⇒ the native fixed point is near-uniform (trivial), not the observed hierarchy —
+    the collapse the full sweep found for every dynamical loop.
+
+==========================================================================
+ §5  The exhaustive verdict (5 models, verified wf_7a690f50-1e4)
+==========================================================================
+    [FAILS] gap equation  a=g·S(a)           — best miss ~90–106%; 0 hits within 20% on both
+    [FAILS] replicator / ESS competition     — no hierarchical stable state near the ratios
+    [FAILS] eigenvalue self-consistency      — 2nd ratio collapses to 0 (trivial); ~5 hidden knobs
+    [FAILS] penalty–coherence (Master Law 𝓕) — native fixed point is trivial/degenerate
+    [FAILS] self-similar cascade (closure→r) — reproduces both ratios only with 2 tuned params = a FIT
+  [ok ] all 5 framework-native feedback loops FAIL the prediction bar  (none reproduces both ratios with <2 params; verified, param counts honest)
+
+==========================================================================
+ ALL GATES PASSED — the recursion engine is REFUTED for the mass ratios
+==========================================================================
+
+ VERDICT — the self-consistency / recursion 'engine' FAILS (a documented negative)
+
+   • Fully tested: 5 framework-native feedback loops (gap equation, replicator,
+     eigenvalue self-consistency, penalty–coherence = Master Law 𝓕 in amplitude
+     mode, self-similar cascade), each solved for its fixed point and adversarially
+     verified. NONE predicts — none reproduces both lepton ratios with <2 free
+     parameters and no tuning. Most give TRIVIAL fixed points; the one that
+     reproduces needs a full 2-parameter fit (no reduction below the outputs).
+   • WHY (gated, model-agnostic): (§2) the lepton masses aren't a geometric ladder
+     — 1 param mispredicts the 2nd ratio by ~27%; (§3) self-consistency's closure
+     values (0.38–0.62) match neither ratio nor κ=0.244; (§1) the real structure is
+     Koide's Q=2/3, which no loop produced; (§4) the native dynamical fixed point is
+     near-uniform (trivial), not hierarchical.
+   • The mechanism produces the right KIND of object (ugly, non-trivial closure
+     numbers) but NOT the right VALUES, and matching costs one knob per number.
+
+ SCOPE: this refutes the natural framework-native engines for the MASS-RATIO target
+ (which nobody derives — Koide is universally unexplained). It does not prove no
+ engine can ever exist. But combined with growth-ratio-search (no closed-form ratio)
+ and the symmetry sweeps (shape selects, doesn't value), it strongly supports the
+ honest position: the framework is a SELECTION / ORGANIZING ontology (real, valuable)
+ that does NOT predict dimensionless values — the 'thermodynamics', not the engine.
+ Derives no number; scale-freedom intact.
+
+done.

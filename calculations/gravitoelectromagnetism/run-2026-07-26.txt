@@ -1,0 +1,67 @@
+# calculations run capture — topic: gravitoelectromagnetism
+# date: 2026-07-26 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required)
+# cmd: python3 gravitoelectromagnetism.py
+
+========================================================================
+ GROUND TRUTH
+========================================================================
+  (1) gravitoelectric static limit = Newton: g = GM/R^2 = 9.820 m/s^2 (expect 9.82) -> PASS
+  (2) electric/gravitational force, two protons  = 1.236e+36 (known ~1.24e36) -> PASS
+                                    two electrons = 4.166e+42 (known ~4.17e42) -> PASS
+
+========================================================================
+ THE STRUCTURAL PARALLEL — weak-field gravity is Maxwell-shaped
+========================================================================
+  MAXWELL (EM)                     GEM (gravity, linearized)
+  --------------------------       --------------------------------
+  div E   = rho/eps0               div E_g  = -4 pi G rho
+  div B   = 0                      div B_g  = 0
+  curl E  = -dB/dt                 curl E_g = -dB_g/dt
+  curl B  = mu0 J + .. dE/dt       curl B_g = -(4/c^2)(4 pi G J_mass) + .. dE_g/dt
+  F = q(E + v x B)                 a = -(E_g + v x B_g)
+  source: electric charge          source: mass-energy (and mass-CURRENT)
+
+  Same shape. Two honest fingerprints of the difference already show here:
+  - the '-' sign on div E_g: like charges (masses) ATTRACT, not repel.
+  - the FACTOR OF 4 on the gravitomagnetic term: the signature of gravity
+    being spin-2 (EM is spin-1). The structure is parallel; the spin isn't.
+
+========================================================================
+ GRAVITY HAS A MAGNETISM (frame-dragging) — measured
+========================================================================
+  Earth spin angular momentum J = 5.846e+33 kg m^2/s
+  gravitomagnetic (Lense-Thirring) precession ~ G J/(c^2 r^3) = 1.259e-14 rad/s
+    ~ 82 milliarcsec/yr (order of magnitude; exact needs orbit averaging)
+  Gravity Probe B MEASURED the frame-dragging: 37.2 +/- 7.2 mas/yr
+    (prediction 39.2) -> same order; a spinning mass really does drag
+    spacetime, the gravitational analog of a spinning charge's B field.
+
+========================================================================
+ WHERE THE PARALLEL STOPS (why it is NOT identity)
+========================================================================
+  1. STRENGTH: gravity is ~1e+36x (protons) to ~4e+42x (electrons)
+     weaker than EM for the same particles; frame-dragging is further
+     (v/c)^2-suppressed -> ~10^40+ below ordinary magnetism.
+  2. SOURCE: magnetism couples to ELECTRIC current; gravitomagnetism to
+     MASS current. A spinning UNCHARGED mass makes zero magnetism and
+     nonzero frame-dragging -> different fields, different charges.
+  3. SIGN: no negative gravitational charge exists (antimatter falls DOWN,
+     ALPHA-g 2023) -> gravity can't repel between two masses; magnets can.
+  4. LINEARITY: EM is linear (photons carry no charge). Gravity is
+     NONLINEAR (its field carries energy, which gravitates -> sources
+     itself). The Maxwell-shaped form is only the WEAK-FIELD shadow;
+     strong-field gravity does what EM fundamentally cannot.
+
+========================================================================
+ VERDICT
+========================================================================
+  The parallel is REAL and measured: gravity has a gravitoelectric part
+  (Newtonian pull) and a gravitomagnetic part (frame-dragging), Maxwell-
+  shaped in the weak field. That is the true core of 'magnetism is like
+  gravity.' But it is an ANALOGY (same equations), not an IDENTITY:
+  different source (mass-current vs charge-current), ~10^36-42 weaker,
+  attraction-only between masses, and nonlinear. Same architecture,
+  different building.
+
+done.

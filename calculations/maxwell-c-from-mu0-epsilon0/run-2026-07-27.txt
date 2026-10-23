@@ -1,0 +1,49 @@
+# calculations run capture — topic: maxwell-c-from-mu0-epsilon0
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger row J3 (c = 1/sqrt(mu0*eps0))
+# cmd: python3 maxwell_c_from_mu0_epsilon0.py
+
+======================================================================
+TEST 1 — light speed from the medium:  c ?= 1/sqrt(mu0*eps0)
+======================================================================
+  mu0                 = 1.256637062120e-06  N*A^-2
+  eps0                = 8.854187812800e-12  F*m^-1
+  1/sqrt(mu0*eps0)    = 299792458.000006497  m/s
+  c (defined)         = 299792458.000000000  m/s
+  relative error      = 2.167e-14   (ledger claim: <= 1e-09)
+  -> AGREE with c
+
+======================================================================
+TEST 2 — the same relation inverted:  mu0*eps0 ?= 1/c^2
+======================================================================
+  mu0*eps0            = 1.112650056054e-17  s^2*m^-2
+  1/c^2               = 1.112650056054e-17  s^2*m^-2
+  relative error      = 4.348e-14   (claim: <= 1e-09)
+  -> AGREE with 1/c^2
+
+======================================================================
+TEST 3 — 'elasticity/density' -> SPEED^2 (= c^2), NOT G
+======================================================================
+  Mechanical [m,kg,s]:
+    elasticity/density = (2, 0, -2)
+    speed^2            = (2, 0, -2)   match: True
+    G (Newton)         = (3, -1, -2)   match: False
+  Electromagnetic [m,kg,s,A]:
+    (1/eps0)/mu0       = (2, 0, -2, 0)
+    speed^2            = (2, 0, -2, 0)   match: True
+  Reading: stiffness/inertia is always a wave-speed squared.
+  Wheeler's medium ontology, done in units, yields c^2 = (1/eps0)/mu0
+  = elasticity/density -- a SPEED^2. His 'G = elasticity/density'
+  is the SAME ratio mislabeled: it gives c^2, not Newton's G.
+
+======================================================================
+VERDICT
+======================================================================
+CORRECT -- Wheeler is right here (a validation node).
+  1/sqrt(mu0*eps0) = 299792458.000006497 m/s = c   (rel err 2.2e-14)
+  mu0*eps0         = 1.112650e-17 s^2/m^2 = 1/c^2   (rel err 4.3e-14)
+  This medium-wave-speed relation is the honest core of his 'medium'
+  ontology, and the CORRECTED form of his G = elasticity/density:
+  stiffness/inertia is a SPEED^2 (yields c^2), never Newton's G.
+GATE PASSED.

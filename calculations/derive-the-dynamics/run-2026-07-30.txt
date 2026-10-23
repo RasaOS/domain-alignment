@@ -1,0 +1,54 @@
+### derive-the-dynamics — run capture 2026-07-30
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7 | numpy: 2.4.4
+### cmd: python3 calculations/derive-the-dynamics/derive_the_dynamics.py
+
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+derive-the-dynamics — a running from the drive itself, and its fixed point
+============================================================================
+
+(A) DERIVE THE RUNNING: is the drive's gradient the heat operator?
+    δ𝓔/δθ (finite-diff) vs −∇²θ (analytic):  max rel err 3.00e-10
+    -> the drive's gradient IS the heat operator: δ𝓔/δθ = −∇²θ, so gradient
+       DESCENT is ∂θ/∂t = +∇²θ (the heat equation), i.e. in Fourier every mode
+       runs β_k = −k² â_k. This running is DERIVED from 𝓕 itself — not
+       postulated (contrast the free-choice trap of drive-running-fixed-point).
+       GATE: PASS
+
+(B) FIXED POINT of the derived dynamics (no drive): â_k → 0 (k≠0)
+      structure power Σ_{k≠0}|â_k|²:  6.414e+01 → 4.972e-06  (→ 0)
+    -> the flow's fixed point is â_k=0 ∀k≠0: the PERFECTLY SYMMETRIC state.
+       This is the framework's OWN rest-state tenet, DERIVED as the fixed
+       point of its own dynamics — a real internal-consistency result. BUT it
+       is the TRIVIAL fixed point: forces no scale and no nontrivial value.
+       GATE (relaxes to symmetric state): PASS
+
+(C) DRIVEN (framework's 'unless driven' 2nd law): ∂â_k=−k²â_k + D_k
+      drive the allowed modes k∈±D_N; steady state â_k* = D_k/k²
+      mode k    â_k* numeric      D_k/k² (predicted)
+         2      0.250000         0.250000
+         3      0.111111         0.111111
+         5      0.040000         0.040000
+         6      0.027778         0.027778
+    -> a NONTRIVIAL fixed point exists: â_k* = D_k/k². It FORCES the amplitude
+       PATTERN (∝1/k² on the allowed set — a dimensionless shape, the amplitude
+       law). But the absolute amplitude ∝ D₀ (the drive strength) — an INPUT the
+       framework acknowledges ('unless driven') but does NOT fix. GATE (steady
+       state = D_k/k²): PASS
+
+============================================================================
+VERDICT: GATES PASS.
+We DID derive a dynamics — and it is genuinely the framework's own: the drive's
+gradient flow IS a running (β_k=−k²â_k), derived from 𝓕, not postulated. Its
+fixed point is the PERFECTLY SYMMETRIC rest state — the framework's own tenet,
+now DERIVED as the fixed point of its own dynamics (a real internal-consistency
+win). BUT that fixed point is TRIVIAL: it forces no scale. Turning on the drive
+(the framework's own 'unless driven' 2nd law) gives a NONTRIVIAL fixed point
+â_k*=D_k/k² that FORCES the amplitude PATTERN (∝1/k², dimensionless structure —
+the amplitude law again) — but its SCALE = the drive strength D₀, an INPUT the
+framework does not fix. So the derived dynamics recovers the framework's
+STRUCTURE (rest state + amplitude pattern) rigorously, and pins the scale to
+exactly ONE place: the drive coupling. Deriving the dynamics succeeds; it does
+NOT force the scale — the scale is the single input the derived dynamics balances
+against, never derives. Structure: derived. Scale: the one coupling, still input.
+============================================================================

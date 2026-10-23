@@ -1,0 +1,37 @@
+==============================================================================
+env: 3.13.7 | numpy 2.4.4
+==============================================================================
+Q1  VALIDATE  single harmonic d=1, mirror sign -> should give |sum e^{i phi}|=0
+    n=3: |rho_1|=0.000 (~0 ok)   gap ratio=1.00 (~1 = equally spaced)
+    n=4: |rho_1|=0.000 (~0 ok)   gap ratio=2.26 (~1 = equally spaced)
+    n=5: |rho_1|=0.000 (~0 ok)   gap ratio=4.25 (~1 = equally spaced)
+
+Q2  ATTRACTIVE side: is 'aligned' the global minimum?  (expect yes -> FLAT)
+    M=12, n=6: E(aligned)=-90.00  min E(random)=-53.82  -> aligned = min (FLAT, confirms prior)
+
+Q3/Q4  MIRROR side (frustrated): is the equally-spaced config stable?  If it
+        breaks, is the ground state FLAT (O(1)) or HIERARCHICAL (decades)?
+       M   n  #h  grad@sym  min Hess eig   stability   ground-state
+       6   3   4   1.3e-14      -127.500    UNSTABLE   BROKEN -> gapR=2.46 (0.39 dec) [hierarchy?]
+       6   4   4   1.0e-14        20.000      stable   SYMMETRIC is a stable min
+       6   6   4   7.1e-14      -213.000    UNSTABLE   BROKEN -> gapR=4.41 (0.64 dec) [hierarchy?]
+      12   3   6   5.5e-14      -535.500    UNSTABLE   BROKEN -> gapR=6.88 (0.84 dec) [hierarchy?]
+      12   4   6   8.1e-14      -620.000    UNSTABLE   BROKEN -> gapR=3.28 (0.52 dec) [hierarchy?]
+      12   6   6   3.8e-13     -1077.000    UNSTABLE   BROKEN -> gapR=5.53 (0.74 dec) [hierarchy?]
+      30   3   8   1.4e-12     -3315.000    UNSTABLE   BROKEN -> gapR=9.20 (0.96 dec) [hierarchy?]
+      30   4   8   3.6e-13       520.000      stable   SYMMETRIC is a stable min
+      30   6   8   2.5e-12     -5538.000    UNSTABLE   BROKEN -> gapR=15.11 (1.18 dec) [hierarchy?]
+      60   3  12   6.1e-12    -13923.000    UNSTABLE   BROKEN -> gapR=5.00 (0.70 dec) [hierarchy?]
+      60   4  12   4.2e-12    -16120.000    UNSTABLE   BROKEN -> gapR=4.93 (0.69 dec) [hierarchy?]
+      60   6  12   1.3e-11    -28002.000    UNSTABLE   BROKEN -> gapR=5.88 (0.77 dec) [hierarchy?]
+     360   3  24   2.0e-10   -593385.000    UNSTABLE   BROKEN -> gapR=13.26 (1.12 dec) [hierarchy?]
+     360   4  24   1.2e-10   -752388.000    UNSTABLE   BROKEN -> gapR=5.05 (0.70 dec) [hierarchy?]
+     360   6  24   4.9e-10  -1179282.000    UNSTABLE   BROKEN -> gapR=8.58 (0.93 dec) [hierarchy?]
+
+==============================================================================
+READ-OUT:
+ Q1 machinery validated. Q2: attractive side -> alignment = min -> FLAT (prior).
+ Q3: a negative min-Hessian-eigenvalue at the equally-spaced config = SSB is real.
+ Q4: gap ratio is the amplitude read-out. <1.25 flat; spanning DECADES = a real
+     hierarchy. Bounded cos-interactions are not expected to manufacture decades.
+==============================================================================

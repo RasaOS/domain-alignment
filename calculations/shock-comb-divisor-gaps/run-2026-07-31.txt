@@ -1,0 +1,116 @@
+==============================================================================
+env: 3.13.7 | numpy 2.4.4
+shock-comb-divisor-gaps — would divisor selection survive an observed shock?
+==============================================================================
+
+(A) GROUND TRUTH / VALIDATION
+    sawtooth series (N=2000) vs analytic ramp, |t|<0.9pi: max err 0.0031
+      -> the 1/n comb reconstructs the sawtooth: PASS
+    d(360) = 24 divisors: [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360]
+      -> divisor count check: PASS
+
+(B) COMB DENSITY d(N)/N — how much of the comb divisor-selection keeps
+    (context-independent: this is computed for ANY modulus, not just 360)
+         N  d(N)   d(N)/N   note
+        12     6    0.500   small context
+        60    12    0.200   the corpus's D_60 bio-set
+       360    24    0.067   the founding instance D_360
+       720    30    0.042   highly composite
+      5040    60    0.012   highly composite (max d(N) for its size)
+    of the first 100 harmonics, modulus 60 keeps 12: [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]
+    of the first 100 harmonics, modulus 360 keeps 21: [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90]
+    -> for EVERY modulus the surviving comb is SPARSE (d(N)=O(N^eps)).
+       Divisor selection is not a small spectral correction; it deletes
+       the overwhelming majority of the comb, whatever the context.
+
+(C) WAVEFORM TEST: shock front, full comb vs divisor-only
+    comb to n=100, modulus  60: kept  12/100 harmonics (12.0%)
+      peak-to-peak: full 7.345 -> filtered 6.224 (-15%);  RMS difference 27% of signal
+    comb to n=100, modulus 360: kept  21/100 harmonics (21.0%)
+      peak-to-peak: full 7.345 -> filtered 6.012 (-18%);  RMS difference 23% of signal
+    comb to n=360, modulus  60: kept  12/360 harmonics ( 3.3%)
+      peak-to-peak: full 7.390 -> filtered 6.224 (-16%);  RMS difference 28% of signal
+    comb to n=360, modulus 360: kept  24/360 harmonics ( 6.7%)
+      peak-to-peak: full 7.390 -> filtered 6.007 (-19%);  RMS difference 23% of signal
+    turning-point density: full 0.0099 -> filtered 0.0044 (0.4x)  [ringing DECREASES, not increases]
+    normalized max slope (front steepness): full 0.0171 -> filtered 0.0044
+    HONEST READING of the waveform channel: because the 1/n envelope puts
+    most energy in the LOW harmonics (which are mostly divisors), deleting
+    79-93% of the comb changes the WAVEFORM by only ~23-28% RMS / 15-19%
+    peak-to-peak. That is comparable to the tens-of-percent measurement-vs-
+    model disagreement reported at high drive, so the waveform channel alone
+    is NOT a clean discriminator. The waveform is the WEAK channel.
+    THE STRONG CHANNEL IS SPECTRAL: 79-93% of the harmonic LINES would be
+    absent. Spectra are measured directly (hundreds of harmonics resolved),
+    and missing 4 of every 5 lines is a qualitative, unmissable signature —
+    not a percent-level amplitude question. That is where the refutation
+    lives, and it is immune to the smooth absorption/diffraction baseline
+    corrections (alpha ~ f^2 etc.), which are smooth in n while divisor
+    deletion is arithmetic.
+
+(D) VS MEASUREMENT (CITED literature, tier: cited-not-measured-here)
+    - Shock-containing HIFU fields in water: spectra contain HUNDREDS of
+      harmonics; fiber-optic hydrophones (0.1 mm, 50 MHz-1 GHz) resolve the
+      shock front directly; measured focal waveforms agree with KZK
+      modelling (very good at low drive; tens-of-percent peak-pressure
+      differences at high drive).
+    - Cavitation noise: periodic shock waves + the scattered drive account
+      for ALL spectral features (harmonics of f0, sub- and ultra-harmonics)
+      — the spectrum is fully explained by standard physics.
+    - The concept of a forbidden/missing harmonic does not appear in the
+      field at all.
+    Effect-size comparison, by channel:
+      WAVEFORM (weak): divisor deletion gives ~23-28% RMS / 15-19% peak-to-
+        peak change — COMPARABLE to the reported measurement-vs-model
+        disagreement at high drive. Not a clean discriminator on its own.
+      SPECTRUM (strong): 79-93% of the harmonic LINES absent. Spectra with
+        hundreds of resolved harmonics are measured routinely; four of every
+        five lines missing is qualitative and unmissable, and no smooth
+        baseline correction (alpha~f^2 absorption, diffraction, transducer
+        response — all smooth in n) can mimic an arithmetic deletion pattern.
+    CAVEAT (honest): no paper was found that SPECIFICALLY tested for
+    arithmetic gaps — the refutation rests on (i) spectra being reported as
+    fully accounted for by standard physics, and (ii) the qualitative
+    implausibility of 80-93% line deletion going unremarked in a field that
+    resolves hundreds of harmonics. That is strong but is inference from
+    absence-of-report, not a dedicated null result.
+
+==============================================================================
+VERDICT: gates PASS.
+NO DIVISOR GAPS — and the driven-comb venue is CLOSED, context-independently.
+The literature check returns a clean negative, and the reason is structural:
+  (1) A fully-developed shock in water is a SAWTOOTH whose spectrum is 1/n
+      for EVERY integer n (Fay solution; validated here against the analytic
+      ramp). Shocks in water are routinely formed, measured with GHz-
+      bandwidth fiber-optic hydrophones, and contain HUNDREDS of harmonics.
+  (2) Divisor selection keeps only d(N) of the first N harmonics. Of the
+      first 100 harmonics, D_360 keeps 21 and D_60 keeps 12 — a 79-88%
+      deletion; across a full 360-harmonic comb, 93%. The SPECTRAL signature
+      is therefore qualitative (four of five lines gone), even though the
+      WAVEFORM effect is only ~23-28% RMS (the 1/n envelope hides it — an
+      earlier draft's 'destroys the shock front' claim was WRONG and is
+      withdrawn; the waveform is the weak channel, the spectrum the strong).
+  (3) So the routine measurement of shock spectra containing hundreds of
+      harmonics — plus the finding that periodic shocks and the drive account
+      for ALL spectral features, with no forbidden-harmonic phenomenon
+      anywhere in the field — REFUTES divisor selection in the driven-comb
+      venue. CAVEAT: this is inference from absence-of-report plus
+      qualitative implausibility, not a dedicated null experiment.
+  (4) CONTEXT-INDEPENDENT, so it survives the v0.17.0 pivot: d(N)/N is tiny
+      for EVERY modulus N (d(N)=O(N^eps)), including highly composite ones.
+      There is no choice of context that rescues it — the refutation does
+      not depend on picking 360.
+NET: the DRIVEN-COMB water experiment is answered in the negative BEFORE any
+hardware, exactly as the literature-check-first plan intended.
+SCOPE (important — do NOT over-generalize this to 'water is closed'): this
+closes the driven acoustic comb ONLY. A parallel adversarial verify of the
+companion water-as-venue calc (wf_65df0c6c) found that calc OVER-HARSH and
+identified water sectors it never tested — notably (a) ION CYCLOTRON
+RESONANCE of hydrated ions in the geomagnetic field (Ca2+ ~31-38 Hz,
+Na+ ~27-33 Hz, K+ ~16-20 Hz at B_earth = 40-50 uT), which IS an integer-
+indexed, NATURE-imposed comb sitting in the corpus's own 1-30 Hz band;
+(b) GAS-PHASE water rovibrational lines (HITRAN; Q ~ 3e5 Doppler-limited to
+~1e9 sub-Doppler, exact integer quantum numbers); (c) CONFINED water in
+beryl channels with quantized rotational-tunnelling states in a SIX-FOLD
+potential. Those remain OPEN and are the live water candidates.
+==============================================================================

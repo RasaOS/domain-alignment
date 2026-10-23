@@ -1,0 +1,52 @@
+==================================================================================
+env: 3.13.7 | numpy 2.4.4  | g=0.6
+==================================================================================
+
+########################################################################
+N=12: divisor set [1, 2, 3, 4, 6, 12] (M=6)
+########################################################################
+
+  LINEAR entropy: fit on ensemble (n=90, triads 0-9)
+     divisor      entropy=0.751 triads= 7 -> residual z = -0.83  (~tie)
+     {1..M}       entropy=0.776 triads= 9 -> residual z = -1.56  (< -1.5: anomalously coherent)
+     sub-div(2N)  entropy=0.109 triads= 4 -> residual z = -2.53  (< -1.5: anomalously coherent)
+
+  SATURATING logit(entropy): fit on ensemble (n=90, triads 0-9)
+     divisor      entropy=0.751 triads= 7 -> residual z = -0.89  (~tie)
+     {1..M}       entropy=0.776 triads= 9 -> residual z = -1.47  (~tie)
+     sub-div(2N)  entropy=0.109 triads= 4 -> residual z = -2.52  (< -1.5: anomalously coherent)
+
+  RECURRENCE (time-MIN 2nd-half entropy; LOWER = energy re-concentrates = near-integrable):
+     random ensemble min-entropy: mean 0.390 +/- 0.268
+     divisor      min-entropy=0.701  (z vs ensemble = +1.16  like random)
+     {1..M}       min-entropy=0.743  (z vs ensemble = +1.32  like random)
+     sub-div(2N)  min-entropy=0.103  (z vs ensemble = -1.07  recurs MORE than random)
+
+########################################################################
+N=24: divisor set [1, 2, 3, 4, 6, 8, 12, 24] (M=8)
+########################################################################
+
+  LINEAR entropy: fit on ensemble (n=90, triads 1-14)
+     divisor      entropy=0.748 triads=11 -> residual z = -0.81  (~tie)
+     {1..M}       entropy=0.779 triads=16 -> residual z = -1.84  (< -1.5: anomalously coherent)
+     sub-div(2N)  entropy=0.745 triads=10 -> residual z = -0.48  (~tie)
+
+  SATURATING logit(entropy): fit on ensemble (n=90, triads 1-14)
+     divisor      entropy=0.748 triads=11 -> residual z = -0.71  (~tie)
+     {1..M}       entropy=0.779 triads=16 -> residual z = -1.75  (< -1.5: anomalously coherent)
+     sub-div(2N)  entropy=0.745 triads=10 -> residual z = -0.41  (~tie)
+
+  RECURRENCE (time-MIN 2nd-half entropy; LOWER = energy re-concentrates = near-integrable):
+     random ensemble min-entropy: mean 0.558 +/- 0.235
+     divisor      min-entropy=0.710  (z vs ensemble = +0.65  like random)
+     {1..M}       min-entropy=0.747  (z vs ensemble = +0.80  like random)
+     sub-div(2N)  min-entropy=0.711  (z vs ensemble = +0.65  like random)
+
+==================================================================================
+READ: FIX1 — if the divisor & {1..M} residuals shrink toward 0 under the
+SATURATING fit, the linear-model ceiling made the lean (artifact, not physics).
+FIX2 — if commensurate sets (divisor, {1..M}) show LOWER min-entropy (more
+recurrence) than the random ensemble, there IS a near-integrability effect the
+time-avg metric was blind to — but note it is a COMMENSURATE-CLASS effect, and
+divisors are not privileged over {1..M} within it.
+==================================================================================

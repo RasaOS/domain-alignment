@@ -1,0 +1,70 @@
+# run capture — mackay-nested-shells
+# date: 2026-07-27T19:32:59Z
+# host: Darwin 25.5.0 arm64   python: Python 3.13.7   numpy: 2.4.4  (scipy: not installed)
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98   git-sha: aeaee55 (pre-commit)
+# note: calibrated after adversarial verification wf_3c05513f-5fe (task w0v6wncub, 5 lenses + synth)
+# cmd: python3 mackay_nested_shells.py
+# ------------------------------------------------------------------------
+========================================================================
+ 1. Mackay icosahedral shells: the MAGIC NUMBERS (all shells {2,3,5})
+========================================================================
+  shell atom counts 10k²+2 (k=1..5): [12, 42, 92, 162, 252]
+  cumulative (with centre):          [np.int64(1), np.int64(13), np.int64(55), np.int64(147), np.int64(309), np.int64(561)]
+  ⇒ these ARE the observed icosahedral MAGIC NUMBERS 1,13,55,147,309,561. Every shell is
+    icosahedral — {2,3,5}. [ok]
+  CAVEAT (verifier): these magic numbers test icosahedral SHELL PACKING, NOT quasiperiodicity
+  — the SAME numbers appear in Lennard-Jones rare-gas clusters (Xe, Ar; Echt 1981) and metal
+  nanoclusters that are ordinary geometric packings, not quasicrystals. What actually
+  DISCRIMINATES a quasicrystal is τ(φ)-scaled, 6-integer-indexed BRAGG DIFFRACTION with
+  phason-broadened peaks (six-d-embedding / fourier-module) — a packing pile has no such peaks.
+
+========================================================================
+ 2. The 12-vertex icosahedral shell really is {2,3,5} (5-fold axes)
+========================================================================
+  12 vertices, each with 5 nearest neighbours (5-fold) ⇒ icosahedral {2,3,5}. [ok]
+
+========================================================================
+ 3. The nesting is φ-SCALE (self-similar), not more primes
+========================================================================
+  smallest integer self-similarity of the icosahedral quasilattice: ×φ³ (M∈GL(6,ℤ), det=-1), scaling radius by φ³=4.2361.
+  ⇒ the INFINITE tiling is self-similar at ratios {1, φ³, φ⁶, …} = [1.0, 4.236, 17.944, 76.013] — hierarchical
+    superclusters, the physical form of the φⁿΛ chain (recovery calc). [ok]
+  TWO DISTINCT growth modes (don't conflate — verifier): (i) a single Mackay cluster grows
+  LINEARLY in shell index k (the 10k²+2 magic numbers, §1); (ii) the WHOLE tiling self-
+  similates by ×φ³ (this §). Both are real; the Mackay shell-nesting itself does NOT step by φ³.
+
+========================================================================
+ 4. It fills FLAT 3-space — measured on the REAL model set (not a tautology)
+========================================================================
+  cut-and-project model set: 3549 accepted points; N(<R) for R=[3.0, 4.0, 5.0, 6.0, 7.0]:
+    N = [13, 43, 63, 93, 153]  ⇒ log-log slope = 2.75 ≈ 3 (fills flat 3-space, dim 3). [ok]
+  (Contrast thread A: hyperbolic {3,7} grows EXPONENTIALLY, not ~R³.)
+  ISOTROPY: first icosahedral anisotropy is ℓ=6 (phason-elasticity §1) ⇒ the resonator's
+  band gap is isotropic TO LEADING ORDER (ℓ=6 anisotropy still present) — the real, bounded
+  form of the docs' 'distributes resonance uniformly'.
+
+========================================================================
+ VERDICT — the nested resonant cavity is real; it grows by φ, not by primes
+========================================================================
+  The 'nested resonant cavity / phased array' intuition is a REAL structure — the MACKAY
+  (pseudo-Mackay) icosahedral cluster (magic numbers 1,13,55,147,309,561), the cluster type
+  of real i-QCs Al-Pd-Mn (pseudo-Mackay) and Al-Cu-Fe (Mackay). (NOTE: Bergman [1-12-20-12]
+  and Tsai [~66-atom] clusters are DIFFERENT families, different shell counts, different
+  alloys [Al-Mg-Zn, Cd-Yb] — not this 10k²+2 sequence.) A quasicrystal's diffraction is
+  governed by the SAME coherent-interference / higher-D-projection mathematics as a phased
+  array (an analogy on the math, not a literal identity of objects).
+
+  BUT the nesting grows by SCALE, not by primes: every shell is {2,3,5}; the infinite tiling
+  self-similates by ×φ³ (the integer inflation), the physical form of the φⁿΛ chain. You do
+  NOT climb 5→7 by nesting (thread A: 7 is a curvature transition to hyperbolic). The two
+  honest growth directions are φ-SCALE (Mackay superclusters) and DIMENSION (the 6-D
+  superspace, whose internal directions ARE the phason space). The structure fills FLAT
+  3-space (measured slope ≈3, §4) and is isotropic to leading order (ℓ=6). The real, buildable
+  version of the docs' 'harmonic phase array' is an icosahedral-quasicrystalline resonator
+  array with a near-isotropic band gap (photonic/phononic quasicrystal — real, fabricated).
+  BUT the magic numbers alone don't prove quasiperiodicity (§1 caveat: packings share them);
+  the discriminating signature is τ-scaled Bragg diffraction. No zero-point, no water memory —
+  just a quasicrystal doing what quasicrystals measurably do. (Computed, not canon.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

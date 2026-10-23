@@ -1,0 +1,37 @@
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+============================================================================
+GROUND TRUTH leptons: cumulative log-ladder = [0, 2.315, 3.541]
+  log-gaps = [2.315, 1.226], gap-ratio = 1.889 (NON-geometric)
+  full charged-fermion span target = 5.53 decades
+
+FORCED per-step SSB factors (recomputed inline, n=3):
+  M= 12: gap ratio  3.32  ->  log-factor 0.521
+  M= 30: gap ratio  5.48  ->  log-factor 0.739
+  M= 60: gap ratio  3.17  ->  log-factor 0.500
+  M=360: gap ratio  3.29  ->  log-factor 0.517
+  largest forced log-factor = 0.739 (i.e. one SSB step buys <= 5.5x)
+
+Q1 SPAN: best 2 forced steps give 1.26 decades; lepton ladder needs 3.54.
+   -> UNDERSHOOTS by 2.28 decades
+   (a 2-step cascade would need 1.77/step = 59x/step;
+    forced SSB gives <= 5.5x. Too small.)  Fermion span 5.53 is worse.
+
+Q2 PATTERN: lepton gap-ratio is 1.89. Forced factors ~ equal-ish
+   two forced steps 0.52,0.74 -> ratio 1.42 (a uniform cascade -> ~1);
+   1.89 is NOT reproduced -- the non-geometric pattern needs per-step tuning.
+
+Q3 PARAMS: 2 lepton gaps need 2 factors. Forced -> 0 free params but wrong
+   (undershoots+wrong ratio). FREE -> 2 params for 2 gaps = an exact FIT, not a
+   prediction. No FORCED assignment reproduces span AND pattern.
+
+Q4 NULL: random 2-step cascades, factors in SSB range [2,15]x:
+   0.00% land within 0.15 decade of the lepton ladder
+   (best achievable max-factor 15x^2 = 2.35 dec < 3.54 needed -> CANNOT even reach it)
+
+============================================================================
+VERDICT: the cascade does NOT deliver the hierarchy. Forced SSB factors are
+too small (2 steps < lepton span) and geometric (wrong non-geometric pattern);
+a fitted cascade is a fit (params = gaps). Multiplicative breaking relocates
+'why these masses' to 'why these factors' and the framework doesn't force them.
+============================================================================

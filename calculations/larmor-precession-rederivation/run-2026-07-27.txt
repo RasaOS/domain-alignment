@@ -1,0 +1,37 @@
+# calculations run capture — topic: larmor-precession-rederivation
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# re-derivation of a Wheeler formula: ω=γeH → ω=γB (ledger D2)
+# cmd: python3 larmor_precession_rederivation.py
+
+====================================================================
+ γ from constants — the charge is ALREADY inside γ
+====================================================================
+  γ = g_p·e/(2m_p) = 2.675222e+08 rad/s/T
+  γ/2π = 4.257748e+07 Hz/T = 42.5775 MHz/T   (CODATA 42.5775) ok
+
+====================================================================
+ TEST 1 — integrate dL/dt = μ×B = γ L×B  ->  precession at γB
+====================================================================
+  γB (predicted precession)   = 2.675222e+08 rad/s
+  |L| conserved?  1.00000000 -> 1.00000000   ok
+  after one predicted period 2π/γB, transverse phase = -4.22e-15 rad (≈0 ⇒ rate = γB)  ok
+  -> the precession rate IS γB (no extra e, driven by B). Standard Larmor.
+
+====================================================================
+ Wheeler's ω = γeH — two errors
+====================================================================
+  (a) EXTRA CHARGE: γ = g_p·(e/2m_p) already contains e, so γ·e·H
+      multiplies charge twice — dimensionally [MHz/T]·[C] ≠ frequency (see D2).
+  (b) H vs B: in vacuum B = μ0·H (μ0=1.2566e-06); ω=γH would be off by μ0
+      and carry the wrong units (A/m vs T). Correct: ω = γB.
+
+====================================================================
+ VERDICT
+====================================================================
+  The correct Larmor law is ω = γB, derived here from dL/dt = μ×B: with
+  γ = g_p·e/2m_p it gives 42.5775 MHz/T, matching the measured
+  42.5775 MHz/T, and the integration precesses at exactly γB. Wheeler's
+  ω = γeH double-counts the charge (γ already holds e) and swaps B for H —
+  right phenomenon (Larmor precession is real), wrong formula.
+done.

@@ -1,0 +1,109 @@
+=== run: piezo-subgroups-electrostriction ===
+date: 2026-07-28T00:32:59Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: a6360b8
+======================================================================
+==========================================================================
+BUILD  I (chiral icosahedral, 60)  and  I_h = I U (-I)  (120)
+==========================================================================
+
+phi = 1.618034
+  [ok] |I| == 60                                      |G|=  60  (expected 60)
+  [ok] |I_h| == 120                                   |G|= 120  (expected 120)
+element orders present in I: [1, 2, 3, 5]   (A5 has only 1,2,3,5)
+
+==========================================================================
+EXTRACT CHIRAL SUBGROUPS OF I  (genuine matrix subgroups)
+==========================================================================
+
+subgroup orders (must match the named group order):
+  [ok] |C1| == 1                                      |G|=   1  (expected 1)
+  [ok] |C2 < I| == 2                                  |G|=   2  (expected 2)
+  [ok] |C3 < I| == 3                                  |G|=   3  (expected 3)
+  [ok] |C5 < I| == 5                                  |G|=   5  (expected 5)
+  [ok] |D2 < I| == 4                                  |G|=   4  (expected 4)
+  [ok] |D3 < I| == 6                                  |G|=   6  (expected 6)
+  [ok] |D5 < I| == 10                                 |G|=  10  (expected 10)
+  [ok] |T  < I| == 12                                 |G|=  12  (expected 12)
+
+==========================================================================
+BLOCK 1a - GROUND-TRUTH: KNOWN piezoelectric counts (gate before reading)
+==========================================================================
+
+  [ok] C1 piezo == 18 (triclinic 1, free)              18.0000  (expected 18)
+  [ok] C2 piezo == 8  (monoclinic 2)                    8.0000  (expected 8)
+  [ok] C3 piezo == 6  (trigonal 3)                      6.0000  (expected 6)
+  [ok] D2 piezo == 3  (orthorhombic 222)                3.0000  (expected 3)
+  [ok] D3 piezo == 2  (trigonal 32, a-quartz)           2.0000  (expected 2)
+  [ok] T  piezo == 1  (cubic 23)                        1.0000  (expected 1)
+
+==========================================================================
+BLOCK 1b - LINEAR piezo along the breaking chain (how much must break?)
+==========================================================================
+
+  [ok] I_h (centro, 120) piezo == 0                    -0.0000  (expected 0)
+  [ok] I   (chiral, 60)  piezo == 0                     0.0000  (expected 0)
+
+  break DOWN to chiral subgroups -> the coupling turns on:
+  [rep ] C5 (5-fold, 5) piezo                             4.0000   non-crystallographic; matches cyclic n>=4 pattern (C4=C6=4)
+  [rep ] D5 (5-fold, 10) piezo                            1.0000   non-crystallographic; matches D_{n>=4}=1 pattern (D4=D6=1)
+
+  chain summary (piezo count):
+    I_h(120)=0  ->  I(60)=0  ->  T(12)=1  D5(10)=1  D3(6)=2  D2(4)=3
+                                    C5(5)=4  C3(3)=6  C2(2)=8  C1(1)=18
+
+==========================================================================
+BLOCK 2 - ELECTROSTRICTION  Q in Sym^2(V) (x) Sym^2(V)  (bulk, quadratic)
+==========================================================================
+
+  [ok] C1 electro == 36 (free = dim Sym2V(x)Sym2V)     36.0000  (expected 36)
+  [ok] |O (432)| == 24                                |G|=  24  (expected 24)
+  [ok] O/432 electro == 3 (cubic Q11,Q12,Q44)           3.0000  (expected 3)
+
+  [CITED] isotropic electrostriction constants = 2 (Sym2V = D0(+)D2; 1x1 + 5x5 -> 2 invariants)
+  [CITED] isotropic elastic constants          = 2 (Lame lambda, mu)
+
+  THE HEADLINE — icosahedral electrostriction:
+  [ok] I_h electro == 2 (== isotropic; even-rank icos = iso)   2.0000  (expected 2)
+  [ok] I   electro == 2 (== isotropic)                  2.0000  (expected 2)
+
+  [ok] KEY: I_h electro (>0) AND I_h piezo (==0) -> electro=2.0, piezo=-0.0
+
+==========================================================================
+SUMMARY
+==========================================================================
+  [ok]   |I| == 60                                      |G|=60 expected=60
+  [ok]   |I_h| == 120                                   |G|=120 expected=120
+  [ok]   |C1| == 1                                      |G|=1 expected=1
+  [ok]   |C2 < I| == 2                                  |G|=2 expected=2
+  [ok]   |C3 < I| == 3                                  |G|=3 expected=3
+  [ok]   |C5 < I| == 5                                  |G|=5 expected=5
+  [ok]   |D2 < I| == 4                                  |G|=4 expected=4
+  [ok]   |D3 < I| == 6                                  |G|=6 expected=6
+  [ok]   |D5 < I| == 10                                 |G|=10 expected=10
+  [ok]   |T  < I| == 12                                 |G|=12 expected=12
+  [ok]   C1 piezo == 18 (triclinic 1, free)             computed=18.000000 expected=18
+  [ok]   C2 piezo == 8  (monoclinic 2)                  computed=8.000000 expected=8
+  [ok]   C3 piezo == 6  (trigonal 3)                    computed=6.000000 expected=6
+  [ok]   D2 piezo == 3  (orthorhombic 222)              computed=3.000000 expected=3
+  [ok]   D3 piezo == 2  (trigonal 32, a-quartz)         computed=2.000000 expected=2
+  [ok]   T  piezo == 1  (cubic 23)                      computed=1.000000 expected=1
+  [ok]   I_h (centro, 120) piezo == 0                   computed=-0.000000 expected=0
+  [ok]   I   (chiral, 60)  piezo == 0                   computed=0.000000 expected=0
+  [ok]   C1 electro == 36 (free = dim Sym2V(x)Sym2V)    computed=36.000000 expected=36
+  [ok]   |O (432)| == 24                                |G|=24 expected=24
+  [ok]   O/432 electro == 3 (cubic Q11,Q12,Q44)         computed=3.000000 expected=3
+  [ok]   I_h electro == 2 (== isotropic; even-rank icos = iso) computed=2.000000 expected=2
+  [ok]   I   electro == 2 (== isotropic)                computed=2.000000 expected=2
+  [ok]   KEY: I_h electro>0 AND I_h piezo==0            electro=2.0000>0 and piezo=-0.0000==0
+
+24/24 gates pass, 0 fail
+
+ALL GATES PASS.
+Block 1: linear piezo is 0 for I_h AND I; it turns on only after breaking
+         DOWN to a lower chiral subgroup (T->1, D3->2, C2->8, C1->18, ...).
+Block 2: I_h electrostriction = 2 (> 0) while I_h piezo = 0 -> the BULK
+         sound<->EM coupling exists but is QUADRATIC, not linear, and is
+         elastically isotropic (icosahedral even-rank tensor = isotropic).

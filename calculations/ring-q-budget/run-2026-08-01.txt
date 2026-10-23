@@ -1,0 +1,102 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.27.0 | cmd: python3 ring_q_budget.py
+ring-q-budget — what Q is actually achievable on a 12-site ring?
+==============================================================================
+
+(A) GROUND TRUTH: linewidth-limited vs SNR-limited sensitivity
+    A resonance at w with quality factor Q has FWHM = w/Q.
+    Naive (shift must exceed the linewidth):  d(w^2)_min = 2*w^2/Q
+    Honest (line CENTRE precision, S = SNR, n = averages):
+        sigma_center = FWHM/(2*S*sqrt(n))  ->  d(w^2)_min = 2*w^2/(Q*S*sqrt(n))
+    numerical check of the 1/S scaling (centroid error, units of HWHM):
+      SNR    10: mean |centre error| = 0.00701 HWHM
+      SNR   100: mean |centre error| = 0.00075 HWHM
+      SNR  1000: mean |centre error| = 0.00008 HWHM
+      ratios 9.4x and 9.8x per decade of SNR -> ~1/S scaling confirmed: PASS
+
+(B) REAL Q VALUES for platforms that can host 12 COUPLED sites (CITED)
+    platform                                       Q        tier
+    coupled LC / macroscopic acoustic        3.0e+02      garage
+    quartz / bulk mechanical ring            1.0e+05    workshop
+    photonic CROW (coupled ring array)       5.0e+05   univ. lab
+    SiN membrane, phononic-crystal shield    2.9e+07   univ. lab
+    superconducting CPW array (NbN)          1.1e+06    cryo lab
+    superconducting CPW (Al, best)           4.4e+06    cryo lab
+    superconducting spiral geometry          1.0e+07    cryo lab
+    SiN corrugated / dissipation-diluted     1.0e+09  specialist
+    SiN membrane at 14 mK                    1.3e+08  specialist
+
+(C) SENSITIVITY: bound on lambda/w^2, naive vs realistic
+    realistic column assumes SNR S=1e3 and n_avg=1e2 (10 min of averaging)
+    (SNR*sqrt(n_avg) = 1e+04x improvement over the naive bound)
+    platform                                 naive 2/Q   realistic
+    coupled LC / macroscopic acoustic          6.7e-03     6.7e-07
+    quartz / bulk mechanical ring              2.0e-05     2.0e-09
+    photonic CROW (coupled ring array)         4.0e-06     4.0e-10
+    SiN membrane, phononic-crystal shield      6.9e-08     6.9e-12
+    superconducting CPW array (NbN)            1.9e-06     1.9e-10
+    superconducting CPW (Al, best)             4.5e-07     4.5e-11
+    superconducting spiral geometry            2.0e-07     2.0e-11
+    SiN corrugated / dissipation-diluted       2.0e-09     2.0e-13
+    SiN membrane at 14 mK                      1.6e-08     1.6e-12
+    -> GARAGE tier (Q~3e2) reaches lambda/w^2 ~ 7e-07 with patient
+       averaging; UNIVERSITY tier ~4e-10 (CROW) to ~7e-12 (SiN);
+       SPECIALIST tier ~2e-13.
+
+(D) THE CROSS-OVER TEST IS DIFFERENTIAL — better still
+    Protocol step 5 compares the SAME mode k between two drive settings
+    (forbidden under m, allowed under m'). Absolute frequency accuracy is
+    NOT required — only the DIFFERENCE between two runs on the same
+    hardware, minutes apart. Drift, calibration, temperature and geometry
+    are common-mode and cancel.
+    Practical consequence: the binding limit is the ring's FREQUENCY
+    STABILITY over the run, not its absolute calibration — typically
+    1e-8..1e-10 fractional for a temperature-stabilized resonator, which
+    is comparable to or better than the SNR-limited numbers above.
+
+(E) RECOMMENDATION: what to actually build
+    BEST VALUE — photonic CROW or SiN phononic-crystal array:
+      * 12 coupled sites is standard, not exotic, on both platforms
+      * ROOM TEMPERATURE (no cryogenics) for the SiN route
+      * Q ~ 5e5..3e7 -> realistic bound lambda/w^2 ~ 4e-10..7e-12
+      * mode-resolved readout is routine (optical transmission)
+    STRONGEST — superconducting CPW array at 100 mK:
+      * 12-resonator arrays on a common feedline are a SOLVED problem
+        (this is standard circuit QED / kinetic-inductance-detector tech)
+      * Q ~ 1e6..1e7, exquisite frequency stability, trivial multiplexed
+        readout of all 12 modes at once
+      * needs a dilution fridge
+    PROOF-OF-PRINCIPLE FIRST — 12 coupled LC tanks or acoustic tubes:
+      * Q ~ 300 is enough to VALIDATE THE PIPELINE end-to-end on real
+        hardware (P1 zero-shift on allowed modes, the null, the estimator)
+      * costs ~nothing and de-risks everything before a chip is fabbed
+
+==============================================================================
+VERDICT: gates PASS.
+WHAT Q CAN WE ACTUALLY GET? — three honest tiers, and the naive formula
+badly understates all of them.
+  THE KEY CORRECTION: sensitivity is NOT linewidth-limited. A resonance
+  CENTRE is measurable to FWHM/(2*S*sqrt(n_avg)), so the figure of merit is
+  Q * SNR * sqrt(n_avg), not Q. At S=1e3 with 1e2 averages that is a 1e+04x
+  gain — 5 orders of magnitude, and it changes the whole feasibility picture.
+  GARAGE (Q~3e2, coupled LC tanks / acoustic tubes): lambda/w^2 ~ 7e-07.
+    Enough to validate the ENTIRE pipeline on real hardware for ~nothing.
+  UNIVERSITY (Q~5e5..3e7, photonic CROW or SiN phononic-crystal array,
+    the SiN route at ROOM TEMPERATURE): lambda/w^2 ~ 4e-10..7e-12.
+    12 coupled sites is standard on both. This is the best-value build.
+  SPECIALIST (Q~1e8..1e9, dissipation-diluted SiN, or superconducting CPW
+    arrays at 100 mK): lambda/w^2 ~ 2e-13. 12-resonator arrays on a
+    common feedline are a SOLVED problem in circuit QED, with multiplexed
+    readout of all 12 modes at once.
+  AND THE CROSS-OVER TEST IS DIFFERENTIAL: comparing the same mode between
+  two drive settings on the same hardware minutes apart makes drift,
+  calibration, temperature and geometry common-mode. Absolute accuracy is
+  not needed — only short-term stability, typically 1e-8..1e-10.
+HONEST FRAMING OF WHAT A BOUND MEANS: the theory predicts NO value for
+lambda (it is dimensionful — scale-freedom), so every one of these is a NEW
+BOUND rather than a confirmation or a refutation. The test's real power is
+P1: allowed modes must shift by ZERO. That is parameter-free, and at these
+Q values it is testable to lambda/w^2 ~ 7e-12 on a ROOM-TEMPERATURE
+university bench — no cryogenics required.
+==============================================================================

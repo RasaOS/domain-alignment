@@ -1,0 +1,50 @@
+### alignment-drive-entropy-force — run capture 2026-07-30
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7 | numpy: 2.4.4
+### cmd: python3 calculations/alignment-drive-entropy-force/alignment_drive_entropy_force.py
+
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+alignment-drive-entropy-force — 𝓕-as-entropy, and F=−∇φ vs F=ma
+============================================================================
+
+(Q1) IS 𝓕 AN ENTROPY DRIVE? — gradient descent on 𝓔 = the heat equation
+    the flow ∂ₜρ = −δ𝓔/δρ = ∇²ρ is literally the HEAT / diffusion equation.
+    ground truth (Gaussian diffusion σ²(t)=σ₀²+2t): max rel err 6.11e-14
+    Shannon entropy S=−∫ρlnρ:  0.9081 → 1.6663  (monotone ↑: True)
+    alignment energy 𝓔=∫½(∂ρ)²: 0.3263 → 0.0336  (monotone ↓: True)
+    -> minimizing 𝓔 (the alignment drive) IS maximizing entropy: same flow,
+       two geometries (heat eq = ∇-flow of 𝓔 in L²  =  ∇-flow of entropy in
+       Wasserstein, JKO 1998; de Bruijn dS/dt=Fisher≥0). And 𝓕=𝓔+λL already
+       carries L = the corpus's own entropy/loss operator. GATE: PASS
+
+(Q2) IS F=−∇φ REAL? DOES IT DO F=ma's JOB + MORE?
+    (a) F=−∇φ is IDENTICAL in form to classical F=−∇V (phase φ ↔ potential):
+        a relabel, not new physics. 'Aligned Newton' F=m·θ̈ IS F=ma with the
+        phase θ as coordinate. Same job. (Corpus marks both interpretive·postulate.)
+    (b) integrate m·θ̈ = −∇φ (φ=½kθ²): period = 3.1416 vs 2π√(m/k) = 3.1416  → reproduces Newton exactly.
+    (c) the 'MORE' appears ONLY if φ is a QUANTUM phase (ψ=√ρ e^{iφ/ℏ}):
+        Madelung ⇒ F=ma PLUS the quantum potential Q=−(ℏ²/2m)∇²√ρ/√ρ.
+        t=0.5:  σ(t)=0.7071 (classical σ would stay 0.5)  |  Q(0) = +0.5000  (nonzero ⇒ force with V=0)
+        t=1.0:  σ(t)=1.1180 (classical σ would stay 0.5)  |  Q(0) = +0.2000  (nonzero ⇒ force with V=0)
+        t=2.0:  σ(t)=2.0616 (classical σ would stay 0.5)  |  Q(0) = +0.0588  (nonzero ⇒ force with V=0)
+    free-Gaussian spreading σ(t)=σ₀√(1+(ℏt/2mσ₀²)²) — classically a free
+    particle (F=−∇V=0) does NOT spread; QM does. The spreading is the quantum
+    potential Q — the genuine 'more' beyond F=ma. But it is Madelung/Bohm
+    (1927/1952, OWNED) and it carries ℏ (a scale INPUT).
+    GATE (Aligned Newton reproduces F=ma period): PASS
+
+============================================================================
+VERDICT
+Q1: YES — and the framework already did it. 𝓕=𝓔+λL carries L = its own
+    entropy/loss operator, and the pure-𝓔 gradient flow IS the entropy-
+    increasing heat equation (validated: Gaussian diffusion, S↑ monotone,
+    𝓔↓ monotone). 'Min alignment' and 'max entropy' are one dissipative flow
+    in two geometries (JKO). Owned math (heat eq, de Bruijn, JKO); NO scale.
+Q2: F=−∇φ is REAL but it IS classical F=−∇V (a relabel: phase as potential),
+    and 'Aligned Newton' F=m·θ̈ IS F=ma (reproduced exactly). Same JOB as F=ma,
+    NOT more — by itself. It gives 'more' ONLY by reading φ as a quantum phase,
+    which imports Madelung/Bohm: F=ma + the quantum potential Q (spreading,
+    interference — real, demonstrated). But that 'more' is OWNED and needs ℏ
+    (a scale input). Same pattern as all session: real structure, borrowed
+    physics for the 'more', and no scale.
+============================================================================

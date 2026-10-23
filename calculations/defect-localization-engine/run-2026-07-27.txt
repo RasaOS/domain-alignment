@@ -1,0 +1,82 @@
+=== run: defect-localization-engine ===
+date: 2026-07-28T03:19:59Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: 4ab20a9
+note: rev2 — verify fixes: §1 imported-ansatz + mechanism-class discriminator (not 'explains');
+      §2 pre-registered-miss + LOOK-ELSEWHERE null-test of the wide-catalog near-hits.
+======================================================================
+============================================================================
+ §1  ILLUSTRATION — the exponential-OVERLAP class accommodates the hierarchy
+     (exp(-x²/w²) is an IMPORTED split-fermion ansatz, NOT framework-derived)
+============================================================================
+  over O(1) positions x=[0.  1.  1.7]:  exponential overlap spans 3.5 decades,
+  a bounded/polynomial response spans only 0.6 decade.
+  ⇒ THE REAL, MODEST LESSON: an exponential-overlap mechanism CAN make a
+    multi-decade hierarchy from O(1) inputs; the polynomial feedback loops
+    (self-consistency-engine) could NOT (they regressed to near-uniform).
+    This is a discriminator between mechanism CLASSES — not a prediction, and
+    not a framework derivation (the Gaussian overlap is imported).
+  [ok ] the exponential class out-spans the bounded/polynomial class by >2 decades (the honest mechanism-class discriminator)  3.5 vs 0.6 decades
+
+============================================================================
+ §2  VALUES — pre-registered rules miss 1.889; the near-hits are look-elsewhere
+============================================================================
+  measured (log-gap ratio) = 1.8890  [width-independent: pure geometry of positions]
+  PRE-REGISTERED framework rules (both overlap forms):
+    phi-inflation φ^n          [Gauss] →  2.618  ( 38.6% off)
+    phi-inflation φ^n          [linear] →  1.618  ( 14.3% off)
+    {1,2,5} spectral-triple    [Gauss] →  7.000  (270.6% off)
+    {1,2,5} spectral-triple    [linear] →  3.000  ( 58.8% off)
+    equal 0,1,2                [Gauss] →  3.000  ( 58.8% off)
+    equal 0,1,2                [linear] →  1.000  ( 47.1% off)
+    equal 1,2,3                [Gauss] →  1.667  ( 11.8% off)
+    equal 1,2,3                [linear] →  1.000  ( 47.1% off)
+  [ok ] EVERY pre-registered framework rule misses 1.889 by > 10%  closest pre-registered miss = 11.8%
+  WIDE CATALOG of 240 arbitrary integer/√-triple rules: 0.8% land within 5% of 1.889, 0.4% within 3%.
+    (best cherry-pick 1.857, e.g. Gaussian {2,5,8}≈1.857 @1.7% — chance.)
+  [ok ] wide-catalog near-hits are LOOK-ELSEWHERE: only a few % of arbitrary rules land within 5% ⇒ a near-hit is EXPECTED by chance (cf. growth-ratio-search)  P(random natural rule within 5%) = 0.8%
+  ⇒ no PRINCIPLED, pre-specified framework rule predicts 1.889; the catalog
+    near-hits are the same numerology trap. So the positions must be TUNED.
+
+============================================================================
+ §3  PARAMS vs OUTPUTS — fitting the leptons costs a position per mass ⇒ a FIT
+============================================================================
+  3 lepton masses = 1 overall scale (barred) + 2 dimensionless ratios;
+  reproducing them needs 2 free positions (even a geometric family needs ratio+scale).
+  [ok ] params are NOT fewer than outputs (2 positions ↔ 2 ratios) ⇒ a FIT, not a prediction  2 params vs 2 outputs
+
+============================================================================
+ §4  MIXING — overlaps of the SAME (already-fitted) positions, not a free output
+============================================================================
+  mixing V_ij ~ exp(-(x_i-x_j)²/2w²) uses the positions already tuned to the masses,
+  so it is downstream of the fit, not an independent prediction.
+  [ok ] mixing is downstream of the mass-fit positions — not a free extra prediction
+
+============================================================================
+ ALL GATES PASSED
+============================================================================
+
+ VERDICT — localization is the right mechanism CLASS for the SHAPE, but FITS the VALUES
+
+   • SHAPE (a modest, real lesson): the exponential-OVERLAP class accommodates a
+     multi-decade hierarchy from O(1) inputs (3.5 vs 0.6 decades for a bounded
+     map), which the polynomial feedback loops could not. So the mechanism CLASS
+     that fits the hierarchy is localization, not feedback. But exp(-x²/w²) is an
+     IMPORTED ansatz — this is 'compatible with a standard mechanism', not a
+     framework derivation, and not a prediction.
+   • VALUES (a fit — resting on look-elsewhere, not a false universal): the
+     width-independent log-gap ratio is 1.889; every PRE-REGISTERED framework rule
+     misses by > 10% (φ→2.618, {1,2,5}→7, equal→1.667/3), and the wide-catalog
+     near-hits ({2,5,8}@1.7% etc.) are look-elsewhere (0.8% of arbitrary rules land
+     within 5% — chance). So the positions must be tuned ~1/mass ⇒ params ≈ outputs
+     ⇒ a FIT. Mixing is downstream of that fit.
+
+ NET across the engine tests (growth-ratio-search, self-consistency-engine, this):
+   the framework SELECTS, and the exponential-overlap CLASS accommodates the SHAPE,
+   but no mechanism PREDICTS the VALUES. The framework is the substrate's SELECTION +
+   STRUCTURE theory (the 'thermodynamics'), not its value-engine. Derives no number;
+   scale-freedom intact.
+
+done.

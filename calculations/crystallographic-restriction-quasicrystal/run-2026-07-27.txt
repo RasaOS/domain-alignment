@@ -1,0 +1,128 @@
+# run capture — crystallographic-restriction-quasicrystal
+# date: 2026-07-27T10:16:45Z
+# host: Darwin 25.5.0 arm64
+# python: Python 3.13.7
+# numpy: (not required — pure math/stdlib)
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98
+# git-sha: ad387d8 (pre-commit; script uncommitted at run time)
+# cmd: python3 crystallographic_restriction_quasicrystal.py
+# ------------------------------------------------------------------------
+======================================================================
+ 1. Crystallographic restriction: which rotation orders fit a lattice?
+======================================================================
+  (order-n rotation in a lattice basis ⇒ trace 1+2cos(2π/n) ∈ ℤ ⇒ 2cos(2π/n) ∈ ℤ)
+    n= 1: 2cos(2π/n) = +2.000000  LATTICE-OK
+    n= 2: 2cos(2π/n) = -2.000000  LATTICE-OK
+    n= 3: 2cos(2π/n) = -1.000000  LATTICE-OK
+    n= 4: 2cos(2π/n) = +0.000000  LATTICE-OK
+    n= 5: 2cos(2π/n) = +0.618034  forbidden   = 1/φ  (pentagonal!)
+    n= 6: 2cos(2π/n) = +1.000000  LATTICE-OK
+    n= 7: 2cos(2π/n) = +1.246980  forbidden 
+    n= 8: 2cos(2π/n) = +1.414214  forbidden   = √2
+    n= 9: 2cos(2π/n) = +1.532089  forbidden 
+    n=10: 2cos(2π/n) = +1.618034  forbidden   = φ    (decagonal!)
+    n=11: 2cos(2π/n) = +1.682507  forbidden 
+    n=12: 2cos(2π/n) = +1.732051  forbidden   = √3
+  => lattice-compatible rotation orders = [1, 2, 3, 4, 6]  (the crystallographic restriction)  [ok]
+     tight form: 2cos(2π/n) is an algebraic integer of degree Euler-φ(n)/2,
+     hence a rational integer iff Euler-φ(n) ≤ 2 iff n ∈ {1,2,3,4,6}.
+     5-fold and 10-fold are forbidden — and are EXACTLY where φ enters.
+
+======================================================================
+ 2. The prime split of {2,3,5}: two crystallographic, one quasicrystalline
+======================================================================
+  prime 2 → lattice orders [2, 4, 6] (2,4,6)  — CRYSTALLOGRAPHIC
+  prime 3 → lattice orders [3, 6] (3,6)    — CRYSTALLOGRAPHIC
+  prime 5 → lattice orders [] (none!)  — NON-crystallographic → φ / quasiperiodic
+  => within {2,3,5}, 5 is the smallest prime forced non-crystallographic. [ok]
+     2cos(72°) = 0.618034 = 1/φ ; 2cos(36°) = 1.618034 = φ
+  CAVEAT (red-team): non-crystallographic does NOT privilege 5 over 7,11,13 —
+  EVERY prime ≥5 is non-crystallographic. 5's privilege comes from §4: it is the
+  SMALLEST such order AND the one giving the maximally-ISOTROPIC 3-D quasicrystal
+  (icosahedral). So '5 is special' rests on the isotropy argument, not the bare split.
+
+======================================================================
+ 3. Icosahedral symmetry ⇒ quasicrystal (it has 5-fold axes)
+======================================================================
+  The icosahedral group has 5-fold rotation axes (A5 orders {1,2,3,5}; see
+  icosahedral-235-selection). By §1 no PERIODIC 3-D lattice carries a 5-fold axis,
+  so any 3-D icosahedrally-ordered structure is necessarily QUASIperiodic — a
+  φ-quasicrystal (Shechtman 1982, Nobel 2011). Icosahedral order ≡ quasiperiodicity/φ.
+
+======================================================================
+ 4. WHICH finite group is 'most isotropic'? — computed, not cited
+======================================================================
+  Isotropy proxy: the lowest degree ℓ≥1 carrying a G-invariant spherical harmonic.
+  # invariants of degree ℓ = (1/|G|) Σ_g χ_ℓ(θ_g),  χ_ℓ(θ)=sin((ℓ+½)θ)/sin(θ/2).
+  Higher first-invariant ℓ = isotropic to higher multipole order = MORE isotropic.
+    tetrahedral T (|G|=12): |G|= 12  invariant harmonics at ℓ = [0, 3, 4, 6, 7, 8, 9, 10]  → first anisotropic ℓ = 3
+    octahedral  O (|G|=24): |G|= 24  invariant harmonics at ℓ = [0, 4, 6, 8, 9, 10]  → first anisotropic ℓ = 4
+    icosahedral I (|G|=60): |G|= 60  invariant harmonics at ℓ = [0, 6, 10]  → first anisotropic ℓ = 6
+  => tetra ℓ=3 < octa ℓ=4 < icosa ℓ=6: icosahedral is quantifiably the MOST isotropic
+     finite point group — AND (order 60 chiral / 120 full) the LARGEST 3-D-irreducible
+     one; largest and most-isotropic coincide. [ok]
+
+======================================================================
+ THE BRIDGE-(i) ARGUMENT — calibrated after red-team (honest form)
+======================================================================
+  Framework tenet:   the rest state is PERFECT isotropic (continuous SO(3)) symmetry.
+  Framework premise: the substrate is DISCRETE ('1 is 360, no zero').
+
+  These two are a LITERAL CONTRADICTION (no discrete set is SO(3)-invariant). To keep
+  both you must weaken one — and 'weaken exact isotropy to the MOST-FAITHFUL discrete
+  isotropy' is a THIRD principle (minimal symmetry-breaking) that neither premise states.
+  That third principle is the whole load-bearing step. So bridge (i) does NOT 'earn
+  maximal symmetry from the tenet' — it REDUCES the icosahedral/φ/5 postulate to a more
+  general one: MINIMAL SYMMETRY-BREAKING + discreteness.
+
+  What the reduction then delivers, by real theorems (§1-§4):
+    minimal-breaking + discrete ⇒ most-isotropic finite 3-D group = ICOSAHEDRAL (ℓ=6)
+                               ⇒ 5-fold ⇒ φ-QUASICRYSTAL ⇒ the prime 5 / φ.
+  Payload: a genuine explanation of WHY the framework is φ-based (5 = the
+  quasicrystalline prime), earned from a single natural principle rather than assumed.
+
+  HONEST LIMITS (red-team):
+   - REDUCTION, not derivation: 'minimal-breaking' is itself an added principle (though
+     more natural than postulating icosahedral directly). 'Maximal' is not free.
+   - The continuous→discrete step is KINEMATIC (a best-static-approximation argument),
+     NOT dynamical: no order parameter, potential, or energetics says discrete beats
+     continuous. It is a structural claim; do not call it physical symmetry-breaking.
+   - 'discrete' EQUIVOCATES: §1 forbids 5-fold in a PERIODIC lattice; the icosahedral
+     substrate escapes precisely by being NON-periodic (a quasicrystal has NO
+     translational symmetry). You buy point-group isotropy at the cost of translational
+     order — the framework must say which 'discrete' it means (lattice vs Delone set).
+   - Bridge (ii) untouched: this yields an icosahedral φ-QUASICRYSTAL, not the
+     DIVISOR-LATTICE substrate.
+
+======================================================================
+ THE REAL PRIZE — a tension bridge (i) EXPOSES (commensurate vs φ)
+======================================================================
+  Bridge (i) endpoint: a φ-QUASICRYSTAL. φ = 1.618034 is the MOST-irrational number
+  (continued fraction [1;1,1,...]), the worst-approximable-by-rationals, the LEAST
+  resonant / most INCOMMENSURATE number there is.
+  Framework core law:  'only harmonics that DIVIDE the cycle persist' — maximally
+  COMMENSURATE (divisors, rational ratios); bridge (ii) target = the divisor LATTICE.
+  => the two pull OPPOSITE ways. And concretely the two '{2,3,5}'s are different objects:
+     · divisor lattice of 360=2³·3²·5: {2,3,5} sets only the DIMENSION COUNT (3 primes);
+       the geometric extents are the EXPONENTS (4,3,2) — the prime VALUES never appear.
+     · icosahedral: {2,3,5} are the rotation-axis ORDERS — the prime VALUES are geometry.
+     Same label, different math ⇒ bridge (ii) isn't just unbuilt; the sets may not match.
+
+  Three ways it could resolve (not claiming which):
+   (a) REGIME SPLIT: spatial structure = isotropic φ-quasicrystal; the commensurate
+       divide-the-cycle law governs TEMPORAL/dynamical resonance. Space vs time.
+   (b) 6-D EMBEDDING (most promising, standard): an icosahedral quasicrystal IS the
+       cut-and-project shadow of a PERIODIC ℤ⁶ lattice ⇒ COMMENSURATE upstairs, φ only
+       in the 3-D shadow. Reconciles 'divide the cycle' (in 6-D) with 'φ everywhere'.
+       6 = 2·3; whether 5 enters via the icosahedral action on ℤ⁶ is the thing to build.
+   (c) ONE GIVES: 'divide the cycle / D₃₆₀' is an EFFECTIVE law over a quasicrystal
+       substrate (or the quasicrystal is effective over a commensurate one).
+
+  VERDICT: bridge (i) is a REAL but PARTIAL result — a reduction of the icosahedral/φ/5
+  postulate to minimal-symmetry-breaking + discreteness, with a theorem-backed φ
+  explanation — NOT the advertised 'earns maximal symmetry'. Its most valuable output is
+  the exposed COMMENSURATE-vs-INCOMMENSURATE tension, which reframes bridge (ii) as:
+  does the 6-D embedding connect the icosahedral {2,3,5} to the divisor-lattice {2,3,5}?
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

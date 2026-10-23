@@ -19,6 +19,14 @@ register: rigorous (numerical validation)
 
 # Does the divisor-circle spectral triple reconstruct space, and what is the R/360 "floor"?
 
+> **Context relabel (added 2026-07-30).** The `Λ ∝ 360/R` and finest
+> line-element quantum `R/360` here are the **ℤ₃₆₀ context's** — the
+> founding modulus of the divisor circle (`spectral-triple.md §6`) — **not
+> a universal spatial cutoff.** A different context's circle carries its
+> own top harmonic, hence its own Λ, not 360/R. Per the projector-context
+> rule (`calculations/README.md`). The reconstruction result and the
+> line-element-quantum correction stand unchanged.
+
 ## Question
 
 The corpus builds the Alignment spectral triple (A, H, D) with the Dirac

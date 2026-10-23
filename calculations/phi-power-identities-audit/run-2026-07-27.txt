@@ -1,0 +1,102 @@
+# calculations run capture — topic: phi-power-identities-audit
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — C4/C3 golden-ratio claims
+# cmd: python3 phi_power_identities_audit.py
+
+======================================================================
+phi-power-identities-audit  --  Wheeler ledger C4/C3
+======================================================================
+
+Derived constants (from phi = (1 + sqrt(5))/2):
+  phi     = 1.6180339887   (ground truth 1.6180339887)
+  phi^3   = 4.2360679775   (ground truth 4.2360679)
+  phi^-3  = 0.2360679775   (ground truth 0.2360679)
+  phi^6   = 17.9442719100
+
+----------------------------------------------------------------------
+TEST 1  --  verify the true phi identities  [GATE]
+----------------------------------------------------------------------
+  (a) 5 + phi^-3        = 5.236067977
+      phi^3 + 1         = 5.236067977   equal? True  (both = 5.236068)
+  (b) phi^-3 + 1        = 1.236067977   == 1.236068? True
+  (c) phi^3 - phi^-3    = 4.000000000   == 4 exactly? True
+  (d) 1/phi^3           = 0.236067977
+      phi^-3            = 0.236067977   equal? True
+
+  --> All four identities hold. These are genuine algebraic facts
+      (they follow from phi^2 = phi + 1, i.e. phi^3 = 2phi+1,
+       phi^-3 = 2phi-3, so phi^3 - phi^-3 = 4 exactly).
+
+----------------------------------------------------------------------
+TEST 2  --  audit the claim  85/360 = phi^3
+----------------------------------------------------------------------
+  85/360                = 0.236111111
+  phi^-3                = 0.236067977   |85/360 - phi^-3| = 4.31e-05
+  phi^3                 = 4.236067977   |85/360 - phi^3|  = 4.00e+00
+  claimed label 'phi^3' vs actual value phi^-3:
+    ratio phi^3 / phi^-3 = phi^6 = 17.944272  (~17.94)
+
+  --> 85/360 = 0.23611 sits ~4.3e-05 from phi^-3 and ~4.0 from phi^3.
+      The NUMBER is ~phi^-3; Wheeler's LABEL 'phi^3' is wrong by
+      a factor phi^6 ~ 17.94.  (Note: 0.23611 != phi^-3 exactly
+      either -- it is off by ~4e-05; 85/360 is a near-coincidence, not
+      an identity.)
+
+----------------------------------------------------------------------
+TEST 3  --  magnetic reluctance Lambda = 1/phi^3 : dimensional check
+----------------------------------------------------------------------
+  Magnetic reluctance R_m = mmf / flux.
+    mmf   : ampere-turns          [A]   (turns dimensionless)
+    flux  : weber                 [Wb] = [V*s] = [kg*m^2*A^-1*s^-2]
+    R_m   : ampere-turns / weber  [A/Wb] = [1/H]  (inverse henry)
+
+  R_m for a magnetic circuit is R_m = l / (mu * A):
+    length l [m], permeability mu [H/m], area A [m^2]  ->  [1/H].
+  It scales over MANY orders of magnitude with geometry and material
+  (mu_r spans ~1 to ~1e5), so it is NOT a universal number.
+
+  A dimensionless constant 0.236 (= phi^-3 = 0.236068) carries NO
+  units. A dimensionful quantity [1/H] cannot equal a bare number.
+  --> The claim is a category/dimensional error: it equates a
+      geometry- and material-dependent [1/H] quantity with a pure
+      number. FAILS.
+
+----------------------------------------------------------------------
+TEST 4  --  digit-sum-to-9 of {108,72,54,36,18} : field property or artifact?
+----------------------------------------------------------------------
+  number   /9?   /18?   digital-root(base10)   digital-root(base8)
+    108    yes   yes           9                     3
+     72    yes   yes           9                     2
+     54    yes   yes           9                     5
+     36    yes   yes           9                     1
+     18    yes   yes           9                     4
+
+  Cross-check: digital-root(base 10) == 9  <=>  divisible by 9.
+    all five give base-10 digital root 9 : True
+    all five divisible by 9             : True
+    arbitrary multiple of 9 (9*137=1233) digital root(base10) = 9
+    same numbers in base 8 give digital roots [3, 2, 5, 1, 4]  (NOT all 9)
+
+  --> 'Summing to 9' is the base-10 casting-out-nines fact: ANY
+      multiple of 9 has base-10 digital root 9. In base 8 the property
+      vanishes. It is a property of the decimal NUMERAL SYSTEM, not of
+      any magnetic field. FAILS as physics.
+
+======================================================================
+VERDICT
+======================================================================
+The pure identities are TRUE; two specific claims fail.
+  5 + phi^-3 = phi^3 + 1 = 5.236068   [TRUE]
+  phi^-3 + 1             = 1.236068   [TRUE]
+  phi^3 - phi^-3         = 4.000000        [TRUE, exact]
+  1/phi^3 = phi^-3       = 0.236068   [TRUE]
+  ---
+  85/360 = 0.23611  equals phi^-3 (0.23607), NOT the phi^3 (4.236)
+           Wheeler labels it -- off by phi^6 ~ 17.9   [LABEL WRONG]
+  reluctance Lambda is dimensionful [1/H], geometry/material-dependent;
+           it cannot equal a bare 0.236                       [DIM ERROR]
+  108/72/54/36/18 'summing to 9' is a base-10 artifact of being
+           multiples of 9 (fails in base 8)                    [NUMEROLOGY]
+
+GATE PASSED: all ground-truth identity + audit checks hold.

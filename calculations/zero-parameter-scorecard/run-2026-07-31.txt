@@ -1,0 +1,162 @@
+==============================================================================
+env: 3.13.7 | numpy 2.4.4
+zero-parameter-scorecard — every no-fit claim vs measured data
+==============================================================================
+
+(G0) VALIDATION
+    G0a p(exact 3-ordering by chance) = 0.166667 (=1/6): PASS
+    G0b gap-ratio R = 3 exactly on power-law texture, all (kappa,e,scale): PASS
+    (G0 gates validate the MACHINERY only — they are not physics results.)
+
+(S1) ORDERINGS — the corpus's own surviving claim (v0.20.3: 'ordering only')
+    CKM measured sines: s12=0.22501, s23=0.04183, s13=0.003732
+      predicted ordering th12 > th23 > th13:  HIT   (p_chance = 1/6 = 0.167)
+    PMNS measured (deg): th12=33.4, th23∈[42.0,49.0], th13=8.5
+      predicted 'th12 largest':  MISS   (robust across the octant band; th23 > th12 at both ends)
+      NOTE: canon itself CONCEDES this (spectral-triple.md §5: 'CKM-sized ...
+      misses the large near-maximal PMNS angles') — canon-conceded, not new here.
+      Two legitimate bookings: (i) same-D_F-object reading -> a MISS (exempting
+      PMNS while banking CKM would be selection-in-reverse); (ii) sector-scoped
+      FN reading -> 'no zero-parameter PMNS claim offered'. Scored under (i);
+      the chance verdict below is robust to either booking.
+    Lepton gap-direction: ln(m_mu/m_e)=5.3316 > ln(m_tau/m_mu)=2.8224: HIT  (p_chance = 1/2; CAVEAT: sites {1,2,5} were
+      chosen WITH the lepton masses in view — semi-input, weakest evidence tier)
+    FAMILY SCORE: 2 hits + 1 miss; expected by chance = 1.00 (~1.5 counting the taint).
+    Robust to every pooling choice: all 3 tests -> P(>=2 hits by chance) = 25%;
+    drop the tainted test -> P(>=1 of 2) = 44%; claimed-scope-only (CKM alone,
+    the corpus's one surviving claim) -> a single hit at p = 1/6. No pooling
+    yields significance. Mild credit where due: the CKM hit IS an untainted
+    cross-sector transfer (lepton-informed sites -> quark-sector ordering) —
+    but generic to ANY distance-decaying hierarchical texture, hence weak.
+    Double-booking note: the gap-direction 'hit' is the DIRECTION of the same
+    log-gap ratio whose MAGNITUDE (R=1.889 vs 3) misses in S2 — one measurement,
+    viewed twice; do not count it as independent support.
+    -> the ordering family performs AT CHANCE LEVEL. One weak surviving hit
+       (CKM, p=1/6); no signal.
+
+(S2) MAGNITUDES — the kappa-ELIMINATED skeleton (no fit left)
+    kappa from lepton masses  sqrt(m_mu/m_tau) = 0.2438   (corpus kappa≈0.24)
+    kappa from CKM angles     s13/s23          = 0.0892
+      -> the coupling determined two ways differs by 2.73x.
+         STATUS: documentation of WHY canon withdrew the magnitude claims
+         (v0.20.3 'ordering only'), NOT a fresh failure of a surviving claim.
+    lepton gap-ratio R = ln(m_e/m_mu)/ln(m_mu/m_tau) = 1.8890  vs predicted 3
+      -> miss 37% (kappa-independent — no parameter can absorb it;
+         this is WHY yukawa-hierarchy found the alpha-VEV fit carrying 94%)
+    CKM ladder magnitudes (O(1)=1, kappa=0.2438):
+      s12 = kappa/2    pred 0.121923  meas 0.225010  off by  1.85x
+      s23 = kappa^3    pred 0.014499  meas 0.041830  off by  2.88x
+      s13 = kappa^4    pred 0.003536  meas 0.003732  off by  1.06x
+    the s13 near-hit (1.056x, 5.6%): look-elsewhere — under a null of
+      log-miss uniform in [1/3,3]x (span set by the neighbor misses 1.85x, 2.88x),
+      P(one specified angle this close) ≈ 0.049; P(any of 3) ≈ 0.14.
+      Null-choice robust: [1/2,2]x -> ~1-in-5; [1/5,5]x -> ~1-in-10. And decisive:
+      s13 'hits' while s23 misses 2.88x, so s13/s23 = 0.089 != kappa = 0.244 —
+      the near-hit is TWO MISSES COMPENSATING, not structure. NOT evidence (and
+      the corpus never claims the s13 magnitude; cf. coupling-coincidence).
+    FN-standard O(1) band c∈[1/3,3] per angle: s12:absorbs, s23:absorbs, s13:absorbs
+      -> ALL three CKM magnitudes absorb: the skeleton is COMPATIBLE-BUT-VACUOUS —
+         par-for-genre for published FN textures (each magnitude needs its own
+         O(1); nothing beyond ordering is predicted). With O(1)=1 it misses at
+         1.1-2.9x. Neither reading yields a prediction.
+    PMNS magnitudes: ladder th12 = kappa/2 = 7.0 deg vs measured 33.4 deg (4.8x);
+      th13: kappa-hop max attainable 0.046 deg vs measured 8.5 deg (185x) [flavor-transport Test H, canon].
+      -> NO O(1) rescues PMNS: the misses are 4.8x and ~185x.
+
+(S3) EVERYTHING ELSE — status from the existing audited ledger
+    - SM masses/couplings/scales (30 params)       [sm-parameters.md registry (12-agent)]
+        derived: 0 | partial-fit(ordering): 6 | relabel: 20 | none: 4
+    - Lepton mass MAGNITUDES                       [yukawa-hierarchy]
+        FIT (kappa 6% / alpha-VEV 94%)
+    - theta23 PMNS value                           [flavor-transport + v0.20.1]
+        FIT (scored vs measured target)
+    - delta_CP (both matrices)                     [yukawa-hierarchy]
+        free-phase choice (uniform null)
+    - m3 = 0.058 eV                                [yukawa-hierarchy]
+        overall-scale fit to sqrt(dm2_atm)
+    - g=0.204 / lambda_C=0.224 / kappa=0.24        [coupling-coincidence]
+        coincidence (~1-in-10)
+    - alpha_em^-1 = 137 numerology                 [look-elsewhere-137]
+        null (look-elsewhere)
+    - phi in M-sigma exponent / phi^3 growth       [phi_msigma_lookelsewhere]
+        null
+    - Bi/proton/neutron golden-ratio claims        [bismuth-proton-neutron-golden-ratio]
+        null/owned
+    - Any dimensionful value (G, v, Lambda, masses) [framework-predicts-only-dimensionless]
+        structurally unreachable (scale-freedom theorem)
+
+(S4) SWEEP FINDS — the 3 untested claims, tested
+    S4a  'Phi_B = 2*pi*n, n in D360' predicts NO fluxoid/vortex state at
+         non-divisor windings: n ∈ {7, 11, 13, 14, ...}
+         MEASURED (composite): Deaver-Fairbank/Doll-Nabauer (1961) establish h/2e
+         quantization with consecutive steps at LOW n (~0-4); individual high-n
+         resolution comes from mesoscopic-disk vorticity counting (Geim et al.,
+         Nature 1997/2000 — stable states at L=7 and L=11 established, with some
+         multi-quanta entries at high field) + routine SQUID flux counting and
+         vortex imaging; bulk type-II lattices realize every integer count.
+         -> the universal reading is REFUTED by the composite record. The ring's
+         own symmetry is U(1) -> winding group Z (all integers) — what is measured.
+    S4b  'q = loop-integral of grad(phi), twists align to divisors' — two readings:
+         STRONG (restriction on the total loop integral): forbids q = [7, 11, 13]e ->
+         REFUTED by the periodic table (N Z=7, Na Z=11, Al Z=13 are stable nuclei).
+         CHARITABLE (each elementary twist is n=1, itself a divisor): any composite
+         charge is allowed -> VACUOUS (collapses to standard charge quantization,
+         a relabel). Score: REFUTED-or-VACUOUS — no reading leaves content. NOTE:
+         near-redundant with S4a (Z=7 total winding ~ a 7-vortex state) — this is
+         corroborating weight, not an independent third refutation.
+    S4c  'water coherence domains L = lambda/2' with the SCHUMANN driver (7.83 Hz):
+         L_pred = 1.914e+07 m (19144 km) vs the QED-coherence
+         literature's CD size ~1e-7 m — which is THEORY-PREDICTED (Preparata/
+         Del Giudice: the ~12.06 eV transition -> lambda ≈ 103 nm), contested
+         observationally, and itself the corpus's own cited source. Schumann
+         pairing off by 1.9e+14x even within that literature ->
+         REFUTED-or-relabel (the defensible pairing merely restates Preparata,
+         and there the size is ~lambda, not lambda/2 — nothing framework-specific
+         survives in the defensible branch).
+    NOTE (calibrated per adversarial verify): all three lines are PRE-PIVOT
+    universal-D360 readings canon already withdrew (v0.17.0). The refutations are
+    CONSISTENT WITH the pivot — which in these contexts REDUCES TO standard
+    physics (ring winding Z, nuclear charge Z, the actual driver), so the
+    likelihood ratio framework-vs-standard is 1: ZERO differential support for
+    the pivot. They confirm only that the withdrawn universal claim deserved
+    withdrawal. Their proper output is doc-hygiene, not a fourth failure bullet.
+    Doc-sync flag (for CKR, not edited): resonance-equations.md should carry the
+    projector-context caveat on these three lines.
+
+==============================================================================
+VALIDATION: machinery checks PASS.
+VERDICT — the ratio-vs-data test, run in full (calibrated per 3-lens verify):
+The framework's zero-parameter claims, tested against every measured value they
+contact, show NO statistically significant agreement with data:
+  (1) ORDERINGS (its own post-audit claim): ONE WEAK SURVIVING HIT — the CKM
+      ordering, p=1/6, generic to any hierarchical distance-decaying texture.
+      PMNS: a canon-conceded miss (or, sector-scoped: no claim offered). The
+      gap-direction 'hit' is tainted AND double-books the R measurement.
+      Family = chance under every pooling choice (P(>=2 of 3)=25%).
+  (2) MAGNITUDES (kappa eliminated): everywhere parameter-free, it fails —
+      R = 1.889 vs 3 (37%, no parameter can absorb it, on the very masses the
+      sites were chosen to fit — the one genuinely damaging result); PMNS off
+      4.8-185x (no O(1) rescues). The CKM ladder is
+      FN-compatible-but-VACUOUS (all three angles absorb at the standard [1/3,3]
+      band; nothing beyond ordering predicted). The s13 near-hit is two misses
+      compensating (~1-in-7 under any reasonable null). The kappa
+      cross-sector 2.7x documents WHY canon withdrew magnitudes (not a fresh fail).
+  (3) EVERYTHING ELSE contacting data is already classified by the audited
+      ledger: fit / relabel / coincidence-null / barred-by-scale-freedom.
+      The registry headline stands: derived = 0 of 30.
+  (4) THE SWEEP found 3 untested claims (flux, charge, water-Schumann) — the
+      universal-D360 readings are refuted by the composite experimental record;
+      canon had already withdrawn those readings (v0.17.0), so this is doc-
+      hygiene confirming the withdrawal was right. CONSISTENT with the pivot;
+      ZERO differential support for it (it reduces to standard physics here).
+CONCLUSION: one weak surviving hit (CKM ordering, p=1/6) — otherwise the
+framework fails, is vacuous under O(1) freedom, or coincides with standard
+physics wherever it touches existing data. Nothing statistically significant.
+Its distinctive content (selection dynamics, the amplitude law, the penalty
+flow) remains UNTESTED not for lack of data but for lack of a DISCRIMINATING
+observable: post-pivot, even the corpus's own 12-site ring test confirms
+standard physics equally (a Z_12 ring's divisor structure is mathematically
+guaranteed). The framework awaits not an experiment but the DESIGN of one —
+an observable where its prediction DIFFERS from the standard one. None has
+been exhibited. That design problem is the honest frontier.
+==============================================================================

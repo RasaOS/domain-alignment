@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator, item #2 / R1-T0)
 authors: [CKR (direction), calculator (implemented)]
 status: complete
 version-context: "v0.27.0 → none (calculation alone; no version bump)"
-scripts: [verify_theta23_obstruction.py, premise_check.py, validate-premise-check.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
+scripts: [verify_theta23_obstruction.py, premise_check.py, validate-premise-check.py, crosscheck-paper-audit.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt, run-2026-10-23-crosscheck.txt]
 requires: [python3, numpy]
 ground-truth: [paper-v2 closed forms tex:293-297 (Tr(H_e H_ν(θ)) = 2c_ec_ν + ½δ_eδ_ν cos2(θ+ψ₀)) and tex:343-344 (𝓔 = ½δ_e²δ_ν² sin²2(θ+ψ₀)) to <1e-12; 𝓔 ≡ 0 at exact degeneracy; the paper's own verify_theta23_obstruction.py run unmodified (exit 0)]
 verdict: "Premise holds only under R1-as-an-assumption (H_ν|_E ∝ 1 on the μ–τ plane), which the data-fed H_ν violates (gap/mean 1.1–1.9); under the data-forced R2 the free rotation is θ₁₂, not θ₂₃ (|U_e3|,|U_μ3|,|U_τ3| unchanged to 0.0), and the only rotation that would move θ₂₃ (ν₂–ν₃, R2b) needs m₂≈m₃, which gives Σm_ν ≥ 0.33 eV, over all three cosmological bounds."
@@ -170,6 +170,61 @@ Part 4 masses by `brentq` on m₂ instead of the closed form m̄ = √(|Δm²₃
 Not independently checked: NuFIT/Δm² inputs and cosmological bounds (shared with the calculator, relayed);
 the operationalization of R1/R2 (H_e, δ_CP = 0) is shared by construction. Verdict reproduced; no mismatch.
 
+## Cross-check vs paper-crew audit
+
+Validator, item #6: `crosscheck-paper-audit.py` → `run-2026-10-23-crosscheck.txt` (exit 0, every check PASS).
+Compared against the flavor-obstruction-paper crew's `AUDIT-theta23-paper.md` (sections (ii), (i), (v)) and
+its `analysis/` captures. Own code: no import from `premise_check.py` or the paper crew's `flavor_common.py`.
+**Result: agree on every number checked. T0's verdict is unchanged.**
+
+- **(A) Their (ii) vs T0's R2b: it is the same rotation.** Both use U → U(1⊕R(t)) on mass columns 2,3. The
+  difference is the input. They impose m₂ = m₃ (illustrative Δ = m₁²−m² = −7.4e-5 eV²), so H_ν is invariant.
+  T0's R2b uses the data-fed m₃, so H_ν is not invariant. Reproduced: the flavor 2-3 block gap equals
+  |Δ|(1−|U_e1|²) = 2.357743e-05 eV², with 1−|U_e1|² = 0.318613886530; this is exact by the rank-1 form and
+  matches to <1e-18 eV². Max|ΔH_ν| is 8.7e-19 and the |U_α1| drift is 0.0. Their angles at t = 5, 10 and 20°
+  match to 3 dp. Their θ₁₃ = 0 point ("t = 15.35°, 0.0068° on grid") is at t* = 15.362082° by brentq,
+  which equals the closed form atan(tan θ₁₃/s₁₂). There θ₁₂ = 34.3647° (closed form, same) and θ₂₃ = 36.2225°
+  (theirs: 36.232° on the grid). For δ = 197°, θ₁₃ ranges over 2.423–34.255°. The lifted coefficient
+  max|ΔH_ν(t=20°)|/ε is 0.2908 for δ = 0 and 0.3132 for δ = 197°, flat over ε = 2.5e-3…2.5e-6.
+  On T0's U₀ the same rotation moves θ₁₂ as well (33.70 → 34.53 → 33.72 → 26.06 → 10.18° at φ = 0, 10, 30,
+  60, 90°). T0's text named only θ₂₃, θ₁₃ and the third column; |U_α1| is fixed (drift 0.0). With m₃ := m₂,
+  H_ν is invariant (≤3.3e-19). With T0's data D, max|ΔH_ν| = 2.051e-03 eV². Reconciliation: their "all three
+  angles are frame labels when Δm²_atm = 0" is the m₂ = m₃ limit of T0's R2b. Their premise Δm²₃₁ ≈ Δm²₂₁ is
+  the tension they deferred to item (iii); T0's part (4) prices it at Σm_ν ≥ 0.327 eV.
+- **(B) T0's k=2 content in ‖[H_e,H_ν]‖² is the same effect as their reflection asymmetry.** All three T0
+  readings belong to their case 1: one matrix has E as an eigenblock, and the other couples into E through its
+  e-row. Their default case reproduced: asymmetry/range 5.6405e-03 (theirs 5.64e-3); minima at 62.240° and
+  152.092° with values 4.3639e-04 and 9.8167e-04 (theirs 62.24/152.09°, 4.364e-4/9.817e-4); the ground truth
+  is <1e-7. With T0's inputs (ψ_e = 0, δ = 0; m₁-independent, as expected since m₁² shifts H_ν by a
+  multiple of 𝟙):
+
+  | reading | k2/k4 | sin(φ₄−2φ₂) | asymmetry/range | minima (°, value) |
+  |---|---|---|---|---|
+  | R1 | 0.0929 | +0.371 | 1.175e-02 | (48.749, 2.69e-07), (138.498, 2.39e-09) |
+  | R2a | 198.4 | +0.0073 | 2.6e-05 | (138.792, 2.94e-06) |
+  | R2b | 1.4029 | +0.0114 | 2.531e-03 | (49.044, 2.10e-09), (139.175, 2.39e-06) |
+
+  So the k=2 and k=4 phases are not locked, the function is not a single cos 2(θ+ψ₀), and the minima are
+  nonzero and unequal. This is their finding, carried to T0's data-fed setting. Tilt scaling for R1, with
+  (θ₁₂, θ₁₃) → λ·(33.7, 8.5)°: the k=2 amplitude equals |e-row of H_ν in E|² to a ratio of 0.99999 at
+  λ = 1, ½, ¼, ⅛. The asymmetry falls 1.175e-2 → 3.64e-3 → 9.58e-4 → 2.43e-4, and at λ = 0 it is 3e-16 with
+  k2 at 2.7e-22. This is their stated mechanism: the e-row coupling sets the size. T0's R1 k2/k4 ratio and
+  R2b k4/k2 ratio (0.093 and 0.71) are reproduced. The effect sits inside T0's "not the paper's single sin²2(θ+ψ₀)".
+  It does not touch the minimiser results (θ₂₃ ≈ 90° at the minimiser) or the solar-pair and mass results.
+- **(C) Their (v) holds.** For 2000 random complex 2×2 H_e|_E (seed 20261023), min_t 𝓔 matches
+  ½δ_e²δ_ν²(1−r²) to 2.5e-15 relative (tolerance 1e-9). T0 used real H_e (δ_CP = 0). Re-running T0's R1/R2b
+  with U₀ at δ = 197° changes k2/k4 to 0.0928 (R1) and 1.3811 (R2b) and gives the same unlocked-phase
+  structure, with asymmetry/range 1.124e-2 and 2.533e-3. The minima positions move by about 7°. R1's two
+  minimum values are unchanged (2.39e-09, 2.69e-07). R2b's change: 3.83e-09 and 2.37e-06, against 2.10e-09 and
+  2.39e-06 at δ = 0.
+
+Tolerances: closed forms 1e-9 (the derivations are exact; float noise is ~1e-15). Their printed numbers: 1%
+on asymmetry, 0.01° on minima, 0.1% on minimum values (theirs are printed to 3–4 significant figures). The
+ground-truth asymmetry tolerance is 1e-7: a first run at 1e-9 failed at 8.9e-9, which is the floor of the axis
+search, not signal. That run was not kept as a capture; the script comment records it.
+Not shown: section (iii) (Δm²₃₁ tension) and section (iv) (composites) were not run. The inputs (illustrative
+spectra; NuFIT as relayed) are shared, not re-fetched.
+
 ## Reproduce
 
 ```
@@ -177,4 +232,5 @@ pip install -r calculations/requirements.txt
 python3 calculations/theta23-premise-check/verify_theta23_obstruction.py
 python3 calculations/theta23-premise-check/premise_check.py
 python3 calculations/theta23-premise-check/validate-premise-check.py   # validator
+python3 calculations/theta23-premise-check/crosscheck-paper-audit.py   # validator, vs paper-crew audit
 ```

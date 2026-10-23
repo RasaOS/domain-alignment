@@ -6,15 +6,15 @@ date: 2026-10-23
 logged: 2026-10-23
 session: crew/flavor-obstruction-lab (calculator-5, item #31 / R1-T4)
 authors: [CKR (direction), calculator-5 (implemented)]
-status: ongoing (gate complete; T4 question pre-registered, run pending)
+status: complete (gate #31, T4 question #32 run)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [fourth_direction_gate.py]
-runs: [run-2026-10-23.txt]
+scripts: [fourth_direction_gate.py, t4_question.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t4.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [unitarity of a product of unitary rotations; fourth-column closed form (s14, c14 s24, c14 c24 s34, c14 c24 c34) from R34 R24 R14 acting on e4; reduction to the standard PDG 3x3 PMNS when s14 = s24 = s34 = 0; row/column unitarity of U ⇒ N N† = 1 − |u4><u4|; the SBL two-term amplitude identity (3-flavour phases = 0 ⇒ P = 4|U_α4|^2|U_β4|^2 sin^2)]
-verdict: "Gate passed; T4 question pending."
+verdict: "Gate passed. D4 fails: (a) exactly, since a 4D mass-state operator is inert on E (P_E Q4 P_E = 0 to 2.7e-17); (b) since H_e(4) needs the free x, which moves psi0 by a median 4.1 deg over x = 0..10 m_tau^2 in the PrGlo17 box. The operator that is non-inert (Q_act, 2-53x the eps-term) picks a frame that lands theta23 in the 3-sigma window at 0.57-1.03x the random-frame rate, never above the pre-registered 2x."
 canon: [files/R1-plan.md 'T4 = D4' (gate spec); no content/ change]
-register: rigorous (exact algebra checked numerically at 1e-15 to 1e-12); the gate-(iv) literature table is empty and is not computed here
+register: rigorous for PART A and the PART B identities (exact algebra checked at 1e-14 to 1e-17); exploratory for the PART B Monte Carlo (the PrGlo17 box as a uniform prior, the 2x threshold and the random-frame null are choices); the literature table is relayed, not primary-read
 ---
 
 # T4 (D4 3+1 fourth direction): gate and question
@@ -144,6 +144,42 @@ the small-active-sterile-angle draws (max P_SBL ≤ 0.073), so the 1e-3 deviatio
 not a bound for large mixing. Phases δ13, δ14, δ24 placement follows the stated
 ordering; other conventions differ by rephasing.
 
+## T4 question: results (item #32, calculator-5, run 2026-10-23)
+
+Run `run-2026-10-23-t4.txt` (`t4_question.py`, exit 0, validation PASS first). Pre-registration
+a7cc8a3 precedes it. **Dry-run history** (uncaptured or overwritten, none committed): the first
+run failed C2 at n = 3 (my test put P_4 on a column of E; n = 3 now has no P_4) and used
+Δm21 and Δm3l in mixed units (fixed: dsplit(), 1e-5 and 1e-3 eV²); the next two failed C1
+at 2.5e-12 and 5.0e-12 from rounding, because the physical d ≈ 2.5e-3 makes the cosine
+small against the constant (C1 is d-independent, so it is now run at d = 1; the physical
+d enters PART B only). The capture is the run after those fixes.
+
+**PART A (exact):**
+- A1: P_E Q4 P_E = 0, max 2.7e-17 (4 variants × 2 δ × 200 draws). (a) fails exactly for any operator of the fourth mass state.
+- A2: column 1 and the fourth column unchanged under the cols 2–3 rotation, 0.0; (U_s2, U_s3) rotates by R(t), 0.0. Label-level θ23 = atan(|N_μ3|/|N_τ3|) for one draw (NO IC19, δ 0) runs 50.59° → 63.44° → 76.86° → 88.73° at t = 0, 15, 30, 45°; U_s2 = −0.248 → −0.360 over the same t. The frame-label problem persists in 3+1.
+- A3/C1: Tr(H_e(4)H_ν(t)) = const − (d/2) Amp cos 2(t + ψ₀) to 9.1e-15 (relative); harmonics ≥ 2 vanish to 5.0e-15. The sign is minus in my rotation convention ν₂(t) = cos t ν₂ − sin t ν₃; the plan wrote plus, a convention shift of ψ₀ by 90°. ψ₀ and Amp depend on x: one draw, ψ₀ = −41.68, −41.88, −43.55, −53.68° at x = 0, 0.1, 1, 10 m_τ²; Amp 0.831, 0.835, 0.878, 1.410 m_τ². ψ₀ is x-independent at s = 0 (spread 0.0) and when s is an eigenvector of h0 (algebra test, spread 0.0), not otherwise (generic s: −46.80, −44.13, +8.00°). Sterile content on E in the test draws (|angles| < 0.35 rad): median 0.067. Over the PrGlo17 box (2000 draws, NO IC19 δ 0), |ψ₀(x = 10) − ψ₀(0)| has median 4.11°, 90% 12.98°, max 16.31°. (b) fails: x is undefined and ψ₀ moves with it.
+- C2 (words in P_1, P_4 scalar on E, n = 3..6) 1.3e-15; C3 (columns 1, 4 and P_E kept) 0.0 / 2.8e-16.
+- C4: full-space functionals carry cos 4t. NO IC19: ‖[H_e,S]‖² has cos 4t/cos 2t = 8.1e-3 with phase 42.4° from ψ₀ (mod 90°); Tr(H_e S H_e S) 1.1e-2, −2.6°. NO IC24: 0.13 / −37.5° and 5.7e-3 / +7.5°. The cos 4t phase is not ψ₀ (differences 2.6–42.4°).
+- C5: a random Hermitian η compresses to E non-scalar with its own eigenframe (three draws, 53.96°–74.24° from the (ν₂, ν₃) frame).
+
+**PART B (consistency check):**
+- B2: |N_a1|, |N_a4| invariant under the in-E rotation, 0.0. B3: ⟨n_i|u4⟩ = −U_si U_s4 to 1.7e-16; rotating to U_s2 = 0 makes P_E u4 ∥ n₃ to 3.3e-15. Measured elements are unchanged by the frame choice; the operator is non-inert but sets only the E-frame.
+- ‖Q_act‖/‖ε-term‖ over the PrGlo17 box (5/50/95%): m4² = 1 eV²: 0.79–3.08 / 16.2–23.0 / 51.2–53.7; m4² = 1.7: 1.34–5.23 / 27.5–39.1 / 87.0–91.2 (across the 8 cells). Plan's 1–30× is the right order.
+- θ23′ in the 3σ window (200000 draws per cell): picked-frame option A3 (n₃′ ∥ P_E u4) 0.0756–0.0999; A2 (n₂′ ∥ P_E u4) 0.0524–0.1040; random frame 0.0927–0.1066. Ratios A3/random 0.789–0.968; A2/random 0.566–1.031. The pre-registered threshold (> 2× random in all cells) is NOT met.
+- Labels move: the median θ12′ shift is −2.7 to −12.5° and the θ13′ shift +7.6 to +19.1° at option A3 (δ 0 smaller than δ 180). No θ12/θ13 windows were relayed, so these are shifts, not window fractions.
+
+## Interpretation
+
+**Shows (rigorous, A and B identities).** A 4D operator built from the fourth mass state is inert on E exactly. The one non-inert 4D object, the compression Q_act, has median 16–23× the ε-term norm at m4² = 1 eV² (5–95%: 0.8–54×) and sets an E-frame (eigenvector P_E u4), but it changes no measured element, and H_e(4) orients E only through the undefined x. U_s2 = 0 is the exact condition for P_E u4 ∥ ν₃.
+
+**Shows (exploratory, Monte Carlo).** If that frame is read as θ23′, it lands in the NuFIT 3σ window at 0.57–1.03 of the random-frame rate (random ≈ 0.09–0.11, roughly the window width over the θ23 range), so no enrichment appears.
+
+**Does not show.** Nothing about complex phases (real U, δ ∈ {0°, 180°}); the PrGlo17 intervals as a uniform box are a choice (not a joint fit, and the literature values are summarising-tool relays); the η object (N = (1 − η/2)U) is not computed because its E-frame needs Y_ν, which is not supplied; the seesaw compression is not built. θ23′ is read from the label-level N columns, which at ε = 0 is not measurable.
+
+**Verdict.** D4 fails as a data-fixed θ23 mechanism: (a) exactly for mass-state operators, (b) via the free x, and the operator that works as a frame-setter does not beat a random frame. The "alive" condition (a non-inert operator oriented by measured fourth-column elements with a null fraction above 2× random) is not met.
+
+**Open questions for Chazz:** *is η in the relational class, and does the theory define H_e on the sterile direction (x)?*
+
 ## Canon disposition
 
 None. No `content/` change.
@@ -153,4 +189,5 @@ None. No `content/` change.
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-fourth-direction/fourth_direction_gate.py
+python3 calculations/theta23-fourth-direction/t4_question.py   # loads R, U4 from the gate and NUFIT from theta23-harmonic-label (AST)
 ```

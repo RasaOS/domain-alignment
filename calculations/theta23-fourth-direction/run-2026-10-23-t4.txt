@@ -1,0 +1,94 @@
+# calculations run capture - topic: theta23-fourth-direction
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-fourth-direction/t4_question.py   (python3 = crew venv)
+
+# T4 question: fourth direction, PART A exact algebra / PART B consistency check
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+PART 0  validation (before any novel number)
+  [PASS] batched real builder = gate's U4 (delta13 = 0): 2.8e-17
+  [PASS] batched real builder = gate's U4 (delta13 = 180): 1.4e-17
+
+PART A  exact 4D algebra
+  [PASS] A1  P_E Q4 P_E = 0 (4 variants x 2 delta x 200 draws): max 2.7e-17
+  [PASS] A2  fourth column and column 1 unchanged under cols 2-3 rotation: max 0.0e+00
+  [PASS] A2  (U_s2,U_s3) rotates by R(t): max 0.0e+00
+   label-level theta23 = atan(|N_mu3|/|N_tau3|) vs t (one draw, NO IC19 d=0, data theta23 48.5):
+      t =   0 deg: theta23 label =  50.593, U_s2 = -0.24757, U_s3 = +0.26150
+      t =  15 deg: theta23 label =  63.442, U_s2 = -0.30682, U_s3 = +0.18851
+      t =  30 deg: theta23 label =  76.857, U_s2 = -0.34515, U_s3 = +0.10268
+      t =  45 deg: theta23 label =  88.732, U_s2 = -0.35997, U_s3 = +0.00985
+      t =  90 deg: theta23 label =  38.540, U_s2 = -0.26150, U_s3 = -0.24757
+
+   A3 + C1  Tr(H_e(4) H_nu(t)) = const - (d/2) Amp cos 2(t + psi0)  [sign: rotation convention nu2(t) = c nu2 - s nu3]
+  [PASS] C1  single cosine: closed form (const, Amp, psi0) matches Tr(H_e H_nu(t)), relative residual: max 9.1e-15
+  [PASS] C1  no cos 4t (nor higher) harmonic in the compression class: max |harmonic>=2|/|harmonic 1| = 5.0e-15
+   psi0(x), Amp(x)/m_tau^2 for NO IC19 d=0 (one draw), x in units of m_tau^2:
+      x =   0.0 m_tau^2: psi0 = -41.67969 deg, Amp = 8.305560e-01 m_tau^2
+      x =   0.1 m_tau^2: psi0 = -41.87631 deg, Amp = 8.351471e-01 m_tau^2
+      x =   1.0 m_tau^2: psi0 = -43.55091 deg, Amp = 8.781427e-01 m_tau^2
+      x =  10.0 m_tau^2: psi0 = -53.67703 deg, Amp = 1.409501e+00 m_tau^2
+   sterile content on E, |U_s2|^2+|U_s3|^2 over draws (|angles| < 0.35 rad): median 0.0673, max 0.2941
+   x-leverage over the PrGlo17 box (NO IC19 d=0, 2000 draws): |psi0(x=10 m_tau^2) - psi0(x=0)| median 4.109e+00 deg, 90% 1.298e+01, max 1.631e+01
+  [PASS] C1  s = 0 (no sterile content on E): psi0 independent of x: spread 0.0e+00
+   generic s (one draw): psi0(x = 0, 1, 10 m_tau^2) = [-46.800394, -44.127865, 8.004532] deg
+   s = 0.05 * eigenvector 0 of h0 (algebra test): psi0 mod 90 deg at x = 0, 1, 10: spread 0.00e+00 rad
+   s = 0.05 * eigenvector 1 of h0 (algebra test): psi0 mod 90 deg at x = 0, 1, 10: spread 0.00e+00 rad
+
+   C2  words in P_1, P_4 are scalar on E (n = 3..6; n = 3 has no P_4)
+  [PASS] C2  P_E p(P_1,P_4) P_E = c0 P_E: n = 3..6, 400 polynomials, max 1.3e-15
+
+   C3  N -> N diag(1,R,1) keeps columns 1, 4 and P_E
+  [PASS] C3  columns 1 and 4 unchanged: max 0.0e+00
+  [PASS] C3  active-space projector onto span(n2, n3) unchanged: max 2.8e-16
+
+   C4  full-space functionals carry cos 4t (FFT of ||[H_e,S]||_F^2 and Tr(H_e S H_e S)), phase vs psi0
+      NO IC19 ||[H_e,S]||^2: |cos 2t| 1.386e-04, |cos 4t| 1.117e-06 (ratio 8.064e-03); cos 4t phase psi4 = -1.3137 deg vs psi0 = -43.6863 deg (diff mod 90: +42.3726)
+      NO IC19 Tr(H_e S H_e S): |cos 2t| 5.039e-05, |cos 4t| 5.587e-07 (ratio 1.109e-02); cos 4t phase psi4 = 43.6863 deg vs psi0 = -43.6863 deg (diff mod 90: -2.6274)
+      NO IC24 ||[H_e,S]||^2: |cos 2t| 9.526e-06, |cos 4t| 1.240e-06 (ratio 1.301e-01); cos 4t phase psi4 = 3.7502 deg vs psi0 = -48.7502 deg (diff mod 90: -37.4996)
+      NO IC24 Tr(H_e S H_e S): |cos 2t| 1.082e-04, |cos 4t| 6.198e-07 (ratio 5.728e-03); cos 4t phase psi4 = -41.2498 deg vs psi0 = -48.7502 deg (diff mod 90: +7.5004)
+
+   C5  random Hermitian eta (not a function of H_nu) compresses to E non-scalar, with its own frame
+      h_eta = [[-1.1100,-0.6749],[.,+1.0913]]: non-scalar (|D|+|off| = 3.551), eigenframe angle -74.241 deg from the (nu2, nu3) frame
+      h_eta = [[-1.0867,+0.7641],[.,+0.0852]]: non-scalar (|D|+|off| = 2.700), eigenframe angle +63.741 deg from the (nu2, nu3) frame
+      h_eta = [[-0.4577,+1.6327],[.,+0.5976]]: non-scalar (|D|+|off| = 4.321), eigenframe angle +53.955 deg from the (nu2, nu3) frame
+
+PART B  consistency check: Q_act = m4^2 P_E |u4><u4| P_E vs the eps-term; frame picked by P_E u4
+  [PASS] B2  |N_a1|, |N_a4| invariant under the in-E rotation: max 0.0e+00
+  [PASS] B3  <n_i|u4> = -U_si U_s4 (i = 2, 3, real case): max 1.7e-16
+  [PASS] B3  rotating to U_s2 = 0: P_E u4 parallel to n3 (sin of angle): max 3.3e-15
+
+   null: 200000 draws, |U_e4|^2 ~ U(0.011, 0.032), |U_mu4|^2 ~ U(0.0016, 0.0051), |U_tau4|^2 ~ U(0.0, 0.071), random signs; theta23' from the picked frame vs random frame t ~ U[0, pi)
+   variant   d    m4^2  ratio ||Q_act||/||eps-term|| (5/50/95%)   |  theta23' in 3sig window: A3 (n3'||P_E u4) | A2 (n2'||P_E u4) | random frame |  dtheta12' (A3, med) dtheta13' (A3, med)  [deg]
+   NO IC19    0  1.0   [   2.43   21.75   52.09]                   | 0.0928 | 0.1037 | 0.1066 |   -3.642   +9.396
+                 1.7   [   4.14   36.97   88.55]
+   NO IC19  180  1.0   [   0.83   16.65   53.25]                   | 0.0999 | 0.0603 | 0.1064 |  -12.394  +19.091
+                 1.7   [   1.41   28.31   90.53]
+   NO IC24    0  1.0   [   3.08   23.01   51.99]                   | 0.0760 | 0.0992 | 0.0963 |   -2.728   +7.644
+                 1.7   [   5.23   39.12   88.38]
+   NO IC24  180  1.0   [   0.92   17.92   53.65]                   | 0.0941 | 0.0609 | 0.0972 |  -10.000  +17.158
+                 1.7   [   1.56   30.47   91.20]
+   IO IC19    0  1.0   [   2.38   21.35   51.16]                   | 0.0857 | 0.0999 | 0.1043 |   -3.650   +9.373
+                 1.7   [   4.05   36.29   86.98]
+   IO IC19  180  1.0   [   0.79   16.16   52.08]                   | 0.0969 | 0.0594 | 0.1033 |  -12.482  +19.112
+                 1.7   [   1.34   27.47   88.54]
+   IO IC24    0  1.0   [   2.53   21.68   51.67]                   | 0.0784 | 0.0890 | 0.0939 |   -3.491   +9.090
+                 1.7   [   4.31   36.85   87.84]
+   IO IC24  180  1.0   [   0.83   16.51   52.67]                   | 0.0884 | 0.0532 | 0.0940 |  -12.138  +18.858
+                 1.7   [   1.40   28.07   89.54]
+
+   fraction ratios A3/random, A2/random per cell:
+      NO IC19  d=  0: A3/rand  0.870, A2/rand  0.973
+      NO IC19  d=180: A3/rand  0.940, A2/rand  0.567
+      NO IC24  d=  0: A3/rand  0.789, A2/rand  1.031
+      NO IC24  d=180: A3/rand  0.968, A2/rand  0.627
+      IO IC19  d=  0: A3/rand  0.822, A2/rand  0.959
+      IO IC19  d=180: A3/rand  0.939, A2/rand  0.575
+      IO IC24  d=  0: A3/rand  0.835, A2/rand  0.948
+      IO IC24  d=180: A3/rand  0.940, A2/rand  0.566
+   pre-registered threshold (> 2x random-frame fraction for both options in all cells): NOT MET
+
+==============================================================================
+RUN COMPLETE (validation passed).
+# exit status: 0

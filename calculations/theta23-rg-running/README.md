@@ -167,7 +167,9 @@ Within one model and ordering the sign never flips over phases, tan β, masses o
    against the measured 8.5°. No ΛCDM-allowed point that matches θ₂₃ reaches the measured θ₁₃. As a
    complete high-scale theory, "exact μ–τ permutation + running" is excluded by θ₁₃, independently of θ₂₃.
    This is prior literature (radiative θ₁₃ from zero, AKLR Eq. (9); Xing–Zhao review arXiv:1512.04207, cited from
-   memory by adversary-2). It is scoped to the permutation seed. It says nothing about the Harrison–Scott
+   memory by adversary-2). Prior art for radiative breaking of the μ–τ *reflection* (θ₂₃ off 45° and δ off ±90° at
+   the EW scale, MSSM numerics): Ye-Ling Zhou, "μ–τ reflection symmetry and radiative corrections", arXiv:1409.8600
+   (2014), as relayed by the manager (#24) and not opened here. It is scoped to the permutation seed. It says nothing about the Harrison–Scott
    reflection seed (θ₂₃ = 45°, δ = ±90°, θ₁₃ free), which is T2's object and was not run here.
 4. *Criteria.* (a) passes, since Q|_E is rank 1. (b) passes partly: Q's direction e_τ is
    charged-lepton data, but its sign is model choice. On (c), the RG rotates the whole eigenframe,

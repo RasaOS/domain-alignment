@@ -12,7 +12,7 @@ scripts: [majorana_gate.py, majorana_lib.py, t2_question.py, validate-t2-questio
 runs: [run-2026-10-23.txt, run-2026-10-23-t2.txt, run-2026-10-23-t2-validate.txt, run-2026-10-23-eta-jtau.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Grimus–Lavoura hep-ph/0305309 (J. Phys. G 30 (2004) 73): Eqs. (3),(10) the BMV / μ–τ-reflection form S m S = m*; Eq. (8) Takagi diagonalization; Eq. (4) |U_μj| = |U_τj|; Eq. (21) s₂₃ = c₂₃; Eq. (22) s₁₃ cos δ = 0; Eq. (13) S U* = U X with X_jj = ±1 (Majorana phase factors η_j ∈ {1, i}); Eqs. (25)–(27) U_e3 = 0 ⇔ r²s* real; converse after Eq. (22). Harrison–Scott hep-ph/0210197 (PLB 547 (2002) 219): Eq. (1) strong μ–τ universality, Eq. (2) form of U, Eq. (6) J = u₁u₂u₃/2, sec. 2 text θ₂₃ = π/4 and δ = ±π/2, footnote 2 (Majorana case more constraining). Casas–Espinosa–Ibarra–Navarro hep-ph/9910420 (NPB 573 (2000) 652): Eq. (14) RGE for M_ν; Eqs. (15),(16),(17)–(20) RGEs for m_i and U with T_ij = ∇_ij Re P̂_ij + i∇_ij⁻¹ Im P̂_ij + iQ̂_ij; Eqs. (125)–(128) degenerate-pair rotation Γ; Eq. (91) / (116) stable form Re(U'*_3i U'_3j) = 0; Eq. (118) the stable relative Majorana phase in the complex case; Eq. (32) approximate invariant; text p. 8 and p. 25–26 on same vs opposite CP parity]
-verdict: "Fails as a data-fixed θ₂₃ mechanism. The reason is criterion (b): θ₂₃ = 45° and δ = ±90° come out of the stated μ–τ reflection input, not data. To reach the NuFIT central values, a reflection-odd breaking of relative size ρ ≈ 0.02–0.13 is required (ΛCDM-allowed Σm_ν), and its orientation is free. All four relayed 3σ θ₂₃ ranges contain 45°, so whether exact reflection is excluded turns on δ_CP; that scoring is pending the manager's relay of the δ ranges. The τ-Yukawa direction m → E m E is the only data-fixed odd direction, and η = J_τ, T1's running integral (run-2026-10-23-eta-jtau.txt). Its octant rule sign(η)·sign(Δm²_atm) is T1's +sign(C)·sign(Δm²_atm), checked at the same point. SM leg: the sign is data-fixed (C = −3/2), and it is the sign NO IC24 and IO need, but |J_τ| = 2.8e-5 is 653–3027× short of the required |η|. MSSM leg: the sign is a model input. Even at tan β = 50 (J_τ = 0.0455) it reaches only 2/24 NO IC19 rows, and it has the wrong sign for NO IC24 and IO. Consistency checks, known: Part 1 (m_ν cuts the degenerate pair's u(2) freedom to o(2); θ₂₃ is stationary at opposite CP parity; Branco–Rebelo–Silva-Marcos 1999, CEIN), valid for ν₂–ν₃ only in the cosmology-excluded degenerate limit; and Parts 2, 3b and 4 (Xing–Zhao review). The Part 3a null gives P(octant) = 0.5 by symmetry, so (d) does not apply: reflection predicts no octant. (e): δ = ±90° with free sign; not scored, because no δ ranges were relayed."
+verdict: "Fails as a data-fixed θ₂₃ mechanism. The reason is criterion (b): θ₂₃ = 45° and δ = ±90° come out of the stated μ–τ reflection input, not data. To reach the NuFIT central values, a reflection-odd breaking of relative size ρ ≈ 0.02–0.13 is required (ΛCDM-allowed Σm_ν), and its orientation is free. All four relayed 3σ θ₂₃ ranges contain 45°, and δ = 270° (−90°) lies inside all four 3σ δ ranges while δ = +90° lies outside all four. So exact reflection is 3σ-consistent for one sign of δ in every variant and excluded for the other. The τ-Yukawa direction m → E m E is the only data-fixed odd direction, and η = J_τ, T1's running integral (run-2026-10-23-eta-jtau.txt). Its octant rule sign(η)·sign(Δm²_atm) is T1's +sign(C)·sign(Δm²_atm), checked at the same point. SM leg: the sign is data-fixed (C = −3/2), and it is the sign NO IC24 and IO need, but |J_τ| = 2.8e-5 is 653–3027× short of the required |η|. MSSM leg: the sign is a model input. Even at tan β = 50 (J_τ = 0.0455) it reaches only 2/24 NO IC19 rows, and it has the wrong sign for NO IC24 and IO. Consistency checks, known: Part 1 (m_ν cuts the degenerate pair's u(2) freedom to o(2); θ₂₃ is stationary at opposite CP parity; consistent with Branco–Rebelo–Silva-Marcos 1999 pp. 2–4, the pair case here; CEIN), valid for ν₂–ν₃ only in the cosmology-excluded degenerate limit; and Parts 2, 3b and 4 (Xing–Zhao review). The Part 3a null gives P(octant) = 0.5 by symmetry, so (d) does not apply: reflection predicts no octant. (e): reflection gives δ = ±90° with the sign free; against the NuFIT 6.0 3σ ranges, −90° is inside and +90° outside in all four variants. The reflection fixes neither the sign nor anything beyond its input, so (b) still fails."
 canon: [drew from content/framework/flavor-alignment.md §4 (v0.20.1 restatement) via files/R1-plan.md criteria (T2 = D2); no content/ change]
 register: rigorous (numerical reproduction of published theorems and RGEs) for the gate, and for T2 Parts 1, 2 and 4 (exact linear algebra on stated inputs); T2 Part 3 (null, probe) is exploratory in its choice of null distribution and probe direction; the T2 test design (E = ν₂–ν₃ lifted, criteria (a)–(e), the null) is the manager's operationalization in R1-plan.md, not canon
 ---
@@ -243,7 +243,7 @@ s.e. ≈ 0.008 per pattern and ≈ 0.003 per cell).
 
 ## T2: key results
 
-**Part 1: what m_ν carries on E at ε → 0** (NO IC19 U, m_l = 0.01). *Consistency check, known:* that a degenerate Majorana pair's angle is unphysical at same CP parity and physical at opposite parity is Branco–Rebelo–Silva-Marcos, PRL 82 (1999) 683, hep-ph/9810328 (cited, not fetched here), and is inside the gate (CEIN Eqs. 91/116). The 4 → 1 count is Σn_k² vs Σn_k(n_k−1)/2. For ν₂–ν₃ the degenerate limit is cosmology-excluded: T0 needs Σm_ν ≥ 0.33 eV, and ΛCDM forces ε₂₃ ≥ 0.61–1.37.
+**Part 1: what m_ν carries on E at ε → 0** (NO IC19 U, m_l = 0.01). *Consistency check, known:* that a degenerate Majorana pair's angle is unphysical at same CP parity and physical at opposite parity is consistent with Branco–Rebelo–Silva-Marcos, "Degenerate and Quasi Degenerate Majorana Neutrinos", PRL 82 (1999) 683, hep-ph/9810328, pp. 2–4. That paper treats three degenerate neutrinos: with the same CP parity U can be rotated away, and with one opposite parity it cannot. Here it is the pair case. The result is also inside the gate (CEIN Eqs. 91/116). The 4 → 1 count is Σn_k² vs Σn_k(n_k−1)/2. For ν₂–ν₃ the degenerate limit is cosmology-excluded: T0 needs Σm_ν ≥ 0.33 eV, and ΛCDM forces ε₂₃ ≥ 0.61–1.37.
 
 | | lifted | degenerate (in pair block) |
 |---|---|---|
@@ -284,7 +284,7 @@ In the solar pair, θ₂₃ − 45° = 0 along the free direction for every patt
 - P(sign cos δ = data): 0.498–0.507.
 - P(|δ − δ_data| ≤ 30°): NO 0.006–0.063, IO 0.266–0.302.
 
-**Part 3b: τ-Yukawa probe** (consistency check, known: radiative breaking of μ–τ reflection with the octant set by the running coefficient and the ordering, Xing–Zhao 1512.04207; Zhou arXiv:1409.8600, unverified, not fetched. The IO Δm²₂₁ inflation is the known quasi-degenerate IO ν₁–ν₂ instability under τ running). sign(θ₂₃ − 45°) = sign(η) in NO and −sign(η) in IO, for all four patterns, both signs of
+**Part 3b: τ-Yukawa probe** (consistency check, known: radiative breaking of μ–τ reflection with the octant set by the running coefficient and the ordering, review: Xing–Zhao, Rep. Prog. Phys. 79 (2016) 076201, arXiv:1512.04207; research paper: Ye-Ling Zhou, "μ–τ reflection symmetry and radiative corrections", arXiv:1409.8600 (2014), on radiative breaking (θ₂₃ off 45° and δ off ±90° at the EW scale, MSSM numerics), as relayed by the manager. The IO Δm²₂₁ inflation is the known quasi-degenerate IO ν₁–ν₂ instability under τ running). sign(θ₂₃ − 45°) = sign(η) in NO and −sign(η) in IO, for all four patterns, both signs of
 δ and all m_l, i.e. sign(η)·sign(Δm²_atm). Values at the η that reaches data θ₂₃:
 
 | variant | \|η\| | drift of Δm²₂₁/\|Δm²_atm\| | δ there | θ₁₃ there | overlap with the required odd part |
@@ -302,15 +302,15 @@ In the solar pair, θ₂₃ − 45° = 0 along the free direction for every patt
 
 Criteria (a)–(e), E = ν₂–ν₃ lifted, obstruction = its ε → 0 limit:
 
-- **(a) Non-inert: yes, partly — consistency check, known** (Branco et al. 1999; CEIN). It holds only in the
+- **(a) Non-inert: yes, partly — consistency check, known** (consistent with Branco et al. 1999 pp. 2–4, the pair case; CEIN). It holds only in the
   degenerate limit, which for ν₂–ν₃ is cosmology-excluded. At ε → 0, m_ν leaves 1 of the 4 directions H_ν leaves free on the pair (rigorous;
   closed-form count). Whether that one direction moves θ₂₃ depends on the pair's relative Majorana phase:
   0.8414·cos(ψ/2) deg/deg. At opposite CP parity (ψ = π) θ₂₃ is stationary to first order but θ₁₃ still moves
   (+0.029 deg/deg). At the lifted data point m_ν adds only phases (0 vs 3 directions), with no orientation beyond H_ν.
 - **(b) Data-fixed orientation: no.** θ₂₃ = 45° and δ = ±90° appear only with the reflection as a stated input.
   - Reaching the central values takes a reflection-odd breaking of ρ ≈ 0.02–0.13. Its orientation (Part 2 fractions)
-    and best CP phases α* change from variant to variant. At 3σ, θ₂₃ = 45° is allowed in all four variants; whether
-    exact reflection is excluded turns on δ, and that scoring is pending the relayed δ ranges.
+    and best CP phases α* change from variant to variant. At 3σ, θ₂₃ = 45° is allowed in all four variants, and δ = −90° is
+    allowed while δ = +90° is excluded in all four (see (e)).
   - The one data-fixed odd direction is the τ-Yukawa splitting. **η = J_τ**: T1's κ(M_Z) = E κ(M₁) E has
     E = diag(e^{−J_f}), with J_f = ∫C y_f² dt/16π² over the upward range; gate B's E = e^{−Pt} with P = κ_τ diag(0,0,1)
     is the same flow. J_e and J_μ are dropped (J_μ/J_τ = 3.5e-3; d23 changes by 3.5e-3 relative).
@@ -331,14 +331,17 @@ Criteria (a)–(e), E = ν₂–ν₃ lifted, obstruction = its ε → 0 limit:
 - **(d) Not applicable.** The Part 3a null is an unmatched norm-null, and its P(octant) = 0.5 is forced by the
   symmetry δm → −δm. The validator's alternative distribution gives the same result, confirming that it carries no
   physical information. Reflection predicts no octant, so there is nothing for the null to test.
-- **(e) δ = ±90° with free sign; not scored, because no δ ranges were relayed.** The distances of the central values
-  from ±90° (IO 4–15°, NO 58–87°) are listed and not scored. Scoring is pending the manager's relay. |m_ee| gives a discrete set per CP-parity pattern (listed, not scored).
+- **(e) δ = ±90° with free sign, scored against the 3σ δ ranges.** NuFIT 6.0 Table 1 (arXiv:2410.05380v2 p. 6, as printed; relayed by the manager from the paper crew's re-read) gives δ_CP best fit (+1σ/−1σ) | 3σ: NO IC19 w/o SK-atm 177 (+19/−20) | 96→422 (62); IO IC19 285 (+25/−28) | 201→348; NO IC24 with SK-atm 212 (+26/−41) | 124→364 (4); IO IC24 274 (+22/−25) | 201→335. θ₂₃ = 45° is inside all four θ₂₃ ranges.
+  δ = 270° (−90°) is inside all four δ ranges; δ = +90° is outside all four. Exact reflection is therefore 3σ-consistent for
+  one sign of δ in every variant and excluded for the other. The reflection fixes neither the sign nor anything beyond its
+  input, so (b) still fails. The central values' distances from ±90° (IO 4–15°, NO 58–87°) stay as listed. |m_ee| gives a discrete set per CP-parity pattern (listed, not scored).
 - **R2a (solar pair):** the same structure. m_ν leaves 1 of 4, with dθ₁₂/dφ = cos(ψ/2). At ψ = π, θ₁₂ is stationary,
   and the free direction leaves θ₂₃ and θ₁₃ unmoved. The m_ν structure acts on the solar pair at least as strongly as
   on the atmospheric one.
 
 **What this does not show.**
-- No 3σ (or 1σ) δ_CP ranges were relayed, so "IO near −90°, NO far" is a distance, not a likelihood statement.
+- The δ scoring is a 3σ-interval membership test on relayed Table 1 ranges (not fetched here), not a Δχ² at the
+  reflection point.
 - ρ is one choice of breaking norm (Frobenius, rephasing-minimized).
 - The null's Gaussian distribution on the 6-dimensional odd space is one choice, and P(octant) ≈ 0.5 is forced to
   first order by δm → −δm.
@@ -428,3 +431,14 @@ manager amendments).**
 
 No earlier capture was edited. The literature citations (Branco et al., Xing–Zhao, Zhou) are carried from the
 challenge and were not opened by me.
+
+**Record edits (#24, validator-2; README only, no run).**
+1. (e) is scored against the NuFIT 6.0 Table 1 3σ δ ranges as relayed (quoted above): −90° is inside all four ranges
+   and +90° outside all four. The verdict line and (b) are updated; this supersedes #23's "pending relay".
+2. Citations corrected:
+   - Branco–Rebelo–Silva-Marcos treats three degenerate neutrinos, so it is cited as "consistent with, pp. 2–4, pair
+     case here".
+   - Zhou arXiv:1409.8600 is a research paper on radiative breaking of μ–τ reflection, not a review. The review is
+     Xing–Zhao 1512.04207.
+
+   Both are as relayed by the manager (the paper crew's re-read); I did not open them.

@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-3, items #13 gate and #15 T2 qu
 authors: [CKR (direction), calculator-3 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [majorana_gate.py, majorana_lib.py, t2_question.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t2.txt]
+scripts: [majorana_gate.py, majorana_lib.py, t2_question.py, validate-t2-question.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t2.txt, run-2026-10-23-t2-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Grimus–Lavoura hep-ph/0305309 (J. Phys. G 30 (2004) 73): Eqs. (3),(10) the BMV / μ–τ-reflection form S m S = m*; Eq. (8) Takagi diagonalization; Eq. (4) |U_μj| = |U_τj|; Eq. (21) s₂₃ = c₂₃; Eq. (22) s₁₃ cos δ = 0; Eq. (13) S U* = U X with X_jj = ±1 (Majorana phase factors η_j ∈ {1, i}); Eqs. (25)–(27) U_e3 = 0 ⇔ r²s* real; converse after Eq. (22). Harrison–Scott hep-ph/0210197 (PLB 547 (2002) 219): Eq. (1) strong μ–τ universality, Eq. (2) form of U, Eq. (6) J = u₁u₂u₃/2, sec. 2 text θ₂₃ = π/4 and δ = ±π/2, footnote 2 (Majorana case more constraining). Casas–Espinosa–Ibarra–Navarro hep-ph/9910420 (NPB 573 (2000) 652): Eq. (14) RGE for M_ν; Eqs. (15),(16),(17)–(20) RGEs for m_i and U with T_ij = ∇_ij Re P̂_ij + i∇_ij⁻¹ Im P̂_ij + iQ̂_ij; Eqs. (125)–(128) degenerate-pair rotation Γ; Eq. (91) / (116) stable form Re(U'*_3i U'_3j) = 0; Eq. (118) the stable relative Majorana phase in the complex case; Eq. (32) approximate invariant; text p. 8 and p. 25–26 on same vs opposite CP parity]
 verdict: "Fails as a data-fixed θ₂₃ mechanism. The reason is criterion (b): θ₂₃ = 45° and δ = ±90° come out of the stated μ–τ reflection input, not data. The measured deviations need a reflection-odd breaking of relative size ρ ≈ 0.02–0.13 (ΛCDM-allowed Σm_ν), and its orientation is free. A matched-norm random reflection-odd breaking lands in the measured octant at chance (P = 0.497–0.509 in all 12 variant × m_lightest cells). The only data-fixed odd direction, the τ-Yukawa splitting m → E m E, sets the octant by sign(η)·sign(Δm²_atm) for every CP-parity pattern. sign(η) is the model choice, as in T1. In IO, reaching the data θ₂₃ inflates Δm²₂₁/|Δm²_atm| by factors of 2.9 to 23.6. What m_ν does carry, at ε → 0 (rigorous): it cuts the frame freedom H_ν leaves on the degenerate ν₂–ν₃ pair from u(2) (4 dimensions) to 1. dθ₂₃/dφ along the remaining direction is 0.8414 deg/deg at ψ = 0 and 0 at ψ = 180° (opposite CP parity), so θ₂₃ is stationary to first order there. Under reflection with opposite ν₂–ν₃ parity, θ₂₃ stays exactly 45° along it while θ₁₃ runs 0.067–34.6°. Same parity: the reflection fixes the frame discretely. The solar pair has the same structure: dθ₁₂/dφ is 1 at ψ = 0 and 0 at ψ = 180°. Scorable without θ₂₃ input (e): reflection gives δ = ±90°. IO data sit 15° / 4° away, NO data 87° / 58°."
@@ -335,6 +335,60 @@ Criteria (a)–(e), E = ν₂–ν₃ lifted, obstruction = its ε → 0 limit:
 - Majorana phases beyond the four trivial patterns enter only through Part 1's ψ scan and Part 2's continuous minimum.
 - No charged-lepton-sector reflection model (GL sec. 3) was built. The probe stands in for the leading m_μ ≠ m_τ effect.
 
+## T2: independent reproduction (validator-2, item #16)
+
+`validate-t2-question.py` → `run-2026-10-23-t2-validate.txt` (exit 0, every check PASS). The script uses its own
+code and imports nothing from `majorana_lib.py`. Comparison values are parsed from `run-2026-10-23-t2.txt`
+(28 Part 2 rows, 12 Part 3a cells, 96 Part 3b rows).
+
+**Different route.**
+- No Takagi: angles come from the eigenvectors of m†m. δ comes from J together with |U_τ1|² (the calculator
+  uses |U_μ1|²). Masses are the square roots of the eigenvalues.
+- Part 1 dimensions: SVD rank on a Hermitian basis, compared with the closed forms Σn_k² and Σn_k(n_k−1)/2.
+- The m_ν-allowed direction is the explicit real rotation U → U R_pair(φ), with the Majorana phases inside U.
+- ρ: a vectorized 32³ phase grid plus a Nelder–Mead polish. The α minimum uses a 24×24 grid plus Nelder–Mead
+  (the calculator uses BFGS multistart).
+- Part 3a uses a **different null distribution**: isotropic Gaussian in the Frobenius metric on an explicit
+  orthonormal basis of the 6-dimensional odd space. It keeps the calculator's norm rule ‖δm‖ = ρ_min‖m‖, with
+  2000 draws per pattern × δ sign.
+- Part 3b uses my own bisection.
+- Part 4 uses the closed form |m_ee| = |c₁₂²c₁₃²m₁ + s₁₂²c₁₃²m₂e^{−iα₂₁} + s₁₃²m₃e^{−i(α₃₁−2δ)}|.
+
+**Results.**
+- **Part 1.**
+  - Dimension counts are 3/5 (H_ν) and 0/1 (m_ν), equal to the closed forms on both pairs.
+  - m_ν is invariant along the rotation (3.5e-18 eV).
+  - dθ₂₃/dφ = 0.8414·cos(ψ/2) holds to 1.5e-10 over 12 values of ψ. All three derivatives match the capture's
+    4 dp at ψ = 0/90/180/270° (≤4.2e-5). This is after aligning the arbitrary generator orientation (−1 relative
+    to the calculator's SVD vector).
+  - Ground truth: the solar |dθ₁₂/dφ| at ψ = 0 is 1.0000000001 (V R₁₂(φ) = R₂₃R₁₃R₁₂(θ₁₂+φ)). The cos(ψ/2) law
+    on the solar pair holds to 9e-11.
+  - The law covers θ₂₃ (and θ₁₂ on the solar pair) only. dθ₁₂ and dθ₁₃ on ν₂–ν₃ do not follow it; for example,
+    dθ₁₃ at ψ = 180° is +0.0290. The record claims the law only for θ₂₃, so this is consistent.
+  - Reflection-seed scan: same parity gives max |θ₂₃ − 45°| = 42.17° and θ₁₃ 8.520–33.260°. Opposite parity
+    gives 1.4e-14° and θ₁₃ 0.067–34.617°. Both are identical to the capture.
+- **Part 2.**
+  - All 112 trivial-pattern ρ values agree to ≤5.0e-5, i.e. the capture's 4 dp.
+  - ρ_min, ρ_θ23 and ρ_δ at m_l = 0, 0.01 and 0.03 agree to ≤4.9e-5 in all 12 cells. My minimiser finds no
+    lower ρ_min anywhere (>1e-4).
+  - α* agrees except at m_l = 0, where the massless state's phase is unphysical.
+- **Part 3a.** The null's norm matching was checked in the code and is as stated: δm is rescaled to
+  ρ_min‖m‖ in the seed's reflection basis. Under my alternative distribution, P(measured octant) is
+  0.497–0.506 in all 12 cells (capture 0.497–0.509); the maximum |P − 0.5| is 0.006 with s.e. 0.004 per cell.
+  P(θ₂₃ in 3σ) is 0.960–1.000 and P(sign cos δ = data) is 0.492–0.503. So "octant at chance" does not depend
+  on the choice of Gaussian.
+- **Part 3b.** All 96 sign pairs agree, and sign(θ₂₃ − 45°) = sign(η)·sign(Δm²_atm) at every row. η matches to
+  ≤4.9e-5 and the drift to ≤5.0e-4. The ranges are:
+  - NO IC19: |η| 0.038–0.377; NO IC24: 0.018–0.192; IO: 0.032–0.377.
+  - IO drift factor 2.9–23.6. NO IC19's outlier drift is +16.91.
+- **Part 4.** At m_l = 0, |m_ee| for NO IC19 is {0.00150, 0.00371} eV and for IO IC19 {0.04847, 0.01835} eV.
+  The closed form equals the matrix element to 1e-15.
+
+**Verdict reproduced; no mismatch.** My first runs were not captured. They had two defects of my own: degrees per
+radian in the Part 1 finite difference, and the η-sign choice in Part 3b (the same slip the calculator documented
+for its run 2). Both are fixed in the committed script. Not independently checked: the NuFIT inputs and the 3σ
+ranges (relayed, shared), and the odd-structure fractions (not re-run).
+
 ## Canon disposition
 
 None. No `content/` change. The gate draws on `content/framework/flavor-alignment.md` §4 (the v0.20.1 restatement)
@@ -346,4 +400,5 @@ through `files/R1-plan.md` and does not touch it.
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-majorana-phase/majorana_gate.py      # gate (item #13)
 python3 calculations/theta23-majorana-phase/t2_question.py       # T2 question (item #15), ~15 min
+python3 calculations/theta23-majorana-phase/validate-t2-question.py   # validator, ~5 min
 ```

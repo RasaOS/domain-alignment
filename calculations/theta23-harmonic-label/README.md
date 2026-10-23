@@ -4,17 +4,17 @@ title: "Does a harmonic label assignment (μ, τ on distinct sub-cycle harmonics
 question: "GATE (item #18): do the sub-cycle law's own facts reproduce on this branch by an independent route (V_m = m·ℤ_N closed under addition and negation, P_V keeps a real field real, Aut(ℤ_N)-invariance, gcd/LCM composition, for all m | N, N ≤ 200; the quoted numbers of sub-cycle-repair-vs-corpus)? QUESTION (pending, not run): under criteria (a)–(e) of R1-plan with E = ν₂–ν₃ lifted to its data value, does any assignment of distinct harmonic labels to μ and τ give a harmonic phase operator, built with the real H_e, H_ν, that is non-inert on E, oriented by the labels alone, fixes the ε-term's eigenframe, and beats the all-assignments scan on the measured octant / NuFIT 3σ window?"
 date: 2026-10-23
 logged: 2026-10-23
-session: crew/flavor-obstruction-lab (calculator-4, item #18 gate / R1-T3)
+session: crew/flavor-obstruction-lab (calculator-4, items #18 gate and #19 T3 question / R1-T3)
 authors: [CKR (direction), calculator-4 (implemented)]
-status: ongoing (gate complete; T3 question pending the lead)
+status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_label_gate.py]
-runs: [run-2026-10-23.txt]
+scripts: [harmonic_label_gate.py, t3_question.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt]
 requires: [python3, numpy, scipy]
-ground-truth: [subgroups of the cyclic group ℤ_N are exactly m·ℤ_N, one per divisor m | N (closed under + and negation; a·mℤ_N = mℤ_N for every unit a); subgroup lattice of ℤ_N, mℤ_N ∩ m'ℤ_N = lcm(m,m')ℤ_N and mℤ_N + m'ℤ_N = gcd(m,m')ℤ_N; a Fourier mask symmetric under k → −k gives a real projector; the projector onto translation-invariant functions is the group average (1/m)Σ_j T^{jN/m}; the quoted numbers of calculations/sub-cycle-repair-vs-corpus/run-2026-08-01.txt (Z_12 D_N max|Im| 0.683, benzene ‖[P_D,σ_v]‖ 2.000, the D_360 ∩ V_m overlap table, d(N) closed-subset counts 4/4/6)]
-verdict: "Gate passed; T3 question pending."
+ground-truth: [T3: PDG round trip; ε-term eigenframe = (ν₂, ν₃) for any masses; analytic χ = eigh χ; closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) gives χ = 0; Lagrange interpolation (Φ̂ = p(H_e), exact rationals); GATE: subgroups of the cyclic group ℤ_N are exactly m·ℤ_N, one per divisor m | N (closed under + and negation; a·mℤ_N = mℤ_N for every unit a); subgroup lattice of ℤ_N, mℤ_N ∩ m'ℤ_N = lcm(m,m')ℤ_N and mℤ_N + m'ℤ_N = gcd(m,m')ℤ_N; a Fourier mask symmetric under k → −k gives a real projector; the projector onto translation-invariant functions is the group average (1/m)Σ_j T^{jN/m}; the quoted numbers of calculations/sub-cycle-repair-vs-corpus/run-2026-08-01.txt (Z_12 D_N max|Im| 0.683, benzene ‖[P_D,σ_v]‖ 2.000, the D_360 ∩ V_m overlap table, d(N) closed-subset counts 4/4/6)]
+verdict: "Gate passed. T3 fails as a data-fixed θ₂₃ mechanism. (b) fails: no canon assigns lepton harmonics, so the labels are a free input (question logged for Chazz). r* is not at a distinguished small-denominator rational: null P(q_min ≤ data) = 0.55–1.00 (reading B) and 0.44–0.95 (reading A). Landing in the NuFIT 3σ window is generic for linear labels in reading A (4.8–6.5%, 6 of 8 cells ≥ 5%). In reading B the octant follows sign(cos δ), not the labels. Structural: D3 acts only through the θ₁₃ tilt of E (r* = 1 for every θ₂₃ at θ₁₃ = 0). Linear and cos labels cannot align the solar pair at all, because r ≥ 0 while r*₁₂ < 0."
 canon: [drew from content/framework/selection-rule.md "Sub-cycle correction (v0.27.0)" and §3a, content/framework/spectral-triple.md §1 (Φ̂|n⟩ = n|n⟩, the phase/number operator), calculations/sub-cycle-repair-vs-corpus/ (reproduced), calculations/mirror-orientation-null/ (the observable lesson); test design from files/R1-plan.md T3 = D3; no content/ change]
-register: rigorous for the gate (exhaustive finite checks of group-theory facts with known answers); the T3 test design (E, criteria (a)–(e), the label scan as null, the observable below) is the manager's operationalization in R1-plan.md plus this record's proposal, not canon
+register: rigorous for the gate and for T3 PART 0–2 (exact linear algebra and closed forms on stated inputs); exploratory for T3 PART 3–7 (the null distribution depends on the stated label range N ≤ 60, canonical residues and the 0.5° θ₁₃ column, all choices); the T3 test design (E, criteria (a)–(e), the label scan as null, the observable below) is the manager's operationalization in R1-plan.md plus this record's proposal, not canon
 ---
 
 # T3 (D3 harmonic/frequency): gate
@@ -226,6 +226,139 @@ in the 3σ window in all four variants for a fixed δ. D3 is "alive, pending
 canon" only if a small-denominator assignment hits all four variants, beats the
 null at < 5%, and the solar pair reading does not contradict it. A pass on these
 still needs canon to fix the labels for (b).
+
+## T3: method (item #19)
+
+`t3_question.py`, capture `run-2026-10-23-t3.txt` (exit 0). It implements the
+section above as written, in parts: PART 0 validation; PART 1 facts F1–F3; PART 2
+r* per variant (with the r*₁₂, r*₁₃ ratios for the other pairs) and the data-δ
+obstruction; PART 3 the null, all labels and all sectors pooled; PART 4 the best
+assignments per variant (smallest |χ|) and the divisor-angle share; PART 5 the
+small-denominator test, readings B and A, each against its centred-window null;
+PART 6 the solar pair; PART 7 the pre-registered "one assignment in all four
+variants" criterion. Reading B finds every root of the alignment function on a
+9001-point θ₂₃ grid in (0°, 90°) and refines it by bisection. Its octant uses the
+root nearest 45°.
+
+Run history: the first full capture had no PART 7, so the pre-registered
+four-variant criterion was not computed. PART 7 was added and the capture
+regenerated before commit. PARTS 0–6 output is line-identical between the two
+runs (diff checked). The PART 5 reading-A null was added before the first
+capture. No committed capture was edited.
+
+## T3: validation
+
+All PASS (PART 0–1): PDG round trip 0.0; ε-term off-diagonal/diagonal ≤ 4.6e-16 over
+the four variants, δ 0/180 and m_lightest 0–0.05 eV, so the ε-frame is (ν₂, ν₃) and
+the masses drop out; analytic χ = eigh χ to 9.2e-14° (2000 random q); χ(r*) = 0 and
+the implied angles equal data (both pairs); implied() = explicit U·R₂₃(χ) to 1.4e-14°;
+reading B returns the data θ₂₃ at r* (roots 35.861° and 48.500°). F1: p(m_α²) = n_α
+exactly in rationals, and p(H_e) = Φ̂ to 1.3e-12 in floats (GeV). F2: on the exact
+μ–τ plane the off-diagonal is exactly 0 for 1000 random f. At θ₁₃ = 0, r = 1 aligns
+every θ₂₃ (max |h| 5.6e-17) and r* = 1.0 at θ₂₃ = 30, 45, 48.5, 60. F3: V_m labels
+give the same r set and the same W set as ℤ_{N/m}, for every N ≤ 60.
+
+## T3: key results
+
+**r\* (PART 2).** δ = 0: r*₂₃ = 0.8157–0.8202 over the four variants. δ = 180:
+1.2180–1.2221. Solar pair r*₁₂ = −0.59 to −1.47 (negative in every cell). With the
+data δ there is no real r that aligns exactly: arg(A/B) = +0.59° (NO IC19, δ 177),
+−6.13° (NO IC24), −11.13° (IO IC19), −11.41° (IO IC24).
+
+**Null (PART 3), all labels: 71980 tuples; sectors pooled: 86272. Fraction per
+cell, range over the 4 variants × δ 0/180.**
+
+| kind | distinct r | A: measured octant | A: in 3σ | A: in 3σ and \|Δθ₁₃′\| < 0.5° | B: ≥ 1 root | B: root in 3σ |
+|---|---|---|---|---|---|---|
+| linear | 2172 | 0.43–0.60 | 0.048–0.065 | 0.008–0.010 | 0.42 | 0.0022–0.0033 |
+| C | 14215 | 0.43–0.59 | 0.034–0.048 | 0.006–0.007 | 0.43 | 0.0013–0.0025 |
+| S (60 inert) | 17223 | 0.48–0.74 | 0.026–0.038 | 0.005–0.006 | 0.68 | 0.0014–0.0026 |
+
+Pooling the sectors moves each fraction by < 0.01 and leaves the distinct-r count
+unchanged, as F3 says it must. **Reading B octant:** the root nearest 45° is in the
+upper octant for δ = 0 and the lower for δ = 180, at ≥ 0.9993 of tuples with a root,
+in every cell and every kind.
+
+**Small-denominator test (PART 5, linear).**
+
+| reading | δ | 3σ r-interval | q_min | null P(q_min ≤ data) |
+|---|---|---|---|---|
+| B | 0 | ≈ [0.813, 0.821] | 11 (all four variants) | 0.88–1.00 |
+| B | 180 | ≈ [1.218, 1.226] | 9 (all four) | 0.88–0.995 |
+| B, NO IC19 1σ | 0 / 180 | [0.81607, 0.81812] / [1.21792, 1.21820] | 49 / 55 | 0.55 / 0.89 |
+| A | 0 | ≈ [0.74, 0.92] | 4–5 | 0.44–0.72 |
+| A | 180 | ≈ [1.10, 1.35] | 3–4 | 0.46–0.95 |
+
+In reading A, θ₁₃′ moves from 3.5° to 13.3° across the 3σ r-interval.
+
+**Four-variant criterion (PART 7).** Some assignments land in all four 3σ windows
+at fixed δ, in every kind. Linear: A 2.7% / 2.4% of tuples (δ 0 / 180), smallest
+r = 4/5 / 5/4. B 0.29% / 0.19%: r ∈ 4 distinct values incl. 9/11 (δ 0), and the
+single value 11/9 (δ 180). C: A 1.9/1.7%, B 0.19/0.11%. S: A 1.5/1.4%, B 0.21/0.14%.
+
+**Best assignments (PART 4)** reach |χ| = 0.002–0.06° in every cell, e.g. linear NO
+IC19 δ 0: (n_μ, n_τ) = (49, 40), any N ≥ 50, θ₂₃′ = 48.553°. The same r recurs for
+every N above the labels: N plays no role for linear labels. **Divisor angles:** the
+share with n_μ | N and n_τ | N is 0.0112 over all tuples, and 0.000–0.011 among the
+3σ hits. No enrichment.
+
+**Solar pair (PART 6).** Linear and C: 0.0000 of tuples within 3° of θ₁₂, median
+|Δθ₁₂| 29–31°. S: 0.006–0.045 within 1°. Rotating ν₁–ν₂ leaves θ₁₃, θ₂₃ fixed to
+≤ 7e-15.
+
+## T3: interpretation
+
+**Against the pre-registered refutation:**
+1. **(b) fails.** No canon assigns lepton harmonics. The labels are a free input,
+   and T3 has no data route to fix them. Question for Chazz, carried forward:
+   *which harmonic labels do e, μ, τ carry, if any?*
+2. **r\* is not distinguished.** Its q_min (11 / 9 in reading B, 3–5 in reading A)
+   sits at the median of the centred-window null (P = 0.44–1.00, never < 0.05).
+   The data frame lands where any frame would find a rational of that denominator.
+3. **Window-landing is generic for linear labels in reading A** (4.8–6.5%; ≥ 5% in
+   6 of 8 cells). For C and S, and for reading B, it is below 5%. That is not a
+   pass: it reflects how narrow the r-interval is, and that interval's
+   denominators are typical (item 2).
+4. **The four-variant criterion does not refute** (PART 7: assignments hit all four).
+   It is not sufficient on its own; items 1–2 refute.
+
+Verdict: **fails as a data-fixed θ₂₃ mechanism**, on (b) and on the
+small-denominator null.
+
+**What the numbers do show (rigorous, PART 0–2):**
+- **F1/F2: D3 acts only through the θ₁₃ tilt.** A flavor-basis label operator is a
+  polynomial in H_e, so T3 is the T0 functional class with the eigenvalues
+  relabelled. On the exact μ–τ plane, and at θ₁₃ = 0 for any θ₂₃, r = 1 aligns
+  every frame. All θ₂₃ sensitivity comes through ν₁'s μ/τ components. That is why
+  the r-windows are narrow (reading B width ≈ 0.007 for the whole 3σ range).
+- **The octant in reading B is set by sign(cos δ), not by the labels.** δ = 0 gives
+  the upper octant and δ = 180 the lower, for ≥ 99.9% of label choices. With the
+  data δ's sign of cos δ, NO IC19 (δ 177) would be predicted lower against a
+  measured upper. The other three agree. This is a correlation between δ and the
+  octant in the real-U approximation. The data δ also leaves an imaginary
+  obstruction of 0.6–11.4° (PART 2), so the real-SO(2) score is an approximation
+  there.
+- **Sign obstruction on the solar pair.** r*₁₂ < 0 in every cell. Canonical-residue
+  linear labels have r ≥ 0, and r_C = sin²(a_τ/2)/sin²(a_μ/2) ≥ 0 for any
+  representatives. So linear (with residues 0..N−1) and cos labels cannot orient
+  ν₁–ν₂ at all. One label set cannot orient both pairs in the C form. In the linear
+  form it would need r*₂₃ ≈ 0.82 and r*₁₂ ≈ −1 at once, which a single r cannot be.
+
+**What they do not show:**
+- Nothing about labels the canon might fix. A canon assignment would be a new
+  input, scored once, not scanned.
+- Reading A uses the data E (built with data θ₂₃), so its θ₂₃′ is not a prediction
+  free of θ₂₃. Reading B is. Its θ₂₃ in-window rates (≤ 0.33%) reflect r-interval
+  width, not specialness.
+- Linear Φ̂ is not ℤ_N-invariant. The canonical-residue choice sets r ≥ 0. Symmetric
+  representatives (allowing r < 0) were not run, and would change the linear solar
+  pair result only.
+- The "|Δθ₁₃′| < 0.5°" column and the θ₁₂ shares are descriptive. No NuFIT θ₁₃ or
+  θ₁₂ window was relayed.
+- NuFIT values are relayed (the paper-crew transcription via T2's script), not
+  re-fetched. Complex δ is not scored.
+- T3b (harmonic basis ≠ flavor basis) is not run. Per spec it opens after T3's
+  challenge.
 
 ## Canon disposition
 

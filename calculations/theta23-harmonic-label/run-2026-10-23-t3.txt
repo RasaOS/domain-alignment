@@ -1,0 +1,216 @@
+# calculations run capture - topic: theta23-harmonic-label
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-label/t3_question.py   (python3 = crew venv, numpy/scipy as stamped)
+
+# T3 question: harmonic-label Q on nu2-nu3 (flavor-state labels)
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+PART 0  validation (ground truth before any novel number)
+  [PASS] PDG round trip: 0.0e+00 deg
+  [PASS] U unitary (delta = 177): ok
+  [PASS] eps-term eigenframe = (nu2, nu3), all variants, delta 0/180, m_l 0..0.05: max |offdiag|/|diag| 4.6e-16
+  [PASS] analytic chi = eigh chi (2000 random q): 9.2e-14 deg
+  [PASS] nu2-nu3: chi(r*) = 0, implied = data: chi 0.0e+00, dev 0.0e+00
+  [PASS] nu1-nu2: chi(r*) = 0, implied = data: chi 0.0e+00, dev 0.0e+00
+  [PASS] implied() = explicit U R23(chi) angles: 1.4e-14 deg
+  [PASS] reading B recovers data theta23 at r*: roots [35.86133863 48.5       ]
+
+PART 1  structural facts
+  [PASS] F1 Lagrange p(m_a^2) = n_a exactly (Fractions, 4 label sets): exact
+  [PASS] F1 float p(H_e) = Phi (labels 0,7,3; GeV units): max err 1.3e-12
+  [PASS] F2 P_E0 f(H_e) P_E0 diagonal in (e_mu, e_tau), 1000 random f: max |offdiag| 0.0
+  [PASS] F2' at theta13 = 0, r = 1 aligns every theta23 (no selection without the tilt): max |h| 5.6e-17
+  [PASS] F2' r* = 1 for every theta23 at theta13 = 0: [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+  [PASS] F3 V_m labels give the same r set as Z_{N/m} labels, N <= 60: ok
+  [PASS] F3 W on V_m of Z_N = W on Z_{N/m}, N <= 60: ok
+  -> validation passed; novel numbers follow
+
+PART 2  alignment ratios r* (closed form) per variant
+   variant  delta   r*_23 (nu2-nu3)    r*_12 (nu1-nu2)    r*_13 (nu1-nu3)
+   NO IC19      0   +0.8170349147   -0.9961607321   +1.5576574038
+   NO IC19    180   +1.2179887361   -0.5964806876   +0.6256569256
+   NO IC24      0   +0.8201923095   -1.4653119979   +1.5865034796
+   NO IC24    180   +1.2221140769   -0.8783643776   +0.6382481787
+   IO IC19      0   +0.8157270425   -0.9905212876   +1.5622749625
+   IO IC19    180   +1.2196804956   -0.5906886374   +0.6230903957
+   IO IC24      0   +0.8164127100   -1.0431401687   +1.5649841473
+   IO IC24    180   +1.2198741390   -0.6227826162   +0.6253144832
+
+   data delta: a real r solves the complex alignment only if A/B is real,
+   A = U*_mu2 U_mu3, B = U*_tau2 U_tau3.  arg(A/B) mod 180 (0 = solvable):
+   NO IC19  delta 177:  arg(A/B) = +0.5880 deg   |Im(A/B)|/|A/B| = 1.0263e-02
+   NO IC24  delta 212:  arg(A/B) = -6.1326 deg   |Im(A/B)|/|A/B| = 1.0683e-01
+   IO IC19  delta 285:  arg(A/B) = -11.1347 deg   |Im(A/B)|/|A/B| = 1.9312e-01
+   IO IC24  delta 274:  arg(A/B) = -11.4144 deg   |Im(A/B)|/|A/B| = 1.9790e-01
+
+PART 3  the all-assignments null (N = 2..60, n_mu != n_tau, residues 0..N-1)
+   all labels: 71980 tuples
+   all m|N sectors pooled: 86272 tuples
+
+  --- all labels ---
+   kind    variant  dl  inert  distinct-r |  A: octant  A: 3sig  A: 3sig&|dth13|<0.5 |  B: >=1 root  B: root in 3sig  B: nearest-45 root in octant
+   linear  NO IC19    0      0       2172 |     0.5052   0.0647               0.0097 |       0.4226           0.0033        0.9993
+   linear  NO IC19  180      0       2172 |     0.5969   0.0522               0.0087 |       0.4226           0.0023        0.0007
+   linear  NO IC24    0      0       2172 |     0.5856   0.0502               0.0086 |       0.4223           0.0030        0.0003
+   linear  NO IC24  180      0       2172 |     0.4318   0.0563               0.0093 |       0.4223           0.0022        0.9997
+   linear  IO IC19    0      0       2172 |     0.5103   0.0626               0.0093 |       0.4221           0.0031        1.0000
+   linear  IO IC19  180      0       2172 |     0.5976   0.0506               0.0081 |       0.4221           0.0023        0.0000
+   linear  IO IC24    0      0       2172 |     0.4758   0.0557               0.0096 |       0.4221           0.0031        1.0000
+   linear  IO IC24  180      0       2172 |     0.5942   0.0484               0.0082 |       0.4221           0.0023        0.0000
+   C       NO IC19    0      0      14215 |     0.5739   0.0475               0.0071 |       0.4280           0.0022        0.9996
+   C       NO IC19  180      0      14215 |     0.5858   0.0376               0.0060 |       0.4280           0.0013        0.0004
+   C       NO IC24    0      0      14215 |     0.5795   0.0361               0.0060 |       0.4278           0.0019        0.0003
+   C       NO IC24  180      0      14215 |     0.4349   0.0415               0.0067 |       0.4278           0.0013        0.9997
+   C       IO IC19    0      0      14215 |     0.5804   0.0456               0.0073 |       0.4278           0.0025        0.9996
+   C       IO IC19  180      0      14215 |     0.5866   0.0362               0.0059 |       0.4278           0.0014        0.0004
+   C       IO IC24    0      0      14215 |     0.5309   0.0407               0.0071 |       0.4278           0.0023        0.9994
+   C       IO IC24  180      0      14215 |     0.5840   0.0335               0.0059 |       0.4278           0.0014        0.0006
+   S       NO IC19    0     60      17223 |     0.7341   0.0383               0.0055 |       0.6814           0.0024        0.9996
+   S       NO IC19  180     60      17223 |     0.6905   0.0290               0.0054 |       0.6814           0.0017        0.0004
+   S       NO IC24    0     60      17223 |     0.4761   0.0279               0.0055 |       0.6811           0.0021        0.0003
+   S       NO IC24  180     60      17223 |     0.6836   0.0328               0.0055 |       0.6811           0.0014        0.9997
+   S       IO IC19    0     60      17223 |     0.7352   0.0366               0.0057 |       0.6811           0.0026        0.9996
+   S       IO IC19  180     60      17223 |     0.6955   0.0285               0.0049 |       0.6811           0.0014        0.0004
+   S       IO IC24    0     60      17223 |     0.7271   0.0324               0.0054 |       0.6811           0.0022        0.9994
+   S       IO IC24  180     60      17223 |     0.6411   0.0264               0.0049 |       0.6811           0.0015        0.0006
+
+  --- all m|N sectors pooled ---
+   kind    variant  dl  inert  distinct-r |  A: octant  A: 3sig  A: 3sig&|dth13|<0.5 |  B: >=1 root  B: root in 3sig  B: nearest-45 root in octant
+   linear  NO IC19    0      0       2172 |     0.5129   0.0639               0.0092 |       0.4258           0.0033        0.9994
+   linear  NO IC19  180      0       2172 |     0.5935   0.0522               0.0083 |       0.4258           0.0024        0.0006
+   linear  NO IC24    0      0       2172 |     0.5818   0.0505               0.0082 |       0.4256           0.0030        0.0003
+   linear  NO IC24  180      0       2172 |     0.4351   0.0558               0.0089 |       0.4256           0.0023        0.9997
+   linear  IO IC19    0      0       2172 |     0.5178   0.0618               0.0088 |       0.4255           0.0031        1.0000
+   linear  IO IC19  180      0       2172 |     0.5941   0.0508               0.0078 |       0.4255           0.0024        0.0000
+   linear  IO IC24    0      0       2172 |     0.4843   0.0553               0.0092 |       0.4255           0.0031        1.0000
+   linear  IO IC24  180      0       2172 |     0.5909   0.0488               0.0079 |       0.4255           0.0024        0.0000
+   C       NO IC19    0      0      14215 |     0.5755   0.0454               0.0069 |       0.4285           0.0020        0.9997
+   C       NO IC19  180      0      14215 |     0.5847   0.0364               0.0058 |       0.4285           0.0012        0.0003
+   C       NO IC24    0      0      14215 |     0.5788   0.0351               0.0057 |       0.4283           0.0017        0.0002
+   C       NO IC24  180      0      14215 |     0.4351   0.0399               0.0064 |       0.4283           0.0012        0.9998
+   C       IO IC19    0      0      14215 |     0.5820   0.0436               0.0070 |       0.4283           0.0023        0.9997
+   C       IO IC19  180      0      14215 |     0.5855   0.0351               0.0057 |       0.4283           0.0013        0.0003
+   C       IO IC24    0      0      14215 |     0.5332   0.0389               0.0068 |       0.4283           0.0022        0.9995
+   C       IO IC24  180      0      14215 |     0.5830   0.0327               0.0057 |       0.4283           0.0013        0.0005
+   S       NO IC19    0    222      17223 |     0.7411   0.0372               0.0050 |       0.6802           0.0023        0.9996
+   S       NO IC19  180    222      17223 |     0.6893   0.0283               0.0050 |       0.6802           0.0016        0.0004
+   S       NO IC24    0    222      17223 |     0.4734   0.0270               0.0051 |       0.6799           0.0020        0.0003
+   S       NO IC24  180    222      17223 |     0.6827   0.0318               0.0050 |       0.6799           0.0013        0.9997
+   S       IO IC19    0    222      17223 |     0.7420   0.0355               0.0054 |       0.6799           0.0024        0.9997
+   S       IO IC19  180    222      17223 |     0.6942   0.0278               0.0044 |       0.6799           0.0013        0.0003
+   S       IO IC24    0    222      17223 |     0.7349   0.0314               0.0049 |       0.6799           0.0020        0.9995
+   S       IO IC24  180    222      17223 |     0.6407   0.0255               0.0044 |       0.6799           0.0014        0.0005
+
+PART 4  best assignments per variant (all labels, reading A, |theta23' - data|)
+   linear NO IC19 d=  0: N=50 (n_mu,n_tau)=(49,40) chi=-0.0634 th23'=48.553 th13'=8.555 th12'=33.672; N=51 (n_mu,n_tau)=(49,40) chi=-0.0634 th23'=48.553 th13'=8.555 th12'=33.672; N=52 (n_mu,n_tau)=(49,40) chi=-0.0634 th23'=48.553 th13'=8.555 th12'=33.672
+   linear NO IC19 d=180: N=29 (n_mu,n_tau)=(23,28) chi=-0.0423 th23'=48.536 th13'=8.497 th12'=33.685; N=30 (n_mu,n_tau)=(23,28) chi=-0.0423 th23'=48.536 th13'=8.497 th12'=33.685; N=31 (n_mu,n_tau)=(23,28) chi=-0.0423 th23'=48.536 th13'=8.497 th12'=33.685
+   linear NO IC24 d=  0: N=51 (n_mu,n_tau)=(50,41) chi=-0.0195 th23'=43.316 th13'=8.571 th12'=33.678; N=52 (n_mu,n_tau)=(50,41) chi=-0.0195 th23'=43.316 th13'=8.571 th12'=33.678; N=53 (n_mu,n_tau)=(50,41) chi=-0.0195 th23'=43.316 th13'=8.571 th12'=33.678
+   linear NO IC24 d=180: N=56 (n_mu,n_tau)=(45,55) chi=+0.0068 th23'=43.294 th13'=8.564 th12'=33.679; N=57 (n_mu,n_tau)=(45,55) chi=+0.0068 th23'=43.294 th13'=8.564 th12'=33.679; N=58 (n_mu,n_tau)=(45,55) chi=+0.0068 th23'=43.294 th13'=8.564 th12'=33.679
+   linear IO IC19 d=  0: N=39 (n_mu,n_tau)=(38,31) chi=+0.0056 th23'=48.595 th13'=8.577 th12'=33.681; N=40 (n_mu,n_tau)=(38,31) chi=+0.0056 th23'=48.595 th13'=8.577 th12'=33.681; N=41 (n_mu,n_tau)=(38,31) chi=+0.0056 th23'=48.595 th13'=8.577 th12'=33.681
+   linear IO IC19 d=180: N=51 (n_mu,n_tau)=(41,50) chi=-0.0119 th23'=48.610 th13'=8.573 th12'=33.681; N=52 (n_mu,n_tau)=(41,50) chi=-0.0119 th23'=48.610 th13'=8.573 th12'=33.681; N=53 (n_mu,n_tau)=(41,50) chi=-0.0119 th23'=48.610 th13'=8.573 th12'=33.681
+   linear IO IC24 d=  0: N=50 (n_mu,n_tau)=(49,40) chi=-0.0078 th23'=47.907 th13'=8.594 th12'=33.679; N=51 (n_mu,n_tau)=(49,40) chi=-0.0078 th23'=47.907 th13'=8.594 th12'=33.679; N=52 (n_mu,n_tau)=(49,40) chi=-0.0078 th23'=47.907 th13'=8.594 th12'=33.679
+   linear IO IC24 d=180: N=51 (n_mu,n_tau)=(41,50) chi=-0.0253 th23'=47.921 th13'=8.576 th12'=33.683; N=52 (n_mu,n_tau)=(41,50) chi=-0.0253 th23'=47.921 th13'=8.576 th12'=33.683; N=53 (n_mu,n_tau)=(41,50) chi=-0.0253 th23'=47.921 th13'=8.576 th12'=33.683
+   C      NO IC19 d=  0: N=36 (n_mu,n_tau)=(13,25) chi=-0.0106 th23'=48.509 th13'=8.526 th12'=33.679; N=36 (n_mu,n_tau)=(13,11) chi=-0.0106 th23'=48.509 th13'=8.526 th12'=33.679; N=36 (n_mu,n_tau)=(23,25) chi=-0.0106 th23'=48.509 th13'=8.526 th12'=33.679
+   C      NO IC19 d=180: N=47 (n_mu,n_tau)=(34,15) chi=+0.0218 th23'=48.482 th13'=8.532 th12'=33.677; N=47 (n_mu,n_tau)=(13,15) chi=+0.0218 th23'=48.482 th13'=8.532 th12'=33.677; N=47 (n_mu,n_tau)=(34,32) chi=+0.0218 th23'=48.482 th13'=8.532 th12'=33.677
+   C      NO IC24 d=  0: N=55 (n_mu,n_tau)=(16,41) chi=-0.0116 th23'=43.310 th13'=8.566 th12'=33.679; N=55 (n_mu,n_tau)=(16,14) chi=-0.0116 th23'=43.310 th13'=8.566 th12'=33.679; N=55 (n_mu,n_tau)=(39,41) chi=-0.0116 th23'=43.310 th13'=8.566 th12'=33.679
+   C      NO IC24 d=180: N=48 (n_mu,n_tau)=(17,22) chi=-0.0064 th23'=43.305 th13'=8.556 th12'=33.681; N=48 (n_mu,n_tau)=(17,26) chi=-0.0064 th23'=43.305 th13'=8.556 th12'=33.681; N=48 (n_mu,n_tau)=(31,22) chi=-0.0064 th23'=43.305 th13'=8.556 th12'=33.681
+   C      IO IC19 d=  0: N=53 (n_mu,n_tau)=(26,34) chi=+0.0030 th23'=48.598 th13'=8.578 th12'=33.680; N=53 (n_mu,n_tau)=(27,34) chi=+0.0030 th23'=48.598 th13'=8.578 th12'=33.680; N=53 (n_mu,n_tau)=(26,19) chi=+0.0030 th23'=48.598 th13'=8.578 th12'=33.680
+   C      IO IC19 d=180: N=55 (n_mu,n_tau)=(14,39) chi=-0.0201 th23'=48.617 th13'=8.569 th12'=33.683; N=55 (n_mu,n_tau)=(41,39) chi=-0.0201 th23'=48.617 th13'=8.569 th12'=33.683; N=55 (n_mu,n_tau)=(14,16) chi=-0.0201 th23'=48.617 th13'=8.569 th12'=33.683
+   C      IO IC24 d=  0: N=42 (n_mu,n_tau)=(9,8) chi=-0.0099 th23'=47.908 th13'=8.596 th12'=33.679; N=42 (n_mu,n_tau)=(33,8) chi=-0.0099 th23'=47.908 th13'=8.596 th12'=33.679; N=42 (n_mu,n_tau)=(20,15) chi=-0.0099 th23'=47.908 th13'=8.596 th12'=33.679
+   C      IO IC24 d=180: N=41 (n_mu,n_tau)=(12,14) chi=+0.0248 th23'=47.879 th13'=8.604 th12'=33.677; N=41 (n_mu,n_tau)=(29,14) chi=+0.0248 th23'=47.879 th13'=8.604 th12'=33.677; N=41 (n_mu,n_tau)=(12,27) chi=+0.0248 th23'=47.879 th13'=8.604 th12'=33.677
+   S      NO IC19 d=  0: N=51 (n_mu,n_tau)=(11,18) chi=-0.0093 th23'=48.508 th13'=8.525 th12'=33.679; N=51 (n_mu,n_tau)=(40,33) chi=-0.0093 th23'=48.508 th13'=8.525 th12'=33.679; N=57 (n_mu,n_tau)=(50,34) chi=+0.0118 th23'=48.490 th13'=8.513 th12'=33.681
+   S      NO IC19 d=180: N=57 (n_mu,n_tau)=(20,16) chi=+0.0034 th23'=48.497 th13'=8.522 th12'=33.680; N=57 (n_mu,n_tau)=(37,41) chi=+0.0034 th23'=48.497 th13'=8.522 th12'=33.680; N=59 (n_mu,n_tau)=(9,14) chi=+0.0111 th23'=48.491 th13'=8.526 th12'=33.679
+   S      NO IC24 d=  0: N=58 (n_mu,n_tau)=(47,50) chi=+0.0242 th23'=43.280 th13'=8.547 th12'=33.683; N=29 (n_mu,n_tau)=(20,25) chi=+0.0242 th23'=43.280 th13'=8.547 th12'=33.683; N=58 (n_mu,n_tau)=(40,50) chi=+0.0242 th23'=43.280 th13'=8.547 th12'=33.683
+   S      NO IC24 d=180: N=43 (n_mu,n_tau)=(15,10) chi=+0.0053 th23'=43.296 th13'=8.563 th12'=33.679; N=43 (n_mu,n_tau)=(28,33) chi=+0.0053 th23'=43.296 th13'=8.563 th12'=33.679; N=47 (n_mu,n_tau)=(30,38) chi=-0.0074 th23'=43.306 th13'=8.556 th12'=33.681
+   S      IO IC19 d=  0: N=45 (n_mu,n_tau)=(29,40) chi=-0.0016 th23'=48.601 th13'=8.581 th12'=33.680; N=45 (n_mu,n_tau)=(16,5) chi=-0.0016 th23'=48.601 th13'=8.581 th12'=33.680; N=53 (n_mu,n_tau)=(39,45) chi=-0.0016 th23'=48.601 th13'=8.581 th12'=33.680
+   S      IO IC19 d=180: N=53 (n_mu,n_tau)=(34,37) chi=+0.0196 th23'=48.583 th13'=8.591 th12'=33.678; N=53 (n_mu,n_tau)=(19,16) chi=+0.0196 th23'=48.583 th13'=8.591 th12'=33.678; N=47 (n_mu,n_tau)=(41,39) chi=+0.0212 th23'=48.582 th13'=8.592 th12'=33.677
+   S      IO IC24 d=  0: N=47 (n_mu,n_tau)=(13,7) chi=+0.0027 th23'=47.898 th13'=8.588 th12'=33.680; N=47 (n_mu,n_tau)=(34,40) chi=+0.0027 th23'=47.898 th13'=8.588 th12'=33.680; N=24 (n_mu,n_tau)=(20,15) chi=+0.0076 th23'=47.894 th13'=8.586 th12'=33.681
+   S      IO IC24 d=180: N=53 (n_mu,n_tau)=(19,16) chi=+0.0058 th23'=47.895 th13'=8.593 th12'=33.679; N=53 (n_mu,n_tau)=(34,37) chi=+0.0058 th23'=47.895 th13'=8.593 th12'=33.679; N=47 (n_mu,n_tau)=(6,8) chi=+0.0073 th23'=47.894 th13'=8.594 th12'=33.679
+
+   divisor-angle share (C, S): n_mu | N and n_tau | N (n > 0)
+   share among all tuples: 0.0112
+   C NO IC19 d=  0: 3sig hits 3418 tuples, divisor share among hits 0.0000
+   C NO IC19 d=180: 3sig hits 2708 tuples, divisor share among hits 0.0044
+   C NO IC24 d=  0: 3sig hits 2600 tuples, divisor share among hits 0.0046
+   C NO IC24 d=180: 3sig hits 2990 tuples, divisor share among hits 0.0000
+   C IO IC19 d=  0: 3sig hits 3282 tuples, divisor share among hits 0.0000
+   C IO IC19 d=180: 3sig hits 2606 tuples, divisor share among hits 0.0046
+   C IO IC24 d=  0: 3sig hits 2926 tuples, divisor share among hits 0.0000
+   C IO IC24 d=180: 3sig hits 2410 tuples, divisor share among hits 0.0050
+   S NO IC19 d=  0: 3sig hits 2756 tuples, divisor share among hits 0.0102
+   S NO IC19 d=180: 3sig hits 2086 tuples, divisor share among hits 0.0105
+   S NO IC24 d=  0: 3sig hits 2006 tuples, divisor share among hits 0.0060
+   S NO IC24 d=180: 3sig hits 2362 tuples, divisor share among hits 0.0093
+   S IO IC19 d=  0: 3sig hits 2632 tuples, divisor share among hits 0.0106
+   S IO IC19 d=180: 3sig hits 2048 tuples, divisor share among hits 0.0107
+   S IO IC24 d=  0: 3sig hits 2330 tuples, divisor share among hits 0.0077
+   S IO IC24 d=180: 3sig hits 1896 tuples, divisor share among hits 0.0063
+
+PART 5  small-denominator test on r* (linear labels)
+   reading B (r = g(theta23), theta23 the only free angle):
+   NO IC19 d=  0 3sig: r in [0.81397972, 0.82107165] (monotone False); q_min = 11; null P(q_min <= data) = 0.8781 (median null q_min 11)
+   NO IC19 d=  0 1sig: r in [0.81606954, 0.81811725] (monotone True); q_min = 49; null P(q_min <= data) = 0.5475 (median null q_min 39)
+   NO IC19 d=180 3sig: r in [1.21792050, 1.22495492] (monotone False); q_min = 9; null P(q_min <= data) = 0.9950 (median null q_min 9)
+   NO IC19 d=180 1sig: r in [1.21792050, 1.21820147] (monotone False); q_min = 55; null P(q_min <= data) = 0.8911 (median null q_min 32)
+   NO IC24 d=  0 3sig: r in [0.81419745, 0.82032014] (monotone False); q_min = 11; null P(q_min <= data) = 0.9361 (median null q_min 11)
+   NO IC24 d=180 3sig: r in [1.21903626, 1.22551293] (monotone False); q_min = 9; null P(q_min <= data) = 0.9381 (median null q_min 9)
+   IO IC19 d=  0 3sig: r in [0.81259931, 0.81994469] (monotone False); q_min = 11; null P(q_min <= data) = 1.0000 (median null q_min 11)
+   IO IC19 d=180 3sig: r in [1.21959446, 1.22590027] (monotone False); q_min = 9; null P(q_min <= data) = 0.9850 (median null q_min 9)
+   IO IC24 d=  0 3sig: r in [0.81376341, 0.81975703] (monotone False); q_min = 11; null P(q_min <= data) = 1.0000 (median null q_min 11)
+   IO IC24 d=180 3sig: r in [1.21987364, 1.22599551] (monotone False); q_min = 9; null P(q_min <= data) = 0.8781 (median null q_min 9)
+
+   reading A (data E, frame-label rotation): r-interval with theta23' in the 3sigma window, containing r*
+   NO IC19 d=  0: r* = 0.81703491; 3sig r-interval [0.790440, 0.920005]; q_min = 5; null P(q_min <= data) = 0.5684 over 1001 centres (median 5); theta13' over it [3.466, 9.828]
+   NO IC19 d=180: r* = 1.21798874; 3sig r-interval [1.184599, 1.352184]; q_min = 3; null P(q_min <= data) = 0.9471 over 1001 centres (median 3); theta13' over it [7.193, 13.305]
+   NO IC24 d=  0: r* = 0.82019231; 3sig r-interval [0.744562, 0.844067]; q_min = 4; null P(q_min <= data) = 0.7173 over 1001 centres (median 4); theta13' over it [7.233, 12.788]
+   NO IC24 d=180: r* = 1.22211408; 3sig r-interval [1.104254, 1.261084]; q_min = 4; null P(q_min <= data) = 0.4565 over 1001 centres (median 5); theta13' over it [4.122, 9.868]
+   IO IC19 d=  0: r* = 0.81572704; 3sig r-interval [0.789097, 0.914322]; q_min = 5; null P(q_min <= data) = 0.5405 over 1001 centres (median 5); theta13' over it [3.732, 9.888]
+   IO IC19 d=180: r* = 1.21968050; 3sig r-interval [1.186340, 1.347625]; q_min = 3; null P(q_min <= data) = 0.9341 over 1001 centres (median 3); theta13' over it [7.253, 13.179]
+   IO IC24 d=  0: r* = 0.81641271; 3sig r-interval [0.791618, 0.902473]; q_min = 5; null P(q_min <= data) = 0.4416 over 1001 centres (median 6); theta13' over it [4.289, 9.833]
+   IO IC24 d=180: r* = 1.21987414; 3sig r-interval [1.187804, 1.335039]; q_min = 3; null P(q_min <= data) = 0.7982 over 1001 centres (median 3); theta13' over it [7.330, 12.694]
+
+PART 6  solar pair (R2a): same Q on E = span(nu1, nu2), reading A
+   no theta12 window was relayed; |dth12| shares are descriptive only
+   linear NO IC19 d=  0: r*_12 = -0.996161; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.673; th13/th23 moved by 0.0e+00
+   linear NO IC19 d=180: r*_12 = -0.596481; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.673; th13/th23 moved by 0.0e+00
+   linear NO IC24 d=  0: r*_12 = -1.465312; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.607; th13/th23 moved by 0.0e+00
+   linear NO IC24 d=180: r*_12 = -0.878364; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.607; th13/th23 moved by 0.0e+00
+   linear IO IC19 d=  0: r*_12 = -0.990521; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.657; th13/th23 moved by 0.0e+00
+   linear IO IC19 d=180: r*_12 = -0.590689; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.657; th13/th23 moved by 0.0e+00
+   linear IO IC24 d=  0: r*_12 = -1.043140; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.618; th13/th23 moved by 7.1e-15
+   linear IO IC24 d=180: r*_12 = -0.622783; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 30.618; th13/th23 moved by 7.1e-15
+   C      NO IC19 d=  0: r*_12 = -0.996161; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.407; th13/th23 moved by 0.0e+00
+   C      NO IC19 d=180: r*_12 = -0.596481; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.407; th13/th23 moved by 0.0e+00
+   C      NO IC24 d=  0: r*_12 = -1.465312; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.356; th13/th23 moved by 0.0e+00
+   C      NO IC24 d=180: r*_12 = -0.878364; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.356; th13/th23 moved by 0.0e+00
+   C      IO IC19 d=  0: r*_12 = -0.990521; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.378; th13/th23 moved by 0.0e+00
+   C      IO IC19 d=180: r*_12 = -0.590689; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.378; th13/th23 moved by 0.0e+00
+   C      IO IC24 d=  0: r*_12 = -1.043140; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.353; th13/th23 moved by 7.1e-15
+   C      IO IC24 d=180: r*_12 = -0.622783; share |dth12|<1 deg 0.0000, <3 deg 0.0000; median |dth12| 29.353; th13/th23 moved by 7.1e-15
+   S      NO IC19 d=  0: r*_12 = -0.996161; share |dth12|<1 deg 0.0448, <3 deg 0.0732; median |dth12| 27.779; th13/th23 moved by 0.0e+00
+   S      NO IC19 d=180: r*_12 = -0.596481; share |dth12|<1 deg 0.0061, <3 deg 0.0206; median |dth12| 29.107; th13/th23 moved by 0.0e+00
+   S      NO IC24 d=  0: r*_12 = -1.465312; share |dth12|<1 deg 0.0106, <3 deg 0.0264; median |dth12| 28.639; th13/th23 moved by 0.0e+00
+   S      NO IC24 d=180: r*_12 = -0.878364; share |dth12|<1 deg 0.0133, <3 deg 0.0400; median |dth12| 28.061; th13/th23 moved by 0.0e+00
+   S      IO IC19 d=  0: r*_12 = -0.990521; share |dth12|<1 deg 0.0447, <3 deg 0.0730; median |dth12| 27.704; th13/th23 moved by 0.0e+00
+   S      IO IC19 d=180: r*_12 = -0.590689; share |dth12|<1 deg 0.0063, <3 deg 0.0208; median |dth12| 29.107; th13/th23 moved by 0.0e+00
+   S      IO IC24 d=  0: r*_12 = -1.043140; share |dth12|<1 deg 0.0139, <3 deg 0.0730; median |dth12| 27.878; th13/th23 moved by 7.1e-15
+   S      IO IC24 d=180: r*_12 = -0.622783; share |dth12|<1 deg 0.0081, <3 deg 0.0219; median |dth12| 28.919; th13/th23 moved by 7.1e-15
+
+PART 7  one assignment in the 3sigma window in all four variants (fixed delta)
+   linear d=  0 reading A: 1917 of 71980 tuples (0.0266) in all four windows; distinct r 57, smallest-denominator r = 4/5 (N >= 6)
+   linear d=  0 reading B: 207 of 71980 tuples (0.0029) in all four windows; distinct r 4, smallest-denominator r = 9/11 (N >= 12)
+   linear d=180 reading A: 1759 of 71980 tuples (0.0244) in all four windows; distinct r 52, smallest-denominator r = 5/4 (N >= 6)
+   linear d=180 reading B: 135 of 71980 tuples (0.0019) in all four windows; distinct r 1, smallest-denominator r = 11/9 (N >= 12)
+   C      d=  0 reading A: 1358 of 71980 tuples (0.0189) in all four windows
+   C      d=  0 reading B: 134 of 71980 tuples (0.0019) in all four windows
+   C      d=180 reading A: 1252 of 71980 tuples (0.0174) in all four windows
+   C      d=180 reading B: 78 of 71980 tuples (0.0011) in all four windows
+   S      d=  0 reading A: 1060 of 71980 tuples (0.0147) in all four windows
+   S      d=  0 reading B: 152 of 71980 tuples (0.0021) in all four windows
+   S      d=180 reading A: 1006 of 71980 tuples (0.0140) in all four windows
+   S      d=180 reading B: 100 of 71980 tuples (0.0014) in all four windows
+
+==============================================================================
+RUN COMPLETE (validation passed).
+# exit status: 0

@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7; calculator
 authors: [CKR (direction), calculator-5 (implemented)]
 status: ongoing (gate complete; D7 scored question run once on Valencia 2020 grids, NOT NuFIT 6.0; NuFIT-grid rerun open)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [sum_rules_gate.py, validate-sum-rules.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
+scripts: [sum_rules_gate.py, validate-sum-rules.py, ms_order1.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt, run-2026-10-23-ms-order1.txt]
 requires: [python3, numpy, scipy, sympy (validator script only)]
 ground-truth: [Valencia 2020 stated NO minimum (sin²θ₂₃ = 0.574, δ/π = 1.08) reproduced by the 1D and 2D grids; 2D profiled over one axis = the 1D profile; synthetic-paraboloid interpolation bound; analytic Haar marginals vs the QR sampler; Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
 verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; NOT reproduced: MS order-1 Eq 36 (definition of Γ_δ needed). D7 scored question run on the Valencia 2020 grids (labelled, not NuFIT 6.0): see 'D7 scored run' - by the registered rule p×10<0.05 the θ₂₃(δ) line is 'special' for TM1 (IO), TM2 (NO, marginal 0.038–0.045), Petcov variants (IO); the rule is weak (a control shows a one-parameter family of curves does as well); no verdict on NuFIT."
@@ -210,6 +210,21 @@ the 3σ window or do not exist (capture, (d)).
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-sum-rules/sum_rules_d7_scored.py
 ```
+
+## MS order-1 follow-up (item #40 A, calculator-5): Γ_δ fetched, Eq 36 constant term not reproduced
+
+`ms_order1.py`, capture `run-2026-10-23-ms-order1.txt` (exit 0). This supersedes the gate's INFO line on MS order 1,
+which compared against the *extracted PMNS* δ. The arXiv source of hep-ph/0405088 defines Γ_δ ≡ diag(1, 1, e^{iδ})
+(Sec 2) and Eq 27 as U = V_CKM† Γ_δ R23^m R12^m, with δ the Γ phase. With that δ:
+- Eq 30 (sin θ_sun), Eq 33 (sin θ₁₃), Eq 34 (|U_e3|² = tan²θ_C |U_μ3|²): residuals scale as ε², ε³, ε⁴ when the CKM is
+  scaled (λ → ελ, V_cb ∝ ε², V_ub ∝ ε³), i.e. they hold at the order written (ε = 1: 9.4e-3, 6.3e-3, 8.6e-4).
+- Eq 36 D₂₃ = ½ sin²θ_C + cos²θ_C |V_cb| cos δ: the residual is O(ε²), the same order as the kept terms (ε = 0.25:
+  8.0e-4 vs leading 1.6e-3), under all 12 sign / Γ-placement variants tried. A fit over δ gives
+  D₂₃ = **0.2504** sin²θ_C + **1.0003** |V_cb| cos δ (ε = 0.25; 0.2501 and 1.0001 at ε = 0.125; residual 1e-7). The |V_cb|
+  term agrees (cos²θ_C is next order); the constant term is ¼ sin²θ_C here against ½ sin²θ_C in the paper. MS's own
+  number D₂₃ = 0.025 ± 0.039 uses ½. Not resolved: either the paper's Eq 36 carries a factor 2, or my R23^m R12^m /
+  V_CKM conventions differ from theirs in a way none of the 12 variants captures. The gate verdict "MS order-1 Eq 36 not
+  reproduced" stands, now with the cause localised to the constant term.
 
 ## Canon disposition
 

@@ -12,7 +12,7 @@ scripts: [fourth_direction_gate.py, t4_question.py, validate-t4.py]
 runs: [run-2026-10-23.txt, run-2026-10-23-t4.txt, run-2026-10-23-t4-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [unitarity of a product of unitary rotations; fourth-column closed form (s14, c14 s24, c14 c24 s34, c14 c24 c34) from R34 R24 R14 acting on e4; reduction to the standard PDG 3x3 PMNS when s14 = s24 = s34 = 0; row/column unitarity of U ⇒ N N† = 1 − |u4><u4|; the SBL two-term amplitude identity (3-flavour phases = 0 ⇒ P = 4|U_α4|^2|U_β4|^2 sin^2)]
-verdict: "Gate passed. D4 fails: (a) exactly, since a 4D mass-state operator is inert on E (P_E Q4 P_E = 0 to 2.7e-17); (b) since H_e(4) needs the free x, which moves psi0 by a median 4.1 deg over x = 0..10 m_tau^2 in the PrGlo17 box. The operator that is non-inert (Q_act, 2-53x the eps-term) picks a frame that lands theta23 in the 3-sigma window at 0.57-1.03x the random-frame rate, never above the pre-registered 2x."
+verdict: "Gate passed. D4 fails: (a) exactly, since a 4D mass-state operator is inert on E (P_E Q4 P_E = 0 to 2.7e-17); (b) since H_e(4) needs the free x, which moves psi0 by a median 4.1 deg only for the x scale I scanned (0..10 m_tau^2, not the pre-registered [0, 5] eV^2; at the eV^2 scale the shift is ~1e-18 deg and ~1 deg needs x ~ 1.8 m_tau^2, validator-2 7833e0b), so the structural point is that psi0 depends on x, not the 4.1 deg magnitude. The operator that is non-inert (Q_act, median 16-23x the eps-term at m4^2 = 1 eV^2) picks a frame that lands theta23 in the 3-sigma window at 0.57-1.03x the random-frame rate, never above the pre-registered 2x; these PART B numbers are not validated by a second route (scope trimmed)."
 canon: [files/R1-plan.md 'T4 = D4' (gate spec); no content/ change]
 register: rigorous for PART A and the PART B identities (exact algebra checked at 1e-14 to 1e-17); exploratory for the PART B Monte Carlo (the PrGlo17 box as a uniform prior, the 2x threshold and the random-frame null are choices); the literature table is relayed, not primary-read
 ---
@@ -228,6 +228,19 @@ vanishes. From the validated closed form for dψ₀/dx, |ψ₀(5 eV²) − ψ₀
 ψ₀ depends on it for generic s. The quoted magnitude ("median 4.1°") holds only if H_e(4)'s sterile entry is of
 order m_τ² or larger, which is a choice and not an input. Logged with the existing open question for Chazz:
 *does the theory define H_e on the sterile direction (x), and at what scale?*
+
+## Disclosures (item #46, calculator-5)
+
+1. **x scale deviates from the pre-registration.** The pre-registration scans x over [0, 5] eV²; the run scanned x in
+   units of m_τ² (0, 0.1, 1, 10 m_τ², and the PrGlo17-box x-leverage at 0 vs 10 m_τ²), without saying so at the time. The
+   validator's independent run (7833e0b) finds that at the registered eV² scale ψ₀ moves by ~1e-18°, and that a 1° shift
+   needs x ≈ 1.8 m_τ². The "median 4.1° (90% 13.0°, max 16.3°) over x = 0..10 m_τ²" in the results is therefore a function of
+   the chosen scale (x up to 10 m_τ² ≈ 3e7 MeV²), not a bound. What stands structurally: ψ₀ depends on x through
+   D = D0 + x(|s₂|² − |s₃|²) and h₂₃ = h0₂₃ + x s₂s₃, and is x-independent only at s = 0 or s an eigenvector of h0.
+2. **PART B numbers are not validated by a second route.** The validator's scope was the gate and PART A (the lead's
+   trimmed scope). The ‖Q_act‖/‖ε-term‖ ratios (median 16–23× at m4² = 1 eV²; 5–95%: 0.8–54×), the 3σ-window fractions
+   (A3 0.0756–0.0999, A2 0.0524–0.1040, random 0.0927–0.1066; ratios 0.57–1.03), and the θ₁₂′/θ₁₃′ shifts rest on my
+   run alone. PART A (A1–A3, C1–C3, B2, B3 identities) was reproduced in exact arithmetic by the validator.
 
 ## Canon disposition
 

@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-4, items #25 gate and #27 T3b q
 authors: [CKR (direction), calculator-4 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_frame_gate.py, frame_lib.py, t3b_question.py, pattern_angle_coincidence.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t3b.txt, run-2026-10-23-pattern.txt]
+scripts: [harmonic_frame_gate.py, frame_lib.py, t3b_question.py, pattern_angle_coincidence.py, validate-t3b-question.py, validate-t3b-window.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3b.txt, run-2026-10-23-pattern.txt, run-2026-10-23-t3b-validate.txt, run-2026-10-23-t3b-window.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [T3b: θ_min(r*) = 0; single-axis and dense-Haar upper bounds; full diagonalisation closed form min over signed permutations t(U P S); θ_joint closed form min_α arccos|U_α2| (exact: M₁₂ = M₂₃ = 0 ⇔ ν₂ a Q-eigenvector); an independent 3000-axis ray-scan global minimum; GATE: Haar measure on SO(3) has rotation-angle density (1 − cos t)/π on [0, π], CDF (t − sin t)/π, mean π/2 + 2/π, E[t²] = π²/3 + 2; uniform unit quaternions and sign-fixed QR of a Gaussian matrix both sample Haar; Haar measure is left-invariant; for an SO(2)-conjugation-invariant 2×2 symmetric ensemble the eigenframe angle mod 90° is uniform; T3's closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) and its χ(r) (calculations/theta23-harmonic-label/); T0's frame-rotation table (calculations/theta23-premise-check/run-2026-10-23.txt:145-162)]
 verdict: "Gate passed. T3b fails as a data-fixed θ₂₃ mechanism. (b) fails by construction: the frame R is a free SO(3) input (question logged for Chazz). No label is special. Every r on the symmetric-residue grid needs a tilt θ_min ≤ 43°, so F < 0.05 holds for 100% of the grid (the pre-registered F yardstick does not discriminate). The small-denominator r sit at grid percentiles 0.08–1.00. Every 3σ divisor-angle coincidence has look-elsewhere ≥ 0.133; the one 1σ hit below 5% (r = 3/2, NO IC19, δ 180, 360°/46, LE 0.016) is a single-variant hit among 52 tests. Exact: aligning ν₂–ν₃ and the solar pair together means ν₂ is a Q-eigenvector, so θ_joint = min_α arccos|U_α2| = 47.2–52.2°, independent of the labels."
@@ -184,6 +184,11 @@ exit 0, run time 2530 s (about 42 min). Labels n = (0, 1, r), and n = (0, 0, 1) 
   every cell; and an independent ray-scan global check of θ_min.
 - The third dry run passed everything. The capture is line-identical to it (diff
   checked) except the added small-r percentile lines.
+- **Capture integrity (validator-2, #29).** The router's WIP commit 9b5285f snapshotted
+  `run-2026-10-23-t3b.txt` mid-write. That version (23979 bytes) is an exact byte prefix of
+  the finished e34fc31 version (26352 bytes), and the working-tree file is byte-identical to
+  e34fc31's (`git show` both, compared in `run-2026-10-23-t3b-validate.txt`, PART V0). Per the
+  lead's ruling, this is the same run completing, not an edit of a past capture.
 
 ## T3b: validation (PART 0, all PASS)
 
@@ -283,6 +288,40 @@ arctan(1/φ) = 31.7175°, 45°, arccos(1/√3) = 54.7356° or arcsin(1/3) = 19.4
 coincidence between a required rotation angle and a mixing-angle value; this record
 does not claim they are related. King-Luhn (arXiv:1301.1340) is being verified by the
 paper crew and is not cited here as established.
+
+**Independent reproduction (validator-2, item #29).** `validate-t3b-question.py`
+(`run-2026-10-23-t3b-validate.txt`, exit 0, 1513 s, all checks PASS) shares no code with the calculator.
+
+*Own route.* Along any rotation axis, M₂₃(t) is a degree-2 trig polynomial (Rodrigues), so z²M₂₃ is a
+quartic in z = e^{it}. θ_min is the minimum over axes of the first unit-circle root:
+- candidates come from a Fibonacci sphere of axes (sign-change scan of the same polynomial);
+- each candidate is refined by Nelder–Mead on the axis using the exact quartic roots, with a Newton polish.
+
+The calculator uses SLSQP in axis-angle space instead.
+
+*Ground truth for this route:*
+- θ_min(r*) = 0 in all 8 cells.
+- The closed forms θ_min(∞) = min arcsin|U_τ2,3| and θ_min(0) = min arcsin|U_μ2,3| hold to 5.1e-14°.
+- An own Haar sampler (ZYZ Euler) passes KS tests on its uniform entries and on the angle law.
+- The dense-Haar bound has no violations, with a gap of ≥ 0.251°.
+
+*Agreement with the capture:*
+- θ_min, 13 r × 8 cells: to 5.0e-5°, never lower than the capture (no calculator miss).
+- θ_joint, by a scan of each coset {R e_a = ±u₂}, equals arccos|U_a2| to 7.6e-14° and the capture to 1.6e-5°.
+- Full diagonalisation: to 4.3e-5°. F: to 5e-6.
+- Haar null P(|χ| < 1°) = 0.0218–0.0223 against 1/45 = 0.0222.
+- Divisor test: hit sets identical in every cell, window, kind and r; interval endpoints to 5e-4°.
+  The look-elsewhere rate, computed exactly as the measure of an interval union, agrees with the
+  capture's sampled value to 5.5e-4.
+- The 1σ hits reproduce: 11, LE sum 1.52, only r = 3/2 at δ 180 below 0.05 (360°/46, LE 0.016).
+- Pattern angles: 31 of 208 3σ intervals.
+- Grid (1111 r): quantiles and shares identical, small-r percentiles to 5e-4, lowest 0.082–0.083.
+
+*Window sampling (`validate-t3b-window.py`, `run-2026-10-23-t3b-window.txt`).* θ_min(θ₂₃) is not
+monotone across the window in 46 of 104 (r, cell) at 3σ. Sampling 25 θ₂₃ points instead of 7 widens
+3σ spreads by up to 0.68° but changes no hit count (13/13 everywhere), and LE stays 0.133–0.518. At
+1σ (NO IC19) only r = −2 and −3/2 at δ 180 move (non-hits, LE +0.01). Hits, LE sum 1.52 and the 3/2
+LE 0.016 are the same at 7, 25 and 101 points. The verdict stands as recorded.
 
 ## Canon disposition
 

@@ -1,0 +1,117 @@
+date: 2026-10-23 | corpus: branch claude/4d-emergent-triadic-closure-2ebb98 @ f098fda | session: crew/flavor-obstruction-domain | python 3.13.7 numpy 2.4.4
+command: python3.13 ref_verify_theta23_obstruction.py ; python3.13 flavor_extra_dimension.py
+--- ref_verify_theta23_obstruction.py (the paper's own verification) ---
+======================================================================
+Prop 1 (obstruction): degenerate H_nu -> E(theta) identically 0
+======================================================================
+  max E over sampled theta = 0.00e+00   -> PASS
+
+======================================================================
+Thm 1 (single invariant): residual freedom lives in tr(He Hnu(theta))
+======================================================================
+  max|tr(He Hnu(t)) - [2 ce cnu + (1/2) de dnu cos2(t+psi0)]| = 1.78e-15   -> PASS
+    tr He        range over theta = 0.00e+00   (t-indep)
+    tr Hnu(t)    range over theta = 8.88e-16   (t-indep)
+    tr He^2      range over theta = 0.00e+00   (t-indep)
+    tr Hnu(t)^2  range over theta = 2.66e-15   (t-indep)
+
+======================================================================
+Thm 2 (monotone no-go): monotone functionals -> exact alignment, all masses
+======================================================================
+  G=-overlap         min theta23 =  90.00 deg   -> ALIGNED
+  G=exp(-overlap)    min theta23 =  90.00 deg   -> ALIGNED
+  G=(overlap-5)^3    min theta23 =  90.00 deg   -> ALIGNED
+  G=1/(overlap+10)   min theta23 =  90.00 deg   -> ALIGNED
+  vary the masses (de,dnu,xi_e,xi_nu):
+    (1,1,0.1,0.8) -> min theta23 =  90.00 deg   -> ALIGNED
+    (10,0.2,1.2,0.3) -> min theta23 =  90.00 deg   -> ALIGNED
+    (0.3,5,0.5,1.4) -> min theta23 =   0.00 deg   -> ALIGNED
+
+======================================================================
+Thm 3 (commutator norm): E(t)=(1/2)de^2 dnu^2 sin^2 2(t+psi0)
+======================================================================
+  max|E_numeric - closed form| = 1.24e-14   -> PASS
+  minimizer theta23 = 90.00 deg (mod 90)   -> ALIGNED (not ~49 deg)
+  stationary set {0,45,90} deg is mass-independent: C is a pure prefactor (analytic).
+
+======================================================================
+ALL CHECKS PASS
+======================================================================
+ref exit 0
+--- flavor_extra_dimension.py ---
+============================================================================
+G1-G4  ground truth: reproduce the paper's no-go for ONE stream (k=1)
+  [PASS] G1 single-invariant overlap formula (Thm 1)  max err 2.0e-15
+  [PASS] G2 commutator closed form C sin^2 (Thm 4)  max err 1.8e-14
+  [PASS] G3 k=1 stationary set frozen at (pi/4)Z  0 violations / 100 draws
+  [PASS] G4 k=1: E(theta) = G(overlap) (single-invariant reduction)  0 violations
+
+G5  extension: does a second stream break the single-invariant reduction?
+  [PASS] G5 k=2: E is NOT a function of the overlap alone  200/200 mirror pairs differ in E
+
+G7  coarse-graining: a functional of the COARSE pair stays frozen
+  [PASS] G7 coarse functional reaches E=0 (alignment) in every draw; the fine one is frustrated in most  coarse violations 0/100; fine frustrated 100/100
+
+G8  the unfrozen minimiser: theta23 from two near-cancelling streams
+  [PASS] G8a closed-form fine minimiser 4*t = +arg sum d_s^2 e^{4i psi_s} == brute force  max |dt| 2.2e-03 rad
+  [PASS] G8b fine functional cannot tell t from t+pi/2 -> theta23 and 90-theta23 degenerate  max |a+b-90deg| 2.54e-14 deg
+
+G9  near-cancellation law and what it predicts
+  streams (d1,d2), eps = Bloch-angle mismatch from exact antipode (rad)
+   d1/d2   eps     coarse gap   theta23(deg)   [0.5*atan2(d2*sin eps, d1-d2*cos eps)]
+    1.00   0.01      0.0050    45.000/ 45.000   pred  44.857
+    1.00   0.10      0.0500    45.000/ 45.000   pred  43.568
+    1.00   0.50      0.2474    45.000/ 45.000   pred  37.838
+    1.02   0.01      0.0112    13.394/ 76.606   pred  13.254
+    1.02   0.10      0.0515    39.376/ 50.624   pred  37.972
+    1.02   0.50      0.2501    43.735/ 46.265   pred  36.728
+    1.10   0.01      0.0503     2.983/ 87.017   pred   2.854
+    1.10   0.10      0.0724    23.074/ 66.926   pred  21.778
+    1.10   0.50      0.2643    38.975/ 51.025   pred  32.556
+    1.50   0.01      0.2501     0.661/ 89.339   pred   0.573
+    1.50   0.10      0.2574     6.471/ 83.529   pred   5.591
+    1.50   0.50      0.3928    22.998/ 67.002   pred  18.803
+    3.00   0.01      1.0000     0.172/ 89.828   pred   0.143
+    3.00   0.10      1.0037     1.710/ 88.290   pred   1.425
+    3.00   0.50      1.0879     7.624/ 82.376   pred   6.364
+  [PASS] G9x exact law theta23 = fold(1/2 arg B - 1/4 arg Z4) == brute force (k=2..5)  max dev 0.12 deg (grid 0.25)
+  [PASS] G9 small-eps law tan(2 theta23) ~ d2 eps/(d1-d2) tracks the minimiser (to O(eps^2) frame shift)  max dev 1.43 deg at eps<=0.1
+
+G10  parameter count: does coarse data pin the fine parameters?
+  fine draws: 4000; near-cancelling (coarse gap < 10% of stream sum): 425
+   theta23 in [ 0,15) deg:  all 0.085   near-cancelling 0.176
+   theta23 in [15,30) deg:  all 0.272   near-cancelling 0.167
+   theta23 in [30,41) deg:  all 0.113   near-cancelling 0.101
+   theta23 in [41,51) deg:  all 0.088   near-cancelling 0.082
+   theta23 in [51,60) deg:  all 0.102   near-cancelling 0.092
+   theta23 in [60,75) deg:  all 0.268   near-cancelling 0.221
+   theta23 in [75,90) deg:  all 0.072   near-cancelling 0.160
+  [PASS] G10 image of fine parameters covers theta23 window AND outside (no prediction w/o fixing d1/d2, eps)  window fraction 0.088, range [0.0,90.0] deg
+
+G11  frequency-as-dimension: helical twist psi_k = k*alpha with cycle closure
+  K streams (harmonic slots), weights w_k = k^-p, alpha = pi*j/K (closure K*alpha = pi*j)
+   K= 2 p=0.0: |Z4|/sum(w^2) range over j: 1.000..1.000
+   K= 2 p=1.0: |Z4|/sum(w^2) range over j: 1.000..1.000
+   K= 2 p=2.0: |Z4|/sum(w^2) range over j: 1.000..1.000
+   K= 3 p=0.0: |Z4|/sum(w^2) range over j: 0.000..1.000
+   K= 3 p=1.0: |Z4|/sum(w^2) range over j: 0.608..1.000
+   K= 3 p=2.0: |Z4|/sum(w^2) range over j: 0.896..1.000
+   K= 4 p=0.0: |Z4|/sum(w^2) range over j: 0.000..1.000
+   K= 4 p=1.0: |Z4|/sum(w^2) range over j: 0.561..1.000
+   K= 4 p=2.0: |Z4|/sum(w^2) range over j: 0.877..1.000
+   K= 6 p=0.0: |Z4|/sum(w^2) range over j: 0.000..1.000
+   K= 6 p=1.0: |Z4|/sum(w^2) range over j: 0.575..1.000
+   K= 6 p=2.0: |Z4|/sum(w^2) range over j: 0.894..1.000
+   K=12 p=0.0: |Z4|/sum(w^2) range over j: 0.000..1.000
+   K=12 p=1.0: |Z4|/sum(w^2) range over j: 0.524..1.000
+   K=12 p=2.0: |Z4|/sum(w^2) range over j: 0.875..1.000
+  [PASS] G11 uniform weights over a CLOSED cycle often restore a flat direction (Z4=0): symmetry back  uniform-weight closed helices with |Z4|=0 exist
+
+G12  quantization null: does cycle-closure quantization (Z_360 context) discriminate?
+  distinct quantized theta23 values in [0,90): 181; grid min spacing 0.500 deg
+  inside 3-sigma window [41,51] deg: 21/181 = 0.116 (window is 10/90 = 0.111 of range)
+  [PASS] G12 Z_360 quantization fills the angle range at <=1 deg: zero discriminating power  max gap 0.500 deg
+
+============================================================================
+gates: 13/13 pass
+exit 0

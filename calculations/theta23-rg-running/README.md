@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-2, item #8 / R1-T1)
 authors: [CKR (direction), calculator-2 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [rg_running.py]
-runs: [run-2026-10-23.txt]
+scripts: [rg_running.py, validate-rg-running.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Antusch–Kersten–Lindner–Ratz, NPB 674 (2003) 401, hep-ph/0305273: Eq. (10) dθ₂₃/dt, Eq. (8) dθ₁₂/dt, Eq. (15c) dm₃/dt at θ₁₃=0 to <1e-6 relative; Eq. (9) dθ₁₃/dt with its O(θ₁₃) remainder vanishing linearly (2.8e-4 at θ₁₃=1e-6 rad); one-loop gauge running vs the closed form 1/g²(t) (<1e-9); the ODE for κ vs its exact solution E κ₀ E (<1e-8); the universal α term factors out of the angles (<1e-9°); paper Eqs. (19)–(20) magnitudes (within 25%)]
 verdict: "Fails as a data-fixed θ₂₃ mechanism. The sign of θ₂₃ − 45° is fixed by −sign(C)·sign(Δm²_atm), C = −3/2 (SM) / +1 (MSSM). So NO+MSSM gives the upper octant, NO+SM the lower: the octant follows the SM/MSSM choice, which is free, and not phases or tan β. Within ΛCDM-allowed Σm_ν: SM gives |Δθ₂₃| ≤ 0.0026°. MSSM reaches the NuFIT NO-IC19 1σ window [+2.6, +4.2]° only at tan β = 50 with Σ = 0.12 eV (23/64 phase points). Under DESI DR1/DR2 it tops out at +2.03° / +1.79°. At every allowed point θ₁₃(M_Z) ≤ 1.78° against the measured 8.5°, so the μ–τ seed plus running fails jointly on θ₁₃."
@@ -185,11 +185,66 @@ No `content/` change. The result bears on candidate D1 of the R1 battery only. N
 canon sentence is contradicted. Any mention of D1's outcome in canon goes through the lead and
 Chazz's ruling (R1-plan, C1).
 
+## Independent reproduction
+
+Validator, item #10: `validate-rg-running.py` → `run-2026-10-23-validate.txt` (exit 0, every check PASS).
+
+**Different route.** The couplings use my own one-loop β functions and a fixed-step RK4 (not solve_ivp):
+up to M₁, then down again together with a full 3×3 κ (complex). κ(M_Z) is the RK4 transport, not the exact
+E κ E: transporting a unit matrix gives the transfer factors F_ij, and κ(M_Z) = F ∘ κ(M₁). α is dropped. The
+shooting uses least_squares in log-mass variables; at m_light = 0 the lightest seed mass is fixed at 0 and only
+3 unknowns are solved. Angles come from κκ†. The null uses my own reflection and RNG (seed 7, N = 4000).
+Shared by construction: the M_Z inputs as transcribed, C = −3/2 / +1, the seed and phase convention, and the
+relayed NuFIT / cosmology numbers.
+
+**Gate checks.**
+- Gauge running vs the closed form: 6.7e-16 (SM) and 3.1e-15 (MSSM).
+- Eq. (19)/(20) prefactors: 4.7851e-07 and 3.1901e-07, the same as the capture.
+- J_τ = −ln F_ττ/2 agrees with the capture to ≤3.6e-5 relative for SM and tan β = 5/10/30/50. The capture is
+  printed to 5 s.f.; tolerance 1e-4.
+- F_ij = √(F_ii F_jj) to 2.9e-13, which confirms the E κ E structure independently.
+- Halving the step changes F by 9.5e-14.
+- The seed is reflection-even to 0.0.
+
+**Results (64-point phase grid, M₁ = 1e14).**
+- All 64 points converge in every NO case; IO at m_light = 0, tan β ≥ 30 converges at 63/64.
+- (3) SM, NO: max |d23| = 0.00259° (capture 0.0026).
+- (4) MSSM tan β = 50, Σ = 0.12: d23 = +0.4020 … +4.2125°, with **23/64** points in [+2.6, +4.2]°. DESI DR1 /
+  DR2 maxima: +2.0308° / +1.7860°.
+- (5) Max θ₁₃(M_Z) over all ΛCDM-allowed NO points: **1.7847°**. For IO the maximum is 0.7989°.
+- Every d23 range in the PART 1 table agrees to the printed 4 dp; the tolerance is 1e-3°.
+
+**Null.** The null was actually run: the capture's PART 4 is 2000 draws per row, null-R and null-A. My null-R
+at phases 0, Σ = 0.12 gives:
+
+| model | P(d23 > 0) | capture | P(closer to +3.5 than the RG) | capture |
+|---|---|---|---|---|
+| SM | 0.487 | 0.512 | 1.000 | 1.000 |
+| MSSM tan β = 30 | 0.499 | 0.524 | 0.000 | 0.000 |
+| MSSM tan β = 50 | 0.504 | 0.510 | 0.111 | 0.103 |
+
+All agree within 4σ binomial. The μ–τ seed's RG shift sits at +4.21°: a matched-norm random breaking reaches
+it about 1 time in 10 and gets its sign right half the time.
+
+**(2) Sign rule: the numbers agree, the formula as written does not.** At every converged point, NO gives SM −
+and MSSM +, and IO gives SM + and MSSM −; this matches the capture. But d23 = θ₂₃(M_Z) − 45° is reached by
+running *down*. The rule the record derives from Eq. (10) is for dθ₂₃/dt, −sign(C)·sign(Δm²_atm), and it
+therefore gives sign(θ₂₃(M_Z) − 45°) = **+**sign(C)·sign(Δm²_atm). The literal statement in the verdict line
+("the sign of θ₂₃ − 45° is fixed by −sign(C)·sign(Δm²_atm)") holds at 0 of the 1918 converged points. The
+octant statements beside it (NO+MSSM upper, NO+SM lower) are correct. This is a wording slip in the verdict
+line, and the Interpretation's dθ₂₃/dt statement is right. The record's verdict is otherwise reproduced. The
+verdict line is left for the calculator or lead to correct.
+
+Not independently checked: the M_Z coupling inputs (transcribed, shared), the NuFIT window and cosmology bounds
+(relayed), PART 2/3/5 and the KATRIN rows (not re-run). The literature file `files/R1-T1-formulas.md` did not
+exist when this ran, so the cross-check against literature-2's transcription is still open.
+
 ## Reproduce
 
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-rg-running/rg_running.py
+python3 calculations/theta23-rg-running/validate-rg-running.py   # validator
 ```
 
 Runtime about 6 s. The output is deterministic, and a second run reproduced the capture byte for

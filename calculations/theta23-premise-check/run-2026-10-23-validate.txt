@@ -1,0 +1,112 @@
+# calculations run capture - topic: theta23-premise-check (VALIDATOR, independent reproduction)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-premise-check/validate-premise-check.py
+
+calculator premise_check.py re-run in-process: exit OK, 'ALL CHECKS PASSED' present: True
+  calculator re-run self-check -> PASS
+  explicit PMNS == calculator U0 (max abs diff < 1e-15) -> PASS
+    max|U0 - calc U0| = 5.551e-17
+  U0 orthogonal (1e-15) -> PASS
+
+==============================================================================
+(2) harmonic spectra via FFT (N=64), psi_e = 0
+==============================================================================
+  m1=0.0  R1  Tr(HeHn)      k0=1.269967e-03 largest-osc k=2 amp=1.209369e-03 osc/mean=0.9523  k1/k3 leak=9.2e-17  k>2 leak=9.2e-17
+  m1=0.0  R1  Tr(He2Hn)     k0=1.265508e-03 largest-osc k=2 amp=1.213646e-03 osc/mean=0.9590  k1/k3 leak=9.1e-17  k>2 leak=1.5e-16
+  m1=0.0  R1  Tr(HeHn2)     k0=3.153506e-06 largest-osc k=2 amp=3.127414e-06 osc/mean=0.9917  k1/k3 leak=1.1e-16  k>2 leak=2.2e-16
+  m1=0.0  R1  ||[He,Hn]||2  k0=1.598481e-06 largest-osc k=4 amp=1.462574e-06 osc/mean=0.9150  k1/k3 leak=2.1e-16  k>4 leak=2.7e-16
+  m1=0.0  R2a Tr(HeHn)      k0=1.114626e-03 largest-osc k=2 amp=2.141589e-05 osc/mean=0.0192  k1/k3 leak=5.1e-16  k>2 leak=8.8e-15
+  m1=0.0  R2a Tr(He2Hn)     k0=1.109668e-03 largest-osc k=2 amp=2.136642e-05 osc/mean=0.0193  k1/k3 leak=5.1e-16  k>2 leak=2.5e-15
+  m1=0.0  R2a Tr(HeHn2)     k0=2.771774e-06 largest-osc k=2 amp=1.604050e-09 osc/mean=0.0006  k1/k3 leak=1.3e-14  k>2 leak=1.4e-13
+  m1=0.0  R2a ||[He,Hn]||2  k0=3.034783e-06 largest-osc k=2 amp=9.101351e-08 osc/mean=0.0300  k1/k3 leak=1.5e-16  k>4 leak=3.7e-15
+  m1=0.0  R2b Tr(HeHn)      k0=9.864537e-04 largest-osc k=2 amp=9.219953e-04 osc/mean=0.9347  k1/k3 leak=8.4e-17  k>2 leak=1.4e-16
+  m1=0.0  R2b Tr(He2Hn)     k0=9.822066e-04 largest-osc k=2 amp=9.257818e-04 osc/mean=0.9426  k1/k3 leak=8.6e-17  k>2 leak=1.5e-16
+  m1=0.0  R2b Tr(HeHn2)     k0=2.430031e-06 largest-osc k=2 amp=2.405393e-06 osc/mean=0.9899  k1/k3 leak=9.8e-17  k>2 leak=1.2e-16
+  m1=0.0  R2b ||[He,Hn]||2  k0=2.044697e-06 largest-osc k=2 amp=1.192536e-06 osc/mean=0.5832  k1/k3 leak=2.5e-16  k>4 leak=2.1e-16
+  m1=0.03 R1  Tr(HeHn)      k0=2.173149e-03 largest-osc k=2 amp=1.209369e-03 osc/mean=0.5565  k1/k3 leak=9.2e-17  k>2 leak=1.3e-16
+  m1=0.03 R1  Tr(He2Hn)     k0=2.165519e-03 largest-osc k=2 amp=1.213646e-03 osc/mean=0.5604  k1/k3 leak=9.2e-17  k>2 leak=1.3e-16
+  m1=0.03 R1  Tr(HeHn2)     k0=6.252310e-06 largest-osc k=2 amp=5.304269e-06 osc/mean=0.8484  k1/k3 leak=1.1e-16  k>2 leak=2.5e-16
+  m1=0.03 R1  ||[He,Hn]||2  k0=1.598481e-06 largest-osc k=4 amp=1.462574e-06 osc/mean=0.9150  k1/k3 leak=1.6e-16  k>4 leak=3.7e-16
+  m1=0.03 R2a Tr(HeHn)      k0=2.017809e-03 largest-osc k=2 amp=2.141589e-05 osc/mean=0.0106  k1/k3 leak=2.7e-15  k>2 leak=3.9e-15
+  m1=0.03 R2a Tr(He2Hn)     k0=2.009679e-03 largest-osc k=2 amp=2.136642e-05 osc/mean=0.0106  k1/k3 leak=2.7e-15  k>2 leak=5.1e-15
+  m1=0.03 R2a Tr(HeHn2)     k0=5.590966e-06 largest-osc k=2 amp=4.015265e-08 osc/mean=0.0072  k1/k3 leak=5.2e-15  k>2 leak=1.3e-14
+  m1=0.03 R2a ||[He,Hn]||2  k0=3.034783e-06 largest-osc k=2 amp=9.101351e-08 osc/mean=0.0300  k1/k3 leak=9.9e-16  k>4 leak=6.1e-15
+  m1=0.03 R2b Tr(HeHn)      k0=1.889636e-03 largest-osc k=2 amp=9.219953e-04 osc/mean=0.4879  k1/k3 leak=1.4e-16  k>2 leak=1.6e-16
+  m1=0.03 R2b Tr(He2Hn)     k0=1.882218e-03 largest-osc k=2 amp=9.257818e-04 osc/mean=0.4919  k1/k3 leak=1.4e-16  k>2 leak=1.6e-16
+  m1=0.03 R2b Tr(HeHn2)     k0=5.018512e-06 largest-osc k=2 amp=4.064985e-06 osc/mean=0.8100  k1/k3 leak=8.9e-17  k>2 leak=1.4e-16
+  m1=0.03 R2b ||[He,Hn]||2  k0=2.044697e-06 largest-osc k=2 amp=1.192536e-06 osc/mean=0.5832  k1/k3 leak=1.6e-16  k>4 leak=2.6e-16
+  worst relative |FFT - calculator lstsq| over compared harmonics = 6.090e-13
+  harmonic amplitudes agree with calculator < 1e-9 relative -> PASS
+  worst leakage above analytic degree (2 traces / 4 commutator), relative = 1.383e-13
+  no harmonics above degree 2 (traces) / 4 (commutator) < 1e-10 -> PASS
+  R1 commutator: k=4 dominant, k=2/k=4 ~ 0.093 (record) -> PASS
+  R2b commutator: k=4/k=2 ~ 0.71 (record) -> PASS
+
+  degeneracy gap/mean of E-block (via eigvalsh of flavor-basis H and mass-basis blocks)
+    m1=0.0  R1  gap/mean = 1.9181
+    m1=0.0  R2a gap/mean = 2.0000
+    m1=0.0  R2b gap/mean = 1.8852
+    m1=0.03 R1  gap/mean = 1.1209
+    m1=0.03 R2a gap/mean = 0.0799
+    m1=0.03 R2b gap/mean = 1.1155
+  gap/mean table agrees with record at 4 decimals -> PASS
+
+  minimisers theta*(psi_e) (m1 = 0.03): coarse 3600-pt grid + bounded Brent; PMNS = Ue^T U
+  max |theta* - calculator| = 0.0098 deg (calc grid 0.01 deg, printed 2 dp)
+  max |PMNS theta23 at minimiser - calculator| = 0.0088 deg
+  theta* agrees with calculator within 0.03 deg (grid + print resolution) -> PASS
+  PMNS theta23 at minimiser agrees within 0.03 deg -> PASS
+  R1 Tr(HeHn): theta*(0) = 138.6206, theta*(1.1) = 75.5953, shift = 63.0254 deg vs psi = 63.0254 deg
+  R1 theta* shifts one-for-one with psi_e (1e-4 deg) -> PASS
+
+  convention sensitivity: same R1/R2a/R2b Tr(HeHn) minimiser, PDG-sign rotations/PMNS (SGN=+1)
+    R1: theta23 at minimiser over psi_e = 89.88, 89.88, 89.88, 89.88
+    R2a: theta23 at minimiser over psi_e = 48.50, 31.31, 8.39, 14.53
+    R2b: theta23 at minimiser over psi_e = 89.96, 89.98, 90.00, 89.97
+
+==============================================================================
+(3) solar-pair invariance, U -> U R12(phi) vs U R23(phi)
+==============================================================================
+  max column-3 change under R12 (7 angles) = 0.000e+00
+  R12: column 3 unchanged < 1e-15 -> PASS
+  max |column-3| change under R23 over the record's 5 angles = 0.490457
+  R23 contrast: change = 0.4905 (record) at 4 decimals -> PASS
+  H_nu with m1=m2: |H(U R12(0.3)) - H(U)|max = 1.110e-16
+  H_nu with m1=m2: |H(U R12(1.0)) - H(U)|max = 0.000e+00
+  exactly degenerate pair: H_nu invariant under R12 (< 1e-15) -> PASS
+  table (|Ue1| |Ue2| |Ue3| |Umu3| |Utau3| | th12 th13 th23):
+    R12   0  0.8228 0.5487 0.1478 0.7407 0.6553 |  33.70   8.50  48.50
+    R12  10  0.7150 0.6833 0.1478 0.7407 0.6553 |  43.70   8.50  48.50
+    R12  30  0.4382 0.8866 0.1478 0.7407 0.6553 |  63.70   8.50  48.50
+    R12  60  0.0638 0.9870 0.1478 0.7407 0.6553 |  86.30   8.50  48.50
+    R12  90  0.5487 0.8228 0.1478 0.7407 0.6553 |  56.30   8.50  48.50
+    R23   0  0.8228 0.5487 0.1478 0.7407 0.6553 |  33.70   8.50  48.50
+    R23  10  0.8228 0.5661 0.0503 0.8359 0.5466 |  34.53   2.88  56.82
+    R23  30  0.8228 0.5491 0.1464 0.9478 0.2832 |  33.72   8.42  73.37
+    R23  60  0.8228 0.4024 0.4013 0.9010 0.1649 |  26.06  23.66  79.63
+    R23  90  0.8228 0.1478 0.5487 0.6127 0.5688 |  10.18  33.28  47.13
+  angles of all 10 rows agree with record to 2 decimals (5.1e-3 deg) -> PASS
+
+==============================================================================
+(4) m2~m3: masses by brentq on m2 (no closed form)
+==============================================================================
+  NO eps=0.1    m1=0.10498 m2=0.10534 m3=0.11643 lightest=0.10498 Sum=0.32675  (eps_back=0.100000)  >0.12:True >0.072:True >0.064:True
+  NO eps=0.03   m1=0.19922 m2=0.19941 m3=0.20548 lightest=0.19922 Sum=0.60412  (eps_back=0.030000)  >0.12:True >0.072:True >0.064:True
+  NO eps=0.01   m1=0.34879 m2=0.34890 m3=0.35240 lightest=0.34879 Sum=1.05009  (eps_back=0.010000)  >0.12:True >0.072:True >0.064:True
+  NO eps=0.001  m1=1.10826 m2=1.10830 m3=1.10941 lightest=1.10826 Sum=3.32596  (eps_back=0.001000)  >0.12:True >0.072:True >0.064:True
+  IO eps=0.1    m1=0.11731 m2=0.11763 m3=0.10643 lightest=0.10643 Sum=0.34136  (eps_back=0.100000)  >0.12:True >0.072:True >0.064:True
+  IO eps=0.03   m1=0.20742 m2=0.20760 m3=0.20146 lightest=0.20146 Sum=0.61648  (eps_back=0.030000)  >0.12:True >0.072:True >0.064:True
+  IO eps=0.01   m1=0.35593 m2=0.35603 m3=0.35249 lightest=0.35249 Sum=1.06445  (eps_back=0.010000)  >0.12:True >0.072:True >0.064:True
+  IO eps=0.001  m1=1.12079 m2=1.12083 m3=1.11971 lightest=1.11971 Sum=3.36133  (eps_back=0.001000)  >0.12:True >0.072:True >0.064:True
+  max relative |Sum(brentq) - Sum(closed form, full precision)| / eps_back check = 1.479e-13
+  brentq masses == closed-form masses < 1e-9 relative -> PASS
+  max absolute difference vs printed capture table (5 dp) = 4.92e-06
+  agrees with printed capture to rounding (<= 5.1e-6 eV) -> PASS
+  every Sum exceeds 0.12, 0.072 and 0.064 eV -> PASS
+  hierarchical sums: NO 0.05899  IO 0.10094
+  hierarchical sums 0.05899 / 0.10094 -> PASS
+  Sum increases monotonically as eps decreases (both orderings) -> PASS
+
+VALIDATION PASSED
+exit code: 0

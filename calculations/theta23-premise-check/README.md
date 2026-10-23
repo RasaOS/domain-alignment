@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator, item #2 / R1-T0)
 authors: [CKR (direction), calculator (implemented)]
 status: complete
 version-context: "v0.27.0 → none (calculation alone; no version bump)"
-scripts: [verify_theta23_obstruction.py, premise_check.py]
-runs: [run-2026-10-23.txt]
+scripts: [verify_theta23_obstruction.py, premise_check.py, validate-premise-check.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy]
 ground-truth: [paper-v2 closed forms tex:293-297 (Tr(H_e H_ν(θ)) = 2c_ec_ν + ½δ_eδ_ν cos2(θ+ψ₀)) and tex:343-344 (𝓔 = ½δ_e²δ_ν² sin²2(θ+ψ₀)) to <1e-12; 𝓔 ≡ 0 at exact degeneracy; the paper's own verify_theta23_obstruction.py run unmodified (exit 0)]
 verdict: "Premise holds only under R1-as-an-assumption (H_ν|_E ∝ 1 on the μ–τ plane), which the data-fed H_ν violates (gap/mean 1.1–1.9); under the data-forced R2 the free rotation is θ₁₂, not θ₂₃ (|U_e3|,|U_μ3|,|U_τ3| unchanged to 0.0), and the only rotation that would move θ₂₃ (ν₂–ν₃, R2b) needs m₂≈m₃, which gives Σm_ν ≥ 0.33 eV, over all three cosmological bounds."
@@ -151,10 +151,30 @@ Hierarchical reference sums: NO (m₁=0) 0.05899 eV; IO (m₃=0) 0.10094 eV.
 None. No `content/` change. Touches (for the lead, not edited): flavor-alignment.md §4 (already restated at
 v0.20.1) and the R1-plan C0/C1 items; the paper-v2 source is still unregistered.
 
+## Independent reproduction
+
+Validator, `validate-premise-check.py` → `run-2026-10-23-validate.txt` (exit 0, every check PASS).
+Different route: explicit closed-form PMNS matrix (no rotation product); H_ν built in the mass basis as
+Σ mᵢ²|uᵢ⟩⟨uᵢ|; harmonics by FFT (N=64) instead of least squares; minimisers by 3600-pt grid + bounded Brent;
+Part 4 masses by `brentq` on m₂ instead of the closed form m̄ = √(|Δm²₃₂|/2ε). Results:
+- (2) Harmonic amplitudes (k=0 and every non-noise harmonic, all 3 readings × 4 invariants × m₁ ∈ {0, 0.03})
+  agree with the calculator's least-squares values to 6.1e-13 relative (tol 1e-9); no harmonic above degree 2
+  (traces) / 4 (commutator), leakage ≤ 1.4e-13; gap/mean table agrees at 4 decimals; k₂/k₄ = 0.093 (R1) and
+  0.71 (R2b) reproduced. Minimisers: θ* and PMNS θ₂₃ agree with the capture within 0.0098° / 0.0088°
+  (the capture's grid is 0.01°, printed to 2 dp; tol 0.03°); R1 θ* shifts 63.0254° for Δψ_e = 63.0254°.
+  Flipping the rotation sign convention (PDG signs) leaves the R1/R2a/R2b θ₂₃-at-minimiser conclusions unchanged.
+- (3) Third column under U→U R₁₂(φ) is unchanged exactly (0.0); under R₂₃ the max change is 0.4905; all
+  ten table rows' angles agree to 2 dp; with an exactly degenerate pair (m₁=m₂) H_ν itself is invariant under R₁₂ (<1e-15).
+- (4) brentq masses equal the closed-form masses to 1.5e-13 relative (tol 1e-9) and the capture's printed
+  table to rounding (≤5e-6 eV, 5 dp); all Σm_ν exceed 0.12 / 0.072 / 0.064 eV; Σ rises monotonically as ε falls.
+Not independently checked: NuFIT/Δm² inputs and cosmological bounds (shared with the calculator, relayed);
+the operationalization of R1/R2 (H_e, δ_CP = 0) is shared by construction. Verdict reproduced; no mismatch.
+
 ## Reproduce
 
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-premise-check/verify_theta23_obstruction.py
 python3 calculations/theta23-premise-check/premise_check.py
+python3 calculations/theta23-premise-check/validate-premise-check.py   # validator
 ```

@@ -83,13 +83,13 @@ All from `run-2026-10-23.txt`.
 | R2b (ν₂,ν₃ block) | 1.8852 | 1.1155 |
 
 **Harmonics (m₁ = 0.03, ψ_e = 0).** Only even k appear; everything at k ≥ 5 is at the fit noise
-(≲ 1e-15 relative), residual ≤ 4e-18. Oscillating-part/mean for the largest harmonic:
+(≲ 1e-13 relative to the largest oscillating harmonic), residual ≤ 4e-18. Oscillating-part/mean for the largest harmonic:
 
 | invariant | R1 | R2a | R2b |
 |---|---|---|---|
 | Tr(H_eH_ν) | k=2 only, 0.557 | k=2 only, 0.011 | k=2 only, 0.49 |
 | Tr(H_e²H_ν), Tr(H_eH_ν²) | k=2 only | k=2 only | k=2 only |
-| ‖[H_e,H_ν]‖² | k=2 (0.085 of k=4) + **k=4** | k=2 (+ k=4 at 1.5e-4) | k=2 + k=4 (0.71 of k=2) |
+| ‖[H_e,H_ν]‖² | k=2 (0.093 of k=4) + **k=4** | k=2 (+ k=4 at 0.005 of k=2) | k=2 + k=4 (0.71 of k=2) |
 
 (Exact per-harmonic tables for both m₁ in the capture.) Note ‖[H_e,H_ν]‖² in the 3×3 data-fed
 setting is **not** the paper's single sin²2(θ+ψ₀): R1 is dominated by k=4.

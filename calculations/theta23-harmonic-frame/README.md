@@ -143,6 +143,23 @@ pending canon" only if a small-denominator r has F(θ_min) < 0.05 in all four
 variants and its θ_min matches a 360°/d at look-elsewhere < 5%. That still needs
 canon to fix R for (b).
 
+### Amendment — 2026-10-23, before the run (manager, R1-plan.md "T3b amendment", item #27)
+
+Approved with these changes to the pre-registration above. Everything not named
+here stands.
+- **r grid** = symmetric residues, both signs. Labels n_μ, n_τ ∈ (−N/2, N/2], N =
+  2..60, n_μ ≠ n_τ, n_e = 0. The grid is their distinct r = n_τ/n_μ, including 0
+  and ∞, plus r*. This replaces T3's canonical residues 0..N−1.
+- **Small-denominator set** = ±2, ±1/2, ±3, ±1/3, ±3/2, ±2/3, and r = −1 (the
+  traceless label (0, 1, −1)). This replaces the set {0, ∞, 2, 1/2, 3, 1/3, 3/2,
+  2/3} above. The refutation clause reads with this set.
+- The Haar median is 132.35°, not 120° (gate). F(θ) = (θ − sin θ)/π is unchanged.
+- Implementation detail fixed now: the minimal angle is found by a dense
+  axis-angle grid over the rotation ball, then SLSQP refinement from the best grid
+  candidates. The constraint for (ν₂, ν₃) is linear in r, f = A(R) + r·B(R). The
+  divisor tolerance is θ_min's spread when data θ₂₃ moves across the 3σ window (7
+  points), and across the 1σ window for NO IC19.
+
 ## Canon disposition
 
 None. No `content/` change.

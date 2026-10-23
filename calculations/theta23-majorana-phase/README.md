@@ -1,23 +1,23 @@
 ---
 topic: theta23-majorana-phase
 title: "Is a Q built from m_ν itself (the CP parities / Majorana phases that H_ν = m m† erases) a data-fixed orienting operator for the ν₂–ν₃ pair? (R1-T2, candidate D2)"
-question: "Under criteria (a)–(e) of R1-plan with E = ν₂–ν₃ lifted to its data value: is a Q built from m_ν itself (CP parities / Majorana phases) non-inert on E, is its orientation fixed by data other than the mixing angles, does it fix the ε-term's eigenframe, does it beat the null of random complex-symmetric m_ν with the measured masses, and what θ₂₃ − 45° / octant / δ_CP follows? — THIS RECORD HOLDS THE GATE ONLY; the question is not yet run."
+question: "Under criteria (a)–(e) of R1-plan with E = ν₂–ν₃ lifted to its data value: is a Q built from m_ν itself (CP parities / Majorana phases) non-inert on E, is its orientation fixed by data other than the mixing angles, does it fix the ε-term's eigenframe, does it beat the null of random complex-symmetric m_ν with the measured masses, and what θ₂₃ − 45° / octant / δ_CP follows? — Gate in item #13, question in item #15."
 date: 2026-10-23
 logged: 2026-10-23
-session: crew/flavor-obstruction-lab (calculator-3, item #13 / R1-T2 gate)
+session: crew/flavor-obstruction-lab (calculator-3, items #13 gate and #15 T2 question / R1-T2)
 authors: [CKR (direction), calculator-3 (implemented)]
-status: ongoing
+status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [majorana_gate.py]
-runs: [run-2026-10-23.txt]
+scripts: [majorana_gate.py, majorana_lib.py, t2_question.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t2.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Grimus–Lavoura hep-ph/0305309 (J. Phys. G 30 (2004) 73): Eqs. (3),(10) the BMV / μ–τ-reflection form S m S = m*; Eq. (8) Takagi diagonalization; Eq. (4) |U_μj| = |U_τj|; Eq. (21) s₂₃ = c₂₃; Eq. (22) s₁₃ cos δ = 0; Eq. (13) S U* = U X with X_jj = ±1 (Majorana phase factors η_j ∈ {1, i}); Eqs. (25)–(27) U_e3 = 0 ⇔ r²s* real; converse after Eq. (22). Harrison–Scott hep-ph/0210197 (PLB 547 (2002) 219): Eq. (1) strong μ–τ universality, Eq. (2) form of U, Eq. (6) J = u₁u₂u₃/2, sec. 2 text θ₂₃ = π/4 and δ = ±π/2, footnote 2 (Majorana case more constraining). Casas–Espinosa–Ibarra–Navarro hep-ph/9910420 (NPB 573 (2000) 652): Eq. (14) RGE for M_ν; Eqs. (15),(16),(17)–(20) RGEs for m_i and U with T_ij = ∇_ij Re P̂_ij + i∇_ij⁻¹ Im P̂_ij + iQ̂_ij; Eqs. (125)–(128) degenerate-pair rotation Γ; Eq. (91) / (116) stable form Re(U'*_3i U'_3j) = 0; Eq. (118) the stable relative Majorana phase in the complex case; Eq. (32) approximate invariant; text p. 8 and p. 25–26 on same vs opposite CP parity]
-verdict: "Gate passed (every check in run-2026-10-23.txt, exit 0); T2 question pending — not run until the lead opens it."
+verdict: "Fails as a data-fixed θ₂₃ mechanism. The reason is criterion (b): θ₂₃ = 45° and δ = ±90° come out of the stated μ–τ reflection input, not data. The measured deviations need a reflection-odd breaking of relative size ρ ≈ 0.02–0.13 (ΛCDM-allowed Σm_ν), and its orientation is free. A matched-norm random reflection-odd breaking lands in the measured octant at chance (P = 0.497–0.509 in all 12 variant × m_lightest cells). The only data-fixed odd direction, the τ-Yukawa splitting m → E m E, sets the octant by sign(η)·sign(Δm²_atm) for every CP-parity pattern. sign(η) is the model choice, as in T1. In IO, reaching the data θ₂₃ inflates Δm²₂₁/|Δm²_atm| by factors of 2.9 to 23.6. What m_ν does carry, at ε → 0 (rigorous): it cuts the frame freedom H_ν leaves on the degenerate ν₂–ν₃ pair from u(2) (4 dimensions) to 1. dθ₂₃/dφ along the remaining direction is 0.8414 deg/deg at ψ = 0 and 0 at ψ = 180° (opposite CP parity), so θ₂₃ is stationary to first order there. Under reflection with opposite ν₂–ν₃ parity, θ₂₃ stays exactly 45° along it while θ₁₃ runs 0.067–34.6°. Same parity: the reflection fixes the frame discretely. The solar pair has the same structure: dθ₁₂/dφ is 1 at ψ = 0 and 0 at ψ = 180°. Scorable without θ₂₃ input (e): reflection gives δ = ±90°. IO data sit 15° / 4° away, NO data 87° / 58°."
 canon: [drew from content/framework/flavor-alignment.md §4 (v0.20.1 restatement) via files/R1-plan.md criteria (T2 = D2); no content/ change]
-register: rigorous (numerical reproduction of published theorems and RGEs) for the gate; the T2 test design (E = ν₂–ν₃ lifted, criteria (a)–(e), the null) is the manager's operationalization in R1-plan.md, not canon
+register: rigorous (numerical reproduction of published theorems and RGEs) for the gate, and for T2 Parts 1, 2 and 4 (exact linear algebra on stated inputs); T2 Part 3 (null, probe) is exploratory in its choice of null distribution and probe direction; the T2 test design (E = ν₂–ν₃ lifted, criteria (a)–(e), the null) is the manager's operationalization in R1-plan.md, not canon
 ---
 
-# Majorana phases / CP parities as the orienting operator for ν₂–ν₃ (R1-T2) — gate
+# Majorana phases / CP parities as the orienting operator for ν₂–ν₃ (R1-T2): gate and question
 
 ## Question
 
@@ -178,6 +178,163 @@ Specific limits:
   mechanism. Its use in T2 has to be stated against criterion (b).
 - ε_τ = 10⁻³ and the masses in B3 are illustrative, not data.
 
+## T2: method (item #15)
+
+`t2_question.py` (numpy + scipy, rng seed 20261023, exit 1 on a failed check) imports `majorana_lib.py`.
+The lib holds the gate's `takagi`, `pdg_params`, `pdg_U` and `bmv` unchanged, plus `refl_rho`, the
+rephasing-minimized reflection-odd fraction ρ = min_D ‖(m′ − S m′* S)/2‖ / ‖m‖ with m′ = D m D (24 BFGS starts).
+Throughout, m_ν = U* diag(m) U† (GL Eq. 8).
+
+Inputs, all relayed and not fetched here: the NuFIT 6.0 central values (paper-crew `nufit6_central.csv`); the θ₂₃ 3σ
+ranges (as quoted in `theta23-rg-running/README.md`); Σm_ν ≤ 0.12 eV.
+
+- **Part 0** re-runs the GL/HS gate checks on the lib. It also checks that ρ = 0 on randomly rephased BMV matrices
+  and ρ > 0 on a generic matrix.
+- **Part 1** (ε → 0). Data U is NuFIT NO IC19 at m_lightest = 0.01, with the pair made degenerate at its lower mass.
+  - Compute the real dimension of {G ∈ u(3): [G, D²] = 0} (H_ν) and of {G: GᵀD + DG = 0} (m_ν), lifted and degenerate.
+  - Compute dθ/dφ along the m_ν-allowed direction as a function of the pair's relative Majorana phase ψ.
+  - For the reflection seed (θ₂₃ = 45°, δ = +90°), go to the reflection basis, get X = U†SU*, and test whether the
+    m_ν-allowed generator G satisfies XG = GX (reflection preserved). Then scan φ ∈ [0, π].
+  - Both pairs: ν₂–ν₃ (E) and ν₁–ν₂ (R2a).
+- **Part 2.** For each of the four NuFIT variants and m_lightest ∈ {0, …, 0.05} eV:
+  - ρ for each trivial CP-parity pattern (α₂₁, α₃₁) ∈ {0, π}²;
+  - ρ_min over continuous α (Nelder–Mead);
+  - the orientation fractions of the odd part at ρ_min;
+  - ρ_θ23: θ₂₃ at data with δ moved to the nearer of ±90°;
+  - ρ_δ: δ at data with θ₂₃ = 45°.
+
+  Two consistency checks are gated: ρ at m_lightest = 0 must not depend on the massless state's phase, and
+  ρ_min ≤ min over the patterns.
+- **Part 3a** (null). Reflection seed (data masses, θ₁₂, θ₁₃; θ₂₃ = 45°; δ = ±90°; four patterns) plus a random odd
+  δm with ‖δm‖ = ρ_min‖m‖: 4000 draws per pattern and sign, at m_lightest ∈ {0, 0.01, 0.03}.
+- **Part 3b** (probe). Reflection seed → E m E with E = diag(1, 1, e^{−η}) (the gate-B exact constant-P flow, P = τ
+  projector). Report the sign of θ₂₃ − 45° for η = ±10⁻⁴, the η that reaches data θ₂₃ (brentq), δ, θ₁₃ and the
+  Δm²₂₁/|Δm²_atm| drift there, and |cos| overlap between the probe's odd part and the data's required odd part.
+  For IO the Takagi columns are relabelled to (ν₁, ν₂, ν₃).
+- **Part 4.** δ = ±90° vs data; |m_ee| for the four trivial patterns.
+
+**Earlier runs of this script (not captured).**
+- Run 1 had two defects. IO angles in Parts 3a/3b were mislabelled: `takagi` sorts masses ascending, so the IO
+  columns were (ν₃, ν₁, ν₂). A local minimum in `refl_rho` gave IO m_l = 0 ρ(0,0) = 0.156, against 0.0757 for the
+  equivalent ρ(0,π). Fixes: relabel IO columns; 24 starts; the two consistency checks above.
+- Run 2 had the η-sign selection in Part 3b inverted when sign(dθ₂₃/dη) < 0, so every IO row read "no η reaches
+  data". Fixed.
+
+Parts 0–3a of run 2 and of the captured run 3 are byte-identical (diffed). Only run 3 is committed.
+
+## T2: validation
+
+Part 0: all checks pass (`run-2026-10-23-t2.txt`):
+- GL Eq. 4: 2.6e-12; Eq. 21: 3.3e-13°; Eq. 22: 3.0e-12; Eq. 13: 4.6e-12;
+- Majorana phases: 2.0e-11;
+- ρ on rephased BMV: ≤ 1.2e-8; generic matrix: 0.377.
+
+Part 2 consistency checks: ρ at m_l = 0 is independent of the massless phase to 2.6e-15 relative;
+max(ρ_min − min rows) = −9.3e-5.
+
+Part 1's dimension counts have closed forms, and the run reproduces them:
+- H_ν, degenerate pair: u(2) ⊕ u(1) = 5 (4 inside the block);
+- m_ν, degenerate pair: o(2) = 1;
+- lifted: 3 (H_ν phases) and 0 (m_ν).
+
+dθ₂₃/dφ = 0.8414·cos(ψ/2) holds row by row (0.5950 at ψ = 90°). There is no external ground truth for Parts 2–3; their
+numbers are exact evaluations on the stated inputs (Parts 2, 4) or sampled (Part 3a: 4000 draws per cell, binomial
+s.e. ≈ 0.008 per pattern and ≈ 0.003 per cell).
+
+## T2: key results
+
+**Part 1: what m_ν carries on E at ε → 0** (NO IC19 U, m_l = 0.01):
+
+| | lifted | degenerate (in pair block) |
+|---|---|---|
+| H_ν frame freedom | 3 | 5 (4) |
+| m_ν frame freedom | 0 | 1 (1) |
+
+| ψ (ν₂–ν₃ relative Majorana phase) | 0 | 90° | 180° | 270° |
+|---|---|---|---|---|
+| dθ₂₃/dφ (deg/deg) | +0.8414 | +0.5950 | 0.0000 | −0.5950 |
+| dθ₁₃/dφ | −0.5538 | −0.3711 | +0.0290 | +0.4121 |
+| solar pair: dθ₁₂/dφ (R2a) | +1.0000 | +0.7071 | 0.0000 | −0.7071 |
+
+The H_ν block directions reach |dθ₂₃/dφ| = 0.8414: that is the obstruction.
+
+Reflection seed, degenerate ν₂–ν₃:
+
+| (α₂₁, α₃₁)/π | X diag | ‖XG − GX‖ | max \|θ₂₃ − 45°\| on φ | θ₁₃ range |
+|---|---|---|---|---|
+| (0,0), (1,1): same ν₂–ν₃ parity | X₂₂ ≠ X₃₃ | 2.00 | 42.17° | 8.52–33.26° |
+| (1,0), (0,1): opposite ν₂–ν₃ parity | X₂₂ = X₃₃ | ≤ 2.3e-9 | 2.1e-14° | 0.067–34.62° |
+
+In the solar pair, θ₂₃ − 45° = 0 along the free direction for every pattern, and θ₁₃ is unmoved (8.52°).
+
+**Part 2: required breaking ρ_min** (ΛCDM-allowed rows; the full table is in the capture):
+
+| variant | m_l = 0 | 0.01 | 0.03 | α* at 0.01 (/π) | dominant odd structure at 0.01 | ρ_θ23 / ρ_δ at 0.01 |
+|---|---|---|---|---|---|---|
+| NO IC19 (48.5, 177) | 0.1320 | 0.0728 | 0.0342 | (−0.062, −0.044) | m_μμ − m_ττ* 0.84 | 0.0620 / 0.0398 |
+| NO IC24 (43.3, 212) | 0.0953 | 0.0451 | 0.0195 | (+0.695, +0.547) | m_μμ − m_ττ* 0.45, Im m_ee 0.20 | 0.0301 / 0.0896 |
+| IO IC19 (48.6, 285) | 0.0623 | 0.0545 | (Σ > 0.12) | (−0.977, −0.943) | m_eμ − m_eτ* 0.67 | 0.0528 / 0.0308 |
+| IO IC24 (47.9, 274) | 0.0502 | 0.0410 | (Σ > 0.12) | (−0.010, −0.006) | m_μμ − m_ττ* 0.93 | 0.0425 / 0.0083 |
+
+ρ falls with m_lightest in every variant.
+
+**Part 3a: matched-norm null.**
+- P(measured octant): 0.497–0.509 over all 12 cells, and 0.477–0.518 per pattern and sign.
+- P(θ₂₃ in 3σ): 0.960–1.000.
+- P(sign cos δ = data): 0.498–0.507.
+- P(|δ − δ_data| ≤ 30°): NO 0.006–0.063, IO 0.266–0.302.
+
+**Part 3b: τ-Yukawa probe.** sign(θ₂₃ − 45°) = sign(η) in NO and −sign(η) in IO, for all four patterns, both signs of
+δ and all m_l, i.e. sign(η)·sign(Δm²_atm). Values at the η that reaches data θ₂₃:
+
+| variant | \|η\| | drift of Δm²₂₁/\|Δm²_atm\| | δ there | θ₁₃ there | overlap with the required odd part |
+|---|---|---|---|---|---|
+| NO IC19 | 0.038–0.378 | −0.37 to +0.16, except (0,1) at m_l 0.03: +16.9 | 80.4–192.4° (+90° seeds; −90° seeds mirror) | 8.55–18.08° | 0.09–0.96 |
+| NO IC24 | 0.018–0.192 | −0.05 to +0.47, except (0,1) at m_l 0.03: +3.11 | 62.3–91.0° (+90° seeds) | 6.53–8.53° | 0.23–0.74 |
+| IO | 0.032–0.377 | +1.89 to +22.6 | 49.2–123.7° (+90° seeds) | 8.62–18.10° | 0.59–0.97 |
+
+**Part 4.**
+- Distance of the data δ from the nearer of ±90°: NO IC19 87°, NO IC24 58°, IO IC19 15°, IO IC24 4°.
+- |m_ee| for the trivial patterns at m_l = 0: NO {0.00150, 0.00371} eV; IO {0.0485, 0.0184} eV (IC19). The full grid
+  is in the capture; it is not scored, because no 0νββ bound was relayed.
+
+## T2: interpretation
+
+Criteria (a)–(e), E = ν₂–ν₃ lifted, obstruction = its ε → 0 limit:
+
+- **(a) Non-inert: yes, partly.** At ε → 0, m_ν leaves 1 of the 4 directions H_ν leaves free on the pair (rigorous;
+  closed-form count). Whether that one direction moves θ₂₃ depends on the pair's relative Majorana phase:
+  0.8414·cos(ψ/2) deg/deg. At opposite CP parity (ψ = π) θ₂₃ is stationary to first order but θ₁₃ still moves
+  (+0.029 deg/deg). At the lifted data point m_ν adds only phases (0 vs 3 directions), with no orientation beyond H_ν.
+- **(b) Data-fixed orientation: no.** θ₂₃ = 45° and δ = ±90° appear only with the reflection as a stated input.
+  - The data need a reflection-odd breaking of ρ ≈ 0.02–0.13, whose orientation (Part 2 fractions) and best CP phases
+    α* change from variant to variant.
+  - The one data-fixed odd direction, the τ-Yukawa splitting, gives an octant set by sign(η)·sign(Δm²_atm), where
+    sign(η) is the model choice. Same structure as T1, now from the reflection seed.
+  - Its overlap with the required breaking is not uniform (0.09–0.97).
+  - In IO it reaches data θ₂₃ only by inflating Δm²₂₁/|Δm²_atm| 2.9–23.6 times.
+- **(c) ε-term eigenframe.** Under reflection (input), a same-parity degenerate ν₂–ν₃ pair has its frame fixed
+  discretely. An opposite-parity pair keeps a free real rotation along which θ₂₃ = 45° exactly while θ₁₃ is free
+  (0.067–34.6°). So with opposite parity the reflection protects θ₂₃ but not the frame; with same parity it fixes the
+  frame. Both statements are conditional on the input symmetry.
+- **(d) Null: not beaten.** Matched-norm random reflection-odd breaking gives the measured octant at chance in every
+  cell, so the reflection framework predicts no octant. Nor does the minimal breaking, which uses θ₂₃ as input by
+  construction.
+- **(e) Scorable without θ₂₃ input: δ = ±90° (sign free).** IO data are 4–15° from −90°; NO data are 58–87° away
+  (NO IC19 δ = 177° is near CP-conserving). |m_ee| gives a discrete set per CP-parity pattern (listed, not scored).
+- **R2a (solar pair):** the same structure. m_ν leaves 1 of 4, with dθ₁₂/dφ = cos(ψ/2). At ψ = π, θ₁₂ is stationary,
+  and the free direction leaves θ₂₃ and θ₁₃ unmoved. The m_ν structure acts on the solar pair at least as strongly as
+  on the atmospheric one.
+
+**What this does not show.**
+- No 3σ (or 1σ) δ_CP ranges were relayed, so "IO near −90°, NO far" is a distance, not a likelihood statement.
+- ρ is one choice of breaking norm (Frobenius, rephasing-minimized).
+- The null's Gaussian distribution on the 6-dimensional odd space is one choice, and P(octant) ≈ 0.5 is forced to
+  first order by δm → −δm.
+- The τ probe is the constant-coupling flow, not full RG with thresholds.
+- Majorana phases beyond the four trivial patterns enter only through Part 1's ψ scan and Part 2's continuous minimum.
+- No charged-lepton-sector reflection model (GL sec. 3) was built. The probe stands in for the leading m_μ ≠ m_τ effect.
+
 ## Canon disposition
 
 None. No `content/` change. The gate draws on `content/framework/flavor-alignment.md` §4 (the v0.20.1 restatement)
@@ -187,5 +344,6 @@ through `files/R1-plan.md` and does not touch it.
 
 ```
 pip install -r calculations/requirements.txt
-python3 calculations/theta23-majorana-phase/majorana_gate.py
+python3 calculations/theta23-majorana-phase/majorana_gate.py      # gate (item #13)
+python3 calculations/theta23-majorana-phase/t2_question.py       # T2 question (item #15), ~15 min
 ```

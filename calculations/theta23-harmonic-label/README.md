@@ -152,6 +152,81 @@ scanned or held fixed; (iv) the scoring functional for (c): eigenframe alignment
 T0's stationary-point class. The question, ground truth, null and refutation will
 be written in this record before the run, once these are set.
 
+## T3 question — written before the run (item #19, 2026-10-23)
+
+Spec: R1-plan.md "T3 question spec (manager ruling, after gate a56d871)", with
+"T3 = D3", "Reshape after T0" and "E for T1..T6". Nothing below has been run when
+this section is committed.
+
+**Stated up front (manager ruling).**
+- Labels go on **flavor states only** (e, μ, τ). Mass-state labels are circular: a
+  Φ̂ diagonal in the mass basis commutes with H_ν, so Q_E is diagonal in the
+  ε-term's frame by construction and "aligns" for every assignment.
+- **No canon assigns lepton harmonics.** The labels are a free input, so criterion
+  (b) fails unless canon fixes them. Logged for Chazz: **"Which harmonic labels do
+  e, μ, τ carry (cycle N and n_e, n_μ, n_τ), if any?"** Everything below is
+  conditional on that answer and scans all assignments in its absence.
+
+**Objects.** U = PDG(θ₁₂, θ₁₃, θ₂₃, δ) with the NuFIT 6.0 central values as relayed
+in `theta23-majorana-phase/t2_question.py:34-40` (paper-crew transcription: four
+variants NO/IO × IC19/IC24, with their 3σ θ₂₃ ranges). "Real SO(2)" is taken as
+δ ∈ {0°, 180°} (real U); the data δ is reported only as the size of the imaginary
+part it adds to the alignment condition (not scored). H_e = diag(m_e², m_μ², m_τ²);
+H_ν = U diag(m_i²) U†. E = span(ν₂, ν₃), the data-tilted atmospheric pair; the
+ε-term is the traceless part of P_E H_ν P_E, whose eigenframe is (ν₂, ν₃) for any
+m₂ ≠ m₃ (checked numerically, so the masses drop out of (c)).
+- Linear: Φ̂ = diag(0, n_μ, n_τ), n_e = 0 (no loss: the eigenframe of P_E Q P_E is
+  invariant under Q → aQ + b𝟙). Only r = n_τ/n_μ enters.
+- Unitary: W = exp(2πiΦ̂/N), scored through its Hermitian parts C = cos(2πΦ̂/N),
+  S = sin(2πΦ̂/N), each separately. By the same affine invariance each enters only
+  through its own ratio r_C = (cos a_τ − 1)/(cos a_μ − 1), r_S = sin a_τ / sin a_μ,
+  a_α = 2πn_α/N.
+
+**Structural facts, verified first** (exact algebra + numerical check):
+(F1) Φ̂ = p(H_e) for a degree-2 polynomial p (Lagrange, distinct m_α), in exact
+rationals and in floats. (F2) On the exact μ–τ plane E₀ = span(e_μ, e_τ),
+P_E₀ f(H_e) P_E₀ is diagonal in (e_μ, e_τ) for every f: frame-degenerate, so D3 acts
+only through the data tilt of E (ν₁'s μ/τ components). (F3) Restricting labels to a
+sector V_m leaves every r unchanged (r(mk) = r(k)), and W on V_m of ℤ_N equals W on
+all of ℤ_{N/m}: sectors add no new frames.
+
+**Score for (c).** Q_E = P_E Q P_E as a real 2×2 in the (ν₂, ν₃) basis. Its
+eigenframe is the ε-frame rotated by χ, tan 2χ = 2q₂₃/(q₂₂ − q₃₃), with χ taken in
+(−45°, 45°] (minimal rotation: one angle mod 90°). The implied frame is U with
+columns 2, 3 rotated by χ; its PDG angles θ₂₃′ (and θ₁₂′, θ₁₃′, which move too) are
+the prediction. Closed form for alignment (χ = 0): r* = −U_μ2U_μ3/(U_τ2U_τ3); for
+C and S the same r* applies to r_C, r_S. Reading B, reported alongside: θ₂₃ free,
+θ₁₂, θ₁₃, δ at data, and θ₂₃ solved from the alignment condition itself (E and Q_E
+built at the same θ₂₃), so data θ₂₃ is not an input. Solar pair (R2a): the same
+with E = span(ν₁, ν₂), r*₁₂ = −U_μ1U_μ2/(U_τ1U_τ2), implied θ₁₂′.
+
+**Ground truth before any novel number.** PDG round trip (angles → U → angles) to
+1e-12; ε-term eigenvectors from data H_ν equal U's columns 2, 3 (both orderings);
+analytic χ equals the eigh-based χ; at r = r*, χ = 0 and θ₂₃′ = data to 1e-12; F1–F3.
+
+**Null (d).** The all-assignments scan: every (N, n_μ, n_τ), N = 2..60, n_μ, n_τ ∈
+{0, …, N−1} (canonical residues), n_μ ≠ n_τ; plus the same scan restricted to each
+sector V_m, m | N, pooled. Each tuple counts once; the distinct-r count is also
+reported. Inert assignments (Q_E ∝ 𝟙_E) are counted and set aside (criterion (a)).
+For each of linear / C / S, per NuFIT variant and δ ∈ {0, 180}: fraction of
+assignments whose θ₂₃′ is in the measured octant, and fraction inside the NuFIT 3σ
+window. Small-denominator test: the r-interval that maps into the 3σ window (and
+the NO IC19 1σ window, the only 1σ relayed) and the smallest denominator q_min of a
+rational inside it, against q_min for windows of the same θ₂₃ width centred on a
+grid of θ₂₃ ∈ [40°, 50°]. Divisor-angle test for C, S: whether the best-fitting
+assignments have unit-numerator angles 360°/d, against the share of unit-numerator
+assignments in the scan.
+
+**Refutation (written now).** D3 fails as a data-fixed θ₂₃ mechanism if any one
+holds: (b) the labels are a free input (holds unless Chazz's answer fixes them);
+the 3σ-window hit fraction over the scan is ≥ 5% (landing in the window is generic);
+the r* interval's q_min sits above the 5th percentile of the centred-window null
+(r* not at a distinguished small-denominator rational); no single assignment lands
+in the 3σ window in all four variants for a fixed δ. D3 is "alive, pending
+canon" only if a small-denominator assignment hits all four variants, beats the
+null at < 5%, and the solar pair reading does not contradict it. A pass on these
+still needs canon to fix the labels for (b).
+
 ## Canon disposition
 
 None. No `content/` change. The gate reproduces canon (selection-rule.md sub-cycle

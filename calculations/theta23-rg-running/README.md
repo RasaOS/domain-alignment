@@ -12,7 +12,7 @@ scripts: [rg_running.py, validate-rg-running.py]
 runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Antusch–Kersten–Lindner–Ratz, NPB 674 (2003) 401, hep-ph/0305273: Eq. (10) dθ₂₃/dt, Eq. (8) dθ₁₂/dt, Eq. (15c) dm₃/dt at θ₁₃=0 to <1e-6 relative; Eq. (9) dθ₁₃/dt with its O(θ₁₃) remainder vanishing linearly (2.8e-4 at θ₁₃=1e-6 rad); one-loop gauge running vs the closed form 1/g²(t) (<1e-9); the ODE for κ vs its exact solution E κ₀ E (<1e-8); the universal α term factors out of the angles (<1e-9°); paper Eqs. (19)–(20) magnitudes (within 25%)]
-verdict: "Fails as a data-fixed θ₂₃ mechanism. The sign of dθ₂₃/dt (running up) is −sign(C)·sign(Δm²_atm), C = −3/2 (SM) / +1 (MSSM); θ₂₃(M_Z) − 45° is reached by running down, so its sign is +sign(C)·sign(Δm²_atm) (corrected #12; see run-2026-10-23-validate.txt). So NO+MSSM gives the upper octant, NO+SM the lower: the octant follows the SM/MSSM choice, which is free, and not phases or tan β. Within ΛCDM-allowed Σm_ν: SM gives |Δθ₂₃| ≤ 0.0026°. MSSM reaches the NuFIT NO-IC19 1σ window [+2.6, +4.2]° only at tan β = 50 with Σ = 0.12 eV (23/64 phase points). Under DESI DR1/DR2 it tops out at +2.03° / +1.79°. At every allowed point θ₁₃(M_Z) ≤ 1.78° against the measured 8.5°, so the μ–τ seed plus running fails jointly on θ₁₃."
+verdict: "Fails as a data-fixed θ₂₃ mechanism, scoped to one-loop running below the lightest seesaw scale from a μ–τ permutation-symmetric seed (PDG rephasing). SM leg: the sign is fixed by data. dθ₂₃/dt (running up) has sign −sign(C)·sign(Δm²_atm), so θ₂₃(M_Z) − 45° has sign +sign(C)·sign(Δm²_atm) (corrected #12; run-2026-10-23-validate.txt), and C = −3/2 gives NO the lower octant. The size is about three orders too small: |Δθ₂₃| ≤ 0.0026° within ΛCDM-allowed Σm_ν, against NuFIT 6.0 3σ θ₂₃ ranges spanning several degrees (NO IC19 41.0–50.5°). MSSM leg (C = +1, NO upper octant): the sign is a model input, not mixing-angle data. The size reaches the NO-IC19 1σ window [+2.6, +4.2]° only at tan β = 50 with Σ = 0.12 eV (23/64 phase points), the most collider-constrained tan β with the loosest cosmology bound. Under DESI DR1/DR2 it tops out at +2.03° / +1.79°. Threshold effects (seesaw or SUSY) enter through Y_ν, whose orientation is not data, so they fail criterion (b) by construction. Consistency check, known: the permutation seed has θ₁₃ = 0, and running reaches at most θ₁₃(M_Z) = 1.78° against the measured 8.5°."
 canon: [drew from content/framework/flavor-alignment.md §4 (v0.20.1 restatement) via files/R1-plan.md criteria; no content/ change]
 register: rigorous (numerical; gate-validated against the paper's analytic RGEs) for the running and the angle/sign results; the test design (μ–τ seed, E = ν₂–ν₃, null, criteria (a)–(e)) is the manager's operationalization (R1-plan.md), not canon; the M_Z coupling inputs are transcribed literature values, not re-fetched
 ---
@@ -50,8 +50,8 @@ E = the ν₂–ν₃ pair lifted to its data value. The solar pair (R2a) is rep
   The M_Z inputs are α_em⁻¹ = 127.95, sin²θ_W = 0.2312, α_s = 0.1181, and running masses
   m_t, m_b, m_τ = 172.1, 2.89, 1.746 GeV. These were transcribed from Xing–Zhang–Zhou 2008
   (arXiv:0712.1419), not re-fetched; PART 5 gives the sensitivity.
-- **Seed and shooting.** At M₁ (1e14 GeV; PART 2 scans 1e10–1e16) the seed is μ–τ symmetric:
-  θ₂₃ = 45°, θ₁₃ = 0, Majorana phases φ₁, φ₂ on an 8×8 grid (0–315°, step 45°).
+- **Seed and shooting.** At M₁ (1e14 GeV; PART 2 scans 1e10–1e16) the seed is μ–τ permutation-symmetric
+  (PDG rephasing: m_μμ = m_ττ, m_eμ = −m_eτ): θ₂₃ = 45°, θ₁₃ = 0, Majorana phases φ₁, φ₂ on an 8×8 grid (0–315°, step 45°).
   fsolve finds (m₁, m₂, m₃, θ₁₂) at M₁ such that at M_Z the masses equal data
   (m_lightest, Δm²₂₁ = 7.49e-5, and Δm²₃₁ = +2.534e-3 for NO or Δm²₃₂ = −2.510e-3 for IO)
   and θ₁₂ = 33.7°. Points with residual > 1e-8 are dropped and counted.
@@ -61,9 +61,12 @@ E = the ν₂–ν₃ pair lifted to its data value. The solar pair (R2a) is rep
 - **Outputs.** θ₂₃(M_Z) − 45°, θ₁₃(M_Z), and the solar-pair shift θ₁₂(M₁) − θ₁₂(M_Z) (R2a).
   Criteria (a)–(c) use Q on E₂₃ = span(ν₂,ν₃) and E₁₂ = span(ν₁,ν₂) in the M_Z mass basis, plus
   the RG-induced rotation inside each pair.
-- **Nulls.** N = 2000 random complex-symmetric μ–τ-odd matrices A, with ‖A‖/‖seed‖ matched to
-  ‖μτ-odd(κ_RG(M_Z))‖/‖κ_RG(M_Z)‖. The μ–τ reflection is the swap combined with τ → −τ, under
-  which the PDG-convention seed is invariant; the seed's odd part is ≤ 2.1e-16 (capture, column
+- **Nulls (unmatched, θ₂₃-only, phases (0,0)).** N = 2000 random complex-symmetric μ–τ-permutation-odd matrices A,
+  with ‖A‖/‖seed‖ matched to ‖odd(κ_RG(M_Z))‖/‖κ_RG(M_Z)‖. Only the norm is matched: draws are not re-shot to the
+  data masses, Δm² or θ₁₂, and only d23 is scored, not θ₁₃. The symmetry is the **μ–τ permutation (PDG rephasing)**,
+  the swap combined with τ → −τ (the code's name "mu-tau reflection" is a misnomer). It is not the Harrison–Scott
+  μ–τ reflection, which is the swap combined with complex conjugation and is T2's object. The PDG-convention seed
+  is invariant under the permutation; the seed's odd part is ≤ 2.1e-16 (capture, column
   odd(M1)). **null-R** puts A in place of the running (seed + A, no RG). **null-A** adds A to the
   running (seed + A, then the same RG).
 
@@ -93,6 +96,10 @@ The committed gate uses h = 10θ₁₃ and shows the linear remainder.
 
 All from `run-2026-10-23.txt`. d23 := θ₂₃(M_Z) − 45°. Targets from the relayed NuFIT 6.0 values: NO IC19 w/o SK
 +3.5° (1σ window [+2.6, +4.2]°), NO IC24 w/ SK −1.7°, IO IC19 +3.6°.
+NuFIT 6.0 θ₂₃ **3σ ranges** (arXiv:2410.05380v2 Table 1, as read by the flavor-obstruction-paper crew; relayed,
+not fetched here): NO IC19 w/o SK 41.0–50.5°, NO IC24 w/ SK 41.3–49.9°, IO IC19 41.4–50.6°, IO IC24 41.5–49.8°.
+The central values (48.5 / 43.3 / 48.6 / 47.9°) are
+those in the paper crew's transcription `analysis/data/nufit6_central.csv` (flavor-paper worktree).
 
 **Running strength** J_τ = ∫C y_τ² dt/16π², M₁ = 1e14: SM −2.80e-5; MSSM tan β = 5 / 10 / 30 / 50:
 +3.32e-4 / +1.31e-3 / +1.28e-2 / +4.55e-2.
@@ -124,7 +131,7 @@ Within one model and ordering the sign never flips over phases, tan β, masses o
 - **Criteria (PART 3).** (a) Q|_E is rank 1: split/max = 0.9950–0.9967 on E₂₃ and 1.000 on E₁₂, so
   not ∝ 𝟙. (b) Q's flavor eigenvector is e_τ, set by the charged-lepton mass ordering. Its sign
   is C, which is set by the model choice.
-- **Null (PART 4)**, NO, phases 0. null-R (random breaking in place of RG): P(d23 > 0) = 0.494–0.525 in
+- **Null (PART 4; unmatched norm-null, θ₂₃ only, phases (0,0))**, NO. null-R (random breaking in place of RG): P(d23 > 0) = 0.494–0.525 in
   every row, against the RG's fixed sign. The fraction of null-R at least as close to +3.5° as the
   RG, Σ = 0.12: tb 50 **0.103**, tb 30 0.000, tb 5/10 0.000, SM 1.000. The SM's RG shift is ≈ 0, so
   every null ties it. null-A (RG + random) keeps the RG's sign: P(d23 > 0) = 1.000 for MSSM Σ = 0.12.
@@ -142,38 +149,56 @@ Within one model and ordering the sign never flips over phases, tan β, masses o
    running down, so sign(θ₂₃(M_Z) − 45°) = +sign(C)·sign(Δm²_atm); the validator capture
    run-2026-10-23-validate.txt confirms the octants at every converged point. The captures are unchanged.)
    plan's refutation clause names "phases / tan β" as free choices. The sign survives that
-   clause literally, but it hangs on the SM/MSSM choice, which is itself free and not data.
+   clause literally. **SM leg:** C = −3/2 and sign(Δm²_atm) are data other than mixing angles, so the sign is
+   data-fixed (NO → lower octant) and criterion (b) passes. **MSSM leg:** the sign follows C = +1, which is a
+   model input, not mixing-angle data.
    The two NuFIT 6.0 NO fits relayed to us also disagree on the octant: IC19 w/o SK gives 48.5°
    (MSSM side) and IC24 w/ SK gives 43.3° (SM side). The octant is therefore not a settled data
    target either.
-2. *Size.* The SM is negligible (|d23| ≤ 0.0026° at Σ ≤ 0.12). The MSSM reaches the IC19 1σ window
+2. *Size.* The SM is negligible (|d23| ≤ 0.0026° at Σ ≤ 0.12). That is about three orders of magnitude below the
+   3σ ranges' widths, so the SM leg is refuted by size under any width, at one loop below the seesaw scale. The MSSM reaches the IC19 1σ window
    only at tan β = 50, Σ = 0.12 eV, and favourable Majorana phases. Under either DESI bound it falls
    short (max +2.03° / +1.79°). The size scales with the free inputs tan β and M₁: +2.64 → +4.99°
-   over M₁ = 1e10 → 1e16 at tb 50.
-3. *Joint failure on θ₁₃.* The μ–τ seed has θ₁₃ = 0. Running generates at most 1.78° under ΛCDM,
+   over M₁ = 1e10 → 1e16 at tb 50. Against the plan's clause ("far below the 3σ width", R1-plan), MSSM rows with
+   tan β ≥ 30 (+0.11 … +1.18° at tb 30, Σ = 0.12; up to +4.21° at tb 50) are **not** far below the 41.0–50.5° NO IC19 3σ range. The
+   MSSM leg is therefore refuted by the sign clause (C is a model input), not by size. tan β = 50 is the corner
+   most constrained by LHC H/A → ττ searches (adversary-2, from memory, not fetched).
+3. *θ₁₃ — consistency check, known.* The μ–τ permutation seed has θ₁₃ = 0 by construction. Running generates at most 1.78° under ΛCDM,
    against the measured 8.5°. No ΛCDM-allowed point that matches θ₂₃ reaches the measured θ₁₃. As a
-   complete high-scale theory, "μ–τ symmetry + running" is excluded by θ₁₃, independently of θ₂₃.
+   complete high-scale theory, "exact μ–τ permutation + running" is excluded by θ₁₃, independently of θ₂₃.
+   This is prior literature (radiative θ₁₃ from zero, AKLR Eq. (9); Xing–Zhao review arXiv:1512.04207, cited from
+   memory by adversary-2). It is scoped to the permutation seed. It says nothing about the Harrison–Scott
+   reflection seed (θ₂₃ = 45°, δ = ±90°, θ₁₃ free), which is T2's object and was not run here.
 4. *Criteria.* (a) passes, since Q|_E is rank 1. (b) passes partly: Q's direction e_τ is
    charged-lepton data, but its sign is model choice. On (c), the RG rotates the whole eigenframe,
    and it rotates the solar pair more than the atmospheric pair (18.77° vs 3.57°, tb 50); it does
-   not single out the ν₂–ν₃ splitting frame. (d) passes on sign: the RG fixes it and the random null
-   splits about 50/50. On closeness to 48.5° it is weak: at the one allowed configuration that
-   reaches the window, 10.3% of matched-norm random breakings land as close. (e) fails: there is a
+   not single out the ν₂–ν₃ splitting frame. (d) is not met as R1-plan defines it (same masses, matched
+   functional class). The PART 4 null is an unmatched norm-null that scores θ₂₃ only at phases (0,0). Its
+   P(d23 > 0) ≈ 0.5 against a fixed RG sign is automatic for any fixed-direction operator, so it carries no
+   information on sign. At the one allowed configuration that reaches the window, 10.3% of norm-matched random
+   breakings land as close; that is not mass-matched and not joint with θ₁₃. (e) fails: there is a
    number, but it lands in the window only for a tuned subset of free inputs and with θ₁₃ wrong.
 
-**Verdict:** fails as a data-fixed θ₂₃ mechanism. The direction (e_τ) comes from data. The sign
-comes from data × model choice. The size comes from free inputs. The μ–τ seed is excluded by θ₁₃.
+**Verdict:** fails as a data-fixed θ₂₃ mechanism, at one loop below the lightest seesaw scale. SM leg: the sign
+is data-fixed and the size is about three orders too small. MSSM leg: the sign is a model input, and the size
+reaches 1σ only at tan β = 50 with Σ = 0.12. The direction (e_τ) comes from data. The θ₁₃ shortfall of the
+permutation seed is a known consistency check, not a D1 result.
 Orienting the solar pair more strongly than the atmospheric pair is recorded as a finding, as
 R1-plan asks.
 
 **What the numbers do NOT show.**
 
+- Scope: one loop, below the lightest seesaw scale. Threshold effects (running between heavy-singlet thresholds,
+  where Y_ν†Y_ν enters κ's RGE; tan β-enhanced SUSY thresholds) act through Y_ν or SUSY spectra whose orientation
+  is not data. They therefore fail criterion (b) by construction, and they can change both size and sign
+  (AKLR-Schmidt hep-ph/0501272, Chun–Pokorski hep-ph/9912210; both cited from memory by adversary-2, not
+  fetched). The 0.0026° is not an SM bound beyond this scope.
 - Nothing beyond one loop. There are no SUSY threshold corrections (tan β-enhanced y_b, y_τ
   corrections are ignored) and no running above M₁ or between seesaw thresholds. The
   type-I seesaw-threshold effects, which Antusch et al. treat in later work, can be larger than
   the below-threshold running and are not modeled here.
-- No θ₁₃ or θ₂₃ uncertainty beyond the relayed numbers. The NuFIT 6.0 3σ θ₂₃ range and the θ₁₃
-  error were not relayed and were not fetched. The "window" is the relayed 1σ only.
+- No θ₁₃ uncertainty. The 3σ θ₂₃ ranges (Key results) were added after the run as relayed literature values.
+  The run's window count uses the relayed 1σ only.
 - No δ_CP target. δ at M_Z is generated by running and not reported or scored.
 - The KATRIN-only rows with tan β ≥ 30 are not physics conclusions. Running there is O(1)
   (θ₁₃ reaches 84.9–87.2°) and most shooting fails; they show only that the one-loop map is non-perturbative
@@ -196,7 +221,7 @@ Validator, item #10: `validate-rg-running.py` → `run-2026-10-23-validate.txt` 
 up to M₁, then down again together with a full 3×3 κ (complex). κ(M_Z) is the RK4 transport, not the exact
 E κ E: transporting a unit matrix gives the transfer factors F_ij, and κ(M_Z) = F ∘ κ(M₁). α is dropped. The
 shooting uses least_squares in log-mass variables; at m_light = 0 the lightest seed mass is fixed at 0 and only
-3 unknowns are solved. Angles come from κκ†. The null uses my own reflection and RNG (seed 7, N = 4000).
+3 unknowns are solved. Angles come from κκ†. The null uses my own μ–τ permutation (PDG rephasing) and RNG (seed 7, N = 4000).
 Shared by construction: the M_Z inputs as transcribed, C = −3/2 / +1, the seed and phase convention, and the
 relayed NuFIT / cosmology numbers.
 
@@ -207,7 +232,7 @@ relayed NuFIT / cosmology numbers.
   printed to 5 s.f.; tolerance 1e-4.
 - F_ij = √(F_ii F_jj) to 2.9e-13, which confirms the E κ E structure independently.
 - Halving the step changes F by 9.5e-14.
-- The seed is reflection-even to 0.0.
+- The seed is μ–τ-permutation-even to 0.0.
 
 **Results (64-point phase grid, M₁ = 1e14).**
 - All 64 points converge in every NO case; IO at m_light = 0, tan β ≥ 30 converges at 63/64.
@@ -226,7 +251,7 @@ at phases 0, Σ = 0.12 gives:
 | MSSM tan β = 30 | 0.499 | 0.524 | 0.000 | 0.000 |
 | MSSM tan β = 50 | 0.504 | 0.510 | 0.111 | 0.103 |
 
-All agree within 4σ binomial. The μ–τ seed's RG shift sits at +4.21°: a matched-norm random breaking reaches
+All agree within 4σ binomial. The μ–τ seed's RG shift sits at +4.21°: a norm-matched (otherwise unmatched) random breaking reaches
 it about 1 time in 10 and gets its sign right half the time.
 
 **(2) Sign rule: the numbers agree, the formula as written does not.** At every converged point, NO gives SM −
@@ -262,3 +287,16 @@ not match or are not covered: the record says the phase convention is in "App. B
 conventions in A.1–A.2 (pointer only, not checked against the PDF by me); the formulas file lists Eq. (15–18) generically
 and does not transcribe Eq. (15c), so the record's Eq. (15c) dm₃/dt gate is not cross-checked by it. I did not re-read the
 arXiv paper. Source of this check: reading the two texts side by side, not a committed run.
+
+**Record edits (#14, validator-2; adversary-2 challenge `files/R1-T1-challenge.md`, all six items adopted by the
+manager).**
+1. The verdict is split into an SM leg and an MSSM leg.
+2. The scope is "one loop, below the lightest seesaw scale"; threshold effects fail (b) by construction.
+3. θ₁₃ is relabelled a known consistency check, scoped to the permutation seed.
+4. "μ–τ reflection" is renamed μ–τ permutation (PDG rephasing).
+5. The null is relabelled unmatched, θ₂₃-only, phases (0,0), and "(d) passes on sign" is struck.
+6. The NuFIT 6.0 3σ θ₂₃ ranges are added (the paper crew's reading of Table 1).
+
+No number changed and no capture was edited. "About three orders" is the manager's wording (item #14), comparing 0.0026° with
+the several-degree 3σ ranges. The code (`rg_running.py`) still says "mu-tau reflection"; it was left untouched, because
+editing the script would orphan its capture.

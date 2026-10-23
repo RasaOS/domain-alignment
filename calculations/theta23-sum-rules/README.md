@@ -4,15 +4,16 @@ title: "Do the TM1/TM2 (and TM²/TM³, Petcov) sum rules, with the QLC and D11 p
 question: "GATE (item #38): do first-principles TM1 and TM2 reproduce Albright–Rodejohann Eqs 14–16, 20, 22–25 and King–Luhn (3.34)–(3.39) to 1e-12; does Petcov 1405.6006 Eq 30 reproduce its Eq 31 gate number; does the μ–τ reflection point sit inside TM1/TM2; do Minakata–Smirnov hep-ph/0405088 Eqs 30–47 hold for both QLC orders with PDG 2024 CKM; and do the adversary's hand numbers (K, θ₂₃(δ) at best-fit δ, uniform-δ fraction, Haar fraction) reproduce? QUESTION (pre-registered below, not run): with θ₁₃, δ from NuFIT 6.0, where does each rule put θ₂₃, and does it beat a Haar null?"
 date: 2026-10-23
 logged: 2026-10-23
-session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7)
+session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7; calculator-7, item #42 scored run)
 authors: [CKR (direction), calculator-5 (implemented)]
-status: ongoing (gate complete; D7 scored question pending the 2D χ² tables)
+status: ongoing (gate complete; D7 scored question run once on Valencia 2020 grids, NOT NuFIT 6.0; NuFIT-grid rerun open)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
 scripts: [sum_rules_gate.py, validate-sum-rules.py]
 runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy, sympy (validator script only)]
-ground-truth: [Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
-verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; NOT reproduced: MS order-1 Eq 36 (definition of Γ_δ needed). D7 scored question pending."
+ground-truth: [Valencia 2020 stated NO minimum (sin²θ₂₃ = 0.574, δ/π = 1.08) reproduced by the 1D and 2D grids; 2D profiled over one axis = the 1D profile; synthetic-paraboloid interpolation bound; analytic Haar marginals vs the QR sampler; Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
+verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; NOT reproduced: MS order-1 Eq 36 (definition of Γ_δ needed). D7 scored question run on the Valencia 2020 grids (labelled, not NuFIT 6.0): see 'D7 scored run' - by the registered rule p×10<0.05 the θ₂₃(δ) line is 'special' for TM1 (IO), TM2 (NO, marginal 0.038–0.045), Petcov variants (IO); the rule is weak (a control shows a one-parameter family of curves does as well); no verdict on NuFIT."
+data: [data/valencia-2020/ (PROVENANCE.md, SHA256SUMS-files.txt) - Zenodo 4726908]
 canon: [files/R2-plan.md 'D7 (+ D11 PART)' and 'Plan-check answers'; drew from calculations/theta23-harmonic-label (NUFIT table), theta23-majorana-phase (μ–τ reflection); no content/ change]
 register: rigorous for the gate (exact algebra at 1e-12 to 1e-16, first-order MS formulas to stated tolerance); the pre-registered question is the manager's operationalization, not canon
 ---
@@ -135,6 +136,80 @@ against R2-plan.md 'Plan-check answers':** items 1, 2, 3, 4, 5, 6, 9, 10 present
 in the gate capture (now supplied here); (9) the manager's precision (270° inside all four δ 3σ ranges, 90° outside) is not
 written into the D11 paragraph; (10) the plan answer's list also names CSD(n) and modular models, which the record defers
 to other topics (stated, acceptable). Haar conditioned on θ₁₃ ∈ (8.0°, 9.2°): 0.1599 on 4885 samples (consistent with 0.167 within 1.4 se).
+
+
+## D7 scored run (item #42, calculator-7): Valencia 2020 grids, **not NuFIT 6.0**
+
+Every number in this section is "Valencia 2020 2D χ², not NuFIT 6.0" (Zenodo 4726908; `data/valencia-2020/PROVENANCE.md`).
+Run: `run-2026-10-23-d7-scored.txt` (script `sum_rules_d7_scored.py`; 29 gate PASS, 0 FAIL, exit 0). Pre-registration above was
+not changed; where the run departs from it, the departure is listed under "Departures".
+
+### Method (as run)
+- Gate formulas (R, pdg_matrix, extract, TM1/TM2 rules, Petcov Eq 30) are loaded from `sum_rules_gate.py` by AST.
+- ΔΧ² is bilinear on the grid (coordinates clamped to the box: understates χ² outside, favours the rule). Box:
+  sin²θ₂₃ ∈ [0.35, 0.70], δ/π ∈ [0, 2]; sin²θ₁₂ ∈ [0.15, 0.5], sin²θ₁₃ ∈ [0.01, 0.035].
+- Rule curves at the ordering's best-fit sin²θ₁₃ (and sin²θ₁₂ for Petcov): TM1 θ₂₃ = ½ atan2(K, −cos δ), TM2 ½ atan2(K₂, cos δ),
+  TM² / TM³ constant in δ, Petcov: cos δ = Eq 30(θ₂₃) scanned over the box, both δ branches. Cos δ only, so the sign convention of δ drops out;
+  assumes Valencia δ is PDG δ_CP (not checked against the paper).
+- **S** = min ΔΧ² along the curve over the δ 3σ set (1D ΔΧ² < 9). **p** (line b) = area fraction of the (sin²θ₂₃, δ) plane
+  (sin²θ₂₃ flat on [0,1], δ flat) with ΔΧ² ≤ S; the Haar null factorizes so conditioning on θ₁₃, θ₁₂ in 3σ does not change it
+  (QR vs analytic sampler: KS tests in the gate). Area and 2×10⁶-draw MC agree to the 4th decimal.
+- Line (a): TM1/TM2 pre-registered form: rule sin²θ₁₂ at best-fit θ₁₃ vs the 1D best fit, p = fraction of flat sin²θ₁₂ at least as close.
+  A 2D version (curve in the sin²θ₁₂–sin²θ₁₃ plane, Haar weight 2(1−x) on sin²θ₁₃) is also in the capture. QLC (D8 PART): exact matrices, Γ = diag(1,1,e^{ig}),
+  g scanned; 2D point score.
+- Family-wise: p × N_trials, N_trials = 10, "special" iff < 0.05. Orderings are reported separately (taking the better would add a factor 2).
+
+### Key results
+Gate 6 (Valencia 1D vs the relayed NuFIT IC19/IC24 table; NuFIT 6.0 Table 1 itself not in hand): Valencia NO best fit sin²θ₂₃ = 0.574
+(θ₂₃ = 49.26°), δ = 194°, 3σ θ₂₃ 41.2–51.3°, δ/π 3σ 0.712–1.994; IO 0.5775 (49.46°), δ = 288°, 3σ 41.2–51.3°, δ/π 1.111–1.959.
+Valencia − relayed: θ₂₃ +0.76° (NO IC19) / +5.96° (NO IC24) / +0.86° (IO IC19) / +1.56° (IO IC24); δ +17 / −18 / +3 / +14°; θ₁₃ within 0.03°;
+θ₁₂ +0.65°. The stated NO minimum (0.574, 1.08) is reproduced by the 1D and 2D grids. The grid is IC19-like: it sits near the IC19 rows
+and 6° above the IC24 NO θ₂₃, so the NuFIT 6.0 NO answer may differ materially.
+
+| Line | Rule | NO: S, p, p×10 | IO: S, p, p×10 |
+|---|---|---|---|
+| (b) θ₂₃(δ) | TM1 | 5.48, 0.0187, 0.187 | 0.034, 0.0001, 0.001 |
+| (b) | TM2 | 1.44, 0.0038, **0.038** | 3.77, 0.0123, 0.123 |
+| (b) | TM² | 7.57, 0.0425, 0.425 | 8.08, 0.0345, 0.345 |
+| (b) | TM³ | 7.39, 0.0398, 0.398 | 8.07, 0.0345, 0.345 |
+| (b) | Petcov TBM / GRA / GRB / HG | 4.63 / 5.59 / 4.27 / 5.88; p×10 0.146 / 0.194 / 0.132 / 0.216 | 0.51 / 0.10 / 0.81 / 0.86; p×10 0.016 / 0.003 / 0.025 / 0.027 |
+| (a) θ₁₂(θ₁₃) | TM1 | 2D S 0.01; pull +0.02σ; p (1D) 0.0007, ×10 = 0.007 | S 0.00; +0.01σ; 0.0003, 0.003 |
+| (a) | TM2 | 2D S 1.98; pull +1.39σ; p (1D) 0.0457, ×10 = 0.457 | S 1.99; +1.39σ; 0.0458, 0.458 |
+| (a) D8 | QLC order 1 (g free) | S 5.29 (g = 5.89), p×10 0.004 | S 4.31, 0.003 |
+| (a) D8 | QLC order 2 | S 339.03 (sin²θ₁₃ = 0.00056), p×10 0.161 | S 353.48, 0.164 |
+
+Resolution/robustness (all in the capture): S moves by ≤ 0.11 under cubic/decimated-grid/curve-density changes for all rules; nearest-neighbour is the outlier
+for TM2 (NO 1.10 vs 1.44, IO 3.37 vs 3.77), and at S ≲ 1 the spread is TM1 IO 0.00–0.05, Petcov IO 0.07–0.18 (GRA), 0.45–0.56 (TBM). Over the θ₁₃ 3σ range S(TM2 NO) spans 1.17–1.67; at the worst S of all
+variants p×10 = 0.045 (still < 0.05, barely). TM1 IO at its worst S: 0.001; Petcov IO variants: 0.017 / 0.005 / 0.027 / 0.033.
+The p×10 < 0.05 set: TM1 (IO), TM2 (NO), Petcov all four (IO) on line (b); TM1 (both), QLC order 1 (both) on line (a).
+Mu-tau reflection point (D11): δ/π = 0.5: 1D ΔΧ² 15.94 (NO) / 38.98 (IO), outside the 3σ set; δ/π = 1.5: 4.87 (NO) / 0.31 (IO), inside; 2D ΔΧ²
+at (sin²θ₂₃ = 0.5, δ/π = 1.5) = 10.39 (NO) / 8.80 (IO). Octant: Δχ²(wrong octant) 5.81 (NO) / 6.43 (IO); ΔΧ² at sin²θ₂₃ = 0.5 is 7.76 / 8.48.
+Rule θ₂₃ at best-fit δ: NO TM1 0.298 (lower octant, data upper), TM2 0.602, TM² 0.511, TM³ 0.489; IO TM1 0.570, TM2 0.467, TM² 0.511, TM³ 0.489.
+Exploratory control (added after seeing run 1; not pre-registered): replacing K by a different constant in the same curve shape gives S ≤ S_rule for
+52% of K (NO TM1), 13% (NO TM2), 14% (IO TM1), 68% (IO TM2), K log-uniform in [0.2, 20].
+
+### Interpretation
+**Shows.** On the Valencia 2020 grids, TM1 (IO), TM2 (NO, marginally), the four Petcov variants (IO), and on line (a) TM1 and QLC order 1 pass the registered
+p×10 < 0.05 test; TM², TM³, TM1 (NO), TM2 (IO), Petcov (NO), TM2 on line (a), and QLC order 2 do not (QLC order 2 predicts sin²θ₁₃ = 0.00056, ΔΧ² > 300).
+TM1's line (a) agreement is its sin²θ₁₂(θ₁₃) = 0.318 against 0.318. TM² and TM³ are pinned to sin²θ₂₃ ≈ 0.511 / 0.489 and score S ≈ 7.4–8.1 on both orderings; they are not 'special'.
+**Does not show.** (1) Anything about NuFIT 6.0: these grids are 2020, with the θ₂₃ best fit 6° above the relayed IC24 NO value; every verdict can move. (2) That the p test is discriminating:
+p only measures the area of the plane at least as good as the curve's best point, so any curve through the best-fit region gets a small p; the exploratory control shows a one-parameter
+family of same-shape curves reaches S ≤ S_TM1(IO) for 14% of K and S ≤ S_TM2(NO) for 13%, i.e. 'special' on this p is not evidence that the specific K is selected (no look-elsewhere correction for the curve's shape is in the registered test). (3) The IO rows carry no preference of IO over NO: ΔΧ² is relative to each ordering's own minimum
+(global NO/IO offset not in these files). (4) Octant: reported, not scored; TM1 NO is in the opposite octant from the data, TM2 IO too. (5) TM²/TM³ definitions remain inferred (gate caveat). (6) The (c) band score
+is a 2-cell Valencia analog only (the NuFIT 4-cell variants and their δ ranges are not available), and the Petcov curve was scanned only inside the grid box, so (c) is n/a for Petcov. (7) Petcov best-fit-δ θ₂₃ roots lie outside
+the 3σ window or do not exist (capture, (d)).
+
+### Departures from the registration
+- Variants: Valencia has NO and IO only (no IC19/IC24); the 4-cell band score became a 2-cell analog.
+- θ₁₂/θ₁₃ 3σ ranges and σ(sin²θ₁₂) taken from the Valencia 1D profiles (Δχ² < 9, < 1), not NuFIT.
+- Line (a) for TM1/TM2 is scored in the registered 1D form for the verdict, plus a 2D form; QLC by the 2D point (no θ₁₃ input).
+- Exploratory control added after run 1. Nothing else about the scored question was changed after the first run.
+
+### Reproduce (D7 scored run)
+```
+pip install -r calculations/requirements.txt
+python3 calculations/theta23-sum-rules/sum_rules_d7_scored.py
+```
 
 ## Canon disposition
 

@@ -8,11 +8,11 @@ session: crew/flavor-obstruction-lab (calculator, item #2 / R1-T0)
 authors: [CKR (direction), calculator (implemented)]
 status: complete
 version-context: "v0.27.0 → none (calculation alone; no version bump)"
-scripts: [verify_theta23_obstruction.py, premise_check.py, validate-premise-check.py, crosscheck-paper-audit.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt, run-2026-10-23-crosscheck.txt]
+scripts: [verify_theta23_obstruction.py, premise_check.py, validate-premise-check.py, crosscheck-paper-audit.py, validate-challenge-runs.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt, run-2026-10-23-crosscheck.txt, run-2026-10-23-challenge.txt]
 requires: [python3, numpy]
 ground-truth: [paper-v2 closed forms tex:293-297 (Tr(H_e H_ν(θ)) = 2c_ec_ν + ½δ_eδ_ν cos2(θ+ψ₀)) and tex:343-344 (𝓔 = ½δ_e²δ_ν² sin²2(θ+ψ₀)) to <1e-12; 𝓔 ≡ 0 at exact degeneracy; the paper's own verify_theta23_obstruction.py run unmodified (exit 0)]
-verdict: "Premise holds only under R1-as-an-assumption (H_ν|_E ∝ 1 on the μ–τ plane), which the data-fed H_ν violates (gap/mean 1.1–1.9); under the data-forced R2 the free rotation is θ₁₂, not θ₂₃ (|U_e3|,|U_μ3|,|U_τ3| unchanged to 0.0), and the only rotation that would move θ₂₃ (ν₂–ν₃, R2b) needs m₂≈m₃, which gives Σm_ν ≥ 0.33 eV, over all three cosmological bounds."
+verdict: "The premise holds only under R1 taken as an assumption (H_ν|_E ∝ 1 on the μ–τ plane), and there only for E-restricted functionals; ‖[H_e,H_ν]‖² in the full 3×3 is not a single cosine. The data-fed H_ν violates the premise (gap/mean 1.1–1.9). Under the data-forced R2a the free rotation is θ₁₂, not θ₂₃ (|U_e3|, |U_μ3|, |U_τ3| unchanged to 0.0). The rotations that move θ₂₃ (ν₂–ν₃, and also ν₁–ν₃) need ν₃ degenerate with a solar state. For ν₂–ν₃ in ΛCDM cosmology, Σm_ν ≤ 0.12 / 0.072 / 0.064 eV forces ε₂₃ ≥ 0.61 / 1.23 / 1.37 (NO), i.e. maximal splitting. The cosmology-independent KATRIN bound m_β < 0.45 eV does not exclude it: it allows ε₂₃ ≥ 0.006."
 canon: [drew from the Flavor paper v2 (untracked, ~/rAI/Flavor, not registered); content/framework/flavor-alignment.md §4/Thm 3 (v0.20.1 restatement) and spectral-triple.md untouched; no content/ change]
 register: rigorous (numerical; gate-validated) for the closed-form, harmonic, rotation and mass-arithmetic results; the data-feed to R1/R2 is the manager's operationalization (R1-plan.md), not canon
 ---
@@ -68,7 +68,7 @@ Passed before any other number (capture, `premise_check.py` header):
 | max‖𝓔(θ) − ½δ_e²δ_ν² sin²2(θ+ψ₀) (tex:343-344)‖ | 1.243e-14 (< 1e-12) |
 | 𝓔 at exact degeneracy | 0.000e+00 |
 | 3×3 embedding vs closed forms | 1.776e-15 / 1.243e-14 |
-| unmodified paper verifier | all checks PASS, exit 0 |
+| unmodified paper verifier | all checks PASS, exit 0. Its Prop. 1 loop is vacuous (`t` is unused; paper-crew audit, gate) and is not counted. Prop. 1 (H_ν invariant under rotation inside an exactly degenerate pair) rests on validator check (3) in `run-2026-10-23-validate.txt` (<1e-15) and cross-check (A) in `run-2026-10-23-crosscheck.txt` (≤8.7e-19). |
 
 ## Key results
 
@@ -116,32 +116,84 @@ U → U R₂₃(φ): the third column changes by up to 0.4905; θ₂₃ 48.50 �
 | 0.01 | 0.34879 | 1.05009 | 0.35249 | 1.06445 |
 | 0.001 | 1.10826 | 3.32596 | 1.11971 | 3.36133 |
 
-Hierarchical reference sums: NO (m₁=0) 0.05899 eV; IO (m₃=0) 0.10094 eV.
+Hierarchical reference sums: NO (m₁=0) 0.05899 eV. IO (m₃=0): **0.09945 eV**
+(`run-2026-10-23-challenge.txt`). The 0.10094 eV printed in `run-2026-10-23.txt` comes from a sign slip in the
+sanity line (`premise_check.py:255` uses m₁² = |Δm²₃₂| + Δm²₂₁). In inverted ordering m₁ < m₂, and the ε table
+itself uses m₁² = m₂² − Δm²₂₁, which matches to 1.5e-13. The capture is not edited. No conclusion changes:
+0.09945 is still above 0.072 and 0.064.
+
+**Inverted: minimum ε allowed by each bound** (`run-2026-10-23-challenge.txt`; ε = |m_j−m_i|/mean of the pair,
+which is monotone decreasing in m_lightest, so a Σ bound sets a floor on ε):
+
+| bound (ΛCDM, relayed) | NO m_lightest | NO min ε₁₂ / ε₂₃ / ε₁₃ | IO m_lightest | IO min ε₁₂ / ε₂₃ / ε₁₃ |
+|---|---|---|---|---|
+| Σ < 0.12 | 0.03007 | 0.0398 / 0.6081 / 0.6440 | 0.01571 | 0.0138 / 1.0789 / 1.0691 |
+| Σ < 0.072 | 0.00867 | 0.3423 / 1.2263 / 1.4196 | IO excluded (Σ_min 0.09945) | — |
+| Σ < 0.064 | 0.00398 | 0.8214 / 1.3652 / 1.7078 | IO excluded | — |
+| (m_lightest = 0) | 0 | 2.0000 / 1.4132 / 2.0000 | 0 | 0.0151 / 2.0000 / 2.0000 |
+
+The IO rows of the ε table above are therefore redundant for 0.072 and 0.064.
+
+**Cosmology-independent check: KATRIN 2024, m_β < 0.45 eV (90% CL, arXiv:2406.13516, relayed and not
+re-fetched).** m_β = √(Σ|U_ei|² mᵢ²) for the ε₂₃ rows: NO 0.10536 / 0.19942 / 0.34890 / 1.10830 eV and
+IO 0.11718 / 0.20735 / 0.35588 / 1.12078 eV for ε = 0.1 / 0.03 / 0.01 / 0.001. KATRIN allows ε₂₃ ≥ 0.00604 (NO)
+and 0.00623 (IO). The ε = 0.1, 0.03 and 0.01 rows are **allowed** by KATRIN; only ε = 0.001 is excluded. The
+exclusion of m₂ ≈ m₃ is therefore a ΛCDM-cosmology statement.
+
+**Solar test extended by ν₁–ν₃ (`run-2026-10-23-challenge.txt`).** U → U R₁₃(φ) moves θ₂₃. In T0's sign
+convention: θ₂₃ 48.50 → 54.28 → 67.74 → 80.42 → 29.00° and θ₁₃ 8.50 → 16.76 → 32.64 → 51.86 → 55.37° for
+φ = 0, 10, 30, 60, 90°, with column 2 unchanged (0.0). The adversary's hand number (φ = 10°: θ₂₃ 42.7, θ₁₃ 16.8,
+|U_μ3| 0.650, |U_τ3| 0.703) is reproduced as θ₂₃ 42.72, θ₁₃ 16.76, 0.650, 0.703 under PDG-sign U₀ with +R₁₃.
+The direction of the θ₂₃ shift depends on the sign convention; that θ₂₃ moves does not.
+
+**Wider functional class (`run-2026-10-23-challenge.txt`; m₁ = 0.03, ψ_e ∈ {0, 0.3, 0.7, 1.1}).** The run
+added Tr(H_e²H_ν²), ‖[H_eH_νH_e, H_ν]‖² and the CP-odd Im Tr([H_e,H_ν]³), at δ = 0 and δ = 197°. PMNS θ₂₃ at
+the minimiser:
+- R1, all six CP-even invariants: 89.88–90.00° at both δ.
+- R2b: 89.96–90.00° (δ = 0) and 88.38–89.28° (δ = 197°).
+- R2a: unchanged, 48.50 / 31.31 / 8.39 / 14.53°, set by U_e.
+- The CP-odd invariant is identically 0 at δ = 0. At δ = 197° its range is 1.9e-13 and its R1 minimiser sits at
+  θ₂₃ = 45.00° for every ψ_e. This is a signed functional, and J ∝ sin 2θ₂₃ is extremal at 45°: a consistency
+  check, not a finding.
+
+H_e is still real (a real ψ_e rotation). For complex H_e|_E see cross-check (C) below.
 
 ## Interpretation
 
 **What the numbers show.**
-- The paper's closed forms and the verifier are reproduced; the obstruction is a correct statement
-  *about an operator with H_ν|_E ∝ 𝟙*.
+- The paper's closed forms and the verifier are reproduced. Under H_ν|_E ∝ 𝟙, Prop. obstruction holds:
+  H_ν is invariant. Thm. single-invariant and the frozen stationary set hold for **E-restricted functionals**
+  (the 2×2 restriction, or a block-decoupled 3×3). In the full 3×3 with a tilted H_e the trace functionals keep
+  the one-cosine form, but ‖[H_e,H_ν]‖² does not. It picks up an unlocked k=2 term, its asymmetry/range is
+  5.6e-3, and its minima (62.24°/152.09°) are nonzero and unequal. Sources: paper-crew audit (i), reproduced in
+  cross-check (B) below (`run-2026-10-23-crosscheck.txt`).
 - With the data-fed H_ν, no reading has H_ν|_E degenerate except R2a **at m₁ ≳ 0.03 eV**
   (gap/mean 0.08); at m₁ = 0 R2a is maximally non-degenerate (2.0). "Δm²₂₁/Δm²₃₁ ≈ 0.03" is a ratio of
   splittings to each other, not the pair's splitting relative to its own mean m².
 - R1: the exact-μτ-plane reading does not satisfy the obstruction's hypothesis (gap/mean 1.1–1.9), so θ is
   not a flat direction; the functional is non-flat and its minimiser, ψ_e-independently, sets PMNS θ₂₃ to the
-  aligned value (≈90°), consistent in kind with Thm 2 ("exact alignment"), not with 48.5°. θ* itself tracks the
-  external ψ_e one-for-one. No harmonic fixes θ without U_e (refutation (i) not met).
+  aligned value (≈90°), not 48.5°. *Consistency check, not a finding:* this is the paper's Lemma/Thm "monotone"
+  and canon since v0.20.1. *Consistency check:* θ* tracks the external ψ_e one-for-one by weak-basis covariance
+  (the paper's ψ₀, tex:294). Refutation (i) is not met, and no relational functional could meet it, since every
+  such functional depends on θ only relative to U_e.
 - R2a: the rotation the degeneracy leaves free is U → U R₁₂(φ), which moves θ₁₂ and leaves |U_e3|, |U_μ3|, |U_τ3|
-  exactly fixed. In data the free rotation is **not** θ₂₃ (refutation (ii) met for the data-forced pair).
-- R2b: the rotation that does move θ₂₃ is ν₂–ν₃, and it also moves θ₁₃ and the third column; it needs
-  m₂≈m₃. At ε = 0.1 Σm_ν = 0.327 (NO) / 0.341 (IO) eV, rising as ε falls — above 0.12, 0.072 and 0.064
-  (refutation (iii) met). The NuFIT/Δm² inputs are as relayed.
+  exactly fixed. *Consistency check:* in PDG form, U R₁₂(φ) = R₂₃R₁₃R₁₂(θ₁₂+φ), so the third column is fixed by
+  construction; θ₁₂ is unphysical at Δm²₂₁ = 0 (textbook). In data the free rotation is **not** θ₂₃ (refutation
+  (ii) met for the data-forced pair).
+- R2b: ν₂–ν₃ moves θ₂₃, and it also moves θ₁₂, θ₁₃ and the third column (cross-check (A)). It needs m₂ ≈ m₃.
+  ν₁–ν₃ moves θ₂₃ as well (extended solar test above). Either way, θ₂₃ moves only if ν₃ is degenerate with a
+  solar state. At ε = 0.1, Σm_ν = 0.327 (NO) / 0.341 (IO) eV, rising as ε falls. That is above 0.12, 0.072 and
+  0.064 in ΛCDM, and inverted: those bounds force ε₂₃ ≥ 0.61 / 1.23 / 1.37 (NO). Refutation (iii) is met **in
+  ΛCDM only**: KATRIN's m_β < 0.45 eV allows ε₂₃ ≥ 0.006. The NuFIT, Δm², cosmology and KATRIN inputs are as
+  relayed.
 
 **What they do not show.**
 - They do not show the paper's θ₂₃ claim is wrong *as a statement about the abstract E ⊗ degenerate-H_ν model*;
   that is the gate. They show it does not transfer to the data-fed H_ν.
 - H_e = diag(m_ℓ²) rotated by R₂₃(ψ_e), δ_CP = 0, NO m₁ ∈ {0, 0.03} and the R2 → "U R_E(θ) with fixed D"
-  family are my operationalization of R-readings (R1-plan.md), not canon; other H_e (non-μτ-block, complex)
-  were not run.
+  family are my operationalization of the R readings (R1-plan.md), not canon. The validator added δ = 197° and
+  two more invariants (above). A complex H_e|_E was run only in the 2×2 (cross-check (C)), and non-μτ-block H_e
+  was not run.
 - The "minimiser" results use a grid (≈0.01°) and a minimum over θ∈[0,π); maxima/saddles not reported.
 - Cosmological bounds and NuFIT numbers are relayed, not re-fetched; bounds are model-dependent (ΛCDM).
 - Not tested: whether another Q on E (D1–D6) fixes θ — that is T1..T6.
@@ -233,4 +285,5 @@ python3 calculations/theta23-premise-check/verify_theta23_obstruction.py
 python3 calculations/theta23-premise-check/premise_check.py
 python3 calculations/theta23-premise-check/validate-premise-check.py   # validator
 python3 calculations/theta23-premise-check/crosscheck-paper-audit.py   # validator, vs paper-crew audit
+python3 calculations/theta23-premise-check/validate-challenge-runs.py  # validator, adversary-challenge runs
 ```

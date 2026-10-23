@@ -1,0 +1,90 @@
+# calculations run capture - topic: theta23-sum-rules
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-sum-rules/sum_rules_gate.py   (python3 = crew venv)
+
+# D7 gate: sum rules, Petcov, mu-tau reflection, QLC, hand numbers
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+PART 0  validation of the extraction (round trip PDG -> moduli+J -> PDG)
+  [PASS] extraction reproduces the input PDG parameters: 2000 draws, max 5.7e-14
+  [PASS] PDG matrix has U_e3 = s13 e^{-i delta}: 
+  [PASS] U_TBM column 1 moduli squared = (2/3, 1/6, 1/6); column 2 = (1/3,1/3,1/3): 
+
+PART 1  TM1 = U_TBM R23(theta; psi)  (AR Eqs 22-25, KL 3.34-3.36)
+  [PASS] TM1 keeps |U_a1|^2 = (2/3, 1/6, 1/6): 3000 draws, max 1.1e-16
+  [PASS] AR Eq 23 sin^2 th12 = (1-3|Ue3|^2)/(3(1-|Ue3|^2)) (exact form): max 2.8e-16
+  [PASS] AR Eq 24 cos d tan 2th23 = -(1-5|Ue3|^2)/(2 sqrt2 |Ue3| sqrt(1-3|Ue3|^2)) (exact form): max |cos d sin2th23 + K cos2th23| 1.4e-14
+  [INFO] AR Eq 25 residuals with psi -> id: |Ue3|^2: 6.9e-17  sin^2th23: 7.7e-01  sin^2th12: 3.3e-16  J: 2.8e-17
+  [INFO] AR Eq 25 residuals with psi -> neg: |Ue3|^2: 6.9e-17  sin^2th23: 7.7e-01  sin^2th12: 3.3e-16  J: 1.2e-01
+  [INFO] AR Eq 25 residuals with psi -> pi: |Ue3|^2: 6.9e-17  sin^2th23: 5.6e-16  sin^2th12: 3.3e-16  J: 1.2e-01
+  [INFO] AR Eq 25 residuals with psi -> pineg: |Ue3|^2: 6.9e-17  sin^2th23: 5.6e-16  sin^2th12: 3.3e-16  J: 3.5e-17
+  [PASS] AR Eq 25 reproduced to 1e-12 under at least one psi convention: matching convention(s): ['pineg']
+  [PASS] KL (3.34) c12 c13 = sqrt(2/3): max 2.2e-16
+  [PASS] KL (3.35) |c23 s12 + s13 s23 c12 e^{i d}| = 1/sqrt6: max 3.9e-16
+  [PASS] KL (3.36) |s23 s12 - s13 c23 c12 e^{i d}| = 1/sqrt6: max 3.3e-16
+  [INFO] AR Eq 24 expansion check at |Ue3|^2 = 0.0225: exact -K = -2.166246, first-order form -2.171407
+
+PART 2  TM2 = U_TBM R13(theta; psi)  (AR Eqs 14-16, 20; KL 3.37-3.39)
+  [PASS] TM2 keeps |U_a2|^2 = 1/3 (AR Eq 14): max 1.7e-16
+  [PASS] AR Eq 15 sin^2 th12 = 1/(3(1-|Ue3|^2)): max 2.8e-16
+  [PASS] AR Eq 16 cos d tan 2th23 = 2 cos th13 cot 2th13 / sqrt(2-3 s13^2): max |cos d sin2th23 - K cos2th23| 3.9e-14
+  [PASS] AR Eq 16 cos d tan 2th23 = (1-2|Ue3|^2)/(|Ue3| sqrt(2-3|Ue3|^2)): max |cos d sin2th23 - K cos2th23| 3.9e-14
+  [INFO] AR Eq 20 residuals with psi -> id: sin2theta: 4.4e-16  sin^2th23: 5.7e-01  J: 2.8e-17
+  [INFO] AR Eq 20 residuals with psi -> neg: sin2theta: 4.4e-16  sin^2th23: 5.7e-01  J: 1.6e-01
+  [INFO] AR Eq 20 residuals with psi -> pi: sin2theta: 4.4e-16  sin^2th23: 5.6e-16  J: 1.6e-01
+  [INFO] AR Eq 20 residuals with psi -> pineg: sin2theta: 4.4e-16  sin^2th23: 6.7e-16  J: 5.6e-17
+  [PASS] AR Eq 20 reproduced to 1e-12 under at least one psi convention: matching convention(s): ['pineg']
+  [PASS] KL (3.37) s12 c13 = 1/sqrt3: max 1.1e-16
+  [PASS] KL (3.38) |c23 c12 - s13 s23 s12 e^{i d}| = 1/sqrt3: max 5.6e-16
+  [PASS] KL (3.39) |s23 c12 + s13 c23 s12 e^{i d}| = 1/sqrt3: max 5.6e-16
+
+PART 3  first-principles derivation: cos d from the moduli relation alone, vs AR Eqs 16, 24
+  [PASS] TM1: cos d from |U_mu1|^2 = 1/6 equals AR Eq 24 (exact): 3451 admissible draws, max |cos d sin2th23 + K cos2th23| 4.1e-15
+  [PASS] TM2: cos d from |U_mu2|^2 = 1/3 equals AR Eq 16 (exact): max |cos d sin2th23 - K cos2th23| 5.3e-15
+
+PART 4  TM^2 and TM^3 octant relations (AR Eqs 28-32); definitions INFERRED: |U_mu3|^2 = 1/2 (TM^2), |U_tau3|^2 = 1/2 (TM^3)
+  [PASS] TM^2: |U_mu3|^2 = 1/2  =>  sin^2 th23 = 1/(2(1-|Ue3|^2)) >= 1/2, no delta: 0.0e+00
+  [PASS] TM^3: |U_tau3|^2 = 1/2 =>  sin^2 th23 = (1-2|Ue3|^2)/(2(1-|Ue3|^2)) <= 1/2, no delta: 0.0e+00
+  [INFO] TM^2 / TM^3 definitions: R2-inputs gives only the sin^2 th23 formulas; the |U_mu3|^2 / |U_tau3|^2 = 1/2 reading is inferred from them, not from AR's text. Needs confirmation (flagged to the lead).
+
+PART 5  Petcov 1405.6006 Eq 30
+  [PASS] Eq 31 gate number: TBM, sin^2 th12 = 0.308, sin^2 th23 = 0.425, sin^2 th13 = 0.0234 -> cos d = -0.0851: cos d = -0.08508; delta = 94.9 or 265.1 deg (paper: 265.1 / 94.9)
+  [INFO] Eqs 33-35 GRA  sin^2 th12^nu = 1/(sqrt5 phi) = 0.2764: cos d = 0.2725 at the Eq-31 inputs; relayed quoted value 0.273 (inputs of Eqs 33-35 may differ from Eq 31's; unconfirmed)
+  [INFO] Eqs 33-35 GRB  sin^2 th12^nu = (3-phi)/4 = 0.3455: cos d = -0.1614 at the Eq-31 inputs; relayed quoted value -0.161 (inputs of Eqs 33-35 may differ from Eq 31's; unconfirmed)
+  [INFO] Eqs 33-35 HG   sin^2 th12^nu = 1/4: cos d = 0.4382 at the Eq-31 inputs; relayed quoted value 0.438 (inputs of Eqs 33-35 may differ from Eq 31's; unconfirmed)
+
+PART 6  mu-tau reflection limit as a special case
+  [PASS] TM1/TM2 at psi = +-90 deg: theta23 = 45 deg and |U_mu i| = |U_tau i| for all i: max 2.2e-16
+  [PASS] ... with delta = +-90 deg (the mu-tau reflection point, T2 gate / Grimus-Lavoura): max |(|delta| - 90)| = 2.0e-15 rad
+
+PART 7  Minakata-Smirnov hep-ph/0405088, PDG 2024 CKM (s12 = 0.22501, s13 = 0.003732, s23 = 0.04183, delta = 1.147)
+   order 1 (Sec 3.1, Eq 27): U = V_CKM^dag Gamma R23^m R12^m, Gamma = diag(1,1,e^{i g})   (Gamma definition not in the relayed inputs: tried)
+      g=0.0: Eq30 sin th_sun 0.57944 vs 0.58117 | Eq33 |sin th13| 0.15343 vs 0.16203 | Eq34 |Ue3|^2 0.02354 vs 0.02318 | Eq36 D23 +0.05485 vs -0.01439 (PMNS delta = -3.1256)
+      g=1.0: Eq30 sin th_sun 0.58313 vs 0.58117 | Eq33 |sin th13| 0.15807 vs 0.16203 | Eq34 |Ue3|^2 0.02499 vs 0.02413 | Eq36 D23 +0.03597 vs -0.01437 (PMNS delta = +3.1077)
+      g=2.0: Eq30 sin th_sun 0.58760 vs 0.58117 | Eq33 |sin th13| 0.16352 vs 0.16202 | Eq34 |Ue3|^2 0.02674 vs 0.02617 | Eq36 D23 -0.00414 vs -0.01434 (PMNS delta = +3.0893)
+      g=3.0: Eq30 sin th_sun 0.58874 vs 0.58117 | Eq33 |sin th13| 0.16489 vs 0.16203 | Eq34 |Ue3|^2 0.02719 vs 0.02742 | Eq36 D23 -0.02856 vs -0.01439 (PMNS delta = +3.1209)
+   order 2 (Sec 3.2, Eq 41): U = R23^m Gamma R12^m V_CKM^dag
+      g=0.0: Eq43 sin th_sun 0.52950 vs 0.52927 | Eq45 |sin th13| 0.02364 vs 0.02531 | Eq46 sin th23 0.68216 vs 0.73139 (cos d as is) / 0.68158 (cos d -> -cos d) | Eq47 D23 +0.03465 vs -0.03522 / +0.03522
+      g=1.0: Eq43 sin th_sun 0.52950 vs 0.52927 | Eq45 |sin th13| 0.02364 vs 0.02531 | Eq46 sin th23 0.69265 vs 0.71734 (cos d as is) / 0.69564 (cos d -> -cos d) | Eq47 D23 +0.02024 vs -0.01534 / +0.01534
+      g=2.0: Eq43 sin th_sun 0.52950 vs 0.52927 | Eq45 |sin th13| 0.02364 vs 0.02531 | Eq46 sin th23 0.71609 vs 0.69335 (cos d as is) / 0.71962 (cos d -> -cos d) | Eq47 D23 -0.01278 vs +0.01857 / -0.01857
+      g=3.0: Eq43 sin th_sun 0.52950 vs 0.52927 | Eq45 |sin th13| 0.02364 vs 0.02531 | Eq46 sin th23 0.73079 vs 0.68140 (cos d as is) / 0.73157 (cos d -> -cos d) | Eq47 D23 -0.03405 vs +0.03548 / -0.03548
+  [PASS] MS Eq 43 (order 2) sin th_sun to second order in V_cb: max |diff| 2.3e-04 (first-order formula; tolerance 1e-3)
+  [PASS] MS Eq 45 (order 2) |sin th13| to the accuracy of dropping the V_ub phase: max |diff| 1.7e-03 (tolerance 3e-3: V_ub complex)
+  [PASS] MS Eq 46 (order 2) sin th23 with cos d -> -cos d (phase convention shifts delta by pi): max |diff| 3.5e-03 (tolerance 1e-2)
+  [PASS] MS Eq 47 (order 2) D23 with cos d -> -cos d: max |diff| 5.8e-03 (tolerance 1e-2)
+  [INFO] MS order 1, Eq 36: D23 = (1/2) sin^2 th_C + cos^2 th_C |V_cb| cos d is NOT reproduced under the Gamma = diag(1,1,e^{ig}) placement tried (D23 varies with g while the extracted PMNS delta stays near pi); the definition of Gamma_delta in Eq 9/27 is needed from the primary text. Not claimed as reproduced.
+  [INFO] MS order 1, Eqs 30, 33, 34: agree at the 1e-3 to 1e-2 level (first-order formulas), listed above; not tested to 1e-12 because the paper's expressions are first order in V_cb
+
+PART 8  adversary-4 hand numbers (files/R2-plan-challenge.md items 3, 5, 7)
+   NO IC19: theta13 8.52: K(TM1) 2.1981, K(TM2) 4.6403; at best-fit delta 177: theta23(TM1) 32.78, theta23(TM2) 51.07 deg [window (41.0, 50.5)]; uniform-delta fraction in window: TM1 0.2405, TM2 0.5840; TM1 theta23 range over all delta [32.77, 57.23]
+   NO IC24: theta13 8.56: K(TM1) 2.1861, K(TM2) 4.6175; at best-fit delta 212: theta23(TM1) 34.40, theta23(TM2) 50.20 deg [window (41.3, 49.9)]; uniform-delta fraction in window: TM1 0.2149, TM2 0.4986; TM1 theta23 range over all delta [32.71, 57.29]
+   IO IC19: theta13 8.58: K(TM1) 2.1801, K(TM2) 4.6062; at best-fit delta 285: theta23(TM1) 48.39, theta23(TM2) 43.39 deg [window (41.4, 50.6)]; uniform-delta fraction in window: TM1 0.2309, TM2 0.5632; TM1 theta23 range over all delta [32.68, 57.32]
+   IO IC24: theta13 8.59: K(TM1) 2.1772, K(TM2) 4.6006; at best-fit delta 274: theta23(TM1) 45.92, theta23(TM2) 44.57 deg [window (41.5, 49.8)]; uniform-delta fraction in window: TM1 0.2062, TM2 0.4749; TM1 theta23 range over all delta [32.66, 57.34]
+   Haar analytic: P(theta23 in [41.0, 50.6]) = sin^2 50.6 - sin^2 41.0 = 0.1667
+  [PASS] Haar U(3) sampler (QR of complex Gaussian, phase-fixed) reproduces sin^2 th23 flat: window fraction vs analytic: 0.1666 vs 0.1667 (N = 400000, 4 se = 0.0024)
+  [INFO] Haar conditioned on a theta13 band: theta23 marginal is independent of theta13 under Haar (PDG measure factorizes); the NuFIT theta13/theta12 3sigma ranges are not in our inputs and are requested before the scored run
+
+==============================================================================
+GATE PASSED (TM1, TM2, KL, first-principles, TM^2/TM^3 relations, Petcov Eq 31, mu-tau limit, MS order 2); MS order 1 Eq 36 NOT reproduced (see INFO); D7 question pending.
+# exit status: 0

@@ -71,7 +71,7 @@ All PASS lines in `run-2026-10-23.txt`, exit 0.
 **Shows.** The algebra of the relayed equations is right as moduli relations (ψ-convention aside), the
 Eq 31 gate number is reproduced, and the adversary's hand numbers hold. TM1 over all δ spans θ₂₃ ∈ [32.7°, 57.3°]
 at every variant's θ₁₃, so a window membership test over a δ range cannot fail; at the two NO best-fit
-δ the TM1 value (32.8°, 34.4°) is 6.6–8.2° below the lower window edges, and TM2 at the same δ gives 51.1°
+δ the TM1 value (32.8°, 34.4°) is 6.9–8.2° below the lower window edges, and TM2 at the same δ gives 51.1°
 and 50.2° (above the windows 41.0–50.5 and 41.3–49.9 by 0.6° and 0.3°). Under Haar the window fraction is
 0.167 regardless of θ₁₃ and θ₁₂ (the PDG Haar measure factorizes), against TM1's 0.21–0.24 over uniform δ:
 the rule is not sharp by window membership alone (the challenge's point).

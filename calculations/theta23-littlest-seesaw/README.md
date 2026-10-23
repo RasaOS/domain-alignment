@@ -65,7 +65,7 @@ All 12 (n, branch, variant) comparisons inside the paper's printed bands.
 **Shows.** The model and the paper's closed forms agree to double precision. The paper's own fit uses only
 θ₁₃ and m₂²/m₃² for (r, η), and the predictions θ₁₂, θ₂₃, δ come out of those two numbers. So the
 plan's circularity worry does not apply to the published fits as I reproduced them; it applies to any fit
-that adds θ₂₃. The predicted θ₂₃ is 45.4° (n = 3), 41.7° (1+√6), 50.8° (2.5): the n = 2.5 value is 0.2° above the NO IC24 window edge 49.9° and 0.3° above NO IC19 50.5°, and 1+√6 sits 0.65° above the NO IC19 lower edge 41.0°.
+that adds θ₂₃. The predicted θ₂₃ is 45.4° (n = 3), 41.7° (1+√6), 50.8° (2.5): the n = 2.5 value is 0.9° above the NO IC24 window edge 49.9° and 0.3° above NO IC19 50.5°, and 1+√6 sits 0.65° above the NO IC19 lower edge 41.0°.
 Sign convention: δ is quoted with the sign fixed by the paper's J (normal: J < 0 for sin η > 0); the
 eigenvector route gives the conjugate (the paper notes its convention is the conjugate of the MPT one).
 

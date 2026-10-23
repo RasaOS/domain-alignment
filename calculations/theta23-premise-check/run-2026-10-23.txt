@@ -1,0 +1,184 @@
+# calculations run capture - topic: theta23-premise-check
+# date: 2026-10-23 | corpus: v0.27.0 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-premise-check/verify_theta23_obstruction.py ; python3 calculations/theta23-premise-check/premise_check.py
+
+############################################################
+## verify_theta23_obstruction.py (paper v2 verifier, unmodified; exit code below)
+############################################################
+======================================================================
+Prop 1 (obstruction): degenerate H_nu -> E(theta) identically 0
+======================================================================
+  max E over sampled theta = 0.00e+00   -> PASS
+
+======================================================================
+Thm 1 (single invariant): residual freedom lives in tr(He Hnu(theta))
+======================================================================
+  max|tr(He Hnu(t)) - [2 ce cnu + (1/2) de dnu cos2(t+psi0)]| = 1.78e-15   -> PASS
+    tr He        range over theta = 0.00e+00   (t-indep)
+    tr Hnu(t)    range over theta = 8.88e-16   (t-indep)
+    tr He^2      range over theta = 0.00e+00   (t-indep)
+    tr Hnu(t)^2  range over theta = 2.66e-15   (t-indep)
+
+======================================================================
+Thm 2 (monotone no-go): monotone functionals -> exact alignment, all masses
+======================================================================
+  G=-overlap         min theta23 =  90.00 deg   -> ALIGNED
+  G=exp(-overlap)    min theta23 =  90.00 deg   -> ALIGNED
+  G=(overlap-5)^3    min theta23 =  90.00 deg   -> ALIGNED
+  G=1/(overlap+10)   min theta23 =  90.00 deg   -> ALIGNED
+  vary the masses (de,dnu,xi_e,xi_nu):
+    (1,1,0.1,0.8) -> min theta23 =  90.00 deg   -> ALIGNED
+    (10,0.2,1.2,0.3) -> min theta23 =  90.00 deg   -> ALIGNED
+    (0.3,5,0.5,1.4) -> min theta23 =   0.00 deg   -> ALIGNED
+
+======================================================================
+Thm 3 (commutator norm): E(t)=(1/2)de^2 dnu^2 sin^2 2(t+psi0)
+======================================================================
+  max|E_numeric - closed form| = 1.24e-14   -> PASS
+  minimizer theta23 = 90.00 deg (mod 90)   -> ALIGNED (not ~49 deg)
+  stationary set {0,45,90} deg is mass-independent: C is a pure prefactor (analytic).
+
+======================================================================
+ALL CHECKS PASS
+======================================================================
+exit code: 0
+
+############################################################
+## premise_check.py
+############################################################
+==============================================================================
+GATE: paper-v2 closed forms on the paper's 2x2 operators (tol 1e-12)
+==============================================================================
+  max|Tr(He Hnu(t)) - closed form (tex:293-297)| = 1.776e-15
+  trace closed form < 1e-12 -> PASS
+  max|E(t) - (1/2)de^2 dnu^2 sin^2 2(t+psi0) (tex:343-344)| = 1.243e-14
+  commutator closed form < 1e-12 -> PASS
+  E at exact degeneracy (Hnu = 2.5*1) = 0.000e+00
+  E == 0 at degeneracy -> PASS
+  3x3 embed: max|Tr - (h_e h_n + closed form)| = 1.776e-15; max|E - closed form| = 1.243e-14
+  3x3 embedding reproduces the closed forms < 1e-12 -> PASS
+
+GATE PASSED (the unmodified verifier is run separately; see capture).
+
+==============================================================================
+PART 2: harmonic spectra (amplitude of cos/sin k*theta, k=0..8), psi_e = 0
+        amp_k = sqrt(a_k^2+b_k^2); spectra normalised to the largest amp
+==============================================================================
+
+-- NO, m1 = 0.0 eV, m^2 = [0.000e+00 7.490e-05 2.534e-03]
+ reading R1
+   Tr(He Hnu)       k=0 1.270e-03 | oscillating part: largest k=2 amp 1.209e-03 (osc/mean 0.952) | amps k=1..8 / largest-osc: 4.7e-16 1.0e+00 7.6e-17 2.7e-16 6.1e-17 1.2e-16 1.3e-16 3.4e-17 | fit-resid 1.7e-18
+   Tr(He^2 Hnu)     k=0 1.266e-03 | oscillating part: largest k=2 amp 1.214e-03 (osc/mean 0.959) | amps k=1..8 / largest-osc: 4.6e-16 1.0e+00 4.4e-17 2.1e-16 1.2e-16 9.3e-17 1.8e-16 1.6e-16 | fit-resid 1.7e-18
+   Tr(He Hnu^2)     k=0 3.154e-06 | oscillating part: largest k=2 amp 3.127e-06 (osc/mean 0.992) | amps k=1..8 / largest-osc: 2.7e-16 1.0e+00 6.1e-17 1.4e-16 1.8e-16 5.4e-17 2.1e-16 7.2e-17 | fit-resid 5.1e-21
+   ||[He,Hnu]||^2   k=0 1.598e-06 | oscillating part: largest k=4 amp 1.463e-06 (osc/mean 0.915) | amps k=1..8 / largest-osc: 1.1e-16 9.3e-02 3.0e-16 1.0e+00 9.7e-17 1.3e-16 3.3e-16 3.6e-17 | fit-resid 2.5e-21
+ reading R2a
+   Tr(He Hnu)       k=0 1.115e-03 | oscillating part: largest k=2 amp 2.142e-05 (osc/mean 0.019) | amps k=1..8 / largest-osc: 4.5e-15 1.0e+00 4.6e-15 4.5e-15 4.4e-15 4.4e-15 4.8e-15 4.3e-15 | fit-resid 1.3e-18
+   Tr(He^2 Hnu)     k=0 1.110e-03 | oscillating part: largest k=2 amp 2.137e-05 (osc/mean 0.019) | amps k=1..8 / largest-osc: 3.9e-15 1.0e+00 4.3e-15 3.7e-15 4.1e-15 4.6e-15 4.2e-15 4.1e-15 | fit-resid 1.3e-18
+   Tr(He Hnu^2)     k=0 2.772e-06 | oscillating part: largest k=2 amp 1.604e-09 (osc/mean 0.001) | amps k=1..8 / largest-osc: 1.0e-13 1.0e+00 1.1e-13 9.2e-14 1.0e-13 1.2e-13 1.1e-13 1.2e-13 | fit-resid 2.5e-21
+   ||[He,Hnu]||^2   k=0 3.035e-06 | oscillating part: largest k=2 amp 9.101e-08 (osc/mean 0.030) | amps k=1..8 / largest-osc: 1.9e-15 1.0e+00 1.7e-15 5.0e-03 1.8e-15 1.8e-15 1.7e-15 2.2e-15 | fit-resid 2.5e-21
+ reading R2b
+   Tr(He Hnu)       k=0 9.865e-04 | oscillating part: largest k=2 amp 9.220e-04 (osc/mean 0.935) | amps k=1..8 / largest-osc: 1.6e-16 1.0e+00 9.8e-17 7.5e-17 7.5e-17 2.8e-16 2.2e-16 3.0e-16 | fit-resid 2.2e-18
+   Tr(He^2 Hnu)     k=0 9.822e-04 | oscillating part: largest k=2 amp 9.258e-04 (osc/mean 0.943) | amps k=1..8 / largest-osc: 1.1e-16 1.0e+00 3.1e-17 1.8e-16 9.7e-17 1.6e-16 6.1e-17 1.6e-16 | fit-resid 2.0e-18
+   Tr(He Hnu^2)     k=0 2.430e-06 | oscillating part: largest k=2 amp 2.405e-06 (osc/mean 0.990) | amps k=1..8 / largest-osc: 1.3e-16 1.0e+00 1.9e-16 3.8e-17 1.8e-16 1.4e-16 2.0e-16 9.9e-17 | fit-resid 5.1e-21
+   ||[He,Hnu]||^2   k=0 2.045e-06 | oscillating part: largest k=2 amp 1.193e-06 (osc/mean 0.583) | amps k=1..8 / largest-osc: 2.4e-16 1.0e+00 1.8e-16 7.1e-01 1.6e-16 8.4e-17 1.3e-16 1.1e-16 | fit-resid 3.0e-21
+
+-- NO, m1 = 0.03 eV, m^2 = [0.0009    0.0009749 0.003434 ]
+ reading R1
+   Tr(He Hnu)       k=0 2.173e-03 | oscillating part: largest k=2 amp 1.209e-03 (osc/mean 0.557) | amps k=1..8 / largest-osc: 4.8e-16 1.0e+00 2.6e-16 2.2e-16 2.1e-16 9.1e-17 1.0e-16 2.3e-16 | fit-resid 3.9e-18
+   Tr(He^2 Hnu)     k=0 2.166e-03 | oscillating part: largest k=2 amp 1.214e-03 (osc/mean 0.560) | amps k=1..8 / largest-osc: 3.8e-16 1.0e+00 1.3e-16 2.4e-16 1.9e-16 4.9e-17 1.9e-16 1.4e-16 | fit-resid 2.6e-18
+   Tr(He Hnu^2)     k=0 6.252e-06 | oscillating part: largest k=2 amp 5.304e-06 (osc/mean 0.848) | amps k=1..8 / largest-osc: 1.3e-16 1.0e+00 4.9e-17 2.4e-16 1.3e-16 3.0e-17 9.9e-17 6.7e-17 | fit-resid 8.5e-21
+   ||[He,Hnu]||^2   k=0 1.598e-06 | oscillating part: largest k=4 amp 1.463e-06 (osc/mean 0.915) | amps k=1..8 / largest-osc: 2.1e-16 9.3e-02 3.1e-16 1.0e+00 2.7e-16 1.7e-16 2.5e-16 9.5e-17 | fit-resid 3.4e-21
+ reading R2a
+   Tr(He Hnu)       k=0 2.018e-03 | oscillating part: largest k=2 amp 2.142e-05 (osc/mean 0.011) | amps k=1..8 / largest-osc: 2.7e-15 1.0e+00 2.5e-15 2.3e-15 2.9e-15 2.7e-15 2.6e-15 2.4e-15 | fit-resid 1.3e-18
+   Tr(He^2 Hnu)     k=0 2.010e-03 | oscillating part: largest k=2 amp 2.137e-05 (osc/mean 0.011) | amps k=1..8 / largest-osc: 2.5e-15 1.0e+00 2.3e-15 2.5e-15 2.7e-15 3.7e-15 2.6e-15 2.6e-15 | fit-resid 1.3e-18
+   Tr(He Hnu^2)     k=0 5.591e-06 | oscillating part: largest k=2 amp 4.015e-08 (osc/mean 0.007) | amps k=1..8 / largest-osc: 6.4e-15 1.0e+00 5.5e-15 6.0e-15 6.1e-15 6.1e-15 7.0e-15 7.2e-15 | fit-resid 4.2e-21
+   ||[He,Hnu]||^2   k=0 3.035e-06 | oscillating part: largest k=2 amp 9.101e-08 (osc/mean 0.030) | amps k=1..8 / largest-osc: 1.8e-15 1.0e+00 1.7e-15 5.0e-03 1.7e-15 1.7e-15 1.7e-15 1.9e-15 | fit-resid 3.0e-21
+ reading R2b
+   Tr(He Hnu)       k=0 1.890e-03 | oscillating part: largest k=2 amp 9.220e-04 (osc/mean 0.488) | amps k=1..8 / largest-osc: 2.6e-16 1.0e+00 8.6e-17 2.3e-16 5.7e-17 1.5e-16 1.6e-16 1.6e-16 | fit-resid 1.7e-18
+   Tr(He^2 Hnu)     k=0 1.882e-03 | oscillating part: largest k=2 amp 9.258e-04 (osc/mean 0.492) | amps k=1..8 / largest-osc: 2.0e-16 1.0e+00 1.3e-16 1.1e-16 1.5e-16 1.6e-16 1.4e-16 1.4e-16 | fit-resid 1.3e-18
+   Tr(He Hnu^2)     k=0 5.019e-06 | oscillating part: largest k=2 amp 4.065e-06 (osc/mean 0.810) | amps k=1..8 / largest-osc: 2.4e-16 1.0e+00 8.6e-17 2.2e-16 5.9e-17 1.5e-16 2.8e-16 1.9e-16 | fit-resid 1.2e-20
+   ||[He,Hnu]||^2   k=0 2.045e-06 | oscillating part: largest k=2 amp 1.193e-06 (osc/mean 0.583) | amps k=1..8 / largest-osc: 4.1e-16 1.0e+00 4.5e-17 7.1e-01 1.7e-16 1.5e-16 2.3e-16 1.7e-16 | fit-resid 3.4e-21
+
+-- how degenerate is H_nu on E in each reading? (delta/c = gap/mean of the 2x2 block)
+   m1=0.0: R1  (H_nu restricted to flavor mu-tau block)   eig = 5.1831e-05, 2.4792e-03  gap/mean = 1.9181
+   m1=0.0: R2a (nu1,nu2 block of m^2)                     eig = 0.0000e+00, 7.4900e-05  gap/mean = 2.0000
+   m1=0.0: R2b (nu2,nu3 block of m^2)                     eig = 7.4900e-05, 2.5340e-03  gap/mean = 1.8852
+   m1=0.03: R1  (H_nu restricted to flavor mu-tau block)   eig = 9.5183e-04, 3.3792e-03  gap/mean = 1.1209
+   m1=0.03: R2a (nu1,nu2 block of m^2)                     eig = 9.0000e-04, 9.7490e-04  gap/mean = 0.0799
+   m1=0.03: R2b (nu2,nu3 block of m^2)                     eig = 9.7490e-04, 3.4340e-03  gap/mean = 1.1155
+
+-- stationary minimiser theta*(psi_e) of each invariant and the PMNS theta23 there
+   (PMNS = U_e^T U(theta*); psi_e = rotation of H_e's eigenframe in the mu-tau plane)
+ reading R1, NO m1=0.03
+   min Tr(He Hnu)       psi=0.0: th*=138.62 (t12,t13,t23)=(33.70, 8.50,89.88) | psi=0.3: th*=121.43 (t12,t13,t23)=(33.70, 8.50,89.88) | psi=0.7: th*= 98.51 (t12,t13,t23)=(33.70, 8.50,89.88) | psi=1.1: th*= 75.60 (t12,t13,t23)=(33.70, 8.50,89.88)
+      spread of PMNS theta23 over psi_e: 0.001 deg ; spread of theta*: 63.026 deg
+   min Tr(He^2 Hnu)     psi=0.0: th*=138.62 (t12,t13,t23)=(33.70, 8.50,89.88) | psi=0.3: th*=121.43 (t12,t13,t23)=(33.70, 8.50,89.88) | psi=0.7: th*= 98.51 (t12,t13,t23)=(33.70, 8.50,89.88) | psi=1.1: th*= 75.60 (t12,t13,t23)=(33.70, 8.50,89.88)
+      spread of PMNS theta23 over psi_e: 0.001 deg ; spread of theta*: 63.026 deg
+   min Tr(He Hnu^2)     psi=0.0: th*=138.55 (t12,t13,t23)=(33.70, 8.50,89.95) | psi=0.3: th*=121.36 (t12,t13,t23)=(33.70, 8.50,89.95) | psi=0.7: th*= 98.44 (t12,t13,t23)=(33.70, 8.50,89.95) | psi=1.1: th*= 75.53 (t12,t13,t23)=(33.70, 8.50,89.95)
+      spread of PMNS theta23 over psi_e: 0.001 deg ; spread of theta*: 63.026 deg
+   min ||[He,Hnu]||^2   psi=0.0: th*=138.50 (t12,t13,t23)=(33.70, 8.50,90.00) | psi=0.3: th*=121.31 (t12,t13,t23)=(33.70, 8.50,90.00) | psi=0.7: th*= 98.39 (t12,t13,t23)=(33.70, 8.50,90.00) | psi=1.1: th*= 75.48 (t12,t13,t23)=(33.70, 8.50,90.00)
+      spread of PMNS theta23 over psi_e: 0.001 deg ; spread of theta*: 63.026 deg
+ reading R2a, NO m1=0.03
+   min Tr(He Hnu)       psi=0.0: th*= 48.90 (t12,t13,t23)=(82.60, 8.50,48.50) | psi=0.3: th*= 42.80 (t12,t13,t23)=(76.50, 8.50,31.31) | psi=0.7: th*= 13.57 (t12,t13,t23)=(47.27, 8.50, 8.39) | psi=1.1: th*= 85.00 (t12,t13,t23)=(61.30, 8.50,14.53)
+      spread of PMNS theta23 over psi_e: 40.107 deg ; spread of theta*: 71.426 deg
+   min Tr(He^2 Hnu)     psi=0.0: th*= 48.85 (t12,t13,t23)=(82.55, 8.50,48.50) | psi=0.3: th*= 42.64 (t12,t13,t23)=(76.34, 8.50,31.31) | psi=0.7: th*= 11.26 (t12,t13,t23)=(44.96, 8.50, 8.39) | psi=1.1: th*= 86.01 (t12,t13,t23)=(60.29, 8.50,14.53)
+      spread of PMNS theta23 over psi_e: 40.107 deg ; spread of theta*: 74.746 deg
+   min Tr(He Hnu^2)     psi=0.0: th*= 48.90 (t12,t13,t23)=(82.60, 8.50,48.50) | psi=0.3: th*= 42.80 (t12,t13,t23)=(76.50, 8.50,31.31) | psi=0.7: th*= 13.57 (t12,t13,t23)=(47.27, 8.50, 8.39) | psi=1.1: th*= 85.00 (t12,t13,t23)=(61.30, 8.50,14.53)
+      spread of PMNS theta23 over psi_e: 40.107 deg ; spread of theta*: 71.426 deg
+   min ||[He,Hnu]||^2   psi=0.0: th*=138.79 (t12,t13,t23)=( 7.51, 8.50,48.50) | psi=0.3: th*=132.58 (t12,t13,t23)=(13.72, 8.50,31.31) | psi=0.7: th*=101.14 (t12,t13,t23)=(45.16, 8.50, 8.39) | psi=1.1: th*=176.10 (t12,t13,t23)=(29.80, 8.50,14.53)
+      spread of PMNS theta23 over psi_e: 40.107 deg ; spread of theta*: 74.956 deg
+ reading R2b, NO m1=0.03
+   min Tr(He Hnu)       psi=0.0: th*= 49.09 (t12,t13,t23)=(29.79,18.54,89.96) | psi=0.3: th*= 66.83 (t12,t13,t23)=(23.15,26.51,89.97) | psi=0.7: th*= 87.67 (t12,t13,t23)=(11.68,32.84,89.97) | psi=1.1: th*=106.74 (t12,t13,t23)=( 1.15,34.62,90.00)
+      spread of PMNS theta23 over psi_e: 0.037 deg ; spread of theta*: 57.657 deg
+   min Tr(He^2 Hnu)     psi=0.0: th*= 49.05 (t12,t13,t23)=(29.80,18.52,90.00) | psi=0.3: th*= 66.80 (t12,t13,t23)=(23.16,26.50,90.00) | psi=0.7: th*= 87.65 (t12,t13,t23)=(11.69,32.83,90.00) | psi=1.1: th*=106.74 (t12,t13,t23)=( 1.15,34.62,90.00)
+      spread of PMNS theta23 over psi_e: 0.003 deg ; spread of theta*: 57.697 deg
+   min Tr(He Hnu^2)     psi=0.0: th*= 49.09 (t12,t13,t23)=(29.79,18.54,89.96) | psi=0.3: th*= 66.83 (t12,t13,t23)=(23.15,26.51,89.97) | psi=0.7: th*= 87.67 (t12,t13,t23)=(11.68,32.84,89.97) | psi=1.1: th*=106.74 (t12,t13,t23)=( 1.15,34.62,90.00)
+      spread of PMNS theta23 over psi_e: 0.037 deg ; spread of theta*: 57.657 deg
+   min ||[He,Hnu]||^2   psi=0.0: th*= 49.05 (t12,t13,t23)=(29.80,18.52,90.00) | psi=0.3: th*= 66.79 (t12,t13,t23)=(23.17,26.49,89.99) | psi=0.7: th*= 87.65 (t12,t13,t23)=(11.69,32.83,90.00) | psi=1.1: th*=106.74 (t12,t13,t23)=( 1.15,34.62,90.00)
+      spread of PMNS theta23 over psi_e: 0.005 deg ; spread of theta*: 57.697 deg
+
+==============================================================================
+PART 3: solar-pair test. U0 = PMNS(33.7, 8.5, 48.5 deg)
+==============================================================================
+
+ U -> U R12(phi)  [solar pair, E = nu3-perp]
+  phi(deg)   |Ue1|   |Ue2|   |Ue3|  |Umu3|  |Utau3| |  th12    th13    th23
+        0   0.8228  0.5487  0.1478  0.7407  0.6553  |  33.70    8.50   48.50
+       10   0.7150  0.6833  0.1478  0.7407  0.6553  |  43.70    8.50   48.50
+       30   0.4382  0.8866  0.1478  0.7407  0.6553  |  63.70    8.50   48.50
+       60   0.0638  0.9870  0.1478  0.7407  0.6553  |  86.30    8.50   48.50
+       90   0.5487  0.8228  0.1478  0.7407  0.6553  |  56.30    8.50   48.50
+  max change of (|Ue3|,|Umu3|,|Utau3|) over phi: 0.000e+00
+
+ U -> U R23(phi)  [nu2-nu3 plane, contrast]
+  phi(deg)   |Ue1|   |Ue2|   |Ue3|  |Umu3|  |Utau3| |  th12    th13    th23
+        0   0.8228  0.5487  0.1478  0.7407  0.6553  |  33.70    8.50   48.50
+       10   0.8228  0.5661  0.0503  0.8359  0.5466  |  34.53    2.88   56.82
+       30   0.8228  0.5491  0.1464  0.9478  0.2832  |  33.72    8.42   73.37
+       60   0.8228  0.4024  0.4013  0.9010  0.1649  |  26.06   23.66   79.63
+       90   0.8228  0.1478  0.5487  0.6127  0.5688  |  10.18   33.28   47.13
+  max change of (|Ue3|,|Umu3|,|Utau3|) over phi: 4.905e-01
+
+==============================================================================
+PART 4: m2 ~ m3, eps = |m3-m2|/mbar, mbar=(m2+m3)/2 ; |m3^2-m2^2| = 2 eps mbar^2
+==============================================================================
+
+ NO: |dm32| = 2.4591e-03 eV^2  (= dm31 - dm21 with dm21=7.49e-5, dm31=+2.534e-3)
+   eps      mbar[eV]  m1[eV]    m2[eV]    m3[eV]   m_lightest  Sum[eV]   <0.12 <0.072 <0.064
+   0.1      0.11089   0.10498   0.10534   0.11643    0.10498   0.32675   NO   NO   NO 
+   0.03     0.20245   0.19922   0.19941   0.20548    0.19922   0.60412   NO   NO   NO 
+   0.01     0.35065   0.34879   0.34890   0.35240    0.34879   1.05009   NO   NO   NO 
+   0.001    1.10885   1.10826   1.10830   1.10941    1.10826   3.32596   NO   NO   NO 
+
+ IO: |dm32| = 2.5100e-03 eV^2
+   eps      mbar[eV]  m1[eV]    m2[eV]    m3[eV]   m_lightest  Sum[eV]   <0.12 <0.072 <0.064
+   0.1      0.11203   0.11731   0.11763   0.10643    0.10643   0.34136   NO   NO   NO 
+   0.03     0.20453   0.20742   0.20760   0.20146    0.20146   0.61648   NO   NO   NO 
+   0.01     0.35426   0.35593   0.35603   0.35249    0.35249   1.06445   NO   NO   NO 
+   0.001    1.12027   1.12079   1.12083   1.11971    1.11971   3.36133   NO   NO   NO 
+
+ sanity: NO hierarchical limit (m1=0): Sum = 0.05899 eV ; IO hierarchical (m3=0): Sum = 0.10094 eV
+
+ALL CHECKS PASSED
+exit code: 0

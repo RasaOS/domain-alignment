@@ -6,7 +6,7 @@ date: 2026-10-23
 logged: 2026-10-23
 session: crew/flavor-obstruction-lab (calculator-5, item #31 / R1-T4)
 authors: [CKR (direction), calculator-5 (implemented)]
-status: ongoing (gate complete; T4 question pending the lead)
+status: ongoing (gate complete; T4 question pre-registered, run pending)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
 scripts: [fourth_direction_gate.py]
 runs: [run-2026-10-23.txt]
@@ -17,7 +17,67 @@ canon: [files/R1-plan.md 'T4 = D4' (gate spec); no content/ change]
 register: rigorous (exact algebra checked numerically at 1e-15 to 1e-12); the gate-(iv) literature table is empty and is not computed here
 ---
 
-# T4 (D4 3+1 fourth direction): gate
+# T4 (D4 3+1 fourth direction): gate and question
+
+## T4 question: pre-registration (item #32, calculator-5, 2026-10-23, written before the run)
+
+**Literature inputs for gate (iv)** (relayed from the Flavor worktree's
+`analysis/data/sterile_3p1_bounds.csv` at b9e5ea0 and the paper crew's
+`R1-literature-T4.md`, via the lead's plan; the values came through a summarising web tool and were **not read in primary tables**, by me or by the relayers):
+
+| source | Δm41² [eV²] | \|U_e4\|² | \|U_μ4\|² | \|U_τ4\|² | level |
+|---|---|---|---|---|---|
+| Gariazzo et al. 2017 (PrGlo17) | ≈ 1.7 | 0.011–0.032 | 0.0016–0.0051 | < 0.071 | 3σ |
+| Dentler et al. 2018 | | | ≲ 1e-2 (qualitative) | < 0.13 / < 0.17 | 90% / 99% |
+| IceCube 2024 | | | < 0.053 | < 0.035–0.057 | 90% |
+| Super-K | | | | < 0.18 | |
+| KATRIN | exclusion only | | | | |
+
+**Objects.** Index order (e, μ, τ, s). 4D real U (δ13 ∈ {0°, 180°}; real case first) = the
+gate's U4 with the NuFIT 6.0 central θ12, θ13, θ23 of the four variants (relayed through
+T3's table), active–sterile angles from |U_a4|². E4 = span(cols 2, 3). Active block N,
+n_i = N[:,i], u4 = U[:3,3]. H_ν(t) = m1²P1 + m̄²P_E + (d/2)(ν₃(t)ν₃(t)ᵀ − ν₂(t)ν₂(t)ᵀ)
++ m4²P4 with ν₂(t) = cos t ν₂ − sin t ν₃, ν₃(t) = sin t ν₂ + cos t ν₃, d = m3² − m2².
+H_e(4) = diag(m_e², m_μ², m_τ², x). Q4 = |ν4⟩⟨ν4|.
+
+**PART A (exact algebra, then numerical verification).** (A1) P_E Q4 P_E = 0 to 1e-15.
+(A2) Rotating columns 2–3: the fourth column is unchanged exactly; (U_s2, U_s3)
+rotates; the label-level ratio |N_μ3|/|N_τ3| changes (it is not measurable at ε = 0;
+frame-independent objects are P_E, P_1, P_4, |N_a1|, |N_a4|). (A3) Tr(H_e(4)H_ν(t)) is
+const + c·Amp·cos 2(t + ψ₀) with h = P_E H_e P_E, D = h₂₂ − h₃₃, Amp = √(D² + 4h₂₃²),
+ψ₀ = ½ atan2(2h₂₃, D); D = D0 + x(|s₂|² − |s₃|²), h₂₃ = h0₂₃ + x s₂s₃ (real), s = (N_s2,
+N_s3), so ψ₀ depends on the free x unless s = 0 or s is an eigenvector of h0. This is the
+compression class (functionals of P_E Q P_E); full-space functionals carry a cos 4t term
+with its own phase (stated as the E-restriction, D3). Checks C1–C5 of the plan
+amendment: C1 single cosine, no cos 4t, ψ₀(x), Amp(x), ψ₀ constant at s = 0; C2 words in
+P_1, P_4 are scalar on E (n = 3..6); C3 N → N diag(1, R, 1) keeps columns 1, 4 and P_E;
+C4 FFT of the full commutator norm and Tr(H_e S H_e S): cos 4t with phase ≠ ψ₀; C5 a
+random Hermitian η not a function of H_ν compresses non-scalar with its own frame.
+x is scanned over [0, 5] eV² as an illustration only (x is undefined).
+
+**PART B (consistency check, not a flavor prediction).** Q_act = m4² P_E^act |u4⟩⟨u4| P_E^act,
+P_E^act = projector onto span(n₂, n₃) in the active space. Quantities: (B1) ‖Q_act‖/‖ε-term‖
+with ε-term = (d/2)(n₃n₃ᵀ − n₂n₂ᵀ), d = Δm31² of the variant, m4² ∈ {1, 1.7} eV², over the
+null region; (B2) the measured |N_a1|, |N_a4| are invariant under the in-E rotation (to
+1e-14); (B3) ⟨n₂|u4⟩ = −U_s2* U_s4 exactly (1e-15), and P_E u4 ∥ n₃ iff U_s2 = 0 (U_s4
+≠ 0); (B4) the frame the operator picks: rotate within E4 so n₃′ ∥ P_E u4 (option A3) or
+n₂′ ∥ P_E u4 (option A2); read θ23′ = atan(|N′_μ3|/|N′_τ3|), and report θ12′, θ13′
+(the labels move, T0). **Null:** 200000 draws (seed fixed), |U_e4|² ~ U[0.011, 0.032],
+|U_μ4|² ~ U[0.0016, 0.0051], |U_τ4|² ~ U[0, 0.071] (PrGlo17 intervals as a box, not a joint
+fit), component signs random; the fraction landing θ23′ in the NuFIT 3σ window per variant
+and δ, vs the fraction a uniform random frame angle t gives for the same E4 (the
+within-E frame null). No θ12/θ13 windows were relayed, so those are reported as shifts in
+degrees only.
+
+**Refutation.** D4 fails on (a) if the 4D mass-state operator is inert on E (A1) and on (b)
+if H_e(4) needs the free x (A3: ψ₀ moves with x for generic s). D4 is alive only if a 4D
+operator is non-inert on E and oriented by measured fourth-column elements with a
+null fraction in the window well above the within-E random-frame fraction (stated
+threshold: > 2× the random-frame fraction in all four variants). η (N = (1 − η/2)U, η ~
+Y_ν M⁻² Y_ν†) is the one structurally new object; its E-frame needs Y_ν, which is not
+supplied; the seesaw compression is not built. **Logged for Chazz:** *is η in the
+relational class, and does the theory define H_e on the sterile direction (x)?*
+
 
 ## Question
 

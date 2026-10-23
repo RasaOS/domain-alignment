@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-4, items #18 gate and #19 T3 qu
 authors: [CKR (direction), calculator-4 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_label_gate.py, t3_question.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt]
+scripts: [harmonic_label_gate.py, t3_question.py, validate-t3-question.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3.txt, run-2026-10-23-t3-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [T3: PDG round trip; ε-term eigenframe = (ν₂, ν₃) for any masses; analytic χ = eigh χ; closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) gives χ = 0; Lagrange interpolation (Φ̂ = p(H_e), exact rationals); GATE: subgroups of the cyclic group ℤ_N are exactly m·ℤ_N, one per divisor m | N (closed under + and negation; a·mℤ_N = mℤ_N for every unit a); subgroup lattice of ℤ_N, mℤ_N ∩ m'ℤ_N = lcm(m,m')ℤ_N and mℤ_N + m'ℤ_N = gcd(m,m')ℤ_N; a Fourier mask symmetric under k → −k gives a real projector; the projector onto translation-invariant functions is the group average (1/m)Σ_j T^{jN/m}; the quoted numbers of calculations/sub-cycle-repair-vs-corpus/run-2026-08-01.txt (Z_12 D_N max|Im| 0.683, benzene ‖[P_D,σ_v]‖ 2.000, the D_360 ∩ V_m overlap table, d(N) closed-subset counts 4/4/6)]
 verdict: "Gate passed. T3 fails as a data-fixed θ₂₃ mechanism. (b) fails: no canon assigns lepton harmonics, so the labels are a free input (question logged for Chazz). r* is not at a distinguished small-denominator rational: null P(q_min ≤ data) = 0.55–1.00 (reading B) and 0.44–0.95 (reading A). Landing in the NuFIT 3σ window is generic for linear labels in reading A (4.8–6.5%, 6 of 8 cells ≥ 5%). In reading B the octant follows sign(cos δ), not the labels. Structural: D3 acts only through the θ₁₃ tilt of E (r* = 1 for every θ₂₃ at θ₁₃ = 0). Linear and cos labels cannot align the solar pair at all, because r ≥ 0 while r*₁₂ < 0."
@@ -360,6 +360,59 @@ small-denominator null.
 - T3b (harmonic basis ≠ flavor basis) is not run. Per spec it opens after T3's
   challenge.
 
+## T3: independent reproduction (validator-2, item #20)
+
+`validate-t3-question.py` → `run-2026-10-23-t3-validate.txt` (exit 0, every check PASS). The script uses its own
+code and imports nothing from `t3_question.py`. Comparison values are parsed from `run-2026-10-23-t3.txt`.
+
+**Different route.**
+- Projective reduction: for q = (0, x, y) the eigenframe of P_E diag(q) P_E depends only on the direction
+  w = atan2(y, x) mod 180°. So each observable (3σ, octant, 3σ & |Δθ₁₃′| < 0.5°) is computed once per
+  (variant, δ) as a union of w-intervals, with endpoints bisected to 1e-12°. Label tuples are then counted by
+  interval membership. The calculator instead evaluates angles per tuple.
+- Reading B by inverting the curve w*(θ₂₃) = atan2(−U_μ2U_μ3, U_τ2U_τ3) on a 180001-point grid; the calculator
+  bisects roots per direction on a 9001-point grid.
+- q_min by direct search.
+- F1 in exact Fractions with my own Lagrange basis, and F3 by integer set identities.
+
+**Results.**
+- **PART 0–2.**
+  - The ε-term frame is (ν₂, ν₃) to 1.2e-15.
+  - F1 is exact (200 random label triples). F2: r* = 1 at θ₁₃ = 0 to 2.2e-16. F3 is exact for all N ≤ 60.
+  - r*₂₃ and r*₁₂ agree with the capture to 4.8e-11, and arg(A/B) at the data δ to 4.2e-5°.
+- **PART 3, all 48 cells** (two tuple sets × three kinds × four variants × δ 0/180): every fraction agrees to
+  ≤ 5.0e-5, i.e. the capture's 4 dp. That covers the A octant, A 3σ and A 3σ&θ₁₃ fractions, and the B ≥1-root,
+  B root-in-3σ and B nearest-45° octant fractions. Inert counts agree (0 / 60 / 222). Tuple counts are
+  71980 / 86272.
+- **PART 7** counts agree exactly in all 12 cells (e.g. 1917 / 207 / 1759 / 135 for linear). The distinct linear r
+  values are 57 / 4 / 52 / 1, with smallest-denominator r = 4/5, 9/11, 5/4 and 11/9.
+- **PART 4.** The best linear assignment for NO IC19 at δ 0 is r = 40/49, θ₂₃′ = 48.553°. The divisor share is
+  0.0112, against 0.000–0.011 among hits: no enrichment.
+- **PART 5.** q_min agrees in all 8 cells (reading B 11 / 9, reading A 3–5). Reading-B r-intervals agree to 1e-6.
+  Reading-A intervals agree within the capture's r-grid step (5e-6). My endpoints are bisected and sit on the
+  window bounds to 1e-8°.
+- **PART 6.** The solar-pair shares and medians reproduce the capture exactly. The centred-window null
+  P(q_min ≤ data) was not re-run.
+
+**Findings (descriptive; no verdict change).**
+1. **PART 6, S kind.** The capture does not mask the 60 tuples with q = 0. Since sin π = 1.2e-16, they enter with
+   round-off directions. Excluding them moves the median |Δθ₁₂| by +0.003 to +0.017° and the < 1° share by
+   ≤ 4e-5.
+2. **PART 3 distinct-r for S.** The true count of distinct directions mod 180° is **17220**: exact by gap
+   clustering, with no gaps between 1e-14 and 7.6e-8 rad. The capture's 17223 adds 1 because it keeps
+   π − 1e-16 apart from 0, the same direction mod 180°, and 2 because rounding at 1e-11 rad splits values. Linear
+   (2172, exact Fractions) and C (14215) agree.
+
+**First runs (not captured; script revised before the committed run).**
+- My own bugs:
+  - a 180001-point θ grid without caching (too slow);
+  - initial checks too strict for two capture artifacts: the 5e-6 r-grid, and the PART 6 inclusion above.
+- The distinct-count check first assumed +2. The wrap duplicate was found afterwards, so it is now +3. Each
+  relaxed check now tests the specific cause rather than a looser number.
+
+**Verdict reproduced; no mismatch in any scored number.** Not independently checked: the relayed NuFIT inputs
+(shared) and the PART 5 centred-window null.
+
 ## Canon disposition
 
 None. No `content/` change. The gate reproduces canon (selection-rule.md sub-cycle
@@ -372,4 +425,5 @@ and its claims hold (now computed for all N ≤ 200).
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-harmonic-label/harmonic_label_gate.py
+python3 calculations/theta23-harmonic-label/validate-t3-question.py   # validator, ~3 min
 ```

@@ -12,7 +12,7 @@ scripts: [rg_running.py, validate-rg-running.py]
 runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Antusch–Kersten–Lindner–Ratz, NPB 674 (2003) 401, hep-ph/0305273: Eq. (10) dθ₂₃/dt, Eq. (8) dθ₁₂/dt, Eq. (15c) dm₃/dt at θ₁₃=0 to <1e-6 relative; Eq. (9) dθ₁₃/dt with its O(θ₁₃) remainder vanishing linearly (2.8e-4 at θ₁₃=1e-6 rad); one-loop gauge running vs the closed form 1/g²(t) (<1e-9); the ODE for κ vs its exact solution E κ₀ E (<1e-8); the universal α term factors out of the angles (<1e-9°); paper Eqs. (19)–(20) magnitudes (within 25%)]
-verdict: "Fails as a data-fixed θ₂₃ mechanism. The sign of θ₂₃ − 45° is fixed by −sign(C)·sign(Δm²_atm), C = −3/2 (SM) / +1 (MSSM). So NO+MSSM gives the upper octant, NO+SM the lower: the octant follows the SM/MSSM choice, which is free, and not phases or tan β. Within ΛCDM-allowed Σm_ν: SM gives |Δθ₂₃| ≤ 0.0026°. MSSM reaches the NuFIT NO-IC19 1σ window [+2.6, +4.2]° only at tan β = 50 with Σ = 0.12 eV (23/64 phase points). Under DESI DR1/DR2 it tops out at +2.03° / +1.79°. At every allowed point θ₁₃(M_Z) ≤ 1.78° against the measured 8.5°, so the μ–τ seed plus running fails jointly on θ₁₃."
+verdict: "Fails as a data-fixed θ₂₃ mechanism. The sign of dθ₂₃/dt (running up) is −sign(C)·sign(Δm²_atm), C = −3/2 (SM) / +1 (MSSM); θ₂₃(M_Z) − 45° is reached by running down, so its sign is +sign(C)·sign(Δm²_atm) (corrected #12; see run-2026-10-23-validate.txt). So NO+MSSM gives the upper octant, NO+SM the lower: the octant follows the SM/MSSM choice, which is free, and not phases or tan β. Within ΛCDM-allowed Σm_ν: SM gives |Δθ₂₃| ≤ 0.0026°. MSSM reaches the NuFIT NO-IC19 1σ window [+2.6, +4.2]° only at tan β = 50 with Σ = 0.12 eV (23/64 phase points). Under DESI DR1/DR2 it tops out at +2.03° / +1.79°. At every allowed point θ₁₃(M_Z) ≤ 1.78° against the measured 8.5°, so the μ–τ seed plus running fails jointly on θ₁₃."
 canon: [drew from content/framework/flavor-alignment.md §4 (v0.20.1 restatement) via files/R1-plan.md criteria; no content/ change]
 register: rigorous (numerical; gate-validated against the paper's analytic RGEs) for the running and the angle/sign results; the test design (μ–τ seed, E = ν₂–ν₃, null, criteria (a)–(e)) is the manager's operationalization (R1-plan.md), not canon; the M_Z coupling inputs are transcribed literature values, not re-fetched
 ---
@@ -138,6 +138,9 @@ Within one model and ordering the sign never flips over phases, tan β, masses o
 1. *Sign.* Eq. (10)'s bracket is positive definite, so sign(dθ₂₃/dt) = −sign(C)·sign(Δm²_atm).
    This is gate-validated to 3e-9, and the run confirms it at every point. Given the ordering,
    the octant is fixed by C, i.e. by SM vs MSSM. Phases and tan β change only the size. The
+   (Wording fixed in #12: this is the sign of dθ₂₃/dt with t = ln μ up. θ₂₃(M_Z) − 45° is reached
+   running down, so sign(θ₂₃(M_Z) − 45°) = +sign(C)·sign(Δm²_atm); the validator capture
+   run-2026-10-23-validate.txt confirms the octants at every converged point. The captures are unchanged.)
    plan's refutation clause names "phases / tan β" as free choices. The sign survives that
    clause literally, but it hangs on the SM/MSSM choice, which is itself free and not data.
    The two NuFIT 6.0 NO fits relayed to us also disagree on the octant: IC19 w/o SK gives 48.5°
@@ -249,3 +252,13 @@ python3 calculations/theta23-rg-running/validate-rg-running.py   # validator
 
 Runtime about 6 s. The output is deterministic, and a second run reproduced the capture byte for
 byte apart from the stamp lines.
+
+**Record fix (#12, validator-3).** (1) The verdict line stated the dθ₂₃/dt sign rule as the sign of θ₂₃ − 45°; it is now
+split into the two statements above. Octant statements (NO+MSSM upper, NO+SM lower) were already correct. No capture
+was edited. (2) `files/R1-T1-formulas.md` (literature-2, #9) now exists. Cross-check of the record's citations against it:
+Eq. (3) RGE, Eq. (4) C = −3/2 SM / +1 MSSM, Eq. (6) U = V·diag(e^{−iφ₁/2}, e^{−iφ₂/2}, 1), Eq. (8), (9), (10) all agree in
+form with its transcription, as do the Δm²_atm = m₃² − m₂² convention and Eq. (19)/(20) as gate magnitudes. Two points do
+not match or are not covered: the record says the phase convention is in "App. B" whereas the formulas file puts Eq. (6)
+conventions in A.1–A.2 (pointer only, not checked against the PDF by me); the formulas file lists Eq. (15–18) generically
+and does not transcribe Eq. (15c), so the record's Eq. (15c) dm₃/dt gate is not cross-checked by it. I did not re-read the
+arXiv paper. Source of this check: reading the two texts side by side, not a committed run.

@@ -4,17 +4,17 @@ title: "If the harmonic basis is not the flavor basis, how far must the harmonic
 question: "GATE (item #25): does Haar SO(3) sampling reproduce the rotation-angle law (1 − cos t)/π, does the eigenframe angle χ on E of P_E R diag(n) Rᵀ P_E come out uniform on (−45°, 45°] for Haar R, does R = 1 reproduce T3's r* and χ(r) to 1e-12, and does a rotation inside E move θ₁₂, θ₁₃, θ₂₃ as frame labels (T0)? QUESTION (pre-registered below, not run): per label ratio r, the minimal rotation angle of R from the flavor frame that aligns Q_E with the ε-frame on ν₂–ν₃ (and jointly with the solar pair), against the Haar null; is that angle a divisor angle 360°/d?"
 date: 2026-10-23
 logged: 2026-10-23
-session: crew/flavor-obstruction-lab (calculator-4, item #25 gate / R1-T3b)
+session: crew/flavor-obstruction-lab (calculator-4, items #25 gate and #27 T3b question / R1-T3b)
 authors: [CKR (direction), calculator-4 (implemented)]
-status: ongoing (gate complete; T3b question pending the lead)
+status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_frame_gate.py]
-runs: [run-2026-10-23.txt]
+scripts: [harmonic_frame_gate.py, frame_lib.py, t3b_question.py, pattern_angle_coincidence.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3b.txt, run-2026-10-23-pattern.txt]
 requires: [python3, numpy, scipy]
-ground-truth: [Haar measure on SO(3) has rotation-angle density (1 − cos t)/π on [0, π], CDF (t − sin t)/π, mean π/2 + 2/π, E[t²] = π²/3 + 2; uniform unit quaternions and sign-fixed QR of a Gaussian matrix both sample Haar; Haar measure is left-invariant; for an SO(2)-conjugation-invariant 2×2 symmetric ensemble the eigenframe angle mod 90° is uniform; T3's closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) and its χ(r) (calculations/theta23-harmonic-label/); T0's frame-rotation table (calculations/theta23-premise-check/run-2026-10-23.txt:145-162)]
-verdict: "Gate passed; T3b question pending."
-canon: [drew from calculations/theta23-harmonic-label/ (T3: r*, χ(r), functions reused by AST load), calculations/theta23-premise-check/ (T0 frame-label table); test design from files/R1-plan.md "T3b = D3b"; no content/ change]
-register: rigorous for the gate (closed forms and distribution tests with known answers); the T3b test design (external frame R, minimal angle, Haar null) is the manager's operationalization in R1-plan.md plus this record's pre-registration, not canon
+ground-truth: [T3b: θ_min(r*) = 0; single-axis and dense-Haar upper bounds; full diagonalisation closed form min over signed permutations t(U P S); θ_joint closed form min_α arccos|U_α2| (exact: M₁₂ = M₂₃ = 0 ⇔ ν₂ a Q-eigenvector); an independent 3000-axis ray-scan global minimum; GATE: Haar measure on SO(3) has rotation-angle density (1 − cos t)/π on [0, π], CDF (t − sin t)/π, mean π/2 + 2/π, E[t²] = π²/3 + 2; uniform unit quaternions and sign-fixed QR of a Gaussian matrix both sample Haar; Haar measure is left-invariant; for an SO(2)-conjugation-invariant 2×2 symmetric ensemble the eigenframe angle mod 90° is uniform; T3's closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) and its χ(r) (calculations/theta23-harmonic-label/); T0's frame-rotation table (calculations/theta23-premise-check/run-2026-10-23.txt:145-162)]
+verdict: "Gate passed. T3b fails as a data-fixed θ₂₃ mechanism. (b) fails by construction: the frame R is a free SO(3) input (question logged for Chazz). No label is special. Every r on the symmetric-residue grid needs a tilt θ_min ≤ 43°, so F < 0.05 holds for 100% of the grid (the pre-registered F yardstick does not discriminate). The small-denominator r sit at grid percentiles 0.08–1.00. Every 3σ divisor-angle coincidence has look-elsewhere ≥ 0.133; the one 1σ hit below 5% (r = 3/2, NO IC19, δ 180, 360°/46, LE 0.016) is a single-variant hit among 52 tests. Exact: aligning ν₂–ν₃ and the solar pair together means ν₂ is a Q-eigenvector, so θ_joint = min_α arccos|U_α2| = 47.2–52.2°, independent of the labels."
+canon: [drew from calculations/theta23-harmonic-label/ (T3: r*, χ(r), functions reused by AST load via frame_lib.py), calculations/theta23-premise-check/ (T0 frame-label table); test design from files/R1-plan.md "T3b = D3b"; no content/ change]
+register: rigorous for the gate and for T3b PART 0 (closed forms, ray-scan global check) and the θ_joint closed form; exploratory for the T3b null comparisons (label grid, divisor set d ≤ 60 and F yardstick are choices); the T3b test design (external frame R, minimal angle, Haar null) is the manager's operationalization in R1-plan.md plus this record's pre-registration, not canon
 ---
 
 # T3b (D3b harmonic frame ≠ flavor frame): gate
@@ -160,13 +160,140 @@ here stands.
   divisor tolerance is θ_min's spread when data θ₂₃ moves across the 3σ window (7
   points), and across the 1σ window for NO IC19.
 
+## T3b: method (item #27)
+
+`t3b_question.py` (helpers in `frame_lib.py`), capture `run-2026-10-23-t3b.txt`,
+exit 0, run time 2530 s (about 42 min). Labels n = (0, 1, r), and n = (0, 0, 1) for r = ∞.
+- The constraint for ν₂–ν₃ is M₂₃ = u₂ᵀ R diag(n) Rᵀ u₃ = 0, i.e. χ₂₃ = 0. The solar
+  pair adds M₁₂ = 0.
+- θ_min is minimised over axis-angle w. A 7.5°-step grid over the rotation ball
+  (57774 rotations) supplies candidates, refined by SLSQP. Extra starts: the 18
+  minimal rotations taking each label axis to ±ν_k.
+- Grid of r: the 1111 distinct r values (incl. ∞) from symmetric residues, N ≤ 60
+  (amendment).
+- Divisor tolerance: θ_min recomputed at 7 values of data θ₂₃ across each window.
+
+**Dry-run history** (uncaptured, before the capture):
+- The first dry run failed the full-diagonalisation check: SLSQP found a local
+  minimum at 61.05° against the closed form's 51.64°. The candidate set was
+  widened.
+- The second dry run passed that check, but θ_joint came out the same for every r,
+  and at 56.70° in some NO IC24 cells against 50.89° in others. That pointed to the
+  exact result below (ν₂ a Q-eigenvector) and to more optimizer misses. Fixes: the
+  18 structural starts; the θ_joint closed form as a PART 0 check against SLSQP in
+  every cell; and an independent ray-scan global check of θ_min.
+- The third dry run passed everything. The capture is line-identical to it (diff
+  checked) except the added small-r percentile lines.
+
+## T3b: validation (PART 0, all PASS)
+
+| Check | Result |
+|---|---|
+| θ_min(r*) = 0, 8 cells | 0.0e+00° |
+| θ_min ≤ single-axis bound (13 small r) | 0 violations |
+| θ_min ≤ dense-Haar bound (200000 R, \|χ\| < 0.01°) | 0 violations; Haar minus θ_min ≥ 1.607° |
+| full diagonalisation, SLSQP (3 constraints) vs closed form min t(UPS) | 51.63502253° = 51.63502253° |
+| θ_min ≤ θ_joint ≤ full-diagonal closed form | 0 violations |
+| θ_joint (SLSQP, 2 constraints) = min_α arccos\|U_α2\|, 13 r × 8 cells | 1.3e-13° |
+| θ_min vs independent ray scan (3000 axes × 1801 angles) | ray − SLSQP ∈ [−0.0875, +0.0120]°, inside the ray grid's [−0.11, +0.5]° |
+
+## T3b: key results
+
+**θ_min for the small-denominator set** (range over the 8 cells, degrees):
+
+| r | θ_min | r | θ_min |
+|---|---|---|---|
+| 2 | 15.05–29.96 | −2 | 36.34–42.45 |
+| 1/2 | 14.49–29.54 | −1/2 | 34.59–41.42 |
+| 3 | 21.78–35.67 | −3 | 35.07–41.75 |
+| 1/3 | 20.85–34.88 | −1/3 | 33.36–41.02 |
+| 3/2 | 7.39–23.12 | −3/2 | 37.28–42.93 |
+| 2/3 | 7.11–22.99 | −2/3 | 35.50–41.86 |
+| −1 (traceless) | 36.73–42.37 | | |
+
+The lower end of each positive-r range is one δ and the upper end the other. For
+example, 2/3 gives 7.18° at δ 0 and 22.31° at δ 180 for NO IC19, while 3/2 gives
+23.06° / 7.83°. F(θ_min) = 0.0001–0.0217, below 0.05 for every r in every cell.
+
+**θ_joint** (ν₂–ν₃ and solar pair) = min_α arccos|U_α2|, the same for all r:
+47.24–52.24° over the cells (F 0.029–0.039). Full diagonalisation (all three pairs)
+51.56–56.00°.
+
+**The r grid** (1111 r, per cell): θ_min quantiles 0/10/50/90/100% ≈ 0.00–0.08 /
+10.0–10.3 / 33.8–36.6 / 39.6–42.3 / 41.3–42.9°. The share with F < 0.05 is
+**1.0000 in every cell**, and the share below 1° is 0.009–0.010. The small-r
+percentiles within the grid run 0.08–1.00. The lowest are 2/3 (δ 0) and 3/2
+(δ 180), both at 0.083.
+
+**Divisor angles (e), d = 2..60.**
+- 3σ: every small r has a 360°/d inside its θ_min spread in every cell (spreads
+  0.67–8.72°). Look-elsewhere is 0.133–0.518, so no coincidence beats chance.
+- θ_joint 3σ: hits 360°/7 with LE 0.43–0.46.
+- NO IC19 1σ (the only 1σ relayed): θ_min hits 6/13 at δ 0 and 5/13 at δ 180, LE
+  0.016–0.217 (sum 1.52 over the 11 hits). The one hit below 5% is r = 3/2 at
+  δ 180: θ_min ∈ [7.795, 7.844]° contains 360°/46 = 7.826°, LE 0.016. The same r
+  at 3σ in the other variants has LE 0.133–0.142.
+- θ_joint 1σ: 0 hits.
+
+## T3b: interpretation
+
+**Against the pre-registered refutation (with the amendment):**
+1. **(b) fails by construction.** R is a free 3-parameter input. Question for
+   Chazz, carried forward: *does the theory fix a harmonic frame relative to
+   flavor?*
+2. **The F criterion is met by everything, so it does not discriminate.** Every r
+   in the grid needs at most about 43° of tilt, and F(43°) < 0.05. That is a flaw
+   in my pre-registration. A minimum over a 2D constraint surface in a 3D group is
+   generically close to any point, so F against a fixed point overstates
+   specialness. The informative comparison is the within-grid percentile. No small
+   r is below 0.083.
+3. **No divisor-angle coincidence survives look-elsewhere across variants.** The
+   single 1σ hit (r = 3/2, δ 180, 360°/46, LE 0.016) comes from one variant out of
+   52 1σ tests, against an expected count of about 1.5 coincidences. At 3σ its LE is
+   ≥ 0.133.
+
+Verdict: **fails as a data-fixed θ₂₃ mechanism** on (b). The "alive" condition
+(F < 0.05 in all four variants and a divisor match at LE < 5%) is not met on the
+divisor leg, and its F leg is vacuous.
+
+**What the numbers show (rigorous):**
+- **Joint alignment carries no label information.** M₁₂ = M₂₃ = 0 exactly when ν₂
+  is an eigenvector of Q. The minimal frame then rotates a label axis onto ν₂, with
+  angle min_α arccos|U_α2|. That fixes ν₂ as an eigenvector and leaves the ν₁–ν₃
+  frame free. Its size (47–52°) is set by the data's |U_α2|.
+- **Positive r needs less tilt than negative r** (7–36° vs 33–43°). At R = 1 the
+  data needs r* ≈ 0.82 (δ 0) or 1.22 (δ 180), so r = 2/3 and 3/2 sit nearest.
+
+**What they do not show:**
+- Any frame the canon might fix. A canon R is scored once, not minimised.
+- Complex δ is not scored. The NuFIT values are relayed. The divisor set d ≤ 60 is
+  a choice; d is not tied to any context's cycle (D₃₆₀ rule: angles only).
+- The PART 3 grid minima rest on SLSQP with structural and grid starts. The global
+  ray-scan check covered the 13 small r in one cell (NO IC19, δ 0), not all 1111 r
+  in all cells.
+
+**Context: residual-symmetry pattern angles (interpretive; item #27, calculator-5).**
+In direct flavor-model building a residual symmetry fixes pattern angles
+(tri-bimaximal, bimaximal, golden-ratio). `pattern_angle_coincidence.py`
+(`run-2026-10-23-pattern.txt`, parses the PART 2 intervals of the t3b capture) asks
+which 3σ/1σ θ_min and θ_joint intervals contain TBM arcsin(1/√3) = 35.2644°, GR
+arctan(1/φ) = 31.7175°, 45°, arccos(1/√3) = 54.7356° or arcsin(1/3) = 19.4712°:
+31 of 208 intervals (0.149). Every hit is TBM or GR, in θ_min at negative r
+(−1/2, −1/3, −2/3, −1, −2, −3, −3/2) and at r = 3, 1/3 depending on cell. This is a
+coincidence between a required rotation angle and a mixing-angle value; this record
+does not claim they are related. King-Luhn (arXiv:1301.1340) is being verified by the
+paper crew and is not cited here as established.
+
 ## Canon disposition
 
-None. No `content/` change.
+None. No `content/` change. Open question for Chazz (unchanged): does the theory
+fix a harmonic frame relative to flavor?
 
 ## Reproduce
 
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-harmonic-frame/harmonic_frame_gate.py
+python3 calculations/theta23-harmonic-frame/t3b_question.py   # ~45 min; exit 0 iff validation passes
+python3 calculations/theta23-harmonic-frame/pattern_angle_coincidence.py  # parses run-2026-10-23-t3b.txt
 ```

@@ -162,3 +162,20 @@ PART 3  distribution over the symmetric-residue r grid (N = 2..60, n_mu != n_tau
    NO IC19 d=  0: theta_min quantiles (0/10/50/90/100%) = [ 0.056 10.005 33.929 39.717 41.379]; share F<0.05 1.0000; share theta_min < 1 deg 0.0099  [523 s]
       small-r percentile of theta_min within the grid: 2:0.375 -2:0.821 1/2:0.159 -1/2:0.536 3:0.584 -3:0.870 1/3:0.238 -1/3:0.482 3/2:0.266 -3/2:0.771 2/3:0.083 -2/3:0.585 -1:0.679
    NO IC19 d=180: theta_min quantiles (0/10/50/90/100%) = [2.0000e-02 1.0235e+01 3.6601e+01 4.1788e+01 4.2103e+01]; share F<0.05 1.0000; share theta_min < 1 deg 0.0099  [804 s]
+      small-r percentile of theta_min within the grid: 2:0.168 -2:0.775 1/2:0.318 -1/2:0.742 3:0.261 -3:0.641 1/3:0.395 -1/3:0.680 3/2:0.083 -3/2:1.000 2/3:0.240 -2/3:0.797 -1:0.901
+   NO IC24 d=  0: theta_min quantiles (0/10/50/90/100%) = [ 0.062 10.24  36.419 42.272 42.93 ]; share F<0.05 1.0000; share theta_min < 1 deg 0.0099  [1226 s]
+      small-r percentile of theta_min within the grid: 2:0.329 -2:0.925 1/2:0.166 -1/2:0.626 3:0.418 -3:0.833 1/3:0.253 -1/3:0.563 3/2:0.247 -3/2:1.000 2/3:0.083 -2/3:0.702 -1:0.833
+   NO IC24 d=180: theta_min quantiles (0/10/50/90/100%) = [4.0000e-03 1.0128e+01 3.5065e+01 4.0850e+01 4.2326e+01]; share F<0.05 1.0000; share theta_min < 1 deg 0.0099  [1533 s]
+      small-r percentile of theta_min within the grid: 2:0.161 -2:0.556 1/2:0.362 -1/2:0.857 3:0.243 -3:0.500 1/3:0.496 -1/3:0.917 3/2:0.083 -3/2:0.608 2/3:0.258 -2/3:0.804 -1:0.707
+   IO IC19 d=  0: theta_min quantiles (0/10/50/90/100%) = [ 0.044 10.064 33.848 39.63  41.313]; share F<0.05 1.0000; share theta_min < 1 deg 0.0099  [1836 s]
+      small-r percentile of theta_min within the grid: 2:0.383 -2:0.819 1/2:0.158 -1/2:0.533 3:0.593 -3:0.869 1/3:0.238 -1/3:0.482 3/2:0.268 -3/2:0.770 2/3:0.082 -2/3:0.584 -1:0.677
+   IO IC19 d=180: theta_min quantiles (0/10/50/90/100%) = [ 0.078 10.294 36.632 41.756 42.046]; share F<0.05 1.0000; share theta_min < 1 deg 0.0090  [2089 s]
+      small-r percentile of theta_min within the grid: 2:0.167 -2:0.792 1/2:0.318 -1/2:0.737 3:0.261 -3:0.645 1/3:0.395 -1/3:0.676 3/2:0.083 -3/2:0.990 2/3:0.240 -2/3:0.793 -1:0.894
+   IO IC24 d=  0: theta_min quantiles (0/10/50/90/100%) = [ 0.078 10.078 34.297 40.108 41.73 ]; share F<0.05 1.0000; share theta_min < 1 deg 0.0099  [2299 s]
+      small-r percentile of theta_min within the grid: 2:0.375 -2:0.830 1/2:0.159 -1/2:0.542 3:0.548 -3:0.882 1/3:0.239 -1/3:0.488 3/2:0.264 -3/2:0.780 2/3:0.083 -2/3:0.591 -1:0.688
+   IO IC24 d=180: theta_min quantiles (0/10/50/90/100%) = [ 0.08  10.306 36.602 42.133 42.502]; share F<0.05 1.0000; share theta_min < 1 deg 0.0090  [2530 s]
+      small-r percentile of theta_min within the grid: 2:0.166 -2:0.698 1/2:0.321 -1/2:0.785 3:0.257 -3:0.604 1/3:0.404 -1/3:0.714 3/2:0.083 -3/2:0.806 2/3:0.243 -2/3:0.849 -1:0.961
+
+==============================================================================
+RUN COMPLETE (validation passed).
+# exit status: 0

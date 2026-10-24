@@ -12,7 +12,7 @@ scripts: [harmonic_frame_gate.py, frame_lib.py, t3b_question.py, pattern_angle_c
 runs: [run-2026-10-23.txt, run-2026-10-23-t3b.txt, run-2026-10-23-pattern.txt, run-2026-10-23-t3b-validate.txt, run-2026-10-23-t3b-window.txt, run-2026-10-23-t3b-le.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [T3b: θ_min(r*) = 0; single-axis and dense-Haar upper bounds; full diagonalisation closed form min over signed permutations t(U P S); θ_joint closed form min_α arccos|U_α2| (exact: M₁₂ = M₂₃ = 0 ⇔ ν₂ a Q-eigenvector); an independent 3000-axis ray-scan global minimum; GATE: Haar measure on SO(3) has rotation-angle density (1 − cos t)/π on [0, π], CDF (t − sin t)/π, mean π/2 + 2/π, E[t²] = π²/3 + 2; uniform unit quaternions and sign-fixed QR of a Gaussian matrix both sample Haar; Haar measure is left-invariant; for an SO(2)-conjugation-invariant 2×2 symmetric ensemble the eigenframe angle mod 90° is uniform; T3's closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) and its χ(r) (calculations/theta23-harmonic-label/); T0's frame-rotation table (calculations/theta23-premise-check/run-2026-10-23.txt:145-162)]
-verdict: "Gate passed. T3b fails as a data-fixed θ₂₃ mechanism. (b) fails by construction: the frame R is a free SO(3) input (question logged for Chazz). F < 0.05 holds for 100% of the grid (every θ_min ≤ 43°), so the pre-registered F yardstick does not discriminate. The within-grid percentile (small r at 0.08–1.00) is a consistency check that re-expresses T3's r*, not a data null: no small-r label is below the 8th grid percentile under counting measure. 360°/d-angle test (any 360/d with d ≤ 60, not divisors of 360; no context fixes the set): on θ_min's own null, 1σ hits are 11 observed vs 9.6 expected (θ_min, 26 tests) and 11 vs 21.9 (all 52 tests, all NO IC19, no cross-variant replication); 3σ 208 of 208 vs 187 expected. No coincidence beats chance (run-2026-10-23-t3b-le.txt). Known: aligning ν₂–ν₃ and the solar pair together means ν₂ is a Q-eigenvector, the residual-symmetry-fixes-one-column statement (King–Luhn 1301.1340, being verified by the paper crew); θ_joint = min_α arccos|U_α2| = 47.2–52.2°, independent of the labels. Real δ ∈ {0, 180} only."
+verdict: "Gate passed. T3b fails as a data-fixed θ₂₃ mechanism. (b) fails by construction: the frame R is a free SO(3) input (question logged for Chazz). F < 0.05 holds for 100% of the grid (every θ_min ≤ 43°), so the pre-registered F yardstick does not discriminate. The within-grid percentile (small r at 0.08–1.00) is a consistency check that re-expresses T3's r*, not a data null: no small-r label is below the 8th grid percentile under counting measure. 360°/d-angle test (any 360/d with d ≤ 60, not divisors of 360; no context fixes the set): on θ_min's own null, 1σ hits are 11 observed vs 9.6 expected (θ_min, 26 tests) and 11 vs 21.9 (all 52 tests, all NO IC19, no cross-variant replication); 3σ 208 of 208 vs 187 expected. No coincidence beats chance (run-2026-10-23-t3b-le.txt). Known: aligning ν₂–ν₃ and the solar pair together means ν₂ is a Q-eigenvector, the residual-symmetry-fixes-one-column theorem (Lam arXiv:0708.3665, PLB 656 (2007) 193; Fonseca–Grimus arXiv:1405.3678; being verified by the paper crew); θ_joint = min_α arccos|U_α2| = 47.2–52.2°, independent of the labels. Real δ ∈ {0, 180} only."
 canon: [drew from calculations/theta23-harmonic-label/ (T3: r*, χ(r), functions reused by AST load via frame_lib.py), calculations/theta23-premise-check/ (T0 frame-label table); test design from files/R1-plan.md "T3b = D3b"; no content/ change]
 register: rigorous for the gate and for T3b PART 0 (closed forms, ray-scan global check) and the θ_joint closed form; exploratory for the T3b null comparisons (label grid, divisor set d ≤ 60 and F yardstick are choices); the T3b test design (external frame R, minimal angle, Haar null) is the manager's operationalization in R1-plan.md plus this record's pre-registration, not canon
 ---
@@ -305,8 +305,8 @@ divisor leg, and its F leg is vacuous.
   angle min_α arccos|U_α2|. That fixes ν₂ as an eigenvector and leaves the ν₁–ν₃
   frame free. Its size (47–52°) is set by the data's |U_α2|. *Known result:* a Hermitian Q with ν₂ as an
   eigenvector generates a residual Z₂ that fixes one column of the mixing matrix. This is the
-  residual-symmetry-fixes-one-column statement of direct flavor models (King–Luhn, arXiv:1301.1340 §3; being
-  verified by the paper crew). θ_joint = arccos(1/√3) = 54.74° for every α exactly when |U_α2| = 1/√3 for all α,
+  residual-symmetry-fixes-one-column theorem of direct flavor models (Lam arXiv:0708.3665, PLB 656 (2007) 193;
+  Fonseca–Grimus arXiv:1405.3678; being verified by the paper crew). θ_joint = arccos(1/√3) = 54.74° for every α exactly when |U_α2| = 1/√3 for all α,
   i.e. TM2 (trimaximal ν₂). That pattern is scored in R2 D7 (`calculations/theta23-sum-rules/`, AR Eqs 10/14).
 - **Positive r needs less tilt than negative r** (7–36° vs 33–43°). At R = 1 the
   data needs r* ≈ 0.82 (δ 0) or 1.22 (δ 180), so r = 2/3 and 3/2 sit nearest.
@@ -389,10 +389,16 @@ verdict direction unchanged).**
 2. LE is computed for every test, with the expected count summed over all 52 (and 208) tests. The 1σ tests are
    noted as NO IC19 only.
 3. The within-grid percentile is labelled a consistency check re-expressing T3's r\* (Spearman 0.79–0.998).
-4. The joint result is cited as the known residual-symmetry column statement (King–Luhn, being verified), with
+4. The joint result is cited as the known residual-symmetry one-column theorem (Lam 0708.3665; Fonseca–Grimus
+   1405.3678, per the manager's precision; being verified), with
    the TM2 diagnostic cross-linked to R2 D7.
 5. The pattern-angle rate is given a null (31 observed vs 94.75 expected). Generalized CP is pointed to T2, and the
    IO / NO IC24 rows are flagged δ ∈ {0, 180} only.
 6. "Divisor angle" is renamed to 360°/d with d ≤ 60, not divisors of 360, with no context fixing the set.
 
 New script and capture: `t3b_le_null.py`, `run-2026-10-23-t3b-le.txt` (exit 0). No earlier capture was edited.
+
+*Manager precisions (#49 note).* The one-column citation is Lam / Fonseca–Grimus (above), not King–Luhn. "LE 0.016"
+is dropped from the verdict. The manager preferred dropping it to recomputing unless the rerun was one line; the
+support/null rerun had already been made, so it is kept as supporting detail. The term "divisor angle" is now
+"360°/d angle (d ≤ 60)".

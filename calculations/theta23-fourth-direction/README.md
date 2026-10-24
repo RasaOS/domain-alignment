@@ -250,10 +250,10 @@ Citations below come from the challenge and are **unfetched**; they are marked (
    1 − η/2 = (N N†)^{1/2}, so η = 2(1 − √(1 − |u4|²)) |û4⟩⟨û4| ≈ |u4⟩⟨u4|: **rank one along u4**. Its compression on E is P_E u4 u4ᵀ P_E = Q_act/m4², so
    η's E-frame is exactly the Q_act frame PART B tested (eigenvector P_E u4). In 3+1 no Y_ν is needed. The Chazz question is reworded
    accordingly: *the 3+1 η adds nothing beyond Q_act; does a multi-state seesaw (rank > 1 η) belong in the relational class,
-   and does the theory define H_e on the sterile direction (x)?* This algebra is by hand from the identity, not a new run.
+   and does the theory define H_e on the sterile direction (x)?* Verified numerically (`eta_rank_one.py`, `run-2026-10-23-eta.txt`, 4000 draws over 4 variants × 2 δ): (N N†)^{1/2} equals 1 − η/2 with the closed-form η to 3.6e-15 (target 1e-12); η is rank one (σ₂/σ₁ ≤ 2.6e-16); P_E η P_E ∝ the Q_act compression to 3.8e-14. This closes the 3+1 half of the η question (manager-adopted); the rank > 1 seesaw half stays with Chazz.
 2. **x and the natural H_e(4).** For a gauge singlet with no charged partner the structure-given extension is H_e ⊕ 0, i.e. x = 0
    (a reading, Chazz can overrule). At x = 0 ψ₀ is definite and set by H_e and the sterile content of E, a functional of (H_e, H_ν) in 4D;
-   (b) then rests on T0's relational-class result, not on x being free. The x scan stays a sensitivity illustration only.
+   (b) would then rest on T0's relational-class result, not on x being free. This is recorded as the **alternative reading**, not a new verdict: D4 fails (b) either way (x free: ψ₀ depends on x; x = 0: T0). The x scan stays a sensitivity illustration only.
 3. **PART B is a consistency check, not a scored test.** θ₂₃′ is read from label-level N columns (not measurable at ε = 0),
    and the same picked frame moves θ₁₃′ by +7.6 to +19.1° (median, option A3) against data θ₁₃ ≈ 8.5°. If the labels are physical the frame is excluded by θ₁₃
    regardless of θ₂₃′; if not, a window score compares a label to data. The 2×-random threshold therefore decides nothing. The A2/random = 0.57–0.63 deficit at δ = 180 in every variant is a structured feature, not interpreted here.

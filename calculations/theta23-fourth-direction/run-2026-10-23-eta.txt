@@ -1,0 +1,16 @@
+# calculations run capture - topic: theta23-fourth-direction
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-fourth-direction/eta_rank_one.py   (python3 = crew venv)
+
+# eta in 3+1: rank one along u4
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+  [PASS] (N N^dag)^{1/2} = 1 - eta_cf/2, eta_cf = 2(1 - sqrt(1-|u4|^2)) |u4hat><u4hat| (scipy sqrtm): 4000 draws, max 3.6e-15
+  [PASS] eta_cf reproduces N N^dag: max 5.6e-16
+  [PASS] eta_cf is rank one (sigma2/sigma1): max 2.6e-16
+  [PASS] P_E eta P_E is proportional to Q_act's compression P_E u4 u4^dag P_E (same E-frame): max relative 3.8e-14
+  [INFO] eta_cf vs |u4><u4| (leading order): max relative difference over draws 3.39e-02 (second order in |u4|^2)
+
+==============================================================================
+RUN COMPLETE (validation passed).
+# exit status: 0

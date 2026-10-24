@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-5, item #40 B / R2-D12)
 authors: [CKR (direction), calculator-5 (implemented)]
 status: complete (gate #40 B; scored question #53 run)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [ls_gate.py, ls_scored.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt]
+scripts: [ls_gate.py, ls_scored.py, validate-ls.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [arXiv:2307.13895 Sec. "Littlest Seesaw" (source read from the arXiv TeX): the mass matrix (eq:neutrino-mass), x, y, z, A, B, t, the angle formulas (eq:angles), m₂², m₃² from T and D, the TM1 cosine sum rule, J = ∓24 m_a³m_b³(n−1) sin η/(m₃²m₂²Δm₃₂²), and Tables littlestn3, littlestn1s6, littlest2p5 (printed r, η, θ₁₂, θ₂₃, δ at 3σ); numerical diagonalisation of the same matrix]
 verdict: "Gate passed: closed forms match diagonalisation (≤ 4.4e-13 rad, masses 3.4e-13 relative, J 2.5e-15); the published normal-ordering fits for n = 3, 1+√6, 2.5 reproduce inside their printed bands from θ₁₃ and m₂²/m₃² at NuFIT 6.0 NO IC19 and IC24 centres. D12 scored (item #53, NuFIT 6.0 refits with θ₂₃ removed): predicted θ₂₃ = 45.2 / 44.4° (n = 3 normal / flipped), 48.0° (n = 1+√6 flipped), 41.4° (n = 1+√6 normal), 37–38° (n = 4 normal), 50.6° (n = 2.5 normal), 39.1° (n = 2.5 flipped); the six fits per variant that land inside the 3σ window fit δ poorly (χ² = 18.8–32.5 at NO IC19, 5.5–11.9 at NO IC24 for 2 dof) and beat random vectors with p_fit ≥ 0.005, so p_min × 16 = 0.144 (IC19) / 0.080 (IC24), not below 0.05. IO variants cannot be fitted."
@@ -147,6 +147,38 @@ with n (normal: 54° at n = 2.25 to 34° at n = 4.5; flipped: 35° to 54°), so 
 **Shows.** θ₂₃ is predicted without being fitted. n = 3 and n = 1+√6 flipped land inside every NO window by band; the other discrete n do not. The model fits NuFIT 6.0 NO IC24 acceptably only for several n (χ² 1.6–15 at 2 dof) and poorly at IC19 (χ² ≥ 7.4, ≥ 18.8 for the window-landing ones), because δ (270°/88° at n = 3) is far from 177°.
 
 **Does not show.** That any CSD(n) is preferred over random vectors on θ₂₃: the window-landing fits do not beat the family-wise rule. The null tests fit quality (TM1-like structure fits θ₁₂, θ₁₃, masses), not θ₂₃. The per-variant 4-cell has two valid cells (NO) not four. The 1σ/3σ-like bands assume a quadratic-ish χ² and 60000-point sampling. The NuFIT data are the paper crew's transcription. Window landing is not a verdict by itself; (b) passes for the continuous inputs (r, η fixed by non-θ₂₃ observables) and the discrete n is a trial with θ₁₃ in view.
+
+**Independent reproduction (validator-2, item #57).** `validate-ls.py` (`run-2026-10-23-validate.txt`, exit 0, 556 s,
+all checks PASS) imports no calculator code.
+
+*Own route:*
+- Diagonalisation by batched SVD, not eigh. δ comes from |U_μ1| and J. The δ convention is fixed by one ground-truth
+  point, the paper's n = 3 value 272.2°; the numeric δ there is 272.22°, so no conjugation is needed.
+- χ² is profiled over m_a² exactly: a closed-form split-normal minimum, since the scale enters only the masses.
+- A global (log r, η) grid plus 2D Nelder–Mead, instead of 3D Nelder–Mead from fixed starts.
+- Bands from a local fine grid. The 3D region projects exactly onto (r, η), since θ₂₃ does not depend on m_a.
+- An own random-vector null of 6000 models (the calculator used 3000), fitted with the same profiled global grid.
+
+*Results:*
+- **Gate.** The 12 published-fit solutions match the capture: r to 4.1e-5, angles to 3.1e-3°, δ to 0.05°. Normal ↔
+  flipped gives θ₂₃ → 90° − θ₂₃ (2.1e-14). m₁ = 0 holds exactly.
+- **16 fits.** All 32 NO rows have χ²_min equal to the capture. The global grid finds no lower minimum, so there is no
+  calculator miss. The best-fit θ₂₃ agrees to 0.005° and the Δχ² ≤ 1 / 9 band edges to 0.066°.
+- **Window-landing fits.** The fits whose Δχ² ≤ 9 band lies inside the window are the same six in both NO variants:
+  n = 3 normal and flipped, and n = 1+√6 flipped, each in both η branches.
+- **δ convention.** The pair {χ²(η+), χ²(η−)} per (n, orientation, variant) equals the capture's as a multiset, so the
+  result does not depend on the δ convention.
+- **IO.** χ²_min ≥ 12492 for every fit; IO is not fittable.
+- **Null, p_fit of the window-landing fits.** NO IC19: 0.0073–0.0120 (capture 0.0090–0.0157). NO IC24: 0.0050–0.0080
+  (capture 0.0050–0.0107). All are within 3 binomial se.
+- **Null, family-wise.** p_min × 16 among window-landing fits is **0.117 (IC19, capture 0.144) and 0.080 (IC24, capture
+  0.080)**, not below 0.05 in either. Over all 16 fits (fit quality only) it is 0.045 / 0.024 (capture 0.048 / 0.032).
+- **Null quantiles (0/5/25/50%).** 0.01 / 125 / 1221 / 2975 (IC19) and 0.10 / 104 / 1210 / 2975 (IC24), close to the
+  capture's.
+- **θ₂₃ among good null fits.** Among the null models at least as good as the best CSD fits (9–26 models), 0.12–0.22
+  land θ₂₃ in the window. The capture had 0 of ≤ 15 there, and both counts are too small to compare.
+
+**The verdict stands:** CSD(n) is not special on θ₂₃.
 
 ## Canon disposition
 

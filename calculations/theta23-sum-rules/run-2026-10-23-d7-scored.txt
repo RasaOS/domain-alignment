@@ -1,0 +1,187 @@
+# calculations run capture - topic: theta23-sum-rules
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-sum-rules/sum_rules_d7_scored.py   (python3 = crew venv)
+
+# D7 scored question on Valencia 2020 2D chi^2, not NuFIT 6.0
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+GATE 1  data integrity
+  [PASS] 12 data files match SHA256SUMS-files.txt: 0 mismatches
+  [PASS] 2D grid sq23-del-NO complete and sorted: 101 x 51 = 5151 points; 0.35..0.7 / 0..2
+  [PASS] 2D grid sq23-del-IO complete and sorted: 101 x 51 = 5151 points; 0.35..0.7 / 0..2
+  [PASS] 2D grid sq12-sq13-NO complete and sorted: 101 x 101 = 10201 points; 0.15..0.5 / 0.01..0.035
+  [PASS] 2D grid sq12-sq13-IO complete and sorted: 101 x 101 = 10201 points; 0.15..0.5 / 0.01..0.035
+  [PASS] interpolator reproduces every grid node: max 0.0e+00
+
+GATE 2  stated minimum and profile consistency
+  [PASS] NO 1D sin^2 th23 minimum = 0.574: 0.574
+  [PASS] NO 1D delta/pi minimum = 1.08: 1.08
+  [PASS] NO 2D (sin^2 th23, delta/pi) minimum = (0.574, 1.08), Delta chi^2 = 0: (0.574, 1.08)
+  [PASS] NO: min over delta of the 2D grid equals the 1D sin^2 th23 profile: max |diff| 0
+  [PASS] NO: min over sin^2 th23 of the 2D grid equals the 1D delta profile: max |diff| 0
+  [PASS] IO: min over delta of the 2D grid equals the 1D sin^2 th23 profile: max |diff| 0
+  [PASS] IO: min over sin^2 th23 of the 2D grid equals the 1D delta profile: max |diff| 0
+
+GATE 3  interpolation on a synthetic paraboloid
+  [PASS] bilinear error <= analytic bound  sum_i (c_i h_i^2/4): max err 0.0252 <= bound 0.0252
+  [PASS] cubic spline reproduces the paraboloid (exact for quadratics, 1e-6): max 1.4e-13
+
+GATE 4  rule curves satisfy their defining modulus conditions on the PDG matrix; gate numbers
+  [PASS] TM1 curve: defining moduli on the PDG matrix (3 theta13 x 25 delta): max 2.2e-16
+  [PASS] TM2 curve: defining moduli on the PDG matrix (3 theta13 x 25 delta): max 2.2e-16
+  [PASS] TM^2 curve: defining moduli on the PDG matrix (3 theta13 x 25 delta): max 2.2e-16
+  [PASS] TM^3 curve: defining moduli on the PDG matrix (3 theta13 x 25 delta): max 2.2e-16
+  [PASS] TM1 theta23 at theta13 = 8.52, delta = 177 reproduces the gate capture (32.78 deg): 32.783
+  [PASS] TM2 theta23 at the same point reproduces the gate capture (51.07 deg): 51.073
+  [PASS] Petcov Eq 31 gate number (cos d = -0.0851): -0.08508
+  [PASS] Petcov curve round trip: cos(delta) on the curve equals Eq 30 at its theta23: max 1.2e-15
+
+GATE 5  Haar null: analytic sampler vs QR sampler
+  [PASS] QR Haar sin^2 th12 matches analytic marginal: KS p = 0.032
+  [PASS] QR Haar sin^2 th23 matches analytic marginal: KS p = 0.277
+  [PASS] QR Haar sin^2 th13 (cdf 1-(1-x)^2) matches analytic marginal: KS p = 0.257
+  [PASS] QR Haar delta (extracted) uniform on [0, 2pi): KS p = 0.634
+  [PASS] QR Haar sin^2 th12, th13, th23 mutually uncorrelated (|r| < 4/sqrt(N)): max |r| 4.7e-03
+
+GATE 6  Valencia 2020 1D vs the relayed NuFIT table (IC19/IC24 rows of theta23-harmonic-label; NOT NuFIT 6.0 Table 1 itself)
+   Valencia NO: sin^2 th23 0.574 (th23 = 49.26 deg), delta = 194 deg, sin^2 th13 0.022 (th13 = 8.53), sin^2 th12 0.318 (th12 = 34.33)
+      3-sigma (Delta chi^2<9): sin^2 th23 [(0.434, 0.6096)] -> th23 deg [(41.2, 51.3)]; delta/pi [(0.712, 1.994)]
+      3-sigma sin^2 th13 [(0.01999, 0.02405)]; sin^2 th12 [(0.2703, 0.3717)]
+      1-sigma (Delta chi^2<1): sin^2 th23 [(0.5604, 0.5876)]; sin^2 th12 [(0.3018, 0.3344)]; sin^2 th13 [(0.02135, 0.02269)]
+      relayed NO IC19: th23 48.5 (3s 41.0-50.5), delta 177 deg, th13 8.52, th12 33.68  |  Valencia - relayed: th23 +0.76 deg, delta +17 deg, th13 +0.01 deg, th12 +0.65 deg
+      relayed NO IC24: th23 43.3 (3s 41.3-49.9), delta 212 deg, th13 8.56, th12 33.68  |  Valencia - relayed: th23 +5.96 deg, delta -18 deg, th13 -0.03 deg, th12 +0.65 deg
+   Valencia IO: sin^2 th23 0.5775 (th23 = 49.46 deg), delta = 288 deg, sin^2 th13 0.02225 (th13 = 8.58), sin^2 th12 0.318 (th12 = 34.33)
+      3-sigma (Delta chi^2<9): sin^2 th23 [(0.4333, 0.6083)] -> th23 deg [(41.2, 51.3)]; delta/pi [(1.111, 1.959)]
+      3-sigma sin^2 th13 [(0.02018, 0.02423)]; sin^2 th12 [(0.2703, 0.3717)]
+      1-sigma (Delta chi^2<1): sin^2 th23 [(0.5607, 0.5878)]; sin^2 th12 [(0.3018, 0.3344)]; sin^2 th13 [(0.02153, 0.02286)]
+      relayed IO IC19: th23 48.6 (3s 41.4-50.6), delta 285 deg, th13 8.58, th12 33.68  |  Valencia - relayed: th23 +0.86 deg, delta +3 deg, th13 -0.00 deg, th12 +0.65 deg
+      relayed IO IC24: th23 47.9 (3s 41.5-49.8), delta 274 deg, th13 8.59, th12 33.68  |  Valencia - relayed: th23 +1.56 deg, delta +14 deg, th13 -0.01 deg, th12 +0.65 deg
+  [INFO] NuFIT 6.0 Table 1 itself: not in hand; the comparison above is against the relayed IC19/IC24 table. delta 3-sigma ranges of NuFIT: not obtained.
+
+====================================================================================================
+SCORE  line (b) theta23(delta) on Valencia 2020 2D chi^2, not NuFIT 6.0
+====================================================================================================
+
+--- NO: best fit sin^2 th13 = 0.022, sin^2 th12 = 0.318; delta 3-sigma (1D Delta chi^2<9) = [(0.712, 1.994)]; min Delta chi^2 on the box edges sin^2 th23 = 0.35/0.70: 117.0
+   TM1        : S =     5.479 at sin^2 th23 = 0.5705, delta/pi = 1.601 | p23 area 0.0187 (MC 0.0186) | p23 x 10 = 0.187
+      sensitivity of S: nearest 5.474, cubic 5.473, grid decimated x2 5.507, curve 40k pts 5.479, 2k pts 5.482; theta13 over 3-sigma range [5.455, 5.500]; p23 x 10 at the worst S of all variants (5.507) = 0.189
+   TM2        : S =     1.441 at sin^2 th23 = 0.5810, delta/pi = 1.225 | p23 area 0.0038 (MC 0.0039) | p23 x 10 = 0.038
+      sensitivity of S: nearest 1.104, cubic 1.430, grid decimated x2 1.463, curve 40k pts 1.441, 2k pts 1.441; theta13 over 3-sigma range [1.168, 1.670]; p23 x 10 at the worst S of all variants (1.670) = 0.045
+   TM^2       : S =     7.570 at sin^2 th23 = 0.5112, delta/pi = 1.120 | p23 area 0.0425 (MC 0.0427) | p23 x 10 = 0.425
+      sensitivity of S: nearest 7.585, cubic 7.551, grid decimated x2 7.568, curve 40k pts 7.570, 2k pts 7.570; theta13 over 3-sigma range [7.506, 7.619]; p23 x 10 at the worst S of all variants (7.619) = 0.433
+   TM^3       : S =     7.387 at sin^2 th23 = 0.4888, delta/pi = 1.160 | p23 area 0.0398 (MC 0.0400) | p23 x 10 = 0.398
+      sensitivity of S: nearest 7.450, cubic 7.386, grid decimated x2 7.430, curve 40k pts 7.387, 2k pts 7.387; theta13 over 3-sigma range [7.332, 7.440]; p23 x 10 at the worst S of all variants (7.450) = 0.407
+   Petcov TBM : S =     4.631 at sin^2 th23 = 0.5740, delta/pi = 1.474 | p23 area 0.0146 (MC 0.0147) | p23 x 10 = 0.146
+      sensitivity of S: nearest 4.695, cubic 4.635, grid decimated x2 4.596, curve 40k pts 4.631, 2k pts 4.633; theta13 over 3-sigma range [4.602, 4.659]; p23 x 10 at the worst S of all variants (4.695) = 0.149
+   Petcov GRA : S =     5.589 at sin^2 th23 = 0.5705, delta/pi = 1.632 | p23 area 0.0194 (MC 0.0194) | p23 x 10 = 0.194
+      sensitivity of S: nearest 5.617, cubic 5.578, grid decimated x2 5.595, curve 40k pts 5.589, 2k pts 5.589; theta13 over 3-sigma range [5.573, 5.606]; p23 x 10 at the worst S of all variants (5.617) = 0.196
+   Petcov GRB : S =     4.267 at sin^2 th23 = 0.5740, delta/pi = 1.441 | p23 area 0.0132 (MC 0.0130) | p23 x 10 = 0.132
+      sensitivity of S: nearest 4.258, cubic 4.267, grid decimated x2 4.266, curve 40k pts 4.267, 2k pts 4.269; theta13 over 3-sigma range [4.213, 4.310]; p23 x 10 at the worst S of all variants (4.310) = 0.133
+   Petcov HG  : S =     5.879 at sin^2 th23 = 0.5705, delta/pi = 1.716 | p23 area 0.0216 (MC 0.0217) | p23 x 10 = 0.216
+      sensitivity of S: nearest 5.895, cubic 5.863, grid decimated x2 5.904, curve 40k pts 5.879, 2k pts 5.880; theta13 over 3-sigma range [5.846, 5.923]; p23 x 10 at the worst S of all variants (5.923) = 0.221
+
+--- IO: best fit sin^2 th13 = 0.02225, sin^2 th12 = 0.318; delta 3-sigma (1D Delta chi^2<9) = [(1.111, 1.959)]; min Delta chi^2 on the box edges sin^2 th23 = 0.35/0.70: 115.7
+   TM1        : S =     0.034 at sin^2 th23 = 0.5750, delta/pi = 1.607 | p23 area 0.0001 (MC 0.0001) | p23 x 10 = 0.001
+      sensitivity of S: nearest 0.000, cubic -0.000, grid decimated x2 0.047, curve 40k pts 0.034, 2k pts 0.034; theta13 over 3-sigma range [0.017, 0.052]; p23 x 10 at the worst S of all variants (0.052) = 0.001
+   TM2        : S =     3.765 at sin^2 th23 = 0.5670, delta/pi = 1.286 | p23 area 0.0123 (MC 0.0122) | p23 x 10 = 0.123
+      sensitivity of S: nearest 3.367, cubic 3.755, grid decimated x2 3.776, curve 40k pts 3.765, 2k pts 3.766; theta13 over 3-sigma range [3.529, 4.077]; p23 x 10 at the worst S of all variants (4.077) = 0.133
+   TM^2       : S =     8.076 at sin^2 th23 = 0.5114, delta/pi = 1.600 | p23 area 0.0345 (MC 0.0346) | p23 x 10 = 0.345
+      sensitivity of S: nearest 8.106, cubic 8.069, grid decimated x2 8.072, curve 40k pts 8.076, 2k pts 8.076; theta13 over 3-sigma range [7.993, 8.147]; p23 x 10 at the worst S of all variants (8.147) = 0.351
+   TM^3       : S =     8.073 at sin^2 th23 = 0.4886, delta/pi = 1.560 | p23 area 0.0345 (MC 0.0344) | p23 x 10 = 0.345
+      sensitivity of S: nearest 8.156, cubic 8.065, grid decimated x2 8.093, curve 40k pts 8.073, 2k pts 8.073; theta13 over 3-sigma range [8.011, 8.138]; p23 x 10 at the worst S of all variants (8.156) = 0.352
+   Petcov TBM : S =     0.506 at sin^2 th23 = 0.5775, delta/pi = 1.474 | p23 area 0.0016 (MC 0.0015) | p23 x 10 = 0.016
+      sensitivity of S: nearest 0.451, cubic 0.488, grid decimated x2 0.558, curve 40k pts 0.506, 2k pts 0.506; theta13 over 3-sigma range [0.484, 0.532]; p23 x 10 at the worst S of all variants (0.558) = 0.017
+   Petcov GRA : S =     0.102 at sin^2 th23 = 0.5775, delta/pi = 1.633 | p23 area 0.0003 (MC 0.0003) | p23 x 10 = 0.003
+      sensitivity of S: nearest 0.124, cubic 0.072, grid decimated x2 0.180, curve 40k pts 0.102, 2k pts 0.102; theta13 over 3-sigma range [0.089, 0.118]; p23 x 10 at the worst S of all variants (0.180) = 0.005
+   Petcov GRB : S =     0.808 at sin^2 th23 = 0.5740, delta/pi = 1.441 | p23 area 0.0025 (MC 0.0025) | p23 x 10 = 0.025
+      sensitivity of S: nearest 0.819, cubic 0.795, grid decimated x2 0.810, curve 40k pts 0.808, 2k pts 0.808; theta13 over 3-sigma range [0.774, 0.856]; p23 x 10 at the worst S of all variants (0.856) = 0.027
+   Petcov HG  : S =     0.862 at sin^2 th23 = 0.5740, delta/pi = 1.716 | p23 area 0.0027 (MC 0.0027) | p23 x 10 = 0.027
+      sensitivity of S: nearest 0.910, cubic 0.844, grid decimated x2 0.962, curve 40k pts 0.862, 2k pts 0.863; theta13 over 3-sigma range [0.757, 1.028]; p23 x 10 at the worst S of all variants (1.028) = 0.033
+
+====================================================================================================
+SCORE  line (a) theta12(theta13) on Valencia 2020 2D chi^2, not NuFIT 6.0
+====================================================================================================
+
+--- NO: best fit sin^2 th12 = 0.318 (-0.0162/+0.0164 at 1 sigma, 1D), sin^2 th13 = 0.022; box-edge min Delta chi^2 89.3
+   TM1: S =     0.005 at sin^2 th13 = 0.02200, sin^2 th12 = 0.3183 | p12 (2D area, Haar weights) 0.0000 | x10 = 0.000
+      at best-fit th13: rule sin^2 th12 = 0.3183, data 0.318, pull +0.02 sigma (1D, side toward the rule); literal pre-reg p12 (1D, s12^2 flat) = 0.0007; sensitivity of S: nearest 0.000, cubic 0.001, decimated 0.010
+   TM2: S =     1.978 at sin^2 th13 = 0.02200, sin^2 th12 = 0.3408 | p12 (2D area, Haar weights) 0.0001 | x10 = 0.001
+      at best-fit th13: rule sin^2 th12 = 0.3408, data 0.318, pull +1.39 sigma (1D, side toward the rule); literal pre-reg p12 (1D, s12^2 flat) = 0.0457; sensitivity of S: nearest 1.828, cubic 1.970, decimated 1.996
+
+--- IO: best fit sin^2 th12 = 0.318 (-0.0162/+0.0164 at 1 sigma, 1D), sin^2 th13 = 0.02225; box-edge min Delta chi^2 89.2
+   TM1: S =     0.003 at sin^2 th13 = 0.02225, sin^2 th12 = 0.3182 | p12 (2D area, Haar weights) 0.0000 | x10 = 0.000
+      at best-fit th13: rule sin^2 th12 = 0.3182, data 0.318, pull +0.01 sigma (1D, side toward the rule); literal pre-reg p12 (1D, s12^2 flat) = 0.0003; sensitivity of S: nearest 0.000, cubic -0.006, decimated 0.089
+   TM2: S =     1.992 at sin^2 th13 = 0.02225, sin^2 th12 = 0.3409 | p12 (2D area, Haar weights) 0.0001 | x10 = 0.001
+      at best-fit th13: rule sin^2 th12 = 0.3409, data 0.318, pull +1.39 sigma (1D, side toward the rule); literal pre-reg p12 (1D, s12^2 flat) = 0.0458; sensitivity of S: nearest 2.119, cubic 1.975, decimated 2.075
+
+D8 PART  QLC (PDG 2024 CKM, theta_C = arcsin 0.22501), exact matrices, Gamma = diag(1,1,e^{ig}), g scanned over [0, 2pi)
+   order 1: over g, sin^2 th13 in [0.02339, 0.02725], sin^2 th12 in [0.3353, 0.3468], sin^2 th23 in [0.4452, 0.5290] (input by ansatz, not scored)
+      NO: min over g of Delta chi^2 (sin^2 th12, sin^2 th13 plane) = 5.29 at g = 5.890 (sin^2 th13 0.02339, sin^2 th12 0.3353); range over g [5.29, 59.84] | p12 0.0004 x10 = 0.004
+      IO: min over g of Delta chi^2 (sin^2 th12, sin^2 th13 plane) = 4.31 at g = 5.890 (sin^2 th13 0.02339, sin^2 th12 0.3353); range over g [4.31, 55.38] | p12 0.0003 x10 = 0.003
+   order 2: over g, sin^2 th13 in [0.00056, 0.00056], sin^2 th12 in [0.2804, 0.2804], sin^2 th23 in [0.4653, 0.5347] (input by ansatz, not scored)
+      NO: min over g of Delta chi^2 (sin^2 th12, sin^2 th13 plane) = 339.03 at g = 0.000 (sin^2 th13 0.00056, sin^2 th12 0.2804); range over g [339.03, 339.03] | p12 0.0161 x10 = 0.161
+      IO: min over g of Delta chi^2 (sin^2 th12, sin^2 th13 plane) = 353.48 at g = 0.000 (sin^2 th13 0.00056, sin^2 th12 0.2804); range over g [353.48, 353.48] | p12 0.0164 x10 = 0.164
+  [PASS] QLC order 2 exact matrices reproduce the gate's first-order MS Eqs 43 / 45 (tolerances 1e-3 / 3e-3): 2.3e-04 / 1.7e-03
+
+====================================================================================================
+EXPLORATORY CONTROL (NOT pre-registered; added after seeing the first run) on Valencia 2020 2D chi^2, not NuFIT 6.0
+  Does a small S single out the rule, or does any curve of the same shape with a different constant K do as well?
+====================================================================================================
+   NO TM1: rule K = 2.1951, S = 5.479; fraction of K with S <= S_rule = 0.520; no K reaches S <= 1
+   NO TM2: rule K = 4.6347, S = 1.441; over K log-uniform in [0.2, 20] (2000 values): fraction with S <= S_rule = 0.130; fraction with S <= 1: 0.100; K range with S <= 1: [5.032, 7.958]
+   IO TM1: rule K = 2.1806, S = 0.034; over K log-uniform in [0.2, 20] (2000 values): fraction with S <= S_rule = 0.142; fraction with S <= 1: 0.671; K range with S <= 1: [0.200, 4.392]
+   IO TM2: rule K = 4.6070, S = 3.765; over K log-uniform in [0.2, 20] (2000 values): fraction with S <= S_rule = 0.681; fraction with S <= 1: 0.447; K range with S <= 1: [0.200, 1.565]
+
+====================================================================================================
+(c) band overlap (2-cell analog on Valencia 2020 2D chi^2, not NuFIT 6.0), (d) octant, D11 extremal point
+====================================================================================================
+
+--- NO: Valencia 3-sigma sin^2 th23 window [(0.434, 0.6096)]; best fit 0.574, best-fit delta/pi 1.08
+    (d) wrong-octant min Delta chi^2 (1D sin^2 th23 profile, other octant of the best fit) = 5.81 at sin^2 th23 = 0.4585; Delta chi^2 at sin^2 th23 = 0.5: 7.76
+    TM1        : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.2835, 0.7164], fraction inside the Valencia window 0.406 | (d) theta23 at best-fit delta: sin^2 th23 = 0.2982 (lower octant; data best fit upper)
+    TM2        : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.3897, 0.6103], fraction inside the Valencia window 0.796 | (d) theta23 at best-fit delta: sin^2 th23 = 0.6023 (upper octant; data best fit upper)
+    TM^2       : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.5102, 0.5123], fraction inside the Valencia window 1.000 | (d) theta23 at best-fit delta: sin^2 th23 = 0.5112 (upper octant; data best fit upper)
+    TM^3       : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.4877, 0.4898], fraction inside the Valencia window 1.000 | (d) theta23 at best-fit delta: sin^2 th23 = 0.4888 (lower octant; data best fit upper)
+    Petcov TBM : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) theta23 at best-fit delta: sin^2 th23 = [0.987]
+    Petcov GRA : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) no theta23 reproduces cos(best-fit delta)
+    Petcov GRB : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) theta23 at best-fit delta: sin^2 th23 = [0.96]
+    Petcov HG  : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) no theta23 reproduces cos(best-fit delta)
+    D11: delta/pi = 0.5: 1D Delta chi^2(delta) = 15.94 (3-sigma allowed: False); 2D Delta chi^2 at (sin^2 th23 = 0.5, delta/pi = 0.5) = 30.57
+    D11: delta/pi = 1.5: 1D Delta chi^2(delta) = 4.87 (3-sigma allowed: True); 2D Delta chi^2 at (sin^2 th23 = 0.5, delta/pi = 1.5) = 10.39
+
+--- IO: Valencia 3-sigma sin^2 th23 window [(0.4333, 0.6083)]; best fit 0.5775, best-fit delta/pi 1.6
+    (d) wrong-octant min Delta chi^2 (1D sin^2 th23 profile, other octant of the best fit) = 6.43 at sin^2 th23 = 0.455; Delta chi^2 at sin^2 th23 = 0.5: 8.48
+    TM1        : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.2935, 0.7158], fraction inside the Valencia window 0.414 | (d) theta23 at best-fit delta: sin^2 th23 = 0.5702 (upper octant; data best fit upper)
+    TM2        : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.3901, 0.6044], fraction inside the Valencia window 0.799 | (d) theta23 at best-fit delta: sin^2 th23 = 0.4665 (lower octant; data best fit upper)
+    TM^2       : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.5103, 0.5124], fraction inside the Valencia window 1.000 | (d) theta23 at best-fit delta: sin^2 th23 = 0.5114 (upper octant; data best fit upper)
+    TM^3       : (c) band of sin^2 th23 over (delta in 3-sigma, th13 in 3-sigma) [0.4876, 0.4897], fraction inside the Valencia window 1.000 | (d) theta23 at best-fit delta: sin^2 th23 = 0.4886 (lower octant; data best fit upper)
+    Petcov TBM : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) theta23 at best-fit delta: sin^2 th23 = [0.028]
+    Petcov GRA : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) theta23 at best-fit delta: sin^2 th23 = [0.079, 0.352]
+    Petcov GRB : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) theta23 at best-fit delta: sin^2 th23 = [0.024]
+    Petcov HG  : (c) n/a (Petcov predicts delta from theta23; the curve is scanned only inside the grid box) | (d) no theta23 reproduces cos(best-fit delta)
+    D11: delta/pi = 0.5: 1D Delta chi^2(delta) = 38.98 (3-sigma allowed: False); 2D Delta chi^2 at (sin^2 th23 = 0.5, delta/pi = 0.5) = 59.06
+    D11: delta/pi = 1.5: 1D Delta chi^2(delta) = 0.31 (3-sigma allowed: True); 2D Delta chi^2 at (sin^2 th23 = 0.5, delta/pi = 1.5) = 8.80
+
+====================================================================================================
+VERDICT TABLE  (Valencia 2020 2D chi^2, not NuFIT 6.0); family-wise: p x N_trials, N_trials = 10; 'special' iff p x N < 0.05
+====================================================================================================
+  (b) theta23(delta)     TM1         NO: S=    5.48 p=0.0187 pxN=0.187 not special  IO: S=    0.03 p=0.0001 pxN=0.001 SPECIAL
+  (b) theta23(delta)     TM2         NO: S=    1.44 p=0.0038 pxN=0.038 SPECIAL  IO: S=    3.77 p=0.0123 pxN=0.123 not special
+  (b) theta23(delta)     TM^2        NO: S=    7.57 p=0.0425 pxN=0.425 not special  IO: S=    8.08 p=0.0345 pxN=0.345 not special
+  (b) theta23(delta)     TM^3        NO: S=    7.39 p=0.0398 pxN=0.398 not special  IO: S=    8.07 p=0.0345 pxN=0.345 not special
+  (b) theta23(delta)     Petcov TBM  NO: S=    4.63 p=0.0146 pxN=0.146 not special  IO: S=    0.51 p=0.0016 pxN=0.016 SPECIAL
+  (b) theta23(delta)     Petcov GRA  NO: S=    5.59 p=0.0194 pxN=0.194 not special  IO: S=    0.10 p=0.0003 pxN=0.003 SPECIAL
+  (b) theta23(delta)     Petcov GRB  NO: S=    4.27 p=0.0132 pxN=0.132 not special  IO: S=    0.81 p=0.0025 pxN=0.025 SPECIAL
+  (b) theta23(delta)     Petcov HG   NO: S=    5.88 p=0.0216 pxN=0.216 not special  IO: S=    0.86 p=0.0027 pxN=0.027 SPECIAL
+  (a) theta12(theta13)   TM1         NO: S=    0.01 p=0.0007 pxN=0.007 SPECIAL  IO: S=    0.00 p=0.0003 pxN=0.003 SPECIAL
+  (a) theta12(theta13)   TM2         NO: S=    1.98 p=0.0457 pxN=0.457 not special  IO: S=    1.99 p=0.0458 pxN=0.458 not special
+  (a) theta12(theta13)   QLC1        NO: S=    5.29 p=0.0004 pxN=0.004 SPECIAL  IO: S=    4.31 p=0.0003 pxN=0.003 SPECIAL
+  (a) theta12(theta13)   QLC2        NO: S=  339.03 p=0.0161 pxN=0.161 not special (S>2dof3s)  IO: S=  353.48 p=0.0164 pxN=0.164 not special (S>2dof3s)
+  p for (b): area fraction of the (sin^2 th23, delta) Haar plane with Delta chi^2 <= S.  p for (a) TM1/TM2: the pre-registered 1D form (rule vs data sin^2 th12, s12^2 flat);
+  p for (a) QLC: 2D area fraction of the (sin^2 th12, sin^2 th13) Haar plane (QLC has no theta13 input).
+  [INFO] ordering as an extra trial: the table reports each ordering separately with N_trials = 10 as registered; taking the better ordering would add a factor 2.
+
+==============================================================================
+ALL GATE CHECKS PASS
+# exit: 0

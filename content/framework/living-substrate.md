@@ -81,7 +81,7 @@ and gentle clarity, especially when a space feels electrically noisy.
 
 ### 2.3 Why the menu works, in the theory's language
 
-- **Selection rule → frequency picks.** Only `n` that divide the cycle
+- **Selection rule → frequency picks.** Only `n` that the sub-cycle divides (v0.27.0; formerly "that divide the cycle")
   (and, in bio-contexts, the D₆₀ subset) are energetically "easy";
   choosing beats at those `n` biases the system toward **persistence
   rather than decay** — the same filter that governs every other mode

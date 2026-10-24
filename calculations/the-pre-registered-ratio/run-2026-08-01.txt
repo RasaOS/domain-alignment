@@ -1,0 +1,105 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.27.0 | cmd: python3 the_pre_registered_ratio.py
+the-pre-registered-ratio — what must be written down before the run
+==============================================================================
+
+(A) GROUND TRUTH: the standard baseline this is measured against
+    Fay sawtooth ratio A(7)/A(6) = 6/7 = 0.8571: PASS
+    with water absorption (1 MHz, 5 cm): standard A(7)/A(6) = 0.8431
+    -> the baseline has NO free parameter in the ratio; the framework
+       must beat this, not match it.
+
+(B) P1 — THE ZERO-SET: zero free parameters, and it can falsify outright
+    sector m=2: allowed (R=1 EXACTLY) [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+                 forbidden (R<1)        [1, 3, 5, 7, 9, 11, 13, 15, 17]...
+    sector m=3: allowed (R=1 EXACTLY) [3, 6, 9, 12, 15, 18, 21, 24]
+                 forbidden (R<1)        [1, 2, 4, 5, 7, 8, 10, 11, 13]...
+    sector m=4: allowed (R=1 EXACTLY) [4, 8, 12, 16, 20, 24]
+                 forbidden (R<1)        [1, 2, 3, 5, 6, 7, 9, 10, 11]...
+    -> PRE-REGISTER: R(n) = A_meas(n)/A_std(n) = 1 for EVERY allowed n.
+       The penalty is a projector: it does not touch allowed modes. A
+       measured deficit on an allowed mode FALSIFIES the law — no fitting
+       can rescue it. This is the strongest single statement available.
+
+(C) P2 — THE lambda-FREE RATIO: deficit shape is fixed, depth is not
+    deficit(n) = 1 - R(n) = lambda / (|D_std(n)| + lambda)
+    Model the standard inverse propagator by the cascade's own falloff,
+    |D_std(n)| ∝ 1/A_std(n) (a mode the medium supports weakly is 'further
+    off-shell'). Then the deficit RATIO between two forbidden modes:
+     lambda/|D(1)|     d(1)     d(2)     d(4)     d(5)     d(7)  d(2)/d(4)  d(1)/d(5)
+              0.03   0.0291   0.0147   0.0073   0.0058   0.0040     2.0155     5.0333
+              0.30   0.2308   0.1300   0.0685   0.0550   0.0388     1.8966     4.1956
+              3.00   0.7500   0.5991   0.4239   0.3679   0.2874     1.4132     2.0386
+             30.00   0.9677   0.9373   0.8804   0.8534   0.8013     1.0646     1.1340
+    LIMITS (both lambda-FREE):
+      weak lambda  : d(n1)/d(n2) -> |D_std(n2)|/|D_std(n1)|
+                     e.g. d(2)/d(4) -> 2.0306  <- PRE-REGISTERABLE
+      strong lambda: d(n1)/d(n2) -> 1  (a FLAT step)  <- PRE-REGISTERABLE
+    -> THE RATIO YOU ASKED FOR: the deficit ratio between any two
+       forbidden modes is fixed by STANDARD physics alone in either
+       limit — lambda cancels. lambda only sets where the crossover sits.
+    -> AND THE SHARPEST FORM OF P2: deficit depends ONLY on |D_std(n)|.
+       Two forbidden modes with equal |D_std| MUST show equal deficits,
+       whatever their arithmetic. ARITHMETIC DECIDES *IF*; STANDARD
+       PHYSICS DECIDES *BY HOW MUCH*. That is a hard, falsifiable claim:
+       any arithmetic-dependent depth (e.g. deeper for 'more forbidden'
+       n) refutes the projector form of the law.
+
+(D) STATISTICAL POWER (regress log R on the allowed/forbidden indicator)
+    sector m=2: k_allowed=12, k_forbidden=12, factor=0.408
+      baseline sigma 10% -> 5-sigma on suppression >= 18%;  null bounds lambda/|D| < 0.23
+      baseline sigma 5% -> 5-sigma on suppression >= 10%;  null bounds lambda/|D| < 0.11
+    sector m=3: k_allowed= 8, k_forbidden=16, factor=0.433
+      baseline sigma 10% -> 5-sigma on suppression >= 19%;  null bounds lambda/|D| < 0.24
+      baseline sigma 5% -> 5-sigma on suppression >= 10%;  null bounds lambda/|D| < 0.11
+    sector m=4: k_allowed= 6, k_forbidden=18, factor=0.471
+      baseline sigma 10% -> 5-sigma on suppression >= 21%;  null bounds lambda/|D| < 0.27
+      baseline sigma 5% -> 5-sigma on suppression >= 11%;  null bounds lambda/|D| < 0.13
+
+(E) THE BINDING PRECONDITION: m must be named BEFORE the run
+    Under v0.27.0 a context of cycle N has d(N) sectors. Naming m AFTER
+    seeing the data is the post-hoc trap that killed the ICR {1,3,5,15}
+    match (calculations/icr-harmonic-divisor-structure/): with d(N) sectors
+    available, SOME sector fits almost any comb.
+      N= 12:  6 sectors to choose from post-hoc
+      N= 60: 12 sectors to choose from post-hoc
+      N=360: 24 sectors to choose from post-hoc
+    AND THE HONEST WARNING: 'only multiples of m survive' means the field
+    has period N/m. Standard physics explains that as 'the true period is
+    N/m' — so a POSITIVE result is likelihood-ratio 1 UNLESS m was derived
+    from the context's symmetry independently of the observed period.
+    (Note also: a centrosymmetric medium gives ODD-only harmonics, which
+    is NOT a sector — odd numbers are not closed under addition — so an
+    odd-only comb would refute the sector law rather than support it.)
+
+==============================================================================
+VERDICT: gates PASS.
+THE PRE-REGISTRATION, IN FULL — three statements, one free parameter:
+  P1  ZERO-SET (0 params, sharpest): R(n) = A_meas(n)/A_std(n) = 1 EXACTLY
+      for every allowed n (n = 0 mod m). The penalty is a projector and
+      does not touch allowed modes. ANY deficit on an allowed mode
+      FALSIFIES the law — no fit can rescue it.
+  P2  SHAPE / THE lambda-FREE RATIO (0 params): the deficit on a forbidden
+      mode is deficit(n) = lambda/(|D_std(n)| + lambda) — a function of the
+      STANDARD propagator and one constant, never of n's arithmetic beyond
+      allowed/forbidden. Hence: two forbidden modes with equal |D_std| MUST
+      show EQUAL deficits, and the deficit RATIO between any two forbidden
+      modes is lambda-free in both limits (weak: |D_std(n2)|/|D_std(n1)|;
+      strong: 1, a flat step). ARITHMETIC DECIDES *IF*, STANDARD PHYSICS
+      DECIDES *BY HOW MUCH*. An arithmetic-dependent depth refutes it.
+  P3  DEPTH (1 free param): lambda. Dimensionful => underivable by the
+      scale-freedom theorem. Fitted, never predicted.
+POWER: over 24 harmonics at 10% baseline accuracy, a >=19-24% suppression
+is 5-sigma; a null bounds lambda/|D_std| to <~0.25. Cheap, and a null still
+buys a real number.
+THE ONE INPUT STILL OWED — and it is the whole ballgame: m, named from the
+context's own symmetry BEFORE the run. With d(N) sectors available (24 for
+N=360), a post-hoc m fits almost any comb — exactly the trap that killed
+the ICR {1,3,5,15} match. And because 'only multiples of m survive' just
+means 'the period is N/m', even a POSITIVE result is likelihood-ratio 1
+unless m was fixed independently of the observed period.
+SO THE PRE-REGISTERED RATIO IS NOT ONE NUMBER — it is a CONTRACT: name m
+from symmetry, predict R=1 on the whole allowed set, predict the deficit
+shape from |D_std| alone, and let lambda be the single fitted knob.
+==============================================================================

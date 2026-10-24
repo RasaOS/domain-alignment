@@ -1,0 +1,38 @@
+# calculations run capture — topic: dimensional-analysis-mhz-per-tesla-vs-degrees
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger D2 (MHz/T vs degrees category error)
+# cmd: python3 mhz_per_tesla_vs_degrees.py
+
+====================================================================
+ TEST 1 — can 'MHz/T' equal 'degrees'?
+====================================================================
+  [MHz/T]   = kg^-1·s^1·A^1
+  [degree]  = dimensionless
+  equal? False  -> NO: a frequency-per-field is not an angle
+
+====================================================================
+ TEST 2 — Larmor: ω = γB  vs Wheeler's ω = γeH
+====================================================================
+  ω target (frequency)        : s^-1
+  γ·B  -> s^-1   [consistent]
+  γ·e·H-> A^1   [INCONSISTENT (extra charge e)]
+
+====================================================================
+ TEST 3 — 'precession movement = φ⁻³ = 0.236'
+====================================================================
+  φ⁻³ = 0.2360 is DIMENSIONLESS (dimensionless).
+  A precession is either a rate (s^-1) or an angle; equating
+  it to a bare number is a category error (no units on either side).
+
+====================================================================
+ VERDICT
+====================================================================
+  '42.5° = 42.5 MHz/T' is a dimensional category error: MHz/T has
+  dimensions kg^-1·s^1·A^1, a degree is dimensionless — they
+  cannot be the same quantity. The real Larmor relation ω=γB is
+  dimensionally clean; Wheeler's ω=γeH inserts a spurious charge and
+  fails. Numbers that are frequencies, angles, and pure ratios are
+  being treated as interchangeable — the root move under the whole
+  precession/golden-ratio chapter.
+done.

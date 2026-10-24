@@ -1,0 +1,89 @@
+=== run: growth-ratio-search ===
+date: 2026-07-28T01:48:31Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: f2e61e9
+note: rev2 — added ROBUSTNESS (octave-locus, kappa-redundancy, power envelope) per verify (clean).
+======================================================================
+==========================================================================
+ GROUND TRUTH (asserted) — pool + targets + null are well-formed
+==========================================================================
+  [ok ] golden family correct (1/phi^3 = 0.2361)
+  [ok ] harmonic family = Farey(12) is well-formed (all in (0,1), reduced; Σφ(q)_2..12=45)  count=45
+  [ok ] candidate pool built and covers the target range  NP=78, pool∈[0.0010,0.9167], targets∈[0.0017,0.5200]
+  [ok ] all 12 targets in (0,1)
+  [ok ] null test valid (all fake-target distances finite)
+
+==========================================================================
+ DIAGNOSTIC — the pool's chance reach (how much it covers 'for free')
+==========================================================================
+  fraction of the (log) range within 2% of SOME candidate: 0.32
+  fraction of the (log) range within 3% of SOME candidate: 0.41
+  fraction of the (log) range within 5% of SOME candidate: 0.55
+
+==========================================================================
+ REAL TARGETS vs the pool — best match + how surprising it is (null %ile)
+==========================================================================
+  target                           value      best    miss% family               null_%ile
+  kappa = sqrt(m_mu/m_tau)       0.24385   0.25000    2.52% harmonic (p/q<=12)       0.369
+  m_mu/m_tau                     0.05946   0.06250    5.11% octave (2^-m, roots)     0.553
+  m_e/m_mu                       0.00484   0.00502    3.90% golden (phi^-k)          0.475
+  m_d/m_s                        0.05000   0.05573   11.46% golden (phi^-k)          0.758
+  m_s/m_b                        0.02234   0.02129    4.97% golden (phi^-k)          0.546
+  m_c/m_t                        0.00782   0.00781    0.04% octave (2^-m, roots)     0.009
+  m_c/m_b                        0.30383   0.30151    0.77% inv-root (1/sqrt n)      0.158
+  m_u/m_c                        0.00170   0.00192   12.85% golden (phi^-k)          0.792
+  sin(theta_C) Cabibbo           0.22520   0.22222    1.34% harmonic (p/q<=12)       0.242
+  sin^2(theta_W)                 0.23120   0.23607    2.11% golden (phi^-k)          0.329
+  alpha (fine structure)         0.00730   0.00781    7.06% octave (2^-m, roots)     0.631
+  |K2/K1| phason                 0.52000   0.50000    4.00% harmonic (p/q<=12)       0.483
+
+  targets matched within 5% by SOME candidate: 8/12
+  Under NO signal the null-percentiles p_i are UNIFORM on [0,1] (mean 0.50).
+  observed mean p_i = 0.445  (median 0.479)
+  Fisher combined -2Σln p = 27.6  (dof 24;  z = +0.51;  z>0 ⇒ better than chance)
+
+==========================================================================
+ DIAGNOSTIC — does one candidate win repeatedly? (structure vs scatter)
+==========================================================================
+  candidate 0.00781 (octave (2^-m, roots)) best-matches 2 target(s)
+  candidate 0.25000 (harmonic (p/q<=12)  ) best-matches 1 target(s)
+  candidate 0.06250 (octave (2^-m, roots)) best-matches 1 target(s)
+  candidate 0.00502 (golden (phi^-k)     ) best-matches 1 target(s)
+  candidate 0.05573 (golden (phi^-k)     ) best-matches 1 target(s)
+
+==========================================================================
+ ROBUSTNESS — could a single family hide a signal the full pool masks?
+==========================================================================
+  octave-only pool (2^-m): Fisher z = +2.69  (the most 'suggestive' family)
+  ... with m_c/m_t (≈2^-7) REMOVED: z = +1.02  ⇒ the apparent octave
+      'signal' IS that ONE coincidence (and it is post-hoc: 1 of several families).
+  dropping the redundant kappa (= sqrt of m_mu/m_tau): full-pool z = +0.54 (immaterial)
+  POWER: a planted EXACT octave ladder → z = +92.3; the same with ±2% noise → z = +2.9.
+      ⇒ the z>3 gate rigorously excludes a TIGHT/near-exact growth ratio, NOT a loose
+      few-percent one. Moot here: the data sits at z=+0.51, far below even the noisy regime.
+
+==========================================================================
+ RESULT: NUMEROLOGY TRAP — real targets match the candidate pool NO BETTER
+         than random targets do. No growth ratio 'fits' beyond chance.
+==========================================================================
+
+ VERDICT — NO SIGNAL (the honest, expected outcome)
+
+   • The candidate pool (78 'natural' ratios: golden, harmonic, octave, roots)
+     covers ~41% of the range within 3% — so raw "look, X ≈ 1/phi^3!" matches
+     are EXPECTED by chance and mean nothing on their own.
+   • Real measured ratios match at mean null-percentile 0.45 (uniform-null = 0.50)
+     ⇒ INDISTINGUISHABLE from random (Fisher z = +0.51).
+     Only 8/12 are even matched within 5% by any of 78 candidates.
+   • HONEST CONCLUSION: no growth ratio (golden/harmonic/octave/root) fits the
+     measured ratios beyond chance. Fitting ONE ratio to ONE sector is always
+     possible with a dense pool — it is not a prediction. A real growth ratio
+     needs a MECHANISM (an engine), not a match. Derives no number; scale-freedom intact.
+
+ Note on the famous near-hit: kappa=0.2438 vs 1/phi^3=0.2361 is a 3% MISS, and its
+ null-percentile (0.37) is unremarkable — one of many near-hits a dense pool
+ makes. NOT exact, NOT statistically special. Flagged, not banked.
+
+done.

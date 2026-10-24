@@ -1,0 +1,75 @@
+=== run: substrate-symmetry-and-piezo ===
+date: 2026-07-27T23:50:41Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: 0d17c2e
+======================================================================
+======================================================================
+BUILDING POINT GROUPS (as explicit 3x3 orthogonal matrices)
+======================================================================
+
+phi = 1.618034
+all det(I) == +1 : True
+I_h has det -1 elements: True
+
+======================================================================
+STEP 1 - GROUND-TRUTH GATES (verify |G|, reproduce KNOWN piezo counts)
+======================================================================
+
+order checks:
+  [ok] |C1| == 1                                  |G|=   1  (expected 1)
+  [ok] |D3 (32)| == 6                             |G|=   6  (expected 6)
+  [ok] |T (23)| == 12                             |G|=  12  (expected 12)
+  [ok] |O (432)| == 24                            |G|=  24  (expected 24)
+  [ok] |I| == 60                                  |G|=  60  (expected 60)
+  [ok] |I_h| == 120                               |G|= 120  (expected 120)
+
+KNOWN piezoelectric counts (must match textbook values):
+  [ok] C1 piezo  == 18 (triclinic, free)           18.0000  (expected 18)
+  [ok] D3/32 piezo == 2 (alpha-quartz)              2.0000  (expected 2)
+  [ok] T/23 piezo == 1                              1.0000  (expected 1)
+  [ok] O/432 piezo == 0 (non-centro, non-piezo)    -0.0000  (expected 0)
+
+======================================================================
+STEP 2 - ICOSAHEDRAL PIEZOELECTRIC COUNT
+======================================================================
+
+  [ok] I  (chiral, 60) piezo == 0                   0.0000  (expected 0)
+  [ok] I_h (centro, 120) piezo == 0                -0.0000  (expected 0)
+
+======================================================================
+STEP 3 - ELASTIC (4th-rank) INDEPENDENT-CONSTANT COUNT
+======================================================================
+
+  [ok] C1 elastic == 21 (triclinic, free)          21.0000  (expected 21)
+  [ok] O/432 elastic == 3 (cubic)                   3.0000  (expected 3)
+  [ok] I  elastic == 2 (isotropic)                  2.0000  (expected 2)
+  [ok] I_h elastic == 2 (isotropic)                 2.0000  (expected 2)
+
+======================================================================
+SUMMARY
+======================================================================
+  [ok]   |C1| == 1                                  |G|=1 expected=1
+  [ok]   |D3 (32)| == 6                             |G|=6 expected=6
+  [ok]   |T (23)| == 12                             |G|=12 expected=12
+  [ok]   |O (432)| == 24                            |G|=24 expected=24
+  [ok]   |I| == 60                                  |G|=60 expected=60
+  [ok]   |I_h| == 120                               |G|=120 expected=120
+  [ok]   C1 piezo  == 18 (triclinic, free)          computed=18.000000 expected=18
+  [ok]   D3/32 piezo == 2 (alpha-quartz)            computed=2.000000 expected=2
+  [ok]   T/23 piezo == 1                            computed=1.000000 expected=1
+  [ok]   O/432 piezo == 0 (non-centro, non-piezo)   computed=-0.000000 expected=0
+  [ok]   I  (chiral, 60) piezo == 0                 computed=0.000000 expected=0
+  [ok]   I_h (centro, 120) piezo == 0               computed=-0.000000 expected=0
+  [ok]   C1 elastic == 21 (triclinic, free)         computed=21.000000 expected=21
+  [ok]   O/432 elastic == 3 (cubic)                 computed=3.000000 expected=3
+  [ok]   I  elastic == 2 (isotropic)                computed=2.000000 expected=2
+  [ok]   I_h elastic == 2 (isotropic)               computed=2.000000 expected=2
+
+16/16 gates pass, 0 fail
+
+ALL GATES PASS.
+Headline: icosahedral symmetry (chiral I AND centrosymmetric I_h)
+gives piezo count = 0 -> ordinary linear piezoelectricity is
+SYMMETRY-FORBIDDEN, exactly like the cubic 432 group.

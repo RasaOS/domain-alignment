@@ -1,0 +1,104 @@
+# run capture — substrate-vacuum-and-lorentz
+# date: 2026-07-27T21:49:42Z
+# host: Darwin 25.5.0 arm64   python: Python 3.13.7   numpy: 2.4.4
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98   git-sha: 6cec1bc (pre-commit)
+# note: calibrated after adversarial verification wf_19187654-3dc (task watsy3abh, 3 lenses): bias did NOT
+#       fire on physics; fixed a valence tilt (scale-freedom UNTOUCHED not 'satisfied'; framework labels not
+#       supplies the number), relabeled the tautological K=ρc² 'check' as definitional, distinguished
+#       stiffness scale from grain (§3 disfavors a literal Planck lattice), cited Vasileiou 2013 for 7.6 E_P.
+# cmd: python3 substrate_vacuum_and_lorentz.py
+# ------------------------------------------------------------------------
+============================================================================
+ §1  The medium's scale = the PLANCK scale (density / stiffness) — INPUT, not derived
+============================================================================
+  IF gravity is the substrate's elastic response, dimensional analysis fixes its STIFFNESS
+  scale to the Planck scale (the only length from G,ℏ,c):
+    response scale   ℓ_P = √(ℏG/c³)   = 1.616e-35 m   (the stiffness scale — NOT necessarily the
+                                                    lattice GRAIN; §3 disfavors a literal grain here)
+    medium DENSITY   ρ_P = c⁵/(ℏG²)   = 5.155e+96 kg/m³
+    medium STIFFNESS K   = ρ_P c²     = 4.633e+113 Pa   (= Planck energy density J/m³)
+    Planck energy    E_P             = 1.221e+19 GeV
+  DEFINITIONAL (K≡ρc², not an independent test): stiffness/density = 8.988e+16 = c²  [ok]
+  HONEST VALENCE: scale-freedom is UNTOUCHED here — we INPUT the measured G,ℏ,c, the Planck
+  scale falls out by dimensional analysis (zero framework content — any student gets it from
+  those three constants), and we RELABEL it 'the medium's density/stiffness'. Inputting one
+  scale is the neutral baseline EVERY dimensionful theory performs — neither an achievement
+  nor a failure. The framework contributes the INTERPRETATION ('there is a medium'), NOT the
+  number. Its actual job remains the dimensionless RATIOS riding on this input scale.
+
+============================================================================
+ §2  The cosmological-constant problem: a Planck-stiff vacuum over-predicts by ~10¹²³
+============================================================================
+  observed dark-energy density (Λ)          = 5.253e-10 J/m³
+  naive substrate (Planck) energy density   = 4.633e+113 J/m³
+  ratio (predicted / observed)              = 8.82e+122  ≈ 10^123  [ok]
+  ⇒ a Planck-stiff vacuum-medium over-predicts the vacuum energy by ~120 orders — the
+    COSMOLOGICAL-CONSTANT problem. Real, unsolved, and shared by ALL vacuum-medium theories
+    (not specific to this framework) — but the substrate-vacuum MUST eventually answer it.
+    (Framing-dependent but both standard: ~10¹²³ using the Planck-density/Λ ratio here;
+    ~10¹²⁰ using the QFT zero-point energy density with a Planck cutoff.)
+
+============================================================================
+ §3  The Lorentz test — 'where is the grain of the water?' (Fermi-LAT already bites)
+============================================================================
+  GRB 090510: a 31 GeV photon over a ~7.3 Gyr baseline (order-of-magnitude — the exact
+  delay carries an O(1) redshift/cosmology integral at z≈0.9). Planck-grain delay:
+    LINEAR (n=1): Δt = (E/E_P)·T   = 0.58 s
+    QUADRATIC(n=2): Δt = (E/E_P)²·T = 1.49e-18 s
+  Fermi-LAT saw NO such delay (E_QG,1 > 7.6 E_Planck for linear LIV; Vasileiou et al. 2013 —
+  the original Abdo et al. 2009 bound was ~1.2 E_P, which also excludes it): the ~0.6 s
+  linear signature is EXCLUDED under either bound. [ok]
+  ⇒ the substrate CANNOT be a naive Planck-scale lattice (linear Lorentz violation is ruled
+    out); it must be LORENTZ-INVARIANT by construction (or its grain is quadratic/sub-Planck,
+    Δt~1e-18 s, unconstrained). THIS is the real, falsifiable frontier of 'no vacuum
+    of nothing' — the water is real, but its grain is invisible so far, and that constrains it.
+
+============================================================================
+ §4  'A harmonic phased array to amplify this' — blocked by the SAME stiffness wall
+============================================================================
+  best amplified lab field energy density   u ≈ 3e+14 J/m³ (extreme focused laser)
+  as a fraction of the substrate stiffness  u/K = 6.5e-100  (~10⁻⁹⁹ of Planck)
+  spacetime strain it sources (h~GuL²/c⁴)   h ≈ 2.5e-30  over L=1 m  [ok]
+  ⇒ even the strongest amplified field distorts the substrate by ~10⁻³⁰ — negligible, and
+    for the SAME reason §2 fails: the medium is Planck-STIFF (~10¹¹³ Pa), and no phased array
+    reaches remotely near Planck energy density. Amplification helps you DETECT substrate
+    ripples (LIGO reaches h~10⁻²¹ by coherent/interferometric gain), NOT generate strong ones.
+    You cannot 'amplify G' — G is fixed; you can only build a bigger field, which the stiffness
+    ignores.
+
+============================================================================
+ §5  'gravity = distortion in the coupling of structure with the medium'
+============================================================================
+  This is coherent as the EFFECTIVE-MEDIUM / varying-index picture of gravity (Eddington/
+  Dicke): a spatial distortion of the structure↔medium coupling acts as a varying effective
+  refractive index; matter/light follow its geodesics ⇒ reproduces LIGHT-BENDING and
+  gravitational REDSHIFT (the kinematics of GR). It matches the defect-gravity picture
+  (mass strains the medium; the strain IS the field). HONEST LIMITS (unchanged): it is
+  EFFECTIVE (the medium obeys its own elasticity, not Einstein–Hilbert); the coupling
+  STRENGTH = the medium's stiffness = an INPUT; and the medium's sound (spin-0/1) is not the
+  spin-2 graviton. So 'gravity = coupling distortion' is a good PICTURE, not a new derivation.
+
+============================================================================
+ VERDICT — the numbers are the Planck scale (INPUT G,ℏ,c re-expressed); the tests bite
+============================================================================
+  DENSITY/STIFFNESS (what CKR asked for): IF the substrate is the gravitational vacuum, its
+  STIFFNESS scale is the PLANCK scale — density ~5.2e+96 kg/m³, stiffness ~4.6e+113 Pa,
+  ℓ~1.6e-35 m, with K=ρc² (the right dimensional combination). But these are the measured
+  G,ℏ,c re-expressed by dimensional analysis — INPUT, not derived, and NOT framework content:
+  scale-freedom is UNTOUCHED (inputting one scale is what every dimensionful theory does). The
+  framework contributes the LABEL 'there is a medium', not the number. Its reachable job stays
+  the dimensionless RATIOS riding on this input scale (e.g. the φ³ limit-cycle ratio; mass ratios).
+
+  THE SUBSTRATE-VACUUM MUST SURVIVE TWO HARD, QUANTIFIED TESTS:
+   (1) COSMOLOGICAL CONSTANT: a Planck-stiff vacuum over-predicts vacuum energy by ~10¹²³.
+   (2) LORENTZ INVARIANCE: Fermi-LAT excludes linear Planck granularity — the substrate must
+       be Lorentz-invariant by construction (its grain is invisible so far). This is the real,
+       falsifiable frontier of 'there is no vacuum of nothing'.
+  AND: a harmonic phased array cannot amplify gravity (Planck stiffness ⇒ h~10⁻³⁰ from the
+  strongest lab field); amplification is for DETECTION, not generation. Gravity-as-coupling-
+  distortion is a coherent effective-medium PICTURE (light-bending/redshift), strength = input.
+  Honest full vetting: numbers pinned to Planck/input; two constraints quantified; no free G.
+  (Computed assessment, not a canon ruling.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

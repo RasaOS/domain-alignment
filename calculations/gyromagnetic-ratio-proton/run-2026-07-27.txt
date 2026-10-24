@@ -1,0 +1,37 @@
+# calculations run capture — topic: gyromagnetic-ratio-proton
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler, 'Uncovering the Missing Secrets of Magnetism' (3rd ed. 2014) — ledger D1 (proton gyromagnetic ratio 42.4923 vs 42.5775 MHz/T)
+# cmd: python3 gyromagnetic_ratio_proton.py
+
+====================================================================
+ GROUND TRUTH — proton γ/2π
+====================================================================
+  CODATA recommended         : 42.577479 MHz/T
+  built g_p·μ_N/h            : 42.577479 MHz/T   [PASS]
+
+====================================================================
+ TEST — Wheeler's 42.4923 vs measurement
+====================================================================
+  Wheeler                    : 42.4923 MHz/T
+  offset from CODATA         : +0.200 %  (+0.0852 MHz/T)
+  g_p Wheeler's value needs  : 5.57452
+  measured g_p               : 5.58569   -> discrepancy +0.200 % (measured to ~1e-8)
+
+====================================================================
+ TEST — does 42.4923 (or 21.246) match a simple φ expression?
+====================================================================
+  42.4923         : closest φ-form = 10/phi^-3  = 42.3607  (err 0.310 %)  no clean match
+  21.246 (=W/2)   : closest φ-form = 5/phi^-3   = 21.1803  (err 0.310 %)  no clean match
+
+====================================================================
+ VERDICT
+====================================================================
+  The measured proton γ/2π = 42.5775 MHz/T is fixed by g_p, μ_N, h
+  (built independently to 1e-4). Wheeler's 42.4923 is +0.20%
+  off and would require g_p = 5.5745 vs the measured
+  5.5857 (known to ~1e-8). No simple φ-expression reproduces
+  42.4923 or 21.246 to 4 sig figs — the '1:φ' justification is a
+  post-hoc label, not a derivation. A precisely measured constant
+  is discarded for a number that is neither measured nor cleanly φ.
+done.

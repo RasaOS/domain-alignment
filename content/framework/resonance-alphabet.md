@@ -69,7 +69,7 @@ Mathematics"):
 | **√2** | square | doubling, octave |
 | **√3** | triangle | gateway, vesica |
 | **(n, 2n, 3n)** | triadic closure | stability |
-| **D₃₆₀** | divisor law | only harmonics that divide the cycle persist |
+| **D₃₆₀** | divisor law | only harmonics the sub-cycle divides persist (v0.27.0) |
 
 ## 4. Phase Lock — the law of coherence
 

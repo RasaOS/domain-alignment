@@ -1,0 +1,38 @@
+# calculations run capture - topic: theta23-modular-fixed-points
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# Python 3.11.10 | numpy 1.26.4
+# cmd: PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 calculations/theta23-modular-fixed-points/fixed_point_gate.py   (numpy only; not the crew venv)
+
+== PART A: Y_i(tau)
+  Y(i) = [ 1.02253494+0.j -0.74854753+0.j -0.27398741+0.j]
+  Y/Y1 = [ 1.        +0.j -0.73205081+0.j -0.26794919+0.j]  target (1, 1-sqrt3, -2+sqrt3) = [ 1.         -0.73205081 -0.26794919]
+  max |Y/Y1 - target| = 3.514095820750442e-16
+  constraint Y2^2+2 Y1 Y3 at i: 5.163383304007397e-16
+  q-series check at tau=0.31+0.97i: max |Y - qseries|/|Y| = 4.08316018068997e-05  constraint: 2.2887833992611187e-16
+  note: q^(1/3) principal branch; expansions truncated at O(q^2) relative
+== PART B: Example 1 (Weinberg operator), m_nu = Ymat(Y(tau)), no free coupling
+  tau=i (|U| from m^dag m: degenerate pair, theta12 ambiguous here): m_i/m_max=[0. 1. 1.]  s12^2=0.89402 s13^2=0.57861 s23^2=0.61801 (perm: 0.38199)
+  Y(i) real: 5.654319433712919e-16 => use signed real-symmetric eigendecomposition
+  signed eigenvalues of m_nu (units Y1(i)): [-2.196152 -0.        2.196152]  (paper: IO, m1=-m2, m3=0, dm2_sol=0)
+  s13^2 = 0.04466  (closed form ((3-sqrt3)/6)^2 = 0.04466)
+  s12^2 (columns 1,2 = the +/-m pair; both labellings) = 0.02337 / 0.97663  closed form (11-6sqrt3)/26 = 0.02337
+  s23^2 = 0.34892 (perm 0.65108)  closed form (16-4sqrt3)/26 = 0.34892 (perm 0.65108)
+  m_nu is fixed by tau alone: no coupling in the matrix (overall v_u^2/Lambda only)
+== PART C: Example 2 (seesaw): Ynu=g P23-ish, M_R=Ymat*Lambda; m=-Ynu^T M_R^-1 Ynu
+  g=0.3: m_i/m_max=[0. 0. 1.]  s12^2=0.94750 s13^2=0.04466 s23^2=0.65108 (perm: 0.34892)
+  g=1.0: m_i/m_max=[0. 0. 1.]  s12^2=0.85584 s13^2=0.04466 s23^2=0.65108 (perm: 0.34892)
+  g=2.7: m_i/m_max=[0. 0. 1.]  s12^2=0.94132 s13^2=0.04466 s23^2=0.65108 (perm: 0.34892)
+  g=1j: m_i/m_max=[0. 0. 1.]  s12^2=0.85584 s13^2=0.04466 s23^2=0.65108 (perm: 0.34892)
+  g=(0.5+0.5j): m_i/m_max=[0. 0. 1.]  s12^2=0.05930 s13^2=0.04466 s23^2=0.65108 (perm: 0.34892)
+== PART D: Example 3 (no flavons): Ynu with g1=1, g2 free complex, M_R as above
+  g2/g1=0: m_i/m_max=[0.      0.94204 1.     ]  s12^2=0.81470 s13^2=0.75900 s23^2=0.44353 (perm: 0.55647)
+  g2/g1=0.029j: m_i/m_max=[0. 0. 1.]  s12^2=0.58333 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=0.1: m_i/m_max=[0. 0. 1.]  s12^2=0.52861 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=0.3j: m_i/m_max=[0. 0. 1.]  s12^2=0.22152 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=0.5: m_i/m_max=[0. 0. 1.]  s12^2=0.99912 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=1.0: m_i/m_max=[0. 0. 1.]  s12^2=0.05677 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=1j: m_i/m_max=[0. 0. 1.]  s12^2=0.36478 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=2.0: m_i/m_max=[0. 0. 1.]  s12^2=0.09650 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  g2/g1=3j: m_i/m_max=[0. 0. 1.]  s12^2=0.01364 s13^2=0.33333 s23^2=0.50000 (perm: 0.50000)
+  s23^2 over 2000 random g2/g1 (|g2|<3, seed 1) at tau=i: min 0.5000  max 0.5000  p5 0.5000  p95 0.5000
+  Example 3 at tau=i, g2/g1=0 (degenerate g1-only):   : m_i/m_max=[0.      0.94204 1.     ]  s12^2=0.81470 s13^2=0.75900 s23^2=0.44353 (perm: 0.55647)

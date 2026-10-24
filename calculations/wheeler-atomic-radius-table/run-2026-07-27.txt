@@ -1,0 +1,61 @@
+# calculations run capture — topic: wheeler-atomic-radius-table
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# source under test: Ken Wheeler — book p97 atomic-radius table (Bi 143, Ti 176, Po 190, Pb 154, Fe 156 pm)
+# cmd: python3 wheeler_atomic_radius_table.py
+
+==================================================================
+TEST 1 -- are the numbers real? (vs Clementi 1963 calculated set)
+==================================================================
+  Bi  Wheeler=143 pm   Clementi(calc)=143 pm   MATCH
+  Fe  Wheeler=156 pm   Clementi(calc)=156 pm   MATCH
+  Pb  Wheeler=154 pm   Clementi(calc)=154 pm   MATCH
+  Ti  Wheeler=176 pm   Clementi(calc)=176 pm   MATCH
+  Po  Wheeler=190 pm   Clementi(calc)=(not in set)   empirical~168-190 pm  -> in empirical range
+
+  four calc elements matching Clementi: 4/4
+  table provenance: MIXED (4 calculated + Po empirical)
+
+==================================================================
+TEST 2 -- golden-ratio structure in the radii?
+==================================================================
+  radii (pm, sorted): [143, 154, 156, 176, 190]
+  span ratio max/min = 1.32867   (phi=1.61803, 1/phi=0.61803)
+  pairwise ratios: n=20, range [0.75263, 1.32867]
+  closest to phi   (1.61803): Po/Bi    = 1.32867  (off 0.28936, 17.88%)
+  closest to 1/phi (0.61803): Bi/Po    = 0.75263  (off 0.13460, 21.78%)
+  ratios within  2% of phi or 1/phi: 0/20
+  ratios within  5% of phi or 1/phi: 0/20
+  ratios within 10% of phi or 1/phi: 0/20
+  is phi (or 1/phi) even reachable given the radius span? False
+
+==================================================================
+TEST 3 -- monotone ordering by Z / mass / 'capacitance'?
+==================================================================
+  element order by Z: Ti(Z=22,r=176), Fe(Z=26,r=156), Pb(Z=82,r=154), Bi(Z=83,r=143), Po(Z=84,r=190)
+  radii in Z order: [176, 156, 154, 143, 190]
+  strictly increasing with Z? False
+  strictly decreasing with Z? False
+  monotone with Z? False
+  concrete inversion: Fe(Z=26)=156 pm  >  Pb(Z=82)=154 pm   (higher Z, smaller radius)
+  heavy trio by Z: Pb(82)=154, Bi(83)=143, Po(84)=190  ->  [154, 143, 190]  non-monotone (mass tracks Z here)
+
+==================================================================
+GATE -- ground-truth checks
+==================================================================
+  PASS: Ti/Fe/Bi/Pb match Clementi (1963) calculated radii exactly
+  PASS: Po=190 lies in the empirical range 168-190 (mixed table)
+  PASS: phi*(1/phi)=1 (constant sanity)
+
+==================================================================
+VERDICT
+==================================================================
+Real numbers, no pattern. Ti=176, Fe=156, Bi=143, Pb=154 are exactly the
+Clementi (1963) CALCULATED atomic radii (Po 190 is from an empirical set
+-> the table is MIXED), so the values are genuine published data, not
+invented. But they show no golden-ratio structure: the radii span only
+190/143 = 1.329, so phi (1.618) is not even reachable by any pairwise
+ratio (nearest approach ~18%), and 0 of 20 ratios land within 10% of phi
+or 1/phi. And there is no monotone capacitance/mass ordering: radii by Z
+go 176,156,154,143,190 (non-monotone) -- e.g. Fe(Z=26)=156 > Pb(Z=82)=154.
+The numbers are real; the implied harmonic/capacitance pattern is not.

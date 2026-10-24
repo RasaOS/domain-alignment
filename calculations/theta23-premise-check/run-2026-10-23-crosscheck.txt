@@ -1,0 +1,102 @@
+# calculations run capture - topic: theta23-premise-check (VALIDATOR, cross-check vs paper-crew audit, item #6)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-premise-check/crosscheck-paper-audit.py
+# compared against: flavor-paper-wt/AUDIT-theta23-paper.md; analysis/tilted_degenerate_eigenspace-run-2026-10-23.txt, full3x3_fourier-run-2026-10-23.txt, bloch_rederivation-run-2026-10-23.txt
+
+==============================================================================
+(A) paper (ii): rotation inside the true degenerate eigenspace, m2 = m3
+==============================================================================
+ delta=0: flavor 2-3 block eig = 2.476423e-03, 2.500000e-03; gap = 2.357743e-05 eV^2; closed form |Delta|(1-|U_e1|^2) = 2.357743e-05; 1-|U_e1|^2 = 0.318613886530
+  delta=0: block gap == |Delta|(1-|U_e1|^2) (tol 1e-18 eV^2) -> PASS
+   over t in [0,180] (1 deg): max|dH_nu| = 8.67e-19, max drift |U_a1| = 0.00e+00, max drift |U_e2|^2+|U_e3|^2 = 3.89e-16
+  delta=0: H_nu invariant (tol 1e-17), column 1 invariant (tol 1e-14) -> PASS
+   t= 0: (t12,t13,t23) = (33.400, 8.600, 49.000)
+   t= 5: (t12,t13,t23) = (33.927, 5.827, 44.806)
+   t=10: (t12,t13,t23) = (34.248, 3.024, 40.653)
+   t=20: (t12,t13,t23) = (34.277, 2.616, 32.391)
+   theta13 = 0 at t* = 15.362082 deg (brentq); closed form atan(tan t13/s12) = 15.362082; there (t12,t13,t23) = (34.3647, 6.65e-15, 36.2225); closed-form t12' = 34.3647
+  t* brentq == closed form (tol 1e-9 deg); t12' == closed form (tol 1e-9) -> PASS
+   lifted eps=2.5e-03: max|dH_nu(t=20)|/eps = 0.2908
+   lifted eps=2.5e-04: max|dH_nu(t=20)|/eps = 0.2908
+   lifted eps=2.5e-05: max|dH_nu(t=20)|/eps = 0.2908
+   lifted eps=2.5e-06: max|dH_nu(t=20)|/eps = 0.2908
+ delta=197: flavor 2-3 block eig = 2.476423e-03, 2.500000e-03; gap = 2.357743e-05 eV^2; closed form |Delta|(1-|U_e1|^2) = 2.357743e-05; 1-|U_e1|^2 = 0.318613886530
+  delta=197: block gap == |Delta|(1-|U_e1|^2) (tol 1e-18 eV^2) -> PASS
+   over t in [0,180] (1 deg): max|dH_nu| = 8.67e-19, max drift |U_a1| = 0.00e+00, max drift |U_e2|^2+|U_e3|^2 = 3.89e-16
+  delta=197: H_nu invariant (tol 1e-17), column 1 invariant (tol 1e-14) -> PASS
+   t= 0: (t12,t13,t23) = (33.400, 8.600, 49.000)
+   t= 5: (t12,t13,t23) = (32.692, 11.235, 44.746)
+   t=10: (t12,t13,t23) = (31.772, 13.842, 40.413)
+   t=20: (t12,t13,t23) = (29.277, 18.854, 31.440)
+   theta13 range over t (0.01 deg grid): 2.423 .. 34.255 deg
+   lifted eps=2.5e-03: max|dH_nu(t=20)|/eps = 0.3132
+   lifted eps=2.5e-04: max|dH_nu(t=20)|/eps = 0.3132
+   lifted eps=2.5e-05: max|dH_nu(t=20)|/eps = 0.3132
+   lifted eps=2.5e-06: max|dH_nu(t=20)|/eps = 0.3132
+
+ -- same right-rotation U -> U(1(+)R(t)) on T0's U0 = PMNS(33.7, 8.5, 48.5), delta=0 (T0 = R2b family)
+   phi= 0: (t12,t13,t23) = (33.70, 8.50, 48.50); |U_a1| drift = 0.0e+00
+   phi=10: (t12,t13,t23) = (34.53, 2.88, 56.82); |U_a1| drift = 0.0e+00
+   phi=30: (t12,t13,t23) = (33.72, 8.42, 73.37); |U_a1| drift = 0.0e+00
+   phi=60: (t12,t13,t23) = (26.06, 23.66, 79.63); |U_a1| drift = 0.0e+00
+   phi=90: (t12,t13,t23) = (10.18, 33.28, 47.13); |U_a1| drift = 0.0e+00
+   m1=0.0: max|dH_nu| with m3:=m2 = 2.71e-20;  with data m3 (T0's D) = 2.051e-03 eV^2 (= (Dm31-Dm21)*O(1)); theta13=0 at phi = 15.0752 deg, angles there = (34.632, 2.0e-12, 60.997)
+   m1=0.03: max|dH_nu| with m3:=m2 = 3.25e-19;  with data m3 (T0's D) = 2.051e-03 eV^2 (= (Dm31-Dm21)*O(1)); theta13=0 at phi = 15.0752 deg, angles there = (34.632, 2.0e-12, 60.997)
+
+==============================================================================
+(B) ||[He,Hnu]||^2: k=2/k=4 content, reflection asymmetry, minima
+==============================================================================
+ B1 paper-crew default: He = PDG(33.4,8.6,45,0) diag(EIG_E) PDG^dag; Hnu0 = 0.90 (+) block(1.00,1.05; xi=0.3); Hnu(t) = W^dag Hnu0 W
+  paper default: range=1.4830e-03 odd/range=4.9e-16 k2=2.7271e-04 k4=5.9438e-04 k2/k4=0.4588 k6/range=1.1e-16
+     phase-lock defect sin(phi4-2phi2) = -4.4495e-02 (0 <=> one-cosine form for k<=4); reflection-asym/range = 5.6405e-03 (best axis 152.206 deg)
+     minima (deg, value): (62.240, 4.3639e-04), (152.092, 9.8167e-04)
+  B1 reproduces audit: asym/range 5.64e-3 (tol 1%), minima 62.24/152.09 deg (tol 0.01), values 4.364e-4/9.817e-4 (tol 0.1%) -> PASS
+  paper GT (He block-diag wrt E): range=1.2412e-03 odd/range=5.3e-16 k2=9.7729e-20 k4=6.2059e-04 k2/k4=0.0000 k6/range=8.5e-17
+     phase-lock defect sin(phi4-2phi2) = +0.0000e+00 (0 <=> one-cosine form for k<=4); reflection-asym/range = 8.9138e-09 (best axis 42.189 deg)
+     minima (deg, value): (42.189, 4.9015e-25), (132.189, 4.9053e-25)
+  GT: asym/range < 1e-7 (paper 2x2 case is one-cosine) -> PASS
+
+ B2 T0's setting (premise_check.py fam(), psi_e = 0, NO, delta=0)
+  m1=0.0 R1: range=3.0858e-06 odd/range=1.7e-16 k2=1.3590e-07 k4=1.4626e-06 k2/k4=0.0929 k6/range=1.3e-16
+     phase-lock defect sin(phi4-2phi2) = +3.7090e-01 (0 <=> one-cosine form for k<=4); reflection-asym/range = 1.1750e-02 (best axis 138.609 deg)
+     minima (deg, value): (48.749, 2.6931e-07), (138.498, 2.3937e-09)
+  m1=0.0 R2a: range=1.8203e-07 odd/range=2.9e-15 k2=9.1014e-08 k4=4.5864e-10 k2/k4=198.4420 k6/range=1.8e-15
+     phase-lock defect sin(phi4-2phi2) = +7.2661e-03 (0 <=> one-cosine form for k<=4); reflection-asym/range = 2.5890e-05 (best axis 48.790 deg)
+     minima (deg, value): (138.792, 2.9433e-06)
+  m1=0.0 R2b: range=3.1081e-06 odd/range=1.6e-16 k2=1.1925e-06 k4=8.5008e-07 k2/k4=1.4029 k6/range=1.2e-16
+     phase-lock defect sin(phi4-2phi2) = +1.1394e-02 (0 <=> one-cosine form for k<=4); reflection-asym/range = 2.5309e-03 (best axis 139.033 deg)
+     minima (deg, value): (49.044, 2.0999e-09), (139.175, 2.3871e-06)
+  m1=0.03 R1: range=3.0858e-06 odd/range=1.9e-16 k2=1.3590e-07 k4=1.4626e-06 k2/k4=0.0929 k6/range=1.2e-16
+     phase-lock defect sin(phi4-2phi2) = +3.7090e-01 (0 <=> one-cosine form for k<=4); reflection-asym/range = 1.1750e-02 (best axis 138.609 deg)
+     minima (deg, value): (48.749, 2.6931e-07), (138.498, 2.3937e-09)
+  m1=0.03 R2a: range=1.8203e-07 odd/range=4.4e-15 k2=9.1014e-08 k4=4.5864e-10 k2/k4=198.4420 k6/range=1.8e-15
+     phase-lock defect sin(phi4-2phi2) = +7.2661e-03 (0 <=> one-cosine form for k<=4); reflection-asym/range = 2.5890e-05 (best axis 138.790 deg)
+     minima (deg, value): (138.792, 2.9433e-06)
+  m1=0.03 R2b: range=3.1081e-06 odd/range=1.3e-16 k2=1.1925e-06 k4=8.5008e-07 k2/k4=1.4029 k6/range=1.2e-16
+     phase-lock defect sin(phi4-2phi2) = +1.1394e-02 (0 <=> one-cosine form for k<=4); reflection-asym/range = 2.5309e-03 (best axis 139.033 deg)
+     minima (deg, value): (49.044, 2.0999e-09), (139.175, 2.3871e-06)
+  B2 k2/k4 reproduces T0 capture: R1 0.093, R2b 1/0.71 (tol 0.01 abs on the printed 2-dp ratios) -> PASS
+
+ B3 tilt scaling, T0 R1 at m1=0.03: (theta12, theta13) -> lambda*(33.7, 8.5) deg, theta23=48.5
+  lambda=1.000: |e-row of Hnu in E|^2 = 1.3591e-07  k2 = 1.3590e-07  k2/|e-row|^2 = 0.99999  asym/range = 1.175e-02  min value = 2.395e-09
+  lambda=0.500: |e-row of Hnu in E|^2 = 3.5327e-08  k2 = 3.5327e-08  k2/|e-row|^2 = 0.99999  asym/range = 3.638e-03  min value = 8.654e-10
+  lambda=0.250: |e-row of Hnu in E|^2 = 8.9229e-09  k2 = 8.9227e-09  k2/|e-row|^2 = 0.99999  asym/range = 9.584e-04  min value = 2.368e-10
+  lambda=0.125: |e-row of Hnu in E|^2 = 2.2365e-09  k2 = 2.2365e-09  k2/|e-row|^2 = 0.99999  asym/range = 2.427e-04  min value = 6.117e-11
+  lambda=0.000: |e-row of Hnu in E|^2 = 0.0000e+00  k2 = 2.6994e-22  k2/|e-row|^2 = nan  asym/range = 3.141e-16  min value = 8.931e-13
+
+==============================================================================
+(C) paper (v): complex He|_E, min_t E = (1/2) de^2 dn^2 (1 - r^2)
+==============================================================================
+  2000 random complex 2x2 draws (seed 20261023): max |min_t E - (1/2)de^2 dn^2 (1-r^2)| / ((1/2)de^2 dn^2) = 2.50e-15
+  (C) closed-form minimum (tol 1e-9 relative; Brent xatol 1e-12) -> PASS
+  T0 setting with a CP phase (U0 -> PDG(33.7,8.5,48.5, delta=197), R1, m1=0.03): 
+  R1 delta=197: range=3.0847e-06 odd/range=1.6e-16 k2=1.3571e-07 k4=1.4626e-06 k2/k4=0.0928 k6/range=9.0e-17
+     phase-lock defect sin(phi4-2phi2) = -3.5575e-01 (0 <=> one-cosine form for k<=4); reflection-asym/range = 1.1241e-02 (best axis 41.396 deg)
+     minima (deg, value): (41.502, 2.3937e-09), (131.262, 2.6933e-07)
+  R2b delta=197: range=3.1052e-06 odd/range=1.4e-16 k2=1.1824e-06 k4=8.5617e-07 k2/k4=1.3811 k6/range=1.1e-16
+     phase-lock defect sin(phi4-2phi2) = -1.1433e-02 (0 <=> one-cosine form for k<=4); reflection-asym/range = 2.5333e-03 (best axis 41.094 deg)
+     minima (deg, value): (40.955, 2.3686e-06), (131.084, 3.8314e-09)
+
+ALL CHECKS PASSED
+# exit 0

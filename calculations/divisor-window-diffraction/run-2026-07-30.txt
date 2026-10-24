@@ -1,0 +1,116 @@
+### divisor-window-diffraction — run capture 2026-07-30
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7
+### numpy: 2.4.4
+### cmd: python3 calculations/divisor-window-diffraction/fib_cut_project.py
+### cmd: python3 calculations/divisor-window-diffraction/bmp_squarefree_diffraction.py
+
+==========================================================================
+env: 3.13.7 | numpy 2.4.4
+PART 1 — Fibonacci cut-and-project baseline (validated control)
+==========================================================================
+
+(a) GROUND TRUTH — golden slope alpha=1/phi
+    points projected            : 8415
+    distinct gaps               : L=0.850651  S=0.525731
+    gap ratio  L/S              : 1.618033989   (phi = 1.618033989)
+    count ratio #L/#S           : 1.617922      (-> phi)
+    word complexity p(1..5)     : [2, 3, 4, 5, 6]   (Sturmian = w+1 = [2,3,4,5,6])
+    VALIDATION                  : PASS
+
+(b) DIFFRACTION — analytic model-set peaks vs direct finite-sample FT
+    brightest Bragg peaks (h,h'):   k_par   analytic-I   direct-S(k)
+        (+21,+13)            155.1832     0.9980      8397.82
+        (+13,+8)            95.9085     0.9947      8370.08
+        (+8,+5)            59.2747     0.9861      8297.80
+    # module peaks in (0,6) with I>0.1   : 1
+    # module peaks in (0,6) with I>0.01  : 2
+    # module peaks in (0,6) with I>0.001 : 6
+    -> peak COUNT grows without bound as threshold falls = DENSE module,
+       NOT a finite divisor set. 'divide THE cycle' (finite) not recovered.
+
+(c) SLOPE SWEEP — is phi forced by the lattice, or by the cut angle?
+      slope alpha        gap ratio L/S     aperiodic?  spectrum
+      1/phi           1.618035        yes           dense module (quasicrystal)  <- phi ONLY here
+      1/sqrt2         1.414215        yes           dense module (quasicrystal)
+      1/sqrt3         1.732050        yes           dense module (quasicrystal)
+      1/pi            3.141599        yes           dense module (quasicrystal)
+      2/3 (rat)        1.500000        no (periodic) uniform lattice (crystal)
+      1/2 (rat)        1.999998        no (periodic) uniform lattice (crystal)
+    -> every IRRATIONAL slope gives an aperiodic pure-point Meyer set;
+       the gap ratio is phi ONLY at the golden slope; a RATIONAL slope
+       gives a periodic crystal. IRRATIONALITY does the work, not phi,
+       and not divisibility. phi is SELECTED by the 5-fold/golden cut.
+
+(d) SCALE-FREE — rescale lattice constant a -> s*a
+    gap ratio a       : 1.618033989
+    gap ratio s*a     : 1.618033989   (invariant)
+    lengths scale by  : 3.7000  (= s = 3.7)
+    Bragg k scale by  : 0.270270  (k -> k/s); ALL ratios invariant
+    -> no intrinsic scale emerges. scale-freedom wall intact.
+
+==========================================================================
+PART 1 VERDICT: construction validated (ratio=phi, Sturmian). The Bragg
+support is a DENSE rank-2 Z-module; phi is SELECTED by the cut angle, not
+forced by the lattice; irrationality (not divisibility) makes it aperiodic;
+and the construction is scale-free. A finite divisor spectrum D_360 is NOT
+what an aperiodic model set produces. Prize (part 2): does the DIVISOR-
+selection window itself recover D_360, or also a dense module?
+==========================================================================
+
+
+==========================================================================
+env: 3.13.7 | numpy 2.4.4
+PART 2 — divisor-selection diffraction (square-free integers, BMP scheme)
+==========================================================================
+
+GROUND TRUTH (independent famous constants)
+    density of square-free      : 0.6079266   (6/pi^2 = 0.6079271)
+    Bragg amplitude A(1/2)      : -0.2026398   (-2/pi^2 = -0.2026424)
+    P(n,n+1 both square-free)   : 0.3226274   (prod(1-2/p^2)=0.3226341)
+    VALIDATION                  : PASS
+
+BRAGG PEAKS AT RATIONALS 1/q  (|A(1/q)|^2 relative to central peak)
+      q    divides 360?   |A(1/q)|         intensity/I0
+        2      yes         0.202640        1.111085e-01
+        3      yes         0.075990        1.562479e-02
+        4      yes         0.202643        1.111125e-01
+        5      yes         0.025331        1.736240e-03
+        6      yes         0.025335        1.736719e-03
+        7      NO          0.012667        4.341436e-04
+        8      yes         0.000005        7.840487e-11
+        9      yes         0.075988        1.562386e-02
+       11      NO          0.005065        6.940600e-05
+       13      NO          0.003626        3.556656e-05
+       17      NO          0.002098        1.191532e-05
+       23      NO          0.001152        3.588513e-06
+      360      yes         0.000055        8.236456e-09
+      361      NO          0.001675        7.588080e-06
+       77      NO          0.000110        3.244824e-08
+    -> nonzero Bragg peaks at q NOT dividing 360: [7]
+       (e.g. 1/7, 1/11, 1/13, 1/17, 1/23, 1/77 -- denominators that are
+       NOT divisors of 360). The spectrum is NOT confined to D_360.
+
+PURE-POINT CHECK — |A(k)| at rational vs irrational r
+    r = 1/3 (rational)   |A| = 0.075990   BRAGG PEAK
+    r = 1/7 (rational)   |A| = 0.012667   BRAGG PEAK
+    r = 1/phi (irr.)     |A| = 0.000025   no peak (-> 0)
+    r = 1/sqrt2 (irr.)   |A| = 0.000040   no peak (-> 0)
+    r = pi-3   (irr.)    |A| = 0.000015   no peak (-> 0)
+    -> nonzero only at rationals: pure-point measure on the DENSE
+       rationals Q, exactly the model-set signature.
+
+SPECTRUM DENSITY — # distinct rational peaks 1/q, q<=Q, with |A|>eps
+      Q=   12:  10 peaks   (finite D_360 would cap at 24 forever)
+      Q=   60:  22 peaks   (finite D_360 would cap at 24 forever)
+      Q=  200:  28 peaks   (finite D_360 would cap at 24 forever)
+    -> unbounded growth = DENSE, countably-infinite spectrum. There is no
+       finite cap; the 24-divisor set D_360 is not the spectrum.
+
+==========================================================================
+PART 2 VERDICT: even the DIVISOR-selection window (BMP square-free) yields
+a pure-point spectrum on a DENSE set of rationals, NOT the finite divisor
+set D_360. Selecting points BY divisibility does not recover 'divide THE
+cycle' as a finite closed law -- it gives the same dense-module signature
+as every model set. Escape hatch CLOSED. What survives cut-and-project is
+pure-POINTNESS over a dense module, never the finite founding law.
+==========================================================================

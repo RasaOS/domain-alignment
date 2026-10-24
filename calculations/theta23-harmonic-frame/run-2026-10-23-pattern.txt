@@ -1,0 +1,44 @@
+# calculations run capture - topic: theta23-harmonic-frame
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-frame/pattern_angle_coincidence.py   (python3 = crew venv)
+
+pattern TBM theta12 = asin(1/sqrt3): 35.2644 deg
+pattern TBM/maximal 45: 45.0000 deg
+pattern GR theta12 = atan(1/phi): 31.7175 deg
+pattern BM theta12 = 45 (same as 45): 45.0000 deg
+pattern acos(1/sqrt3): 54.7356 deg
+pattern theta13 TBM-correction asin(1/3): 19.4712 deg
+NO IC19 d=0 theta_min r=-1/2 [32.867,41.589] contains: TBM theta12 = asin(1/sqrt3)
+NO IC19 d=0 theta_min r=3 [32.218,36.341] contains: TBM theta12 = asin(1/sqrt3)
+NO IC19 d=0 theta_min r=-1/3 [31.69,40.143] contains: GR theta12 = atan(1/phi); TBM theta12 = asin(1/sqrt3)
+NO IC19 d=0 theta_min r=-2/3 [33.742,41.625] contains: TBM theta12 = asin(1/sqrt3)
+NO IC19 d=0 theta_min r=-1 [34.936,42.49] contains: TBM theta12 = asin(1/sqrt3)
+NO IC19 d=180 theta_min r=-2 [34.245,41.513] contains: TBM theta12 = asin(1/sqrt3)
+NO IC19 d=180 theta_min r=-3 [33.03,40.214] contains: TBM theta12 = asin(1/sqrt3)
+NO IC19 d=180 theta_min r=1/3 [31.459,35.783] contains: GR theta12 = atan(1/phi); TBM theta12 = asin(1/sqrt3)
+NO IC19 d=180 theta_min r=-3/2 [35.145,41.704] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=0 theta_min r=-1/2 [33.404,41.301] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=0 theta_min r=3 [32.394,36.15] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=0 theta_min r=-1/3 [32.211,39.863] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=0 theta_min r=-2/3 [34.29,41.921] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=180 theta_min r=-2 [34.507,41.087] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=180 theta_min r=-3 [33.282,40.809] contains: TBM theta12 = asin(1/sqrt3)
+NO IC24 d=180 theta_min r=1/3 [31.793,35.694] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=0 theta_min r=-1/2 [32.754,41.203] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=0 theta_min r=3 [32.457,36.418] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=0 theta_min r=-1/3 [31.578,39.767] contains: GR theta12 = atan(1/phi); TBM theta12 = asin(1/sqrt3)
+IO IC19 d=0 theta_min r=-2/3 [33.629,42.021] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=0 theta_min r=-1 [34.824,42.139] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=180 theta_min r=-2 [34.592,41.631] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=180 theta_min r=-3 [33.364,40.181] contains: TBM theta12 = asin(1/sqrt3)
+IO IC19 d=180 theta_min r=1/3 [31.449,35.668] contains: GR theta12 = atan(1/phi); TBM theta12 = asin(1/sqrt3)
+IO IC24 d=0 theta_min r=-1/2 [33.486,41.108] contains: TBM theta12 = asin(1/sqrt3)
+IO IC24 d=0 theta_min r=3 [32.513,36.134] contains: TBM theta12 = asin(1/sqrt3)
+IO IC24 d=0 theta_min r=-1/3 [32.289,39.675] contains: TBM theta12 = asin(1/sqrt3)
+IO IC24 d=0 theta_min r=-2/3 [34.374,42.119] contains: TBM theta12 = asin(1/sqrt3)
+IO IC24 d=180 theta_min r=-2 [34.681,41.032] contains: TBM theta12 = asin(1/sqrt3)
+IO IC24 d=180 theta_min r=-3 [33.449,40.826] contains: TBM theta12 = asin(1/sqrt3)
+IO IC24 d=180 theta_min r=1/3 [31.865,35.636] contains: TBM theta12 = asin(1/sqrt3)
+intervals with any pattern angle: 31/208 = 0.149
+# exit status: 0

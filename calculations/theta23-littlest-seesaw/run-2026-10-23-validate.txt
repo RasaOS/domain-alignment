@@ -1,0 +1,109 @@
+# calculations run capture - topic: theta23-littlest-seesaw (VALIDATOR, item #57: independent reproduction of the D12 gate and scored refits)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-littlest-seesaw/validate-ls.py   (python3 = crew venv files/venv/bin/python)
+
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+inputs: NO IC19: th12 33.68, th13 8.52, delta 177.0, dm21 7.49e-5, dm3l 2.534e-3, window (41.0, 50.5); IO IC19: th12 33.68, th13 8.58, delta 285.0, dm21 7.49e-5, dm3l -2.51e-3, window (41.4, 50.6); NO IC24: th12 33.68, th13 8.56, delta 212.0, dm21 7.49e-5, dm3l 2.513e-3, window (41.3, 49.9); IO IC24: th12 33.68, th13 8.59, delta 274.0, dm21 7.49e-5, dm3l -2.484e-3, window (41.5, 49.8)
+
+delta convention: numeric delta at the paper's n = 3 point (r 0.100, eta 2.11) = 272.22 deg; paper 272.2 -> CONV = +1
+
+V-GATE  published fits: (r, eta) solved from theta13 and m2^2/m3^2, predictions vs the gate capture
+  n=3       NO IC19: r 0.0988 eta 2.1125: th12 34.350 th23 45.39 delta 271.7 (resid 3e-20) | r 0.0988 eta 4.1707: th12 34.350 th23 45.39 delta 88.3 (resid 3e-20)  [capture 0.0988 2.1125 34.35 45.39 271.7 | 0.0988 4.1707 34.35 45.39 88.3]
+  n=3       NO IC24: r 0.0993 eta 2.1128: th12 34.341 th23 45.42 delta 271.8 (resid 4e-21) | r 0.0993 eta 4.1704: th12 34.341 th23 45.42 delta 88.2 (resid 2e-20)  [capture 0.0993 2.1128 34.341 45.42 271.8 | 0.0993 4.1704 34.341 45.42 88.2]
+  n=1+sqrt6 NO IC19: r 0.0725 eta 2.4052: th12 34.350 th23 41.65 delta 255.0 (resid 6e-21) | r 0.0725 eta 3.8780: th12 34.350 th23 41.65 delta 105.0 (resid 4e-20)  [capture 0.0725 2.4052 34.35 41.65 255.0 | 0.0725 3.878 34.35 41.65 105.0]
+  n=1+sqrt6 NO IC24: r 0.0728 eta 2.4040: th12 34.341 th23 41.69 delta 255.3 (resid 5e-20) | r 0.0728 eta 3.8792: th12 34.341 th23 41.69 delta 104.7 (resid 7e-20)  [capture 0.0728 2.404 34.341 41.69 255.3 | 0.0728 3.8792 34.341 41.69 104.7]
+  n=2.5     NO IC19: r 0.1450 eta 1.5606: th12 34.350 th23 50.79 delta 296.8 (resid 3e-20) | r 0.1450 eta 4.7226: th12 34.350 th23 50.79 delta 63.2 (resid 2e-20)  [capture 0.145 1.5606 34.35 50.79 296.8 | 0.145 4.7226 34.35 50.79 63.2]
+  n=2.5     NO IC24: r 0.1456 eta 1.5634: th12 34.341 th23 50.81 delta 296.7 (resid 1e-20) | r 0.1456 eta 4.7198: th12 34.341 th23 50.81 delta 63.3 (resid 3e-20)  [capture 0.1456 1.5634 34.341 50.81 296.7 | 0.1456 4.7198 34.341 50.81 63.3]
+  [PASS] gate: published-fit solutions = capture (r 5e-4, angles 0.01 deg, delta 0.2 deg), 12 rows: max |dr| 4.1e-05, |dangle| 3.1e-03 deg, |ddelta| 0.05 deg
+  [PASS] normal <-> flipped: theta23 -> 90 - theta23, cos delta flips, theta12 equal: 2.1e-14
+  [PASS] m1 = 0: the TM1 vector (2, -1, 1) is annihilated: 0.0e+00
+
+V-FITS  16 fits x 4 variants, chi^2 profiled over m_a, global (log r, eta) grid + Nelder-Mead; theta23 removed
+  NO IC19:
+    n=2.5     norm: eta+: chi2    40.226 [40.226] r 0.1437 eta 1.582 th23 50.55 band9 [49.29,51.78] | eta-: chi2    32.943 [32.943] r 0.1439 eta 4.705 th23 50.59 band9 [49.33,51.81]
+    n=2.5     flip: eta+: chi2     9.829 [9.829] r 0.1456 eta 1.550 th23 39.09 band9 [37.87,40.34] | eta-: chi2    12.873 [12.873] r 0.1458 eta 4.735 th23 39.07 band9 [37.85,40.31]
+    n=3       norm: eta+: chi2    25.432 [25.432] r 0.0980 eta 2.127 th23 45.15 band9 [43.74,46.53] | eta-: chi2    20.335 [20.335] r 0.0982 eta 4.159 th23 45.19 band9 [43.78,46.56]
+    n=3       flip: eta+: chi2    18.830 [18.830] r 0.0996 eta 2.100 th23 44.41 band9 [43.07,45.79] | eta-: chi2    23.654 [23.654] r 0.0997 eta 4.185 th23 44.37 band9 [43.03,45.75]
+    n=1+sqrt6 norm: eta+: chi2    17.414 [17.414] r 0.0718 eta 2.421 th23 41.36 band9 [39.74,42.93] | eta-: chi2    13.613 [13.613] r 0.0719 eta 3.865 th23 41.41 band9 [39.79,42.98]
+    n=1+sqrt6 flip: eta+: chi2    26.383 [26.383] r 0.0733 eta 2.386 th23 48.01 band9 [46.50,49.56] | eta-: chi2    32.520 [32.520] r 0.0735 eta 3.900 th23 47.95 band9 [46.46,49.50]
+    n=4       norm: eta+: chi2     9.795 [9.795] r 0.0512 eta 2.695 th23 37.31 band9 [35.34,39.17] | eta-: chi2     7.375 [7.375] r 0.0513 eta 3.593 th23 37.39 band9 [35.44,39.24]
+    n=4       flip: eta+: chi2    36.587 [36.587] r 0.0528 eta 2.631 th23 51.61 band9 [49.89,53.36] | eta-: chi2    44.304 [44.304] r 0.0529 eta 3.657 th23 51.51 band9 [49.81,53.25]
+  IO IC19:
+    n=2.5     norm: eta+: chi2 12492.501 [12492.501] r 0.1402 eta 1.813 th23 48.39 | eta-: chi2 12501.499 [no valid fit] r 0.1778 eta 6.284 th23 57.33
+    n=2.5     flip: eta+: chi2 12501.476 [no valid fit] r 0.1404 eta 3.143 th23 57.33 | eta-: chi2 12492.501 [12492.501] r 0.1333 eta 3.926 th23 48.39
+    n=3       norm: eta+: chi2 12492.501 [12492.501] r 0.1063 eta 1.879 th23 48.39 | eta-: chi2 12501.500 [no valid fit] r 0.1667 eta 6.284 th23 57.33
+    n=3       flip: eta+: chi2 12501.478 [no valid fit] r 0.0909 eta 3.143 th23 57.33 | eta-: chi2 12492.501 [12492.501] r 0.0943 eta 3.905 th23 48.39
+    n=1+sqrt6 norm: eta+: chi2 12492.501 [12492.501] r 0.0860 eta 1.951 th23 48.39 | eta-: chi2 12501.500 [no valid fit] r 0.1693 eta 6.284 th23 57.33
+    n=1+sqrt6 flip: eta+: chi2 12501.478 [no valid fit] r 0.0671 eta 3.143 th23 57.33 | eta-: chi2 12492.501 [12492.501] r 0.0729 eta 3.874 th23 48.39
+    n=4       norm: eta+: chi2 12492.501 [12492.501] r 0.0683 eta 2.043 th23 48.39 | eta-: chi2 12501.501 [no valid fit] r 0.1906 eta 6.283 th23 57.33
+    n=4       flip: eta+: chi2 12501.477 [no valid fit] r 0.0494 eta 3.143 th23 57.33 | eta-: chi2 12492.501 [12492.501] r 0.0557 eta 3.830 th23 48.39
+  NO IC24:
+    n=2.5     norm: eta+: chi2    11.395 [11.395] r 0.1452 eta 1.571 th23 50.73 band9 [49.49,51.94] | eta-: chi2    13.957 [13.957] r 0.1454 eta 4.715 th23 50.76 band9 [49.51,51.97]
+    n=2.5     flip: eta+: chi2     6.205 [6.205] r 0.1459 eta 1.559 th23 39.14 band9 [37.93,40.38] | eta-: chi2     2.257 [2.257] r 0.1459 eta 4.723 th23 39.15 band9 [37.94,40.38]
+    n=3       norm: eta+: chi2     6.094 [6.094] r 0.0991 eta 2.117 th23 45.35 band9 [43.96,46.70] | eta-: chi2     9.928 [9.928] r 0.0991 eta 4.167 th23 45.37 band9 [43.97,46.71]
+    n=3       flip: eta+: chi2     9.382 [9.382] r 0.0996 eta 2.108 th23 44.50 band9 [43.16,45.88] | eta-: chi2     5.450 [5.450] r 0.0996 eta 4.175 th23 44.49 band9 [43.16,45.87]
+    n=1+sqrt6 norm: eta+: chi2     3.574 [3.574] r 0.0727 eta 2.408 th23 41.62 band9 [40.02,43.15] | eta-: chi2     7.650 [7.650] r 0.0727 eta 3.875 th23 41.62 band9 [40.02,43.16]
+    n=1+sqrt6 flip: eta+: chi2    11.882 [11.882] r 0.0731 eta 2.397 th23 48.19 band9 [46.67,49.76] | eta-: chi2     8.549 [8.549] r 0.0732 eta 3.888 th23 48.16 band9 [46.64,49.72]
+    n=4       norm: eta+: chi2     1.633 [1.633] r 0.0519 eta 2.671 th23 37.69 band9 [35.80,39.51] | eta-: chi2     5.355 [5.355] r 0.0519 eta 3.609 th23 37.65 band9 [35.72,39.48]
+    n=4       flip: eta+: chi2    15.214 [15.214] r 0.0524 eta 2.654 th23 52.01 band9 [50.23,53.84] | eta-: chi2    13.137 [13.137] r 0.0525 eta 3.635 th23 51.91 band9 [50.16,53.72]
+  IO IC24:
+    n=2.5     norm: eta+: chi2 16980.462 [16980.462] r 0.1364 eta 2.029 th23 45.92 | eta-: chi2 16994.560 [no valid fit] r 0.1406 eta 3.140 th23 32.66
+    n=2.5     flip: eta+: chi2 16994.597 [no valid fit] r 0.1781 eta -0.001 th23 32.66 | eta-: chi2 16980.462 [16980.462] r 0.1346 eta 4.108 th23 45.92
+    n=3       norm: eta+: chi2 16980.462 [16980.462] r 0.1006 eta 2.078 th23 45.92 | eta-: chi2 16994.564 [no valid fit] r 0.0910 eta 3.140 th23 32.66
+    n=3       flip: eta+: chi2 16994.597 [no valid fit] r 0.1671 eta -0.000 th23 32.66 | eta-: chi2 16980.462 [16980.462] r 0.0974 eta 4.072 th23 45.92
+    n=1+sqrt6 norm: eta+: chi2 16980.462 [16980.462] r 0.0798 eta 2.134 th23 45.92 | eta-: chi2 16994.563 [no valid fit] r 0.0671 eta 3.140 th23 32.66
+    n=1+sqrt6 flip: eta+: chi2 16994.598 [no valid fit] r 0.1697 eta -0.000 th23 32.66 | eta-: chi2 16980.462 [16980.462] r 0.0764 eta 4.027 th23 45.92
+    n=4       norm: eta+: chi2 16980.462 [16980.462] r 0.0623 eta 2.205 th23 45.92 | eta-: chi2 16994.561 [no valid fit] r 0.0494 eta 3.140 th23 32.66
+    n=4       flip: eta+: chi2 16994.599 [no valid fit] r 0.1912 eta -0.000 th23 32.66 | eta-: chi2 16980.462 [16980.462] r 0.0591 eta 3.969 th23 45.92
+  NO rows: lower here than the capture (calculator miss): none; higher here: none
+  NO rows matching in chi^2: max |theta23 best - capture| 0.005 deg; max |band edge - capture| 0.066 deg
+  [PASS] NO fits: chi^2_min equal to the capture (0.01 + 1e-3 rel) in all 32 NO rows, none higher here: 32 of 32 equal
+/Users/chazzromeo/rAI/galt-crews/flavor-obstruction-lab/wt/calculations/theta23-littlest-seesaw/validate-ls.py:94: RuntimeWarning: divide by zero encountered in divide
+  cd = (A2[:, 1, 0] - s12sq * c23 ** 2 - c12 ** 2 * s23sq * s13sq) / (2 * den)
+/Users/chazzromeo/rAI/galt-crews/flavor-obstruction-lab/wt/calculations/theta23-littlest-seesaw/validate-ls.py:95: RuntimeWarning: divide by zero encountered in divide
+  sd = J / (den * c13sq)
+/Users/chazzromeo/rAI/galt-crews/flavor-obstruction-lab/wt/calculations/theta23-littlest-seesaw/validate-ls.py:91: RuntimeWarning: invalid value encountered in sqrt
+  s12, c12, s23, c23, s13 = np.sqrt(s12sq), np.sqrt(1 - s12sq), np.sqrt(s23sq), np.sqrt(1 - s23sq), np.sqrt(s13sq)
+/Users/chazzromeo/rAI/galt-crews/flavor-obstruction-lab/wt/calculations/theta23-littlest-seesaw/validate-ls.py:97: RuntimeWarning: invalid value encountered in arcsin
+  return (np.degrees(np.arcsin(s12)), np.degrees(np.arcsin(s13)), np.degrees(np.arcsin(s23)), dl, S2[:, 1], S2[:, 2])
+  [PASS] best-fit theta23 within 0.05 deg and Dchi2 <= 1 / 9 bands within 0.1 deg of the capture
+  convention-independence: per (n, orientation, variant) the pair {chi2(eta+), chi2(eta-)} as a multiset vs capture: max |diff| 0.000
+  IO variants: chi2_min over all 16 fits 12492.5 - 16994.6 (capture: 12492.5 / 16980.5 where a fit was found)
+  [PASS] IO not fittable (m1 = 0 is NO): chi2_min > 1e3 for every IO fit
+  NO IC19: fits whose Dchi2<=9 band is inside the 3-sigma window: [('1+sqrt6', 'flip', 'eta+'), ('1+sqrt6', 'flip', 'eta-'), ('3', 'flip', 'eta+'), ('3', 'flip', 'eta-'), ('3', 'norm', 'eta+'), ('3', 'norm', 'eta-')]
+  NO IC24: fits whose Dchi2<=9 band is inside the 3-sigma window: [('1+sqrt6', 'flip', 'eta+'), ('1+sqrt6', 'flip', 'eta-'), ('3', 'flip', 'eta+'), ('3', 'flip', 'eta-'), ('3', 'norm', 'eta+'), ('3', 'norm', 'eta-')]
+
+V-NULL  own random-vector null, 6000 models, same chi^2, profiled global grid + Nelder-Mead
+   null 1500/6000 [157 s]
+   null 3000/6000 [289 s]
+   null 4500/6000 [424 s]
+   null 6000/6000 [556 s]
+  NO IC19: null chi2_min quantiles (0/5/25/50) [1.00000e-02 1.24870e+02 1.22080e+03 2.97503e+03] (capture [0.01, 117.87, 1200.28, 3188.4])
+    best p_fit: n=4 norm eta-: chi2 7.375, p_fit 0.0028 (17 null models at least as good; their theta23 in window 0.118)
+    best p_fit: n=4 norm eta+: chi2 9.795, p_fit 0.0042 (25 null models at least as good; their theta23 in window 0.160)
+    best p_fit: n=2.5 flip eta+: chi2 9.829, p_fit 0.0043 (26 null models at least as good; their theta23 in window 0.154)
+    p_min over all 16 x 16 = 0.0453 (capture: 0.0480)
+    window-landing n=3 flip eta+: chi2 18.83, p_fit 0.0073 (capture 0.009)
+    window-landing n=3 norm eta-: chi2 20.33, p_fit 0.0078 (capture 0.01)
+    window-landing n=3 norm eta+: chi2 25.43, p_fit 0.0092 (capture 0.0117)
+    window-landing n=3 flip eta-: chi2 23.65, p_fit 0.0092 (capture 0.0107)
+    window-landing n=1+sqrt6 flip eta+: chi2 26.38, p_fit 0.0097 (capture 0.0117)
+    window-landing n=1+sqrt6 flip eta-: chi2 32.52, p_fit 0.0120 (capture 0.0157)
+    p_min among window-landing fits x 16 = 0.1173 (capture: 0.1440)
+  NO IC24: null chi2_min quantiles (0/5/25/50) [1.00000e-01 1.03730e+02 1.20991e+03 2.97548e+03] (capture [0.09, 105.69, 1208.53, 3342.17])
+    best p_fit: n=4 norm eta+: chi2 1.633, p_fit 0.0015 (9 null models at least as good; their theta23 in window 0.222)
+    best p_fit: n=2.5 flip eta-: chi2 2.257, p_fit 0.0017 (10 null models at least as good; their theta23 in window 0.200)
+    best p_fit: n=1+sqrt6 norm eta+: chi2 3.574, p_fit 0.0030 (18 null models at least as good; their theta23 in window 0.167)
+    p_min over all 16 x 16 = 0.0240 (capture: 0.0320)
+    window-landing n=3 norm eta+: chi2 6.09, p_fit 0.0050 (capture 0.0053)
+    window-landing n=3 flip eta-: chi2 5.45, p_fit 0.0050 (capture 0.005)
+    window-landing n=1+sqrt6 flip eta-: chi2 8.55, p_fit 0.0065 (capture 0.0073)
+    window-landing n=3 flip eta+: chi2 9.38, p_fit 0.0070 (capture 0.0077)
+    window-landing n=3 norm eta-: chi2 9.93, p_fit 0.0075 (capture 0.008)
+    window-landing n=1+sqrt6 flip eta+: chi2 11.88, p_fit 0.0080 (capture 0.0107)
+    p_min among window-landing fits x 16 = 0.0800 (capture: 0.0800)
+  [PASS] window-landing p_fit within 3 binomial se of the capture (both nulls' sampling): outside: none
+
+ALL CHECKS PASSED  [556 s]
+# exit 0

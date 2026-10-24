@@ -1,0 +1,66 @@
+# calculations run capture - topic: theta23-littlest-seesaw
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-littlest-seesaw/ls_gate.py   (python3 = crew venv)
+
+# D12 gate: Littlest Seesaw / CSD(n) from the two input vectors
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+PART 1  analytic results of 2307.13895 vs numerical diagonalisation (random n, m_a, m_b, eta)
+  [PASS] m1 = 0 (TM1 eigenvector (sqrt(2/3), -1/sqrt6, 1/sqrt6) annihilated): 5950 configurations, max |m1^2| 1.5e-14
+  [PASS] sin theta13 = (1/sqrt6)(1 - 1/sqrt(1+t^2))^(1/2): max |diff| 1.2e-15 rad
+  [PASS] tan theta12 = (1/sqrt2)(1 - 3 s13^2)^(1/2): max |diff| 4.4e-13 rad
+  [PASS] tan theta23 = |1+eps|/|1-eps|: max |diff| 4.7e-15 rad
+  [PASS] m2^2 and m3^2 from T, D: max relative 3.4e-13
+  [PASS] cos delta TM1 sum rule applied to the model's theta13, theta23: max |diff| 1.0e-13
+  [PASS] |J| = 24 m_a^3 m_b^3 (n-1) |sin eta| / (m3^2 m2^2 Delta m32^2): max |diff| 2.5e-15
+  [INFO] branch: the closed forms for theta13, theta12, theta23 are exercised on the branch |z|cos(A-B) - |x|cos B > 0 (t > 0 for the normal case); the masses, m1 = 0 and J are tested on all draws
+  [INFO] tolerance: 1e-8 to 1e-10 rather than 1e-12 where small eigenvalues (m1^2 ~ 0 by eigh) and the Delta m32^2 denominator limit double precision
+
+PART 2  published fits: solve (r, eta) from theta13 and m2^2/m3^2, predict theta12, theta23, delta
+   n = 3        NO IC19: theta13 = 8.52 deg, m2^2/m3^2 = 0.02956: 2 solution(s) (r, eta)
+      r = 0.0988, eta = 2.1125 rad: theta12 34.350, theta23 45.39, delta 271.7 deg (numerical diagonalisation: theta23 45.39, |delta| consistent: cos d 0.0298 vs 0.0298)
+      r = 0.0988, eta = 4.1707 rad: theta12 34.350, theta23 45.39, delta 88.3 deg (numerical diagonalisation: theta23 45.39, |delta| consistent: cos d 0.0298 vs 0.0298)
+      vs published (eta 2.11±0.15): r 0.0988 (pub 0.1±0.008), theta12 34.35 (pub 34.32 +0.2 -0.24), theta23 45.39 (pub 45.5 +2.3 -2.4), delta 271.7 (pub 272.2 +9.6 -11.0) -> ok
+      vs published (eta 4.17±0.15): r 0.0988 (pub 0.1±0.008), theta12 34.35 (pub 34.32 +0.2 -0.25), theta23 45.39 (pub 45.5 +2.3 -2.4), delta 88.3 (pub 87.9 +11.0 -9.6) -> ok
+   n = 3        NO IC24: theta13 = 8.56 deg, m2^2/m3^2 = 0.02981: 2 solution(s) (r, eta)
+      r = 0.0993, eta = 2.1128 rad: theta12 34.341, theta23 45.42, delta 271.8 deg (numerical diagonalisation: theta23 45.42, |delta| consistent: cos d 0.0322 vs 0.0322)
+      r = 0.0993, eta = 4.1704 rad: theta12 34.341, theta23 45.42, delta 88.2 deg (numerical diagonalisation: theta23 45.42, |delta| consistent: cos d 0.0322 vs 0.0322)
+      vs published (eta 2.11±0.15): r 0.0993 (pub 0.1±0.008), theta12 34.34 (pub 34.32 +0.2 -0.24), theta23 45.42 (pub 45.5 +2.3 -2.4), delta 271.8 (pub 272.2 +9.6 -11.0) -> ok
+      vs published (eta 4.17±0.15): r 0.0993 (pub 0.1±0.008), theta12 34.34 (pub 34.32 +0.2 -0.25), theta23 45.42 (pub 45.5 +2.3 -2.4), delta 88.2 (pub 87.9 +11.0 -9.6) -> ok
+   n = 1+sqrt6  NO IC19: theta13 = 8.52 deg, m2^2/m3^2 = 0.02956: 2 solution(s) (r, eta)
+      r = 0.0725, eta = 2.4052 rad: theta12 34.350, theta23 41.65, delta 255.0 deg (numerical diagonalisation: theta23 41.65, |delta| consistent: cos d -0.2583 vs -0.2583)
+      r = 0.0725, eta = 3.8780 rad: theta12 34.350, theta23 41.65, delta 105.0 deg (numerical diagonalisation: theta23 41.65, |delta| consistent: cos d -0.2583 vs -0.2583)
+      vs published (eta 2.42±0.16): r 0.0725 (pub 0.072±0.004), theta12 34.35 (pub 34.36 +0.18 -0.21), theta23 41.65 (pub 41.4 +2.6 -2.6), delta 255.0 (pub 253.8 +11.7 -13.8) -> ok
+      vs published (eta 3.87±0.16): r 0.0725 (pub 0.072±0.004), theta12 34.35 (pub 34.36 +0.18 -0.21), theta23 41.65 (pub 41.5 +2.6 -2.6), delta 105.0 (pub 105.7 +13.7 -11.6) -> ok
+   n = 1+sqrt6  NO IC24: theta13 = 8.56 deg, m2^2/m3^2 = 0.02981: 2 solution(s) (r, eta)
+      r = 0.0728, eta = 2.4040 rad: theta12 34.341, theta23 41.69, delta 255.3 deg (numerical diagonalisation: theta23 41.69, |delta| consistent: cos d -0.2537 vs -0.2537)
+      r = 0.0728, eta = 3.8792 rad: theta12 34.341, theta23 41.69, delta 104.7 deg (numerical diagonalisation: theta23 41.69, |delta| consistent: cos d -0.2537 vs -0.2537)
+      vs published (eta 2.42±0.16): r 0.0728 (pub 0.072±0.004), theta12 34.34 (pub 34.36 +0.18 -0.21), theta23 41.69 (pub 41.4 +2.6 -2.6), delta 255.3 (pub 253.8 +11.7 -13.8) -> ok
+      vs published (eta 3.87±0.16): r 0.0728 (pub 0.072±0.004), theta12 34.34 (pub 34.36 +0.18 -0.21), theta23 41.69 (pub 41.5 +2.6 -2.6), delta 104.7 (pub 105.7 +13.7 -11.6) -> ok
+   n = 2.5      NO IC19: theta13 = 8.52 deg, m2^2/m3^2 = 0.02956: 2 solution(s) (r, eta)
+      r = 0.1450, eta = 1.5606 rad: theta12 34.350, theta23 50.79, delta 296.8 deg (numerical diagonalisation: theta23 50.79, |delta| consistent: cos d 0.4502 vs 0.4502)
+      r = 0.1450, eta = 4.7226 rad: theta12 34.350, theta23 50.79, delta 63.2 deg (numerical diagonalisation: theta23 50.79, |delta| consistent: cos d 0.4502 vs 0.4502)
+      vs published (eta 1.5±0.2): r 0.1450 (pub 0.15±0.01), theta12 34.35 (pub 34.31 +0.16 -0.2), theta23 50.79 (pub 51.5 +1.9 -2.2), delta 296.8 (pub 299.9 +9.2 -9.9) -> ok
+      vs published (eta 4.7±0.2): r 0.1450 (pub 0.15±0.01), theta12 34.35 (pub 34.28 +0.17 -0.21), theta23 50.79 (pub 51.0 +2.0 -2.3), delta 63.2 (pub 63.6 +10.1 -9.3) -> ok
+   n = 2.5      NO IC24: theta13 = 8.56 deg, m2^2/m3^2 = 0.02981: 2 solution(s) (r, eta)
+      r = 0.1456, eta = 1.5634 rad: theta12 34.341, theta23 50.81, delta 296.7 deg (numerical diagonalisation: theta23 50.81, |delta| consistent: cos d 0.4496 vs 0.4496)
+      r = 0.1456, eta = 4.7198 rad: theta12 34.341, theta23 50.81, delta 63.3 deg (numerical diagonalisation: theta23 50.81, |delta| consistent: cos d 0.4496 vs 0.4496)
+      vs published (eta 1.5±0.2): r 0.1456 (pub 0.15±0.01), theta12 34.34 (pub 34.31 +0.16 -0.2), theta23 50.81 (pub 51.5 +1.9 -2.2), delta 296.7 (pub 299.9 +9.2 -9.9) -> ok
+      vs published (eta 4.7±0.2): r 0.1456 (pub 0.15±0.01), theta12 34.34 (pub 34.28 +0.17 -0.21), theta23 50.81 (pub 51.0 +2.0 -2.3), delta 63.3 (pub 63.6 +10.1 -9.3) -> ok
+  [PASS] published LS fits (n = 3, 1+sqrt6, 2.5; both eta branches; two NuFIT 6.0 NO variants): our centre lies inside the published 3sigma bands for r, theta12, theta23, delta: see rows above; centre of our inputs vs the paper's 3sigma bands
+
+PART 3  normal <-> flipped (paper eq:relation): theta23 -> 180 - theta23, delta -> delta + 180
+  [PASS] theta23(flipped) = 90 - theta23(normal) (tan theta23 -> cot theta23; the printed '180 - theta23' is the same map on tan): max 2.0e-15
+  [PASS] cos delta flips sign: max 2.9e-14
+
+PART 4  parameters vs observables (counted before the scored run)
+   CSD(n) free parameters at fixed n: m_a, m_b, eta = 3 real (n is discrete, chosen by the flavour model; counted as a trial, not a fit parameter).
+   Observables: 3 angles, Delta m21^2, Delta m31^2, delta = 6 (+2 Majorana phases and m1 = 0 as unfitted predictions).
+   Counting with the scale: 6 observables (theta12, theta13, theta23, delta, Delta m21^2, Delta m31^2) vs 3 parameters (m_a, m_b, eta): 3 degrees of freedom.
+   With theta23 removed from the chi^2: 5 observables vs 3 parameters = 2 degrees of freedom; theta23 is then a prediction.
+   The published fits use only theta13 and m2^2/m3^2 (2 observables for r, eta); theta12, theta23, delta are then predictions.
+
+==============================================================================
+GATE PASSED; D12 scored question pending.
+# exit status: 0

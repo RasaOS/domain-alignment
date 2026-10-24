@@ -23,11 +23,20 @@ orientational order — Alignment Theory. It is NOT the AI-safety sense
 
 The theory in one paragraph: underneath everything is a substrate — a
 universal lattice whose natural state is perfect symmetry. The single
-law: **"Only harmonics that divide the cycle persist"** — and since the
+law: **"Only harmonics the sub-cycle divides persist"** — and since the
 emergence pivot (v0.17.0) **the cycle is the context's own**: the
 allowed set emerges from each context's symmetry (criterion [P,H] = 0;
-composition by gcd/LCM), with D₃₆₀ — the divisors of 360 — as the
-founding instance and engineering modulus, no longer a universal claim. Bosons are its resonant waves; fermions are its
+composition by gcd/LCM), with 360 as the founding modulus, no longer a
+universal claim. Since the **sub-cycle correction (v0.27.0)** the
+divisibility runs *from the sub-cycle*: a context of cycle N carries
+**d(N) sectors**, one per divisor m | N, and the modes that persist in
+sector m are the **multiples of m** (V_m = m·ℤ_N) — so a surviving field
+has period N/m, a commensurate superstructure. The divisors remain the
+theory's skeleton as the **index of the sectors**, not as the modes;
+they are exactly the d(N) mode-sets closed under nonlinear mixing, and
+gcd/LCM composition is now a theorem. The trade, made knowingly: the
+repaired law is mathematically sound and physically real, and is
+standard commensurability physics (Bloch folding, CDW lock-in). Bosons are its resonant waves; fermions are its
 topological defects; observation is disturbance ("seeing is touching"
 = phase collapse); force is phase gradient, mass is phase inertia;
 energy is coherence (E = ρc_φ²|Ψ|²); physical law is what the
@@ -36,6 +45,17 @@ cracked mirror); time is a spiral of cycles (entropy = brute-force
 search for resonance); scale is forever relative; and the same
 harmonic law extends through water and consciousness to civilization.
 Full statement: `content/PHILOSOPHY.md`.
+
+**Projector-context rule (enforced 2026-07-30).** D₃₆₀ (the divisors of
+360) is the **ℤ₃₆₀ context and the Base-60 engineering modulus only** —
+never a universal or cross-context selector (universal claim withdrawn
+v0.17.0). Every calculation and every equation states its context and
+derives the allowed set from *that* context's symmetry ([P,H] = 0;
+gcd/LCM composition): a quasicrystal's cycle is the golden φ-orbit / ℤ[φ]
+units, and spacetime's / a triad's / a KK tower's are their own — never
+imported ±D₃₆₀. Degrees (360°), φ-digit strings, time units, and the
+`D360`/`E360`… track names are not projectors. Lab-notebook form of the
+rule: `calculations/README.md` § "Projectors declare their context".
 
 **The corpus has six tracks** (see `content/CORPUS.md`): A360 theory ·
 B360 Base-60 math · D360 device design · S360 system design · E360

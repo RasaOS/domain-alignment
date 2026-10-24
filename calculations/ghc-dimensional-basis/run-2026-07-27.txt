@@ -1,0 +1,74 @@
+=== run: ghc-dimensional-basis ===
+date: 2026-07-27T23:51:02Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: 0d17c2e
+======================================================================
+======================================================================
+BLOCK 1 -- dimension matrix over (M,L,T): is {G,hbar,c} a basis?
+======================================================================
+  matrix (rows c,hbar,G ; cols M,L,T):
+[[ 0  1 -1]
+ [ 1  2 -1]
+ [-1  3 -2]]
+  det = -2.000000   |det| = 2.000000
+  [ok] |det| == 2  (=> dimensionally independent => complete MLT basis)  |det|=2.000
+======================================================================
+BLOCK 2 -- invert: rebuild Planck units as monomials G^a hbar^b c^d
+======================================================================
+  ell_P (L):  G^+0.50 hbar^+0.50 c^-1.50   (textbook [ 0.5  0.5 -1.5]) match=True
+  t_P   (T):  G^+0.50 hbar^+0.50 c^-2.50   (textbook [ 0.5  0.5 -2.5]) match=True
+  m_P   (M):  G^-0.50 hbar^+0.50 c^+0.50   (textbook [-0.5  0.5  0.5]) match=True
+  [ok] exponent-solve reproduces the textbook Planck monomials
+  ell_P = 1.6163e-35 m   (CODATA 1.616e-35)
+  t_P   = 5.3913e-44 s   (CODATA 5.390e-44)
+  m_P   = 2.1765e-08 kg  (CODATA 2.176e-08)
+  [ok] ell_P within 1% of CODATA  1.6163e-35
+  [ok] t_P   within 1% of CODATA  5.3913e-44
+  [ok] m_P   within 1% of CODATA  2.1765e-08
+  rho_P (Planck density)   = 5.1550e+96 kg/m^3   (cite substrate-vacuum-and-lorentz ~5.15e96)
+  c^7/(hbar G^2) (stiffness)= 4.6330e+113 Pa      (~4.63e113)
+  [ok] Planck density within 1% of 5.155e96 kg/m^3  5.1550e+96
+  [ok] Planck stiffness within 1% of 4.633e113 Pa  4.6330e+113
+======================================================================
+BLOCK 3 -- the missing axis: charge (M,L,T,Q)
+======================================================================
+  rank({G,hbar,c} over MLTQ)   = 3   (of 4 axes)
+  rank({G,hbar,c,e} over MLTQ) = 4
+  [ok] rank({G,hbar,c}) over MLTQ == 3  (cannot span charge)  rank=3
+  [ok] rank({G,hbar,c,e}) == 4  (e is the independent 4th axis)  rank=4
+  dimensionless-monomial space of {G,hbar,c} has dim 0 => only the trivial monomial (value 1)
+  alpha = 7.295972e-03  = 1/137.06   != 1  => alpha is NOT a G,hbar,c monomial
+  [ok] no nontrivial dimensionless {G,hbar,c} monomial (nullspace dim 0)
+  [ok] alpha != 1  (=> requires the charge input e, not reachable from G,hbar,c)  alpha=7.2960e-03
+======================================================================
+BLOCK 4 -- the dimensionless gaps (structure ABOVE the ruler)
+======================================================================
+  [CITED] m_proton / m_Planck   (mass hierarchy)  = 7.685e-20
+  [CITED] rho_Lambda / rho_Planck (cosmological constant)  = 1.164e-123
+  [CITED] G m_p^2 / (k_e e^2)    (gravity/EM, two protons)  = 8.094e-37
+  [CITED] alpha  (fine-structure)  = 7.2960e-03 = 1/137.1
+  [ok] m_p/m_P in decade [1e-20, 1e-19]  7.68e-20
+  [ok] rho_L/rho_P near 1e-123 (within 2 decades)  1.16e-123
+  [ok] gravity/EM near 8e-37 (within a decade)  8.09e-37
+======================================================================
+GATE SUMMARY
+======================================================================
+  [ok] |det| == 2  (=> dimensionally independent => complete MLT basis)
+  [ok] exponent-solve reproduces the textbook Planck monomials
+  [ok] ell_P within 1% of CODATA
+  [ok] t_P   within 1% of CODATA
+  [ok] m_P   within 1% of CODATA
+  [ok] Planck density within 1% of 5.155e96 kg/m^3
+  [ok] Planck stiffness within 1% of 4.633e113 Pa
+  [ok] rank({G,hbar,c}) over MLTQ == 3  (cannot span charge)
+  [ok] rank({G,hbar,c,e}) == 4  (e is the independent 4th axis)
+  [ok] no nontrivial dimensionless {G,hbar,c} monomial (nullspace dim 0)
+  [ok] alpha != 1  (=> requires the charge input e, not reachable from G,hbar,c)
+  [ok] m_p/m_P in decade [1e-20, 1e-19]
+  [ok] rho_L/rho_P near 1e-123 (within 2 decades)
+  [ok] gravity/EM near 8e-37 (within a decade)
+
+  14/14 gates passed
+  ALL GATES PASSED

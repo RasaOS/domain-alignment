@@ -84,7 +84,7 @@ counterpart column when speaking to or from mainstream sources.
 
 | Term | Meaning in Alignment Theory | Standard counterpart | Where |
 |---|---|---|---|
-| **The Harmonic Law** | *"Only harmonics that divide the cycle persist."* The single law unifying geometry, physics, consciousness, and matter. **Since v0.17.0 (the emergence pivot): the cycle is the context's own** — each system brings its modulus; alignment is divisibility relative to it. | Mode selection / boundary conditions (loosely); conserved quantities of the context | harmonic-law (+ pivot note), CORPUS |
+| **The Harmonic Law** | *"Only harmonics the sub-cycle divides persist."* The single law unifying geometry, physics, consciousness, and matter. **Since v0.17.0 (the emergence pivot): the cycle is the context's own** — each system brings its modulus; alignment is divisibility relative to it. **Since v0.27.0 (the sub-cycle correction): the allowed set is the MULTIPLES of a sub-cycle, V_m = m·ℤ_N — the divisors index the d(N) sectors, they are not the modes.** | Mode selection / boundary conditions (loosely); conserved quantities of the context | harmonic-law (+ pivot note), CORPUS |
 | **Cycle** | The closed loop; parent symmetry (360). | Period / closed phase space | harmonic-law |
 | **Phase** | Position within a cycle; **the true coordinate of reality**. | Phase (oscillation) — promoted to fundamental | harmonic-law, phase-mechanics |
 | **Harmonic** | A resonance mode that divides the cycle evenly (divisors of 360). | Harmonic / eigenmode (divisor-restricted) | harmonic-law |
@@ -163,7 +163,7 @@ counterpart column when speaking to or from mainstream sources.
 | **Divisor-class unification** | g_i⁻² ∝ divisor-class multiplicities (12:1:6) — a proposed replacement for SM-style gauge unification, **conditional on the (not-derived) SU(3)_A color factor** (§4 correction, v0.20.2). | Coupling unification (reinterpreted) | spectral-triple §4, §6 |
 | **Residual orientation obstruction** | Theorem 1: a 2D degenerate eigenspace of H_ν leaves an SO(2) freedom invisible to the spectral action — the geometric origin of the undetermined θ₂₃. | Degenerate-eigenspace gauge freedom | flavor-alignment §2 |
 | **Spectra vs orientation** | The two-part flavor structure: masses arise from spectra; mixing arises from relative orientation of eigenbases in generation space. | Eigenvalue vs eigenbasis data | flavor-alignment §6 |
-| **Alignment energy functional (flavor)** | 𝓔(θ) = ‖[H_e, R(θ)H_νR(θ)†]‖² — real-analytic, unique global minimum; fixes θ₂₃ (near-maximal, within 1σ of data); surgical (masses, CKM, θ₁₂, θ₁₃ untouched). | Commutator-norm variational principle | flavor-alignment §4–5 |
+| **Alignment energy functional (flavor)** | 𝓔(θ) = ‖[H_e, R(θ)H_νR(θ)†]‖² — real-analytic; its minimum is the aligned (co-diagonalized) configuration, θ₂₃ → 0, and on the exact Theorem-2 premise it is flat (θ-independent); θ₂₃ is fixed in the code by scoring against the measured angle — a consistency/fit construction, not derived (v0.20.1); surgical (masses, CKM, θ₁₂, θ₁₃ untouched). | Commutator-norm variational principle | flavor-alignment §4–5 |
 | **The two-register rule** | Rigorous register (operators, proofs) and interpretive register (substrate narrative) are both canon and kept separate — metaphysics goes in "a separate interpretive appendix, not the main math." | Methods/interpretation separation | CORPUS, spectral-triple §8 |
 
 ## Sacred geometry (the generative grammar)

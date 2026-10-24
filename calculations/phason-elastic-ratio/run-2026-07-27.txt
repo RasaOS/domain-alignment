@@ -1,0 +1,81 @@
+=== run: phason-elastic-ratio ===
+date: 2026-07-28T00:04:10Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: 8e93b23
+======================================================================
+=== icosahedral group construction ===
+  [ok] group order == 60  |G| = 60
+  [ok] T2 is a valid rep synchronised to T1 (200 random products)
+  [ok] all elements proper rotations (orthogonal, det +1) in both reps
+=== conjugacy classes ===
+  [ok] class sizes {E:1,C5:12,C5b:12,C3:20,C2:15}  {'E': 1, 'C2': 15, 'C3': 20, 'C5': 12, 'C5b': 12}
+  [ok] built T1,T2 traces match icosahedral character table
+  [ok] character table rows orthonormal (A5 irreps)
+  [ok] T1(x)T2 decomposes as exactly G (+) H  multiplicities {k:round(v) for ...} = {'A': 0.0, 'T1': 0.0, 'T2': 0.0, 'G': 1.0, 'H': 1.0}
+=== G/H projectors on the 9-dim phason-gradient space ===
+  [ok] Tr P_G == 4  Tr = 4.000000
+  [ok] Tr P_H == 5  Tr = 5.000000
+  [ok] P_G idempotent (P_G^2 = P_G)
+  [ok] P_H idempotent (P_H^2 = P_H)
+  [ok] P_G + P_H == I_9 (channels exhaust the space)
+  [ok] P_G, P_H symmetric (=> elastic tensor symmetric)
+=== phason acoustic matrix N(q)=Gamma:qq over the sphere ===
+  [ok] N(q) symmetric for every sampled direction
+  [info] eigenvalue range of N=(P_H-P_G):qq over the sphere: lambda_min = -0.777778  (dir [ 0.5774  0.5774 -0.5774], a 3-fold axis),  lambda_max = 1.000000  (dir [0.     0.5257 0.8507], a 5-fold axis)
+  [info] CONVENTION-FREE: G-channel weight eig(A) in [0.0000, 0.8889] (= [0, 8/9]); H-channel weight eig(B) in [0.1111, 1.0000] (= [1/9, 1]).
+  [info] the pure-G direction (weight 1) is NEVER reached on a rank-1 gradient (max 0.8889 = 8/9): this is exactly why one channel stiffness can dip slightly negative and stay acoustically stable.
+  [ok] G-channel weight max = 8/9 (reached on a 3-fold axis), min = 0 (5-fold axis)  [0.000000, 0.888889]
+  [ok] H-channel weight max = 1 (reached on a 5-fold axis), min = 1/9 (3-fold axis)  [0.111111, 1.000000]
+  [info] STABILITY WINDOW (this convention, K2 = coeff of the P_H-P_G invariant):
+         -1.000000  <  K2/K1  <  1.285714   (= -1 < K2/K1 < 9/7)
+  [info] CONVENTION NOTE: 'K2/K1' is only defined relative to a chosen second
+         invariant. There are exactly TWO icosahedral phason invariants, so any
+         'K2' is a combination of the G- and H-channel norms; different textbook
+         normalisations (Bak / Ding-Yang-Hu-Wang / Fan) shift the numeric window.
+         The literature estimate 'roughly -3/4 < K2/K1 < 3/2' is a DIFFERENT
+         choice of the second invariant, not a mere rescaling of this one (the
+         endpoint ratio differs: -9/7 here vs -2 there), but it is the SAME KIND
+         of object -- an O(1)-wide window bracketing 0. Only the basis-free
+         channel spectrum above is convention-robust; the measured ~ -0.5 sits
+         comfortably inside in both.
+=== boundary crossing of the phason acoustic matrix ===
+  [ok] min acoustic eig > 0 just INSIDE lower bound  eig=0.001000 at r=-0.9990
+  [ok] min acoustic eig < 0 just OUTSIDE lower bound  eig=-0.001000 at r=-1.0010
+  [ok] min acoustic eig > 0 just INSIDE upper bound  eig=0.000778 at r=1.2847
+  [ok] min acoustic eig < 0 just OUTSIDE upper bound  eig=-0.000778 at r=1.2867
+  [ok] window is a non-empty interval bracketing r=0  (-1.0000, 1.2857)
+=== measured K2/K1 for real i-QCs (literature inputs) ===
+  [CITED] i-AlPdMn   K2/K1 ~ -0.52   (de Boissieu et al., diffuse-scattering fit)
+  [CITED] i-QCs generally sit in the band  K2/K1 ~ -0.3 ... -0.6
+  [CITED] PROVENANCE CAVEAT: these decimals are recalled from the literature
+          (de Boissieu group, i-AlPdMn phason elasticity) and MUST be checked
+          against the primary source before any durable/quantitative use.
+          They are experimental INPUTS, not framework outputs.
+  [ok] cited i-AlPdMn K2/K1 ~ -0.52 lies INSIDE this convention's window (-1, 9/7)  window (-1.0000, 1.2857)
+  [CITED] a literature-normalisation estimate of the window is ~ (-3/4, 3/2)
+          (spec/recalled estimate, provenance-unchecked); -0.52 sits inside it,
+          but this is an asserted interval, not a number this calc computes.
+  [ok] the whole cited band [-0.6,-0.3] lies inside this convention's COMPUTED window  window (-1.0000, 1.2857)
+=== does Alignment Theory PREDICT K2/K1? ===
+  [read] Icosahedral SYMMETRY (which the framework imports for i-QCs) fixes
+         the NUMBER of independent phason constants = 2 (the G- and H-channel
+         stiffnesses).  That is a real, computed structural fact (gated above).
+  [read] The VALUE of the ratio K2/K1 is a free material parameter, bounded
+         ONLY by the positivity window computed here.  Symmetry does not fix it;
+         it is set by microscopic energetics (which tile flips cost what).
+  [read] Alignment Theory's 'only harmonics that divide the cycle persist' law
+         selects WHICH reciprocal-space vectors exist (the tiling / diffraction
+         module) and gives a diffusive phason -- neither statement pins a
+         coarse-grained elastic-stiffness RATIO.  To PREDICT K2/K1 the framework
+         would have to supply an internal-sector variational / closure principle
+         (a specific substrate microstructure + phason free energy) that it does
+         NOT currently contain.
+  [verdict] NOT PREDICTED. This calc makes the target WELL-POSED (a computed,
+            dimensionless stability window with a measured value ~ -0.5 inside),
+            it does NOT answer it. No temptation to score this as a framework hit.
+
+============================================================
+ALL GATES PASSED
+============================================================

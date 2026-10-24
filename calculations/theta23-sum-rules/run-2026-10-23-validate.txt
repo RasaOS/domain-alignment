@@ -1,0 +1,67 @@
+# calculations run capture - topic: theta23-sum-rules (VALIDATOR, item #39)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | sympy 1.14.0
+# cmd: python3 calculations/theta23-sum-rules/validate-sum-rules.py   (python3 = venv with numpy, scipy, sympy)
+
+# D7 gate VALIDATOR: independent route (sympy-derived constraints, polar-factor Haar, first-principles Petcov)
+# python 3.11.9 | numpy 2.4.6 | sympy 1.14.0
+
+PART 0  extraction round trip (own extractor)
+  [PASS] round trip PDG -> moduli+J -> PDG: 2000 draws, max 3.8e-14
+
+PART 1  TM1 / TM2 constraints derived symbolically from the PDG matrix
+  [PASS] symbolic |U_mu1|^2, |U_mu2|^2 match the matrix: 5.6e-17
+  [PASS] TM1: sympy: constant term A0 - target == 0 identically (relation is cd*sin2t*A2 + A1*cos2t = 0): A0 - 1/6 = 0
+        TM1: K_sympy(x) = sqrt(2)*(5*x - 1)/(4*sqrt(x)*sqrt(-1/(x - 1))*sqrt((3*x - 1)/(x - 1))*(x - 1))
+  [PASS] TM1: sympy A1/A2 = +K(AR Eq 24 closed form) at 7 x-values: max 4.4e-16
+  [PASS] TM2: sympy: constant term A0 - target == 0 identically (relation is cd*sin2t*A2 + A1*cos2t = 0): A0 - 1/3 = 0
+        TM2: K_sympy(x) = (1 - 2*x)/(sqrt(x)*sqrt(-1/(x - 1))*sqrt((3*x - 2)/(x - 1))*(x - 1))
+  [PASS] TM2: sympy A1/A2 = -K(AR Eq 16 closed form) at 7 x-values: max 8.9e-16
+
+PART 2  hand numbers (K, theta23 at best-fit delta, uniform-delta fractions) from the sympy-validated linear equation
+  [PASS] theta23(delta) root satisfies the original |U_mu i|^2 and |U_e i|^2 conditions on the PDG matrix: max 2.2e-16
+  [PASS] exactly one theta23 root in (0, 90 deg) for every delta tested (80 cases): one-root cases 80, others 0
+   NO IC19: K(TM1) 2.1981 (cap 2.1981) K(TM2) 4.6403 | th23@bestfit-delta TM1 32.78 (cap 32.78) TM2 51.07 (cap 51.07) | uniform-delta fraction TM1 0.2405 (cap 0.2405) TM2 0.5840 (cap 0.584) | TM1 range [32.77, 57.23]
+   NO IC24: K(TM1) 2.1861 (cap 2.1861) K(TM2) 4.6175 | th23@bestfit-delta TM1 34.40 (cap 34.4) TM2 50.20 (cap 50.2) | uniform-delta fraction TM1 0.2149 (cap 0.2149) TM2 0.4986 (cap 0.4986) | TM1 range [32.71, 57.29]
+   IO IC19: K(TM1) 2.1801 (cap 2.1801) K(TM2) 4.6062 | th23@bestfit-delta TM1 48.39 (cap 48.39) TM2 43.39 (cap 43.39) | uniform-delta fraction TM1 0.2309 (cap 0.2309) TM2 0.5632 (cap 0.5632) | TM1 range [32.68, 57.32]
+   IO IC24: K(TM1) 2.1772 (cap 2.1772) K(TM2) 4.6006 | th23@bestfit-delta TM1 45.92 (cap 45.92) TM2 44.57 (cap 44.57) | uniform-delta fraction TM1 0.2062 (cap 0.2062) TM2 0.4749 (cap 0.4749) | TM1 range [32.66, 57.34]
+  [PASS] hand numbers reproduced (K to 5e-5, theta23 to 5e-3 deg, fractions to 5e-4; 4e6-point delta grid): 
+
+   delta ranges (deg, in [0,360)) for which the rule's theta23 lies inside each variant's 3-sigma window:
+   NO IC19 TM1: window (41.0, 50.5); crossing delta values: 64.7, 108.0, 252.0, 295.3; best-fit delta 177 inside: False
+   NO IC19 TM2: window (41.0, 50.5); crossing delta values: 49.3, 154.4, 205.6, 310.7; best-fit delta 177 inside: False
+   NO IC24 TM1: window (41.3, 49.9); crossing delta values: 67.8, 106.5, 253.5, 292.2; best-fit delta 212 inside: False
+   NO IC24 TM2: window (41.3, 49.9); crossing delta values: 53.2, 142.9, 217.1, 306.8; best-fit delta 212 inside: False
+   IO IC19 TM1: window (41.4, 50.6); crossing delta values: 64.4, 106.0, 254.0, 295.6; best-fit delta 285 inside: True
+   IO IC19 TM2: window (41.4, 50.6); crossing delta values: 54.4, 155.8, 204.2, 305.6; best-fit delta 285 inside: True
+   IO IC24 TM1: window (41.5, 49.8); crossing delta values: 68.4, 105.5, 254.5, 291.6; best-fit delta 274 inside: True
+   IO IC24 TM2: window (41.5, 49.8); crossing delta values: 55.6, 141.1, 218.9, 304.4; best-fit delta 274 inside: True
+
+PART 3  mu-tau point and TM^2/TM^3
+  [PASS] TM1, TM2: delta = +-90 deg gives theta23 = 45 deg (4 theta13 values): max 0.0e+00 deg
+  [PASS] mu-tau reflection: |U_mu i| = |U_tau i| at (45 deg, 90 deg): 2.2e-16
+  [INFO] TM^2/TM^3: definitions |U_mu3|^2 = 1/2, |U_tau3|^2 = 1/2 are the calculator's inference; I rederive sin^2 th23 = 1/(2(1-x)) (residual 1.1e-16) with the same inferred definition; NOT independent of the inference, not confirmed against AR's text
+
+PART 4  Haar U(3) by polar decomposition (calculator: QR)
+  [PASS] Haar (polar) window fraction vs analytic sin^2 50.6 - sin^2 41.0: 0.1675 vs 0.1667 (N = 400000, 4 se = 0.0024)
+  [PASS] sin^2 th23 flat on [0,1] (10 bins within 4 se): bins [0.1001, 0.0999, 0.0997, 0.1, 0.1012, 0.0997, 0.0992, 0.1008, 0.0999, 0.0995]
+  [INFO] Haar window fraction, conditioned on theta13 in (8.0, 9.2) deg: 0.1599 on 4885 samples (unconditional 0.1675)
+
+PART 5  Petcov Eq 30 from first principles
+  [PASS] Petcov Eq 30 vs cos(delta) extracted from the constructed U = R12(th_e)^T Psi R23(-pi/4) R12(th_nu) (1200 draws, 4 th12^nu): 1200 usable draws; max |cos d_formula - |cos d_extracted|| 2.2e-14; formula equals +cos d_extracted in 1200/1200 (sign = phase convention)
+  [PASS] Petcov Eq 31 gate number: cos d = -0.08508, delta = 94.88 / 265.12
+  [INFO] Petcov GRA: cos d = 0.2725 (relayed Eq 33-35 value 0.273; |diff| 0.0005)
+  [INFO] Petcov GRB: cos d = -0.1614 (relayed Eq 33-35 value -0.161; |diff| 0.0004)
+  [INFO] Petcov HG: cos d = 0.4382 (relayed Eq 33-35 value 0.438; |diff| 0.0002)
+
+PART 6  Minakata-Smirnov, PDG 2024 CKM
+  [PASS] CKM construction unitary and |V_us|,|V_ub|,|V_cb| reproduced: 
+  [PASS] MS order 2 (Gamma=1) Eq 43 sin th_sun: 0.52950 vs 0.52927
+   Eq 36 probe: max|D23 - Eq36| over g = 0.0102  [diag(1,1,e^{ig}) right of V^dag; G V^dag Um; cos arg = pi - delta_PMNS]
+   Eq 36 probe: max|D23 - Eq36| over g = 0.0102  [diag(1,e^{ig},1); V^dag Um G; cos arg = pi - delta_PMNS]
+   Eq 36 probe: max|D23 - Eq36| over g = 0.0102  [diag(e^{ig},1,1); G V^dag Um; cos arg = pi - delta_PMNS]
+  [INFO] MS order 1 Eq 36: best of 45 (Gamma, placement, argument) combos has max deviation 0.0102 (|D23| scale ~ 0.0253); no reading reproduces it: still NOT reproduced; needs the primary text of Eq 9/27
+
+==============================================================================
+VALIDATION PASSED
+# exit status: 0

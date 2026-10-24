@@ -1,0 +1,53 @@
+=== run: phason-em-coupling ===
+date: 2026-07-28T01:03:05Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: af0b461
+note: rev2 — verify fix: phason–B is singly-forbidden (parity-even, axial); parity gate labeled asserted-input.
+======================================================================
+========================================================================
+ GROUND TRUTH — the icosahedral character table is correct
+========================================================================
+  [ok ] irreducible characters are orthonormal (valid A5 table)
+  [ok ] T1⊗T1 = A ⊕ T1 ⊕ H (known)  {'A': 1, 'T1': 1, 'T2': 0, 'G': 0, 'H': 1}
+  [ok ] T1⊗T2 = G ⊕ H (known) — the two phason channels  {'A': 0, 'T1': 0, 'T2': 0, 'G': 1, 'H': 1}
+
+========================================================================
+ THE TEST — linear phason–EM coupling  d'_ijk w_ij E_k
+========================================================================
+  (G⊕H)⊗T1 decomposes as {'A': 0, 'T1': 1, 'T2': 2, 'G': 2, 'H': 2}
+  [ok ] linear phason–E coupling FORBIDDEN under chiral I: trivial mult == 0  A-multiplicity = 0
+  [ok ] linear phason–B coupling ALSO forbidden under I (B is T1 for rotations)
+  [ok ] under I_h the phason–E term is parity-ODD ⇒ doubly forbidden (no A_g)  parity(w·E) = -1 (odd)
+
+========================================================================
+ THE ONE SURVIVOR — quadratic w:E²  (electrostriction-style, generic)
+========================================================================
+  [ok ] Sym²(E) = A ⊕ H (trace + traceless)  {'A': 1, 'T1': 0, 'T2': 0, 'G': 0, 'H': 1}
+  [ok ] quadratic w:E² ALLOWED (via H⊗H): trivial mult == 1 — but generic  A-multiplicity = 1
+
+========================================================================
+ ALL GATES PASSED
+========================================================================
+
+ VERDICT — the 'phason = EM sector' hypothesis loses its LINEAR leg (a documented
+ negative; standard rep theory, conditional on icosahedral symmetry)
+
+   • Linear phason–E and phason–B coupling: SYMMETRY-FORBIDDEN under the chiral
+     group I (trivial mult 0). The phason–E term is ADDITIONALLY parity-odd under
+     I_h (doubly forbidden); phason–B is parity-EVEN (B axial/gerade, w gerade), so
+     it is forbidden by the rotation result alone. Either way the phason does NOT
+     linearly couple to the electromagnetic field.
+   • The only survivor is a QUADRATIC w:E² (electrostriction-style, mult 1 via
+     H⊗H) — but that generic even-order coupling exists in essentially any medium
+     and gives the phason NO special charge/EM-sector status.
+   • So the last session's 'the internal/phason sector is the substrate's EM/charge
+     sector' is refuted on its linear leg. Charge-topology still lives in the
+     abelian phase/torus sector (charge-coupling-not-dimension), but that is NOT
+     the icosahedral phason coupling to EM — a different object.
+
+ Derives no number, no α (scale-freedom untouched). Value: closes a hypothesis so
+ it is not re-litigated.
+
+done.

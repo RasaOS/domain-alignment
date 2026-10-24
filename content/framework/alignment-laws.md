@@ -20,22 +20,58 @@ rigorous-register document in the corpus — every law is equipped with a
 concrete experiment that can say *no*. Canonical equation homes are in
 [../EQUATIONS.md](../EQUATIONS.md); this file is the laws' home.
 
+> **Context note (v0.17.0 — the D₃₆₀ in every law below is the *founding
+> instance*, not a universal claim).** Each law is written on the ℤ₃₆₀
+> founding cycle for concreteness: D₃₆₀ = the 24 divisors of 360, the
+> ring-test / Base-60 engineering modulus. The **universal** reading was
+> **withdrawn at v0.17.0** — selection is contextual ("the cycle is the
+> context's own"), so the context-general form of every "n ∈ D₃₆₀" below
+> is **n ∈ D_{N(t)} / σ(H)**: the allowed set of *that* context, fixed by
+> its own symmetry (**[P,H] = 0**) and composed across contexts by
+> **gcd/LCM**. D₃₆₀ is **never** applied to a context whose own cycle is
+> not 360 — a quasicrystal's is the golden φ-orbit / ℤ[φ] units;
+> spacetime's (Law 5), a triad's, a KK tower's are their own. This aligns
+> the laws with [../EQUATIONS.md](../EQUATIONS.md) (rows A₃₆₀, Ŝ₃₆₀,
+> Divisor law — already tagged "founding instance; universal claim
+> withdrawn v0.17.0"). *Drift caught 2026-07-30 by
+> `calculations/gravity-coupling` + `divisor-window-diffraction`;
+> doc-sync consistency patch, no axiom changed.*
+
 ---
 
 ## The nine laws
 
-### Law 1 — Harmonic Selection (A₃₆₀)
+### Law 1 — Harmonic Selection (sub-cycle form)
 
-- **Axiom:** reality supports only harmonics whose index divides 360
-  (n ∈ D₃₆₀); all fields are superpositions of allowed modes.
-- **Equations:** Ψ(x) = Σ_{n∈D₃₆₀} aₙe^{inx}; projector
-  Ŝ₃₆₀[f] = Σ_{n∈D₃₆₀} aₙe^{inx}; permitted-only energy density
-  T₀₀(x) = Σ_{n∈D₃₆₀} |aₙ(x)|² h₀₀^(n).
-- **Falsifiable:** a phase-array/cavity driven at a **forbidden** index
-  shows no persistent line above noise; divisor modes light up
+> **Restated v0.27.0 (the sub-cycle correction).** The pre-v0.27.0 form —
+> "reality supports only harmonics whose index divides N (n ∈ D_N)" — is
+> **withdrawn as a mode set**: D_N is not closed under mode addition, not
+> closed under negation (so its projector maps a real field to a complex
+> one), and not Aut(ℤ_N)-invariant (so it violates the reflection symmetry
+> and fails Law 2's own [P,H] = 0 criterion). See
+> [harmonic-law.md](harmonic-law.md) for the full correction note.
+
+- **Axiom:** a context of cycle N carries **d(N) sectors**, one per divisor
+  m | N. Within sector m, reality supports exactly the harmonics the
+  sub-cycle divides — n ∈ V_m = { n : m | n } = m·ℤ_N. All fields are
+  superpositions of that sector's allowed modes; a surviving field has
+  period N/m (a commensurate superstructure).
+- **Equations:** Ψ(x) = Σ_{n∈V_m} aₙe^{inx}; projector
+  P̂_m[f] = Σ_{n∈V_m} aₙe^{inx}; permitted-only energy density
+  T₀₀(x) = Σ_{n∈V_m} |aₙ(x)|² h₀₀^(n).
+- **Why V_m and not D_N:** V_m is a *subgroup*, hence closed under mode
+  mixing (so a nonlinear vertex cannot generate forbidden modes), real,
+  and symmetry-protected — it is the fixed-point set of translation by
+  N/m. Closure under mode addition singles out **exactly d(N)** such sets,
+  one per divisor: the divisors index the sectors.
+- **Falsifiable:** a phase-array/cavity driven at a mode **outside** the
+  sector shows no persistent line above noise; in-sector modes light up
   immediately. **Device:** 12-element ring (Utron) or 8-cavity Casimir
-  array, drive pattern φ_k = 2πnk/N. **Pass:** forbidden modes
-  < −40 dBc. **Fail:** any reproducible non-divisor peak.
+  array, drive pattern φ_k = 2πnk/N. **Pass:** out-of-sector modes
+  < −40 dBc. **Fail:** any reproducible out-of-sector peak.
+  *(Honest scope, v0.27.0: this is now the standard commensurate-lock-in
+  signature — a positive result confirms the repaired law and standard
+  physics equally. See `calculations/sub-cycle-repair-vs-corpus/`.)*
   (The field-theory of this law: [selection-rule.md](selection-rule.md).)
 
 ### Law 2 — Contextual Selection (dynamic eigenbasis)

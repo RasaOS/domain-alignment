@@ -1,0 +1,82 @@
+# calculations run capture - topic: theta23-rg-running (VALIDATOR, independent reproduction, item #10)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-rg-running/validate-rg-running.py
+
+============================================================================
+GATES
+  SM: RK4 gauge at 1e16 vs closed form: 6.66e-16
+  SM gauge closed form (tol 1e-9) -> PASS
+  MSSM: RK4 gauge at 1e16 vs closed form: 3.11e-15
+  MSSM gauge closed form (tol 1e-9) -> PASS
+  y_tau(MZ) = 0.01004; 3y^2/64pi^2 = 4.7851e-07 (capture 4.785e-07); y^2/32pi^2 = 3.1901e-07 (capture 3.190e-07)
+  Eq.(19)/(20) prefactors equal capture (4 s.f.) -> PASS
+  SM: J_tau = -ln F_tautau/2 = -2.80137e-05 (capture -2.8014e-05, rel 1.1e-05); max|F_ij - sqrt(F_ii F_jj)| = 2.9e-13; round-trip |y(MZ)-y0| = 3.3e-16; Im F max 0.0e+00
+    J_tau matches capture (tol 1e-4 rel; capture printed to 5 s.f.) -> PASS
+  MSSM tb=5: J_tau = -ln F_tautau/2 = +3.32008e-04 (capture +3.3201e-04, rel 5.0e-06); max|F_ij - sqrt(F_ii F_jj)| = 2.9e-14; round-trip |y(MZ)-y0| = 2.2e-16; Im F max 0.0e+00
+    J_tau matches capture (tol 1e-4 rel; capture printed to 5 s.f.) -> PASS
+  MSSM tb=10: J_tau = -ln F_tautau/2 = +1.30685e-03 (capture +1.3068e-03, rel 3.6e-05); max|F_ij - sqrt(F_ii F_jj)| = 2.4e-14; round-trip |y(MZ)-y0| = 2.2e-16; Im F max 0.0e+00
+    J_tau matches capture (tol 1e-4 rel; capture printed to 5 s.f.) -> PASS
+  MSSM tb=30: J_tau = -ln F_tautau/2 = +1.28069e-02 (capture +1.2807e-02, rel 8.7e-06); max|F_ij - sqrt(F_ii F_jj)| = 2.5e-14; round-trip |y(MZ)-y0| = 2.2e-16; Im F max 0.0e+00
+    J_tau matches capture (tol 1e-4 rel; capture printed to 5 s.f.) -> PASS
+  MSSM tb=50: J_tau = -ln F_tautau/2 = +4.55170e-02 (capture +4.5517e-02, rel 3.2e-07); max|F_ij - sqrt(F_ii F_jj)| = 1.7e-14; round-trip |y(MZ)-y0| = 2.2e-16; Im F max 0.0e+00
+    J_tau matches capture (tol 1e-4 rel; capture printed to 5 s.f.) -> PASS
+  RK4 step halving, MSSM tb=50: max|dF| = 9.5e-14
+  RK4 converged (tol 1e-10) -> PASS
+  seed mu-tau reflection (swap + tau -> -tau): max|k - S k S| = 0.0e+00
+  seed is reflection-even (tol 1e-15) -> PASS
+
+============================================================================
+SWEEP: 8x8 phases (0..315 step 45) at M1 = 1e14 GeV; d23 = th23(MZ) - 45 deg; converged = residual < 1e-8
+  SM           NO m_light=0  conv 64/64  d23   -0.0010 ..   -0.0006  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0002
+  SM           NO Sum=0.12   conv 64/64  d23   -0.0026 ..   -0.0002  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0011
+  SM           NO Sum=0.072  conv 64/64  d23   -0.0012 ..   -0.0005  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0003
+  SM           NO Sum=0.064  conv 64/64  d23   -0.0011 ..   -0.0006  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0002
+  SM           IO m_light=0  conv 64/64  d23   +0.0008 ..   +0.0008  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0000
+  SM           IO Sum=0.12   conv 64/64  d23   +0.0004 ..   +0.0015  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0005
+  MSSM tb=5    NO m_light=0  conv 64/64  d23   +0.0076 ..   +0.0122  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0018
+  MSSM tb=5    NO Sum=0.12   conv 64/64  d23   +0.0029 ..   +0.0306  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0130
+  MSSM tb=5    NO Sum=0.072  conv 64/64  d23   +0.0061 ..   +0.0148  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0040
+  MSSM tb=5    NO Sum=0.064  conv 64/64  d23   +0.0070 ..   +0.0130  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0027
+  MSSM tb=5    IO m_light=0  conv 64/64  d23   -0.0095 ..   -0.0095  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0000
+  MSSM tb=5    IO Sum=0.12   conv 64/64  d23   -0.0176 ..   -0.0051  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0058
+  MSSM tb=10   NO m_light=0  conv 64/64  d23   +0.0297 ..   +0.0480  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0072
+  MSSM tb=10   NO Sum=0.12   conv 64/64  d23   +0.0116 ..   +0.1206  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0511
+  MSSM tb=10   NO Sum=0.072  conv 64/64  d23   +0.0240 ..   +0.0583  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0159
+  MSSM tb=10   NO Sum=0.064  conv 64/64  d23   +0.0274 ..   +0.0513  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0105
+  MSSM tb=10   IO m_light=0  conv 64/64  d23   -0.0373 ..   -0.0373  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0000
+  MSSM tb=10   IO Sum=0.12   conv 64/64  d23   -0.0694 ..   -0.0201  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0229
+  MSSM tb=30   NO m_light=0  conv 64/64  d23   +0.2914 ..   +0.4707  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0701
+  MSSM tb=30   NO Sum=0.12   conv 64/64  d23   +0.1132 ..   +1.1821  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.5008
+  MSSM tb=30   NO Sum=0.072  conv 64/64  d23   +0.2350 ..   +0.5713  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.1555
+  MSSM tb=30   NO Sum=0.064  conv 64/64  d23   +0.2688 ..   +0.5025  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.1031
+  MSSM tb=30   IO m_light=0  conv 63/64  d23   -0.3656 ..   -0.3656  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0000
+  MSSM tb=30   IO Sum=0.12   conv 64/64  d23   -0.6797 ..   -0.1967  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.2247
+  MSSM tb=50   NO m_light=0  conv 64/64  d23   +1.0351 ..   +1.6727  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.2492
+  MSSM tb=50   NO Sum=0.12   conv 64/64  d23   +0.4020 ..   +4.2125  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]: 23  max th13 1.7847
+  MSSM tb=50   NO Sum=0.072  conv 64/64  d23   +0.8350 ..   +2.0308  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.5530
+  MSSM tb=50   NO Sum=0.064  conv 64/64  d23   +0.9551 ..   +1.7860  sign + all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.3668
+  MSSM tb=50   IO m_light=0  conv 63/64  d23   -1.2990 ..   -1.2990  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.0000
+  MSSM tb=50   IO Sum=0.12   conv 64/64  d23   -2.4169 ..   -0.6986  sign - all: True (literal-reading hits 0)  in [+2.6,+4.2]:  0  max th13 0.7989
+  sign(dth23/dt) = -sign(C) sign(Dm2_atm), i.e. sign(th23(MZ)-45) = +sign(C) sign(Dm2_atm), at every converged point (SM/MSSM x NO/IO); literal 'sign(th23-45) = -sign(C) sign(Dm2_atm)' holds at 0 points -> PASS
+  SM NO max |d23| over m_light=0 and the three LCDM bounds: 0.00259 deg (capture 0.0026)
+  SM max|d23| == capture 0.0026 to 4 dp -> PASS
+  MSSM tb=50 NO Sum=0.12: d23 +0.4020 .. +4.2125, in window 23/64 (capture +0.4020 .. +4.2125, 23/64)
+  MSSM tb50 Sum0.12 range (tol 1e-3 deg) and window count 23/64 -> PASS
+  MSSM tb=50 max d23: DESI DR1 (0.072) +2.0308, DR2 (0.064) +1.7860 (capture +2.0308 / +1.7860)
+  DESI maxima (tol 1e-3 deg) -> PASS
+  max th13(MZ) over all LCDM-allowed NO points: 1.7847 deg (capture 1.7847)
+  th13 max (tol 1e-3 deg) -> PASS
+  (also IO, LCDM-allowed: max th13(MZ) = 0.7989 deg)
+
+============================================================================
+NULL-R (own): seed(phases 0) + random mu-tau-odd complex symmetric A, ||A||/||seed|| = ||odd(k_MZ)||/||k_MZ||; no running. N = 4000, rng seed 7. Target +3.5.
+  SM: RG d23 = -0.0026, |odd|/|k| = 2.423e-05; null P(d23>0) = 0.487 (capture 0.512); P(closer than RG) = 1.000 (capture 1.000)
+    null agrees with capture within 4 sigma (binomial, both samples) -> PASS
+  MSSM tb=30: RG d23 = +1.1821, |odd|/|k| = 1.108e-02; null P(d23>0) = 0.499 (capture 0.524); P(closer than RG) = 0.000 (capture 0.000)
+    null agrees with capture within 4 sigma (binomial, both samples) -> PASS
+  MSSM tb=50: RG d23 = +4.2125, |odd|/|k| = 3.935e-02; null P(d23>0) = 0.504 (capture 0.510); P(closer than RG) = 0.111 (capture 0.103)
+    null agrees with capture within 4 sigma (binomial, both samples) -> PASS
+
+ALL CHECKS PASSED
+# exit 0

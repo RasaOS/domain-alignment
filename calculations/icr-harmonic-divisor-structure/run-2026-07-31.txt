@@ -1,0 +1,103 @@
+==============================================================================
+env: 3.13.7 | numpy 2.4.4
+icr-harmonic-divisor-structure — the {1,3,5,15} = D_15 match, scrutinized
+==============================================================================
+
+(A) GROUND TRUTH: f_c = qB/(2*pi*m) for biological ions
+    ion     f_c @40uT  f_c @50uT
+    Ca2+       30.65      38.32   Hz
+    Mg2+       50.54      63.18   Hz
+    Na+        26.72      33.40   Hz
+    K+         15.71      19.64   Hz
+    Ca2+ over the temperate-latitude band 40-55 uT: 30.7-42.1 Hz
+      vs literature 'about 30-42 Hz' (CITED): PASS
+    -> the comb IS in the corpus's 1-30 Hz neighbourhood and IS integer-
+       indexed (n*f_c) and nature-imposed. The venue's premise is sound.
+
+(B) THE MATCH: reported active harmonics vs divisor sets
+    reported ACTIVE (CITED, Smith/Liboff 1987): [1, 3, 5, 15]
+    tested range: N = 1..17
+    D_15 = [1, 3, 5, 15]   -> EXACT MATCH: True
+    complete 4-element divisor sets available in 1..17: [(6, [1, 2, 3, 6]), (8, [1, 2, 4, 8]), (10, [1, 2, 5, 10]), (14, [1, 2, 7, 14]), (15, [1, 3, 5, 15])]
+    NULL 1 (any 4-subset of 1..17): 5/2380 = 0.0021 (~1 in 476)
+    NULL 2 (conditioned on ODD — the paper's own framing, and what
+      Lednev-type parametric-resonance models predict): 1/126 = 0.0079 (~1 in 126)
+    -> the match is genuinely striking: ~1-in-126 even under the
+       generous odd-conditioned null. NOT dismissible as trivial numerology.
+    BUT — THE POST-HOC PROBLEM (decisive on its own):
+      the framework does NOT predict N=15 for diatoms. The modulus is read
+      OFF the answer. Had the active set been {1,2,3,6} we would have said
+      D_6; {1,2,4,8} -> D_8; {1,2,5,10} -> D_10; {1,2,7,14} -> D_14.
+      A theory that accommodates any of 5 outcomes post-hoc has not
+      predicted this one. To be evidence, N must be FIXED IN ADVANCE from
+      the system's own context (the v0.17.0 criterion [P,H]=0) — and no such
+      derivation exists for a diatom.
+
+(C) REPLICATION STATUS of the underlying effect (CITED)
+    - Parkinson & Sulik (1992, Radiation Research 130:319): same protocol,
+      16/30/60 Hz, varied Ca -> 'We find no evidence of a cyclotron
+      resonance effect.'
+    - Davies et al. (1998, Biol. Bull. 194): five strains, broad field range
+      -> no effect on population motility; an ICR-condition increase appeared
+      only after >=1 month pre-incubation at 20 pT, and was EPHEMERAL.
+    - Clarkson et al. (1999): ELF EMF at resonance conditions did NOT
+      increase diatom motility.
+    - Field's own summary: the system is 'not consistently reproducible'.
+    -> THE {1,3,5,15} PATTERN SITS IN AN EFFECT THAT DID NOT REPLICATE across
+       at least three independent laboratories. A divisor pattern in a
+       non-replicating signal is a pattern in noise, however pretty. This
+       alone closes the empirical case.
+
+(D) THE VENUE SPEC IN THE ICR SECTOR: Q = omega*tau vs Q > N
+    momentum relaxation from limiting ionic mobility: tau = m*mu/q,
+    mu = Lambda/(z*F)
+    ion      mu (m2/Vs)    tau (s)   coll/orbit    Q=w*tau
+    Ca2+      6.167e-08   1.28e-14     3.24e+11   3.08e-12
+    Mg2+      5.493e-08   6.92e-15     3.64e+11   2.75e-12
+    Na+       5.190e-08   1.24e-14     3.85e+11   2.60e-12
+    K+        7.616e-08   3.09e-14     2.63e+11   3.81e-12
+    -> an ion in water suffers ~1e12 COLLISIONS PER CYCLOTRON ORBIT.
+       Best Q = 3.8e-12, vs the venue spec Q > 15 (for D_15) — short by
+       ~13 ORDERS OF MAGNITUDE. GATE (Q<<1): PASS
+    kT problem (independent): hbar*omega_c(38.3 Hz) = 2.54e-32 J vs
+      kT(300K) = 4.14e-21 J -> ratio 6.1e-12
+    -> BOTH the coherence test and the energy test fail by ~1e-12. There is
+       NO ion-cyclotron mode comb in liquid water at 300 K: the 'comb' whose
+       arithmetic we set out to test does not physically exist. (This is the
+       standard Adair objection, here computed rather than cited.)
+    STEELMAN considered: Del Giudice/Preparata coherence domains are
+    proposed precisely to shield the ion from thermal collisions. But CDs
+    are themselves theoretical and contested (cf. zero-parameter-scorecard
+    S4c), so this rescue replaces a refuted premise with an unestablished
+    one — it makes the venue UNTESTABLE rather than viable.
+
+==============================================================================
+VERDICT: gates PASS.
+THE MOST STRIKING MATCH OF THE INVESTIGATION — AND IT DOES NOT SURVIVE.
+The find is real and worth recording: published ICR data reports biological
+effects at exactly N = 1, 3, 5, 15, and D_15 = {1,3,5,15} exactly — a
+complete divisor set, ~1-in-126 under the generous odd-conditioned null.
+If any single observation in this corpus looked like the selection rule
+showing up in nature, this is it. It fails on three independent grounds,
+each sufficient:
+  (1) POST-HOC MODULUS: the framework does not predict N=15 for a diatom;
+      it reads the modulus off the answer. 5 different 4-element divisor
+      sets in 1..17 would each have been 'confirmations'. Accommodation,
+      not prediction. (v0.17.0's own [P,H]=0 criterion demands the context
+      fix N in advance; no such derivation exists here.)
+  (2) NON-REPLICATION: the underlying diatom ICR effect failed in at least
+      three independent labs (Parkinson & Sulik 1992: 'no evidence of a
+      cyclotron resonance effect'; Davies 1998; Clarkson 1999), and the
+      field calls the system not consistently reproducible. The pattern
+      lives in a signal that isn't there.
+  (3) NO COMB EXISTS: in liquid water at 300 K an ion undergoes ~1e12
+      collisions per cyclotron orbit (Q ~ 4e-12, vs the spec Q > 15 — short
+      by ~13 orders), and the cyclotron energy is ~1e-12 of kT. The
+      integer comb whose divisor structure we set out to test is not a
+      physical mode structure at all. The CD rescue swaps a refuted premise
+      for an unestablished one.
+NET: the ICR venue is closed. This was the last structurally-qualified water
+candidate in the corpus's own band, and the one genuinely arresting numerical
+coincidence found all session — which is exactly why it earned this scrutiny
+rather than a headline.
+==============================================================================

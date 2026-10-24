@@ -1,0 +1,81 @@
+=== run: charge-coupling-not-dimension ===
+date: 2026-07-28T00:30:23Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: a6360b8
+======================================================================
+======================================================================
+BLOCK 1a -- SI: charge is a DECLARED 4th base unit (the ghc gap)
+======================================================================
+  rank({G,hbar,c} over (M,L,T,Q_declared)) = 3 of 4
+  -> the '4th axis' Q is present ONLY because SI posits it as a base unit.
+  [ok] SI reproduces ghc: rank 3 < 4 (Q declared a base dimension)  rank=3
+======================================================================
+BLOCK 1b -- GAUSSIAN: Coulomb makes charge a MECHANICAL monomial
+======================================================================
+  [q]^2 = [F][r^2] = (M L T^-2)(L^2) = [ 1  3 -2]  (M,L,T)  = M L^3 T^-2
+  [e]   = M^0.5 L^1.5 T^-1.0   (a pure mechanical monomial)
+  [ok] Gaussian [e] = (1/2, 3/2, -1) over (M,L,T)  [ 0.5  1.5 -1. ]
+  solve e = G^a hbar^b c^d  ->  a_G=-0.000  a_hbar=+0.500  a_c=+0.500
+  => e = hbar^1/2 c^1/2 = sqrt(hbar c)   (G-exponent is EXACTLY 0)
+  [ok] charge monomial exponents = (a_G,a_hbar,a_c) = (0, 1/2, 1/2)  [-7.40148683e-17  5.00000000e-01  5.00000000e-01]
+  [ok] charge carries NO G  (a_G == 0: EM decoupled from gravity dimensionally)  a_G=-7.401e-17
+  rank({G,hbar,c,e} over (M,L,T)) = 3  (e adds NO new axis)
+  [ok] Gaussian: rank({G,hbar,c,e}) == 3  (charge is NOT a new dimension)  rank=3
+======================================================================
+BLOCK 1c -- alpha: dimensionless AND G-free => a missing COUPLING
+======================================================================
+  [alpha] = 2[e] - [hbar c] = [0 0 0]  (M,L,T)  -> dimensionless
+  [ok] alpha = e^2/(hbar c) is dimensionless (zero dim vector)  [0. 0. 0.]
+  alpha as a G,hbar,c monomial: G-exponent = 2*a_G = -0.000
+  [ok] alpha has G-exponent 0  ({G,hbar,c} cannot fix the EM number alpha)  G-exp=-1.480e-16
+  alpha (CGS numeric) = 7.297336e-03 = 1/137.036
+  CODATA ground truth = 7.297353e-03 = 1/137.036
+  [ok] alpha_num within 0.1% of CODATA 1/137.036  7.2973e-03
+======================================================================
+BLOCK 2a -- U(1) winding number: the abelian topological charge
+======================================================================
+  n=+1: winding W = +1.000000  (integer target 1)
+  [ok] winding(phi=n*s) == n for n=+1  (pi_1(U(1))=Z)  W=+1.0000
+  n=+2: winding W = +2.000000  (integer target 2)
+  [ok] winding(phi=n*s) == n for n=+2  (pi_1(U(1))=Z)  W=+2.0000
+  n=+3: winding W = +3.000000  (integer target 3)
+  [ok] winding(phi=n*s) == n for n=+3  (pi_1(U(1))=Z)  W=+3.0000
+  n=-2: winding W = -2.000000  (integer target -2)
+  [ok] winding(phi=n*s) == n for n=-2  (pi_1(U(1))=Z)  W=-2.0000
+======================================================================
+BLOCK 2b -- spin sector carries only a 2-VALUED charge (pi_1(SO(3))=Z_2)
+======================================================================
+  U(2pi) = diag(-1.000-0.000j, -1.000+0.000j)  ->  -I
+  U(4pi) = diag(+1.000+0.000j, +1.000-0.000j)  ->  +I
+  [ok] SU(2): U(2pi) = -I  (the 2-valued spinor sign, pi_1(SO(3))=Z_2)
+  [ok] SU(2): U(4pi) = +I  (only after 4pi does orientation charge close)
+======================================================================
+BLOCK 2c -- CITED homotopy of the order-parameter spaces
+======================================================================
+  [CITED] pi_1(U(1)) = Z  integer winding -> the abelian EM-like charge (Block 2a)
+  [CITED] pi_1(T^k)  = Z^k  phason-torus winding charges (k independent U(1)s)
+  [CITED] pi_1(SO(3)) = Z_2  orientation gives only the 2-valued spinor sign (Block 2b)
+  [CITED] pi_2(SO(3)) = 0  NO monopole/point-defect charge from pure orientation
+  [CITED] pi_3(SO(3)) = Z  texture/Hopf charge (a DIFFERENT, 3D invariant)
+======================================================================
+GATE SUMMARY
+======================================================================
+  [ok] SI reproduces ghc: rank 3 < 4 (Q declared a base dimension)
+  [ok] Gaussian [e] = (1/2, 3/2, -1) over (M,L,T)
+  [ok] charge monomial exponents = (a_G,a_hbar,a_c) = (0, 1/2, 1/2)
+  [ok] charge carries NO G  (a_G == 0: EM decoupled from gravity dimensionally)
+  [ok] Gaussian: rank({G,hbar,c,e}) == 3  (charge is NOT a new dimension)
+  [ok] alpha = e^2/(hbar c) is dimensionless (zero dim vector)
+  [ok] alpha has G-exponent 0  ({G,hbar,c} cannot fix the EM number alpha)
+  [ok] alpha_num within 0.1% of CODATA 1/137.036
+  [ok] winding(phi=n*s) == n for n=+1  (pi_1(U(1))=Z)
+  [ok] winding(phi=n*s) == n for n=+2  (pi_1(U(1))=Z)
+  [ok] winding(phi=n*s) == n for n=+3  (pi_1(U(1))=Z)
+  [ok] winding(phi=n*s) == n for n=-2  (pi_1(U(1))=Z)
+  [ok] SU(2): U(2pi) = -I  (the 2-valued spinor sign, pi_1(SO(3))=Z_2)
+  [ok] SU(2): U(4pi) = +I  (only after 4pi does orientation charge close)
+
+  14/14 gates passed
+  ALL GATES PASSED

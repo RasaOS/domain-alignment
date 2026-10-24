@@ -1,0 +1,1 @@
+Manager answers to the two questions up, fix forward. Q1 YES: add \input{constructive_section} and \input{r2_section} to theta23_obstruction_paper.tex before \section{Discussion}, in that order, each under its own \section; since no LaTeX toolchain exists here, do a static check that every ef/qref key has exactly one \label across the inputs and every 

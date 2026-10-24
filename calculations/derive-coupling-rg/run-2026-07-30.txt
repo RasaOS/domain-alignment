@@ -1,0 +1,73 @@
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+derive-coupling-rg — can the framework's structure derive a running coupling?
+============================================================================
+
+(A) THE FRAMEWORK'S CORE IS FREE: 𝓕=𝓔+λL is quadratic ⇒ β=0 (ANALYTIC)
+    CONTENT (analytic, load-bearing): 𝓕 quadratic ⇒ Gaussian measure ⇒ β=0, the
+    Gaussian fixed point ⇒ no interaction vertex ⇒ nothing to renormalize ⇒ no
+    coupling-RG. The number below is only an ILLUSTRATION — the field is Gaussian
+    BY CONSTRUCTION, so its connected 4-point is analytically 0; measuring ≈0 just
+    confirms the RNG is Gaussian. It is NOT independent validation (would 'pass'
+    regardless); the analytic Wick argument is what carries C1.
+    free-field ⟨θ²⟩ = 1.6240,  ⟨θ⁴⟩ = 8.0251,  3⟨θ²⟩² = 7.9117
+    connected 4-point ⟨θ⁴⟩_c = ⟨θ⁴⟩ − 3⟨θ²⟩² = 0.1134  (→ 0, rel 1.43%)
+    -> connected 4-point ≈ 0 (Wick), consistent with the analytic β=0. The
+       framework's core is FREE: nothing runs, no coupling-RG. (Illustration consistent: yes.)
+
+(B) THE ONE FRAMEWORK-NATIVE NONLINEARITY: gcd/LCM composition
+    compose contexts 12,18:  gcd=6, lcm=36  (nonlinear in a,b)
+    compose contexts 8,12:  gcd=4, lcm=24  (nonlinear in a,b)
+    compose contexts 6,10:  gcd=2, lcm=30  (nonlinear in a,b)
+    -> a coupling-RG needs an interaction; the ONLY nonlinearity native to the
+       framework is the gcd/LCM (multiplicative) composition of contexts. That
+       is the candidate interaction — and it is the multiplicative structure of
+       the integers.
+
+(C) gcd/LCM lives on BOST-CONNES's terrain (multiplicative ℤ) — a real critical point
+    code-check (ζ-fact, NOT BC-evidence): ζ(2) = 1.644934 (π²/6 = 1.644934); ζ(4) = 1.082323 (π⁴/90 = 1.082323)
+      β (inverse temp)    Z(β)=ζ(β)        1/(β−1)+γ (pole asymptote)
+       3.000                 1.2021           1.0772
+       2.000                 1.6449           1.5772
+       1.500                 2.6124           2.5772
+       1.100                10.5844          10.5772
+       1.010               100.5779         100.5772
+       1.001              1000.5773        1000.5772
+    -> Z(β)=ζ(β) DIVERGES as β→1⁺ like 1/(β−1)+γ (the pole of ζ at s=1): the
+       Bost-Connes system HAS a genuine phase transition at critical
+       inverse-temperature β_c=1. IMPORTANT: this ζ pole comes from BC's log-n
+       Hamiltonian (H|n⟩=log n·|n⟩ ⇒ Z=Σn^{−β}=ζ), NOT from gcd/LCM alone —
+       gcd/LCM gives only the divisibility lattice, not the dynamics. So the
+       framework's structure LIVES ON BC's terrain but does NOT by itself
+       reproduce BC's transition. (ζ code-check: ok.)
+
+============================================================================
+VERDICT: checks consistent.
+A coupling-RG is NOT derivable from the framework's core as it stands: the core is
+a FREE (quadratic) theory — β=0, the Gaussian fixed point, nothing runs (analytic;
+the 4-point ≈0 is an illustration, not proof). A coupling-RG needs an INTERACTION,
+and the ONLY nonlinearity native to the framework is the gcd/LCM (multiplicative)
+composition. That structure LIVES ON the terrain of the Bost-Connes arithmetic
+system (the multiplicative structure of ℤ), which genuinely HAS a phase transition
+at critical inverse-temperature β_c=1 (the pole of ζ). BUT, brutally honest:
+(1) the connection is a GENUINE-but-incomplete LEAD, not an identity — BC is a full
+    C*-dynamical system (a C*-algebra + the log-n time evolution + KMS states +
+    the Ẑ*≅Gal(ℚ^ab/ℚ) symmetry); gcd/LCM supplies only the divisibility lattice,
+    and the ζ pole itself comes from the log-n Hamiltonian, not from gcd/LCM.
+(2) BC's transition is THERMODYNAMIC/KMS — a critical inverse-TEMPERATURE — NOT a
+    Wilsonian coupling-RG β-function fixed point (a coupling g running with ENERGY
+    SCALE μ). They are DIFFERENT objects, colliding only in the symbol β. Even the
+    generous stat-mech 'critical point ↔ RG fixed point' reading gives coarse-
+    graining RG (fixing critical EXPONENTS) — still a temperature ratio, never a
+    running coupling or a scale. So recasting BC as the asked-for coupling-RG is
+    itself the unbuilt part.
+(3) β_c=1 is a DIMENSIONLESS ratio, not an absolute scale (consistent with all our
+    prior results: the framework yields ratios); BC is OWNED physics (Bost-Connes
+    1995); building the framework's version is a RESEARCH PROGRAM; and tuning an
+    added interaction to have a fixed point is the numerology trap, not a
+    derivation. NET: 'derive a coupling-RG' → NO. We located a genuine
+THERMODYNAMIC/KMS critical point on the framework's arithmetic terrain (β_c=1, the
+ζ pole) and NAMED the correct frontier (Bost-Connes); whether it can be recast as
+a Wilsonian coupling-RG fixed point is unbuilt. The frontier is real and named; it
+is not crossed tonight.
+============================================================================

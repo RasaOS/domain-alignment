@@ -1,0 +1,37 @@
+# calculations run capture - topic: theta23-sum-rules
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-sum-rules/ms_order1.py   (python3 = crew venv)
+
+# MS order 1: Gamma_delta = diag(1,1,e^{i delta}) from the TeX; delta = the Gamma phase
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+PART 1  residuals of the paper's first-order formulas vs CKM scale eps (lambda -> eps lambda, Vcb ~ eps^2, Vub ~ eps^3); max over delta in 0..2pi (13 pts)
+   eps     leading size (1/2 sin^2 thC)   Eq30 sin th_sun   Eq33 |sin th13|   Eq34 |Ue3|^2 vs tan^2thC|Umu3|^2   Eq36 D23
+   1.000     2.531e-02                9.42e-03          6.31e-03          8.64e-04                        1.46e-02
+   0.500     6.329e-03                2.28e-03          7.93e-04          5.27e-05                        3.29e-03
+   0.250     1.582e-03                5.66e-04          9.93e-05          3.27e-06                        7.99e-04
+   0.125     3.955e-04                1.41e-04          1.24e-05          2.04e-07                        1.98e-04
+   Eq30: residual scales as eps^p with p = 2.04, 2.01, 2.01
+   Eq33: residual scales as eps^p with p = 2.99, 3.00, 3.00
+   Eq34: residual scales as eps^p with p = 4.04, 4.01, 4.00
+   Eq36: residual scales as eps^p with p = 2.15, 2.04, 2.01
+
+PART 2  Eq 36 under 12 sign / Gamma-placement variants at eps = 0.25 (residual relative to the leading size)
+   R23 sign +1, R12 sign +1, Gamma on index 0: max |D23 - Eq36| = 7.99e-04 (leading size 1.58e-03)
+   R23 sign +1, R12 sign +1, Gamma on index 1: max |D23 - Eq36| = 7.99e-04 (leading size 1.58e-03)
+   R23 sign +1, R12 sign +1, Gamma on index 2: max |D23 - Eq36| = 4.43e-03 (leading size 1.58e-03)
+   R23 sign +1, R12 sign -1, Gamma on index 0: max |D23 - Eq36| = 7.99e-04 (leading size 1.58e-03)
+   R23 sign +1, R12 sign -1, Gamma on index 1: max |D23 - Eq36| = 7.99e-04 (leading size 1.58e-03)
+   R23 sign +1, R12 sign -1, Gamma on index 2: max |D23 - Eq36| = 4.43e-03 (leading size 1.58e-03)
+   R23 sign -1, R12 sign +1, Gamma on index 0: max |D23 - Eq36| = 6.01e-03 (leading size 1.58e-03)
+   R23 sign -1, R12 sign +1, Gamma on index 1: max |D23 - Eq36| = 6.01e-03 (leading size 1.58e-03)
+   R23 sign -1, R12 sign +1, Gamma on index 2: max |D23 - Eq36| = 6.01e-03 (leading size 1.58e-03)
+   R23 sign -1, R12 sign -1, Gamma on index 0: max |D23 - Eq36| = 6.01e-03 (leading size 1.58e-03)
+   R23 sign -1, R12 sign -1, Gamma on index 1: max |D23 - Eq36| = 6.01e-03 (leading size 1.58e-03)
+   R23 sign -1, R12 sign -1, Gamma on index 2: max |D23 - Eq36| = 6.01e-03 (leading size 1.58e-03)
+
+PART 3  what the construction gives instead (fit D23 = A sin^2 thC + B |Vcb| cos delta over delta, eps = 0.25, 0.125)
+   eps = 0.25: A = 0.2504 (paper 0.5000), B = 1.0003 (paper cos^2 thC = 0.9968); fit residual 1.51e-06
+   eps = 0.125: A = 0.2501 (paper 0.5000), B = 1.0001 (paper cos^2 thC = 0.9992); fit residual 9.36e-08
+# exit status: 0

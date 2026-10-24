@@ -1,0 +1,114 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.27.0 | cmd: python3 garage_ring_disorder.py
+garage-ring-disorder — the component-matching spec for a garage build
+==============================================================================
+
+(A) GROUND TRUTH: clean-ring structure and the degeneracy protection
+    numeric vs closed-form dispersion: max diff 8.88e-16  PASS
+    degenerate doublets: (k, 12-k) for k=1..5; singlets k=0, k=6
+    PROTECTIVE FACT — degenerate partners share allowed/forbidden status
+    for every m | 12: PASS
+      (if m | 12 and m | k then m | 12-k; so mixing INSIDE a doublet is
+       harmless — only different-status mixing degrades the test)
+
+(B) THE MECHANISM: eigenmode forbidden-Fourier weight vs disorder
+    sector m=2 (allowed = even Fourier modes). Ideal weights are 0 or 1.
+     disorder sigma   mean |w - ideal|  worst |w - ideal|
+               0.0%             0.0000             0.0000
+               0.1%             0.0000             0.0000
+               0.5%             0.0001             0.0013
+               2.0%             0.0016             0.0142
+               5.0%             0.0119             0.1101
+              10.0%             0.0373             0.2957
+    -> the two-level structure degrades GRACEFULLY, not catastrophically:
+       the degeneracy protection means disorder must bridge the DISPERSION
+       (splittings ~ kappa) before statuses mix, not merely the linewidth.
+
+(C) THE SPEC: how much component tolerance is tolerable?
+    Criterion: the measured two-level contrast must survive. Define
+    contrast = (mean shift on forbidden-dominated modes)
+             - (mean shift on allowed-dominated modes), in units of lambda.
+    Ideal contrast = 1.0. Require >= 0.8 to call the pattern intact.
+      sigma (component tol.)   contrast    verdict
+                        0.1%      1.000         OK
+                        0.5%      1.000         OK
+                        1.0%      0.999         OK
+                        2.0%      0.996         OK
+                        5.0%      0.976         OK
+                       10.0%      0.930         OK
+                       20.0%      0.758   DEGRADED
+    => COMPONENT-MATCHING SPEC: sigma <= 10% keeps contrast >= 0.8.
+       GATE (spec is >= 5%, i.e. achievable with ordinary parts): PASS
+    THIS IS THE GOOD NEWS: 5% components are standard hobby parts, and 1%
+    parts are cheap. The measurement is NOT tolerance-limited — because of
+    the degeneracy protection, disorder has to bridge the dispersion
+    (~kappa), not the linewidth (~w/Q), and those differ by ~Q.
+
+(D) FULL PIPELINE at a REALISTIC 5% component tolerance
+     mode  baseline w^2  forbidden wt  shift/lambda
+        0       1.03468         0.020         0.020
+        1       1.16369         0.980         0.980
+        2       1.17969         0.994         0.994
+        3       1.52715         0.005         0.005
+        4       1.54877         0.006         0.006
+        5       2.02555         0.991         0.991
+        6       2.05228         0.999         0.999
+        7       2.52620         0.004         0.004
+        8       2.55230         0.005         0.005
+        9       2.89344         0.986         0.986
+       10       2.91775         0.994         0.994
+       11       3.04229         0.015         0.015
+    two-level separation = 0.982 lambda  (ideal 1.000)  PASS
+    -> P1 SURVIVES: allowed-dominated modes sit near zero shift,
+       forbidden-dominated near lambda, with the baseline (step 0)
+       absorbing all the disorder. The measurement is of the SHIFT
+       against the as-built baseline, never against the ideal ring.
+
+(E) DRIFT: the systematic that actually binds a garage build
+    Disorder is STATIC and absorbed by the frozen baseline. DRIFT is not.
+    The measurement is a frequency shift, so the binding requirement is
+    fractional frequency stability between the two runs of the cross-over.
+    A temperature excursion dT shifts w^2 fractionally by 2*tempco*dT, so
+    the drift-limited floor is  lambda_min/w^2 = 2*tempco*dT.
+    (compare: the garage SNR-limited floor is lambda/w^2 ~ 7e-07)
+    platform (tempco)                       dT=1C    dT=0.1C   dT=0.01C
+    LC, C0G/NP0 (30 ppm/C)                6.0e-05    6.0e-06    6.0e-07
+    LC, X7R (1000 ppm/C)                  2.0e-03    2.0e-04    2.0e-05
+    acoustic, speed of sound (1700)       3.4e-03    3.4e-04    3.4e-05
+    mechanical steel flexure (250)        5.0e-04    5.0e-05    5.0e-06
+    -> DRIFT DOMINATES unless temperature is controlled. To reach the
+       SNR-limited floor 7e-07 with C0G you need dT <= 0.012 degC
+       held across the cross-over pair. X7R and the acoustic route cannot
+       reach it at any practical dT. GATE: PASS
+    THE DESIGN RULE: use C0G/NP0 (never X7R), run the two cross-over
+       settings back-to-back in MINUTES not hours, and INTERLEAVE them
+       (ABABAB...) so linear drift cancels in the difference.
+
+==============================================================================
+VERDICT: gates PASS — the garage build is viable.
+THE GO/NO-GO SPEC FOR A GARAGE 12-SITE RING:
+  COMPONENT MATCHING: sigma <= 10% preserves the two-level contrast at
+    >= 0.8 of ideal. This is the headline result and it is GOOD NEWS —
+    5% parts are ordinary hobby stock and 1% parts are cheap. The build is
+    NOT tolerance-limited.
+  WHY SO FORGIVING — the degeneracy protection: on a ring, modes k and N-k
+    are degenerate, and if m | N then m | k <=> m | (N-k), so degenerate
+    partners ALWAYS share allowed/forbidden status. Mixing inside a doublet
+    is harmless. Disorder must bridge the DISPERSION (~kappa) before it mixes
+    statuses — not merely the linewidth (~w/Q). Those differ by a factor ~Q,
+    which is why the spec is percent-level rather than ppm-level.
+  DISORDER IS STATIC AND ABSORBED: protocol step 0 freezes the AS-BUILT
+    baseline, and every shift is measured against that, never against the
+    ideal ring. Verified end-to-end at 5% disorder: two-level separation
+    0.98*lambda, P1 intact.
+  DRIFT IS THE BINDING SYSTEMATIC, not disorder. Use C0G/NP0 capacitors
+    (30 ppm/degC); avoid X7R (1000 ppm/degC, hopeless) and note that the
+    acoustic route is worst (speed of sound ~1700 ppm/degC). Run the two
+    cross-over settings back-to-back in MINUTES and INTERLEAVE them
+    (ABABAB) so linear drift cancels in the difference.
+NET: a garage 12-site ring is viable with ordinary parts. The engineering
+effort belongs on THERMAL STABILITY and on running the cross-over pair
+quickly and interleaved — NOT on precision component matching, which the
+ring's own degeneracy structure protects.
+==============================================================================

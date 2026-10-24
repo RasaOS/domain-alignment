@@ -1,0 +1,57 @@
+# calculations run capture - topic: theta23-sum-rules
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-sum-rules/d7_recount.py   (python3 = crew venv)
+
+# D7 recount; every Valencia-derived number is 'Valencia 2020 2D chi^2, not NuFIT 6.0'; the NuFIT line (a) uses the relayed central only
+  [PASS] parsed 12 verdict rows (8 on line b, 4 on line a) and 4 control fractions: 12 rows, 4 controls
+  [PASS] parsed rows reproduce the captured p of TM2 NO (0.0038) and TM1 IO (0.0001): 
+
+TABLE 1  line (b) theta23(delta): registered p, multiplicities, curve control   (N_trials = 10; orderings x2; R2-wide N = 27 is the adversary's assumed count, the lead's call)
+  rule        ord      S       p   p*10  p*10*2(ord)   p*27  p*27*2  curve-control fraction
+  TM1         NO    5.48  0.0187  0.187        0.374  0.505   1.010  0.520 (p*10 on this yardstick = 5.20)
+  TM1         IO    0.03  0.0001  0.001        0.002  0.003   0.005  0.142 (p*10 on this yardstick = 1.42)
+  TM2         NO    1.44  0.0038  0.038        0.076  0.103   0.205  0.130 (p*10 on this yardstick = 1.30)
+  TM2         IO    3.77  0.0123  0.123        0.246  0.332   0.664  0.681 (p*10 on this yardstick = 6.81)
+  TM^2        NO    7.57  0.0425  0.425        0.850  1.148   2.295  n/a (no continuous K)
+  TM^2        IO    8.08  0.0345  0.345        0.690  0.932   1.863  n/a (no continuous K)
+  TM^3        NO    7.39  0.0398  0.398        0.796  1.075   2.149  n/a (no continuous K)
+  TM^3        IO    8.07  0.0345  0.345        0.690  0.932   1.863  n/a (no continuous K)
+  Petcov TBM  NO    4.63  0.0146  0.146        0.292  0.394   0.788  n/a (no continuous K)
+  Petcov TBM  IO    0.51  0.0016  0.016        0.032  0.043   0.086  n/a (no continuous K)
+  Petcov GRA  NO    5.59  0.0194  0.194        0.388  0.524   1.048  n/a (no continuous K)
+  Petcov GRA  IO    0.10  0.0003  0.003        0.006  0.008   0.016  n/a (no continuous K)
+  Petcov GRB  NO    4.27  0.0132  0.132        0.264  0.356   0.713  n/a (no continuous K)
+  Petcov GRB  IO    0.81  0.0025  0.025        0.050  0.068   0.135  n/a (no continuous K)
+  Petcov HG   NO    5.88  0.0216  0.216        0.432  0.583   1.166  n/a (no continuous K)
+  Petcov HG   IO    0.86  0.0027  0.027        0.054  0.073   0.146  n/a (no continuous K)
+  cells with the registered flag p*10 < 0.05; then: survives x2 orderings / survives x27 / survives x27 x2 (p < 0.05 after the factor):
+    TM1 IO: True / True / True
+    TM2 NO: False / False / False
+    Petcov TBM IO: True / True / False
+    Petcov GRA IO: True / True / True
+    Petcov GRB IO: False / False / False
+    Petcov HG IO: False / False / False
+  curve-control yardstick (TM1/TM2 only): a rule is special only if the control fraction x 10 < 0.05, i.e. fraction < 0.005.
+  fractions: TM1 NO 0.520, TM2 NO 0.130, TM1 IO 0.142, TM2 IO 0.681; none is < 0.005, so no TM rule is special on the control.
+  [PASS] no TM1/TM2 cell has a control fraction < 0.005: min 0.130
+
+TABLE 2  line (a) theta12(theta13), registered 1D form p12 = fraction of flat sin^2 theta12 at least as close = min(1,d+dist)-max(0,d-dist)
+  [PASS] function reproduces captured Valencia line (a) TM1 NO p: 0.00067 vs 0.0007
+  [PASS] function reproduces captured Valencia line (a) TM2 NO p: 0.04566 vs 0.0457
+  [PASS] function reproduces captured Valencia line (a) TM1 IO p: 0.00032 vs 0.0003
+  [PASS] function reproduces captured Valencia line (a) TM2 IO p: 0.04584 vs 0.0458
+  NuFIT central NO IC19: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02195; TM1 rule 0.3184; pull +0.66 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0217; x10 = 0.217; x20 (orderings) = 0.434
+  NuFIT central NO IC19: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02195; TM2 rule 0.3408; pull +2.03 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0666; x10 = 0.666; x20 (orderings) = 1.331
+  NuFIT central NO IC24: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02215; TM1 rule 0.3182; pull +0.65 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0214; x10 = 0.214; x20 (orderings) = 0.428
+  NuFIT central NO IC24: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02215; TM2 rule 0.3409; pull +2.03 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0667; x10 = 0.667; x20 (orderings) = 1.334
+  NuFIT central IO IC19: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02226; TM1 rule 0.3182; pull +0.65 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0213; x10 = 0.213; x20 (orderings) = 0.425
+  NuFIT central IO IC19: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02226; TM2 rule 0.3409; pull +2.04 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0668; x10 = 0.668; x20 (orderings) = 1.336
+  NuFIT central IO IC24: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02231; TM1 rule 0.3181; pull +0.65 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0212; x10 = 0.212; x20 (orderings) = 0.424
+  NuFIT central IO IC24: sin^2 th12 = 0.3075 (th12 33.68), sin^2 th13 = 0.02231; TM2 rule 0.3409; pull +2.04 sigma (Valencia sigma, NuFIT sigma awaited); p12 = 0.0668; x10 = 0.668; x20 (orderings) = 1.336
+  [PASS] NuFIT-central TM1 line (a) p x 10 >= 0.05 for all four variants (the Valencia flag does not survive): 
+
+NOT shown: NuFIT sigma(sin^2 th12); the NuFIT 2D line (b) score; the multiplicity N = 27 is the adversary's assumption, not a count from the lead.
+======================================================================
+ALL CHECKS PASS
+# exit: 0

@@ -1,0 +1,63 @@
+# calculations run capture — topic: charge-flux-rederivation
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# re-derivation of a Wheeler formula: Q=Φ×Ψ (ledger F2)
+# calibrated after adversarial review (wf_66995bff): '=h' is definitional; product only SHARES h's dimension; contingent on Ψ=charge
+# cmd: python3 charge_flux_rederivation.py
+
+====================================================================
+ TEST 1 — dimensions of Wheeler's product Φ_mag × Ψ(=charge)
+====================================================================
+  Φ_mag × charge = kg^1·m^2·s^-1   (action J·s = kg^1·m^2·s^-1)  == ACTION
+  charge would be s^1·A^1  ->  the product is NOT charge.
+  So 'Q = Φ×Ψ = the Planck' is self-inconsistent: the product is
+  ACTION (matching 'the Planck' = h), which is NOT charge Q. action ≠ charge.
+
+====================================================================
+ TEST 2 — that action dimension is SHARED with h, but '=h' is DEFINITIONAL
+====================================================================
+  Φ0 = h/2e = 2.067834e-15 Wb   ->   2e·Φ0 = 6.626070e-34 J·s   vs h = 6.626070e-34
+  2e·Φ0 == h ?  True  — but Φ0 IS DEFINED as h/2e, so this is a
+  tautology (substitution), NOT a derived result.
+  A GENERIC flux × GENERIC charge is an arbitrary action, not h; it
+  equals h only for the one pair (Φ0, 2e). So Wheeler's product merely
+  SHARES h's dimension (action); it does NOT encode flux quantization
+  (the separate law Φ = n·h/2e). Sharing a dimension ≠ being the law.
+
+====================================================================
+ CAVEAT — the whole action reading is contingent on Ψ=charge
+====================================================================
+  Taking Ψ=charge (Dollard displacement-flux Ψ_D=Q) gave action above.
+  If instead Ψ = ELECTRIC flux (V·m): Φ_mag × Φ_E = kg^2·m^5·s^-5·A^-2
+     — neither action (kg^1·m^2·s^-1) nor charge (s^1·A^1).
+  So the 'action / the Planck' reading holds ONLY under Ψ=charge; the
+  calc is internally consistent with that choice, but it is a choice.
+
+====================================================================
+ TEST 3 — the actual charge<->flux law: Gauss  Q = ε0·Φ_E
+====================================================================
+  ε0 × Φ_E(electric flux) = s^1·A^1   == charge ✓
+  point charge Q=e: Φ_E=Q/ε0=1.8095e-08 V·m ; ε0·Φ_E=1.602177e-19 C vs e=1.602177e-19  ok
+  -> charge = ε0 × ELECTRIC flux (Gauss's law). NOT magnetic×dielectric.
+
+====================================================================
+ TEST 4 — E & B are one tensor, not two fluxes to multiply
+====================================================================
+  E and B are components of the antisymmetric F_μν; a Lorentz boost
+  mixes E↔B (so neither is an independent 'flux'), and charge is the
+  SOURCE: ∂_μF^μν = μ0 J^ν  (Gauss ∮E·dA = Q/ε0). Wheeler's 'conjugate
+  dielectric/magnetic pair' is a folk image of exactly this unification.
+
+====================================================================
+ VERDICT — mislabeled quantity (calibrated)
+====================================================================
+  With Ψ=charge, Φ_mag×Ψ is ACTION (J·s): so Wheeler's 'the Planck'
+  label is dimensionally OK, but his 'charge Q' label is WRONG
+  (action ≠ charge). That relabel is the real correction. It does NOT
+  'derive' or 'express' flux quantization — 2e·Φ0=h is the DEFINITION of
+  Φ0 (a tautology), the product only SHARES h's dimension, and even that
+  hinges on choosing Ψ=charge. The genuine charge↔flux law is Gauss
+  Q = ε0·Φ_E; E and B unify as F_μν, not a product of two fluxes.
+  Pattern as before: a real intuition (charge/flux/action are related;
+  E&B conjugate) wrapped around a mislabeled, dimensionally-loose formula.
+done.

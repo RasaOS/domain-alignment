@@ -1,0 +1,102 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.20.5 | cmd: python3 predicted_ratio_a7_a6.py
+predicted-ratio-a7-a6 — what number does the framework actually give?
+==============================================================================
+
+(A) GROUND TRUTH: the STANDARD baseline for A(7)/A(6)
+    fully-developed sawtooth (Fay), B_n ∝ 1/n:  A(7)/A(6) = 6/7 = 0.8571
+    validation: the 1/n comb reconstructs the sawtooth ramp: PASS
+    with water absorption alpha ∝ f^2 (f0=1 MHz, 5 cm): A(7)/A(6) = 0.8431
+    -> STANDARD PHYSICS PREDICTS ~0.843, with NO free parameter in the
+       ratio (the cascade and absorption laws are fixed). PASS
+
+(B) THE FRAMEWORK'S ANSWER: a ONE-PARAMETER FAMILY, not a number
+    A(7)/A(6) = 0.843 * s(7),   s(7) = 1/(1 + lambda/|D_std(7)|)
+      lambda/|D_std|     s(7)    predicted A(7)/A(6)
+                 0.0   1.0000                 0.8431  <- no framework (standard physics)
+                 0.1   0.9091                 0.7665
+                 0.5   0.6667                 0.5621
+                 1.0   0.5000                 0.4216
+                 3.0   0.2500                 0.2108
+                10.0   0.0909                 0.0766
+               100.0   0.0099                 0.0083
+                 inf   0.0000                 0.0000  <- LITERAL LAW (hard projection)
+    -> lambda is a FREE parameter with dimensions of mass^2, and the
+       scale-freedom theorem forbids the framework from deriving any
+       dimensionful quantity. So the framework predicts NO NUMBER here:
+       it spans the whole interval (0, 0.843].
+    THE TWO LIMITS, and only one is parameter-free:
+      lambda -> 0   : A(7)/A(6) = 0.843 — indistinguishable from standard
+                      physics. The framework adds nothing.
+      lambda -> inf : A(7)/A(6) = 0 EXACTLY — this IS parameter-free, and it
+                      is the framework's OWN LITERAL LAW ('only harmonics
+                      that divide the cycle persist'). It is falsifiable.
+                      AND IT IS ALREADY FALSIFIED: harmonic 7 is present in
+                      every measured shock spectrum (shock-comb-divisor-gaps).
+    => the ONLY parameter-free prediction the framework makes here is ZERO,
+       and zero is refuted. Every non-refuted value requires a fitted lambda.
+
+(C) WHAT SURVIVES lambda BEING FREE: the SHAPE, not the depth
+    The penalty is a PROJECTOR: lambda*(I - P_D) applies the SAME lambda to
+    EVERY forbidden mode and ZERO to every allowed one. So the residual
+    R(n) = A_measured(n)/A_standard(n) must be a STEP FUNCTION OF
+    DIVISIBILITY — flat on the allowed set, flat (and lower) on the
+    forbidden set — with NO dependence on how far n is from a divisor.
+    context N=360, harmonics 1..24:
+      allowed  (14): [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24]
+      forbidden(10): [7, 11, 13, 14, 16, 17, 19, 21, 22, 23]
+    Framework:  R(n) = 1 on allowed, = s on forbidden  (a 2-level STEP)
+    Every standard mechanism (absorption alpha ∝ f^2, cascade envelope,
+    diffraction, transducer response) is SMOOTH and MONOTONIC in n.
+    -> 7 and 11 and 13 must be suppressed by the SAME factor, while 6, 8,
+       9, 10, 12 are untouched — an arithmetic pattern no smooth baseline
+       can mimic. THIS is the framework's genuinely parameter-free content,
+       and it is pre-registerable once N is named.
+
+(D) EXPERIMENTAL SPEC: detectable suppression vs baseline accuracy
+    Test: regress log R(n) on the divisibility indicator. With k_a allowed
+    and k_f forbidden modes and fractional baseline accuracy sigma, a
+    5-sigma detection needs |log s| > 5*sigma*sqrt(1/k_a + 1/k_f).
+    with k_a=14, k_f=10: sqrt(1/k_a+1/k_f) = 0.414
+     baseline sigma  min |log s|  => detect s <  i.e. suppression >
+                20%        0.414          0.661                 34%
+                10%        0.207          0.813                 19%
+                 5%        0.104          0.902                 10%
+                 2%        0.041          0.959                  4%
+    -> with 10% baseline accuracy over 24 harmonics, a >=19% suppression of
+       the forbidden set is a 5-sigma effect. Existing harmonic-imaging and
+       HIFU spectra plausibly already reach this. So the test is CHEAP —
+       and its NULL result converts directly into an upper bound on lambda:
+         lambda/|D_std| < s^-1 - 1  for the detectable s.
+         at sigma=10%: null => lambda/|D_std| < 0.230
+         at sigma=5%: null => lambda/|D_std| < 0.109
+
+==============================================================================
+VERDICT: gates PASS.
+THE HONEST ANSWER TO 'WHAT WOULD A(7)/A(6) BE?': the framework does NOT
+predict a number. It predicts a one-parameter family spanning (0, 0.843],
+because lambda is free and has dimensions of mass^2 — and the scale-freedom
+theorem structurally forbids deriving a dimensionful quantity. Standard
+physics, by contrast, predicts ~0.843 with no freedom at all.
+TWO LIMITS, ONE OF THEM DECISIVE:
+  lambda -> 0  : the framework becomes standard physics. Adds nothing.
+  lambda -> inf: A(7)/A(6) = 0 EXACTLY. This is parameter-free, falsifiable,
+                 and IS the framework's literal founding law — and it is
+                 ALREADY FALSIFIED (harmonic 7 is present in every measured
+                 spectrum). So the framework's ONLY parameter-free number
+                 here is refuted; every survivable value needs a fitted lambda.
+WHAT IS STILL PRE-REGISTERABLE (the real answer to CKR's question): not the
+DEPTH but the SHAPE. Because the penalty is a projector, the residual
+R(n) = A_meas(n)/A_std(n) must be a TWO-LEVEL STEP keyed to divisibility —
+7, 11, 13 suppressed IDENTICALLY, 6, 8, 9, 10, 12 untouched — whereas every
+standard mechanism is smooth and monotonic in n. That pattern is a genuine,
+parameter-free, falsifiable prediction ONCE N IS NAMED, and with 10% baseline
+accuracy over 24 harmonics a >=19% suppression is a 5-sigma effect.
+SO THE FRAMEWORK CAN BE MADE TESTABLE — but not by predicting A(7)/A(6).
+It becomes testable by predicting the PATTERN, which requires CKR to supply
+exactly one thing the theory does not yet have: WHICH N, fixed in advance
+from the context's own symmetry ([P,H]=0), for a named physical system.
+Until that is supplied, A(7)/A(6) has no predicted value, and a null result
+only bounds lambda rather than refuting the theory.
+==============================================================================

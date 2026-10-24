@@ -24,7 +24,7 @@ are both canon and must not be flattened into each other.
 
 | Domain | File | Claim |
 |---|---|---|
-| I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics that divide the cycle persist" — cycle, phase, D₃₆₀, the Alignment Formula. **v0.17.0 pivot note: the cycle is the context's; D₃₆₀ = founding instance.** |
+| I. Foundation | [harmonic-law.md](harmonic-law.md) | "Only harmonics the sub-cycle divides persist" (v0.27.0 correction) — cycle, phase, D₃₆₀, the Alignment Formula. **v0.17.0 pivot note: the cycle is the context's; D₃₆₀ = founding instance.** |
 | I. Foundation | [selection-rule.md](selection-rule.md) | The formal A₃₆₀: spectral projector, action principle, conserved tensor, BI saturation, the falsifiable experiment; the rule across scales (§11), the contextual/temporal rule + coherence index α_context (§12), and **the emergence criterion [P,H] = 0 + gcd/LCM composition (§13, the v0.17.0 pivot's formal core)**. |
 | I. Foundation | [alignment-laws.md](alignment-laws.md) | The axiomatization: eight Alignment Laws, each with minimal equations + a falsifiable experiment + pass/fail criteria, on the shared AUFT backbone (Law 5 fixes gravity K=8π). |
 | Synthesis | [resonance-physics.md](resonance-physics.md) | The capstone: "Resonance Physics" = Alignment ∪ Sacred Geometry — geometry as law, the resonance map of scales, the geometric harmonic selector. |
@@ -43,7 +43,7 @@ are both canon and must not be flattened into each other.
 | VI. Universal coherence | [absolute-relativity.md](absolute-relativity.md) | Scale is cyclical and forever relative; physics maps relationships, not absolutes. |
 | Research math (B360) | [operator-system.md](operator-system.md) | Alignment-Math v2: the six operators {G,M,A,L,D,B}, alignment functionals, triadic closure, Truth = argmin 𝓕(R). |
 | Research math (B360) | [spectral-triple.md](spectral-triple.md) | The Alignment Spectral Triple: divisor projectors ⊗ finite flavor space; all ten Connes axioms; emergent SU(3)×SU(2)×U(1); the A-SM Lagrangian. |
-| Research math (B360) | [flavor-alignment.md](flavor-alignment.md) | The flavor-mixing paper: A = αH_e + βH_ν uniquely resolves the residual SO(2) and fixes θ₂₃ (Theorems 1–3). |
+| Research math (B360) | [flavor-alignment.md](flavor-alignment.md) | The flavor-mixing paper: A = αH_e + βH_ν uniquely resolves the residual SO(2) (Theorems 1–2); Theorem 3 is restated (v0.20.1) as a consistency/fit construction — the functional is flat on the exact premise, and θ₂₃ is fixed in the code by scoring against the measured angle. |
 | Resonance physics (B360) | [resonance-equations.md](resonance-equations.md) | The field-equation compendium: Resonance Schrödinger dynamics, Resonance Gravity (G_μν = K·R_μν), EM in resonance form (charge as phase twist, flux quantized on D₃₆₀), coherence-domain and saturation laws. |
 | Resonance physics (B360) | [resonance-alphabet.md](resonance-alphabet.md) | The Resonance Alphabet: constants as phase-locked harmonic fractions (π ≈ 377/120, φ ≈ 97/60); ratios = words, numbers = grammar, forms = letters — R360-adjacent. |
 | System design (S360) | [beacon-receiver.md](beacon-receiver.md) | The Harmonic Beacon (TX) / Receiver (RX): the first S360 system — a Wardenclyffe-style two-node resonant tower; geometry as harmonic grammar, the link characterized by coupling κ. |

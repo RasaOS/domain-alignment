@@ -1,0 +1,91 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.27.0 | cmd: python3 ring_test.py
+ring-test-build — the 12-site ring test, built and validated
+==============================================================================
+
+(A) GROUND TRUTH: the ring dispersion
+    numeric ring eigenvalues vs closed form w_k^2 = w0^2 + 4k sin^2(pi k/N):
+      max |diff| = 8.88e-16   GATE: PASS
+    Q = 2000  ->  fractional linewidth 1/Q = 5.0e-04
+
+(B) THE SIMULATOR: drive n=2 fixes m = gcd(2,12) = 2 (evens allowed)
+    m = 2; allowed [0, 2, 4, 6, 8, 10]; forbidden [1, 3, 5, 7, 9, 11]
+    injected ground-truth lambda = 2.0e-03 (unknown to the estimator)
+      k  w_k (standard)  w_k (framework)  shift/linewidth
+      1        1.064882         1.065821             1.76   FORBIDDEN
+      2        1.224745         1.224745             0.00   allowed
+      3        1.414214         1.414920             1.00   FORBIDDEN
+      4        1.581139         1.581139             0.00   allowed
+      5        1.692934         1.693525             0.70   FORBIDDEN
+      6        1.732051         1.732051             0.00   allowed
+      7        1.692934         1.693525             0.70   FORBIDDEN
+      8        1.581139         1.581139             0.00   allowed
+      9        1.414214         1.414920             1.00   FORBIDDEN
+     10        1.224745         1.224745             0.00   allowed
+     11        1.064882         1.065821             1.76   FORBIDDEN
+
+(C) THE ESTIMATOR: fit each mode's resonance from a noisy swept spectrum
+      k  measured shift in w^2      status
+      1              1.999e-03   FORBIDDEN
+      2             -8.491e-06     allowed
+      3              1.999e-03   FORBIDDEN
+      4             -5.181e-06     allowed
+      5              1.994e-03   FORBIDDEN
+      6             -2.501e-06     allowed
+      7              2.003e-03   FORBIDDEN
+      8             -1.251e-05     allowed
+      9              1.998e-03   FORBIDDEN
+     10             -4.424e-06     allowed
+     11              2.000e-03   FORBIDDEN
+
+(D) VALIDATION
+    D1 P1 (allowed modes unshifted): mean -6.62e-06, max |shift| 1.25e-05
+       -> consistent with ZERO at the 10%-of-lambda level: PASS
+    D2 P3 (recover lambda): lambda_hat = 1.9988e-03 vs true 2.0000e-03  (err 0.1%)
+       -> PASS
+    D3 P2 (shift is k-INDEPENDENT across forbidden modes): spread/mean = 0.1%
+       -> PASS  (a k-DEPENDENT shift would refute
+          the projector form of the law)
+    D4 NULL (lambda=0 data): forbidden-vs-allowed separation 7.76e-06 << lambda   -> PASS
+       -> the estimator does NOT manufacture a signal from standard data.
+
+(E) SENSITIVITY: smallest detectable lambda vs ring quality factor
+    a shift is resolvable when it exceeds ~the linewidth: d(w^2) ~ 2*w^2/Q
+             Q   lambda_min (w^2 units)   as a fraction of w^2
+         1e+02                 4.00e-02                2.0e-02
+         1e+03                 4.00e-03                2.0e-03
+         1e+04                 4.00e-04                2.0e-04
+         1e+06                 4.00e-06                2.0e-06
+    -> Q is the whole ballgame: a modest Q=10^4 mechanical/acoustic ring
+       already probes lambda/w^2 ~ 2e-4. This is why the FREQUENCY route
+       beats the amplitude route by orders of magnitude.
+
+==============================================================================
+VERDICT: ALL GATES PASS — the test is built and validated.
+THE PRE-REGISTERED PROTOCOL (fix all of this before taking data):
+  0. BUILD a 12-site ring with the highest Q available. Characterize its
+     linear dispersion w_k with NO main drive — this is the baseline, and
+     it must be measured first and frozen.
+  1. DECLARE the drive mode n. This FIXES m = gcd(n,12) with zero freedom
+     (twelve-ring-which-m). Write m down BEFORE any measurement.
+  2. DRIVE at mode n; separately PROBE each mode k = 1..11 with a weak
+     second actuator and fit each resonance frequency.
+  3. COMPUTE the shift d(w_k^2) = w_k,measured^2 - w_k,baseline^2.
+  4. TEST, in this order:
+       P1  allowed modes (k = 0 mod m): shift = 0. ANY nonzero shift on an
+           allowed mode FALSIFIES the law. Zero free parameters, no fit.
+       P2  forbidden modes: shift is the SAME constant for all of them.
+           A k-dependent shift refutes the projector form.
+       P3  lambda = the common forbidden-mode shift. One fitted number.
+  5. REPEAT with a different drive n' (hence a different m'). The SAME
+     physical mode must move from forbidden to allowed. That cross-over is
+     the signature no standard mechanism produces: the ring's dissipation,
+     geometry and actuator response are identical between the two runs, so
+     they cancel — only the arithmetic changes.
+VALIDATED HERE: the estimator recovers an injected lambda to 0%, confirms P1 (allowed modes unshifted),
+confirms P2 (k-independent shift), and — critically — returns NO signal on
+standard (lambda=0) data. The analysis pipeline is written and frozen
+BEFORE any real data exists, which is what makes this a genuine
+pre-registration rather than a fit.
+==============================================================================

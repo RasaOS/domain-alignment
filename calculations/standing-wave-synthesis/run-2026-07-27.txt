@@ -1,0 +1,61 @@
+# calculations run capture — topic: standing-wave-synthesis
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy not used (pure-Python) | scipy not used
+# what: assembles the CORRECTED kernels (Compton, trapped-light, medium wave-speed, Planck ceiling)
+#       that Wheeler's broken formulas (P=fC^3, G=elasticity/density) were reaching for.
+# cmd: python3 standing_wave_synthesis.py
+
+======================================================================
+ GROUND TRUTH — the mass<->frequency face (Compton)
+======================================================================
+  electron: f_C = m c^2/h = 1.23559e+20 Hz  [PASS]  lambda-bar = 3.8616e-13 m
+  proton  : f_C = m c^2/h = 2.26873e+23 Hz  [PASS]  lambda-bar = 2.1031e-16 m
+
+======================================================================
+ (2) confined light IS mass
+======================================================================
+  two counter-propagating photons of E=4.0936e-14 J each -> M=2E/c^2 = 9.109384e-31 kg  [PASS] (=m_e)
+  => 'matter is standing light' and 'omega=mc^2/hbar' are the SAME relation.
+
+======================================================================
+ (3) the 'medium': elasticity/density = a wave speed c^2
+======================================================================
+  1/(mu0 eps0) = 8.987552e+16 m^2/s^2   c^2 = 8.987552e+16   [PASS]
+  This is Wheeler's 'G = elasticity/density' done right: it is c^2
+  (a SPEED^2), the EM-vacuum / superfluid-sound analogue. NOT G.
+
+======================================================================
+ (4) the ceiling: every oscillator is a fraction of omega_P
+======================================================================
+  omega_P = m_P c^2/hbar = 1.85486e+43 rad/s   1/t_P = 1.85486e+43   [PASS]
+    electron: omega/omega_P = 4.1855e-23   m/m_P = 4.1855e-23   [PASS]
+    proton  : omega/omega_P = 7.6851e-20   m/m_P = 7.6851e-20   [PASS]
+  => the ratio omega/omega_P EQUALS the dimensionless mass ratio m/m_P.
+
+======================================================================
+ THE SCALE-FREEDOM BOUNDARY (the honest wall)
+======================================================================
+  Write every quantity as (dimensionless ratio) x (a Planck unit):
+  electron: r=m/m_P=4.1855e-23 -> omega=7.7634e+20 (=7.7634e+20), lambda-bar=3.8616e-13 (=3.8616e-13)
+  proton  : r=m/m_P=7.6851e-20 -> omega=1.4255e+24 (=1.4255e+24), lambda-bar=2.1031e-16 (=2.1031e-16)
+  arbitrary r=0.1234567: m=2.6870e-09 kg, omega=2.2899e+42, omega/omega_P=0.1234567  -> consistent for ANY r.
+  The relations fix the RATIO (omega/omega_P = m/m_P) but leave the
+  SCALE m free: 1 equation, m on both sides, no preferred value.
+  => the web predicts STRUCTURE (every mass is a Compton oscillator
+     bounded by omega_P), never a mass or G. To get a scale you must
+     INPUT one (m, or G via the Planck units). This is exactly where
+     Wheeler's P=fC^3 (forced C=1) and G=elasticity/density (needed
+     G/c^2) both broke.
+
+======================================================================
+ VERDICT
+======================================================================
+  The corrected unified kernel is real and closes:
+      E_rest = hbar*omega = m c^2 = 2E_photon ;  c^2 = 1/(mu0 eps0) ;
+      omega/omega_P = m/m_P  (ceiling at the Planck frequency).
+  All four of Wheeler's broken formulas ARE this one relation once
+  you fix the units. It predicts that every particle is a standing
+  oscillation whose rate is a fixed fraction of the Planck clock ---
+  and it predicts NO absolute scale (mass or G): those are inputs.
+  Honest reach: structure yes, scale no. Same wall, correctly placed.
+done.

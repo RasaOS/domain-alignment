@@ -1,0 +1,297 @@
+# calculations run capture - topic: theta23-harmonic-frame (item #49: look-elsewhere on theta_min's own support/null, every test; pattern-angle chance rate; r* rank check)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-frame/t3b_le_null.py   (python3 = crew venv files/venv/bin/python)
+
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# python 3.11.9 | numpy 2.4.6
+grid: 1111 distinct r
+theta_joint Haar null: 10^6 draws, range 0.030-54.726 deg (max possible 54.7356), median 33.553
+
+per cell: grid theta_min null, rank check vs r*
+  NO IC19 d  0: grid theta_min support [0, 41.379] deg; Spearman rho(theta_min, |w - w*|) all r 0.7967, r > 0 0.9725  [50 s]
+  NO IC19 d180: grid theta_min support [0, 42.103] deg; Spearman rho(theta_min, |w - w*|) all r 0.9743, r > 0 0.9981  [114 s]
+  NO IC24 d  0: grid theta_min support [0, 42.930] deg; Spearman rho(theta_min, |w - w*|) all r 0.9813, r > 0 0.9929  [177 s]
+  NO IC24 d180: grid theta_min support [0, 42.326] deg; Spearman rho(theta_min, |w - w*|) all r 0.8508, r > 0 0.9796  [234 s]
+  IO IC19 d  0: grid theta_min support [0, 41.313] deg; Spearman rho(theta_min, |w - w*|) all r 0.7934, r > 0 0.9720  [291 s]
+  IO IC19 d180: grid theta_min support [0, 42.046] deg; Spearman rho(theta_min, |w - w*|) all r 0.9713, r > 0 0.9982  [348 s]
+  IO IC24 d  0: grid theta_min support [0, 41.730] deg; Spearman rho(theta_min, |w - w*|) all r 0.8128, r > 0 0.9751  [404 s]
+  IO IC24 d180: grid theta_min support [0, 42.502] deg; Spearman rho(theta_min, |w - w*|) all r 0.9923, r > 0 0.9966  [461 s]
+
+every test: interval, hit, LE under U180 / SUPP / NULL
+  NO IC19 d  0 3sig theta_min   r=    2: [ 27.869, 30.205] hit Y | LE U180 0.270 SUPP 0.806 NULL 0.749 | pattern n P 0.235
+  NO IC19 d  0 3sig theta_joint r=    2: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=   -2: [ 36.616, 42.762] hit Y | LE U180 0.439 SUPP 0.929 NULL 0.968 | pattern n P 0.522
+  NO IC19 d  0 3sig theta_joint r=   -2: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=  1/2: [ 13.930, 16.163] hit Y | LE U180 0.263 SUPP 0.794 NULL 0.722 | pattern n P 0.223
+  NO IC19 d  0 3sig theta_joint r=  1/2: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r= -1/2: [ 32.867, 41.589] hit Y | LE U180 0.518 SUPP 0.960 NULL 0.983 | pattern Y P 0.716
+  NO IC19 d  0 3sig theta_joint r= -1/2: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=    3: [ 32.218, 36.341] hit Y | LE U180 0.361 SUPP 0.905 NULL 0.959 | pattern Y P 0.401
+  NO IC19 d  0 3sig theta_joint r=    3: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=   -3: [ 37.321, 42.458] hit Y | LE U180 0.402 SUPP 0.917 NULL 0.965 | pattern n P 0.457
+  NO IC19 d  0 3sig theta_joint r=   -3: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=  1/3: [ 19.922, 24.121] hit Y | LE U180 0.364 SUPP 0.906 NULL 0.959 | pattern n P 0.403
+  NO IC19 d  0 3sig theta_joint r=  1/3: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r= -1/3: [ 31.690, 40.143] hit Y | LE U180 0.511 SUPP 0.957 NULL 0.981 | pattern Y P 0.687
+  NO IC19 d  0 3sig theta_joint r= -1/3: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=  3/2: [ 22.224, 23.100] hit Y | LE U180 0.157 SUPP 0.544 NULL 0.394 | pattern n P 0.085
+  NO IC19 d  0 3sig theta_joint r=  3/2: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r= -3/2: [ 35.989, 42.271] hit Y | LE U180 0.444 SUPP 0.931 NULL 0.968 | pattern n P 0.533
+  NO IC19 d  0 3sig theta_joint r= -3/2: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=  2/3: [  6.843,  7.840] hit Y | LE U180 0.169 SUPP 0.578 NULL 0.432 | pattern n P 0.096
+  NO IC19 d  0 3sig theta_joint r=  2/3: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r= -2/3: [ 33.742, 41.625] hit Y | LE U180 0.493 SUPP 0.950 NULL 0.979 | pattern Y P 0.648
+  NO IC19 d  0 3sig theta_joint r= -2/3: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 3sig theta_min   r=   -1: [ 34.936, 42.490] hit Y | LE U180 0.483 SUPP 0.946 NULL 0.977 | pattern Y P 0.617
+  NO IC19 d  0 3sig theta_joint r=   -1: [ 46.023, 52.559] hit Y | LE U180 0.452 SUPP 0.949 NULL 0.997 | pattern n P 0.608
+  NO IC19 d  0 1sig theta_min   r=    2: [ 29.708, 30.012] hit Y | LE U180 0.080 SUPP 0.302 NULL 0.193 | pattern n P 0.027
+  NO IC19 d  0 1sig theta_joint r=    2: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=   -2: [ 37.878, 39.432] hit n | LE U180 0.216 SUPP 0.698 NULL 0.589 | pattern n P 0.152
+  NO IC19 d  0 1sig theta_joint r=   -2: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=  1/2: [ 14.355, 14.833] hit Y | LE U180 0.109 SUPP 0.397 NULL 0.268 | pattern n P 0.046
+  NO IC19 d  0 1sig theta_joint r=  1/2: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r= -1/2: [ 34.061, 35.532] hit n | LE U180 0.210 SUPP 0.683 NULL 0.566 | pattern Y P 0.142
+  NO IC19 d  0 1sig theta_joint r= -1/2: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=    3: [ 35.226, 35.860] hit n | LE U180 0.129 SUPP 0.462 NULL 0.323 | pattern Y P 0.061
+  NO IC19 d  0 1sig theta_joint r=    3: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=   -3: [ 38.589, 40.149] hit Y | LE U180 0.217 SUPP 0.699 NULL 0.589 | pattern n P 0.153
+  NO IC19 d  0 1sig theta_joint r=   -3: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=  1/3: [ 20.591, 21.381] hit Y | LE U180 0.147 SUPP 0.517 NULL 0.370 | pattern n P 0.074
+  NO IC19 d  0 1sig theta_joint r=  1/3: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r= -1/3: [ 32.851, 34.278] hit n | LE U180 0.207 SUPP 0.675 NULL 0.554 | pattern n P 0.137
+  NO IC19 d  0 1sig theta_joint r= -1/3: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=  3/2: [ 23.014, 23.084] hit n | LE U180 0.023 SUPP 0.088 NULL 0.057 | pattern n P 0.006
+  NO IC19 d  0 1sig theta_joint r=  3/2: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r= -3/2: [ 37.245, 38.790] hit n | LE U180 0.216 SUPP 0.696 NULL 0.587 | pattern n P 0.149
+  NO IC19 d  0 1sig theta_joint r= -3/2: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=  2/3: [  7.069,  7.312] hit Y | LE U180 0.068 SUPP 0.259 NULL 0.162 | pattern n P 0.023
+  NO IC19 d  0 1sig theta_joint r=  2/3: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r= -2/3: [ 34.958, 36.455] hit Y | LE U180 0.212 SUPP 0.688 NULL 0.575 | pattern Y P 0.144
+  NO IC19 d  0 1sig theta_joint r= -2/3: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d  0 1sig theta_min   r=   -1: [ 36.177, 37.703] hit n | LE U180 0.214 SUPP 0.693 NULL 0.582 | pattern n P 0.148
+  NO IC19 d  0 1sig theta_joint r=   -1: [ 46.873, 47.940] hit n | LE U180 0.176 SUPP 0.490 NULL 0.462 | pattern n P 0.117
+  NO IC19 d180 3sig theta_min   r=    2: [ 14.417, 16.286] hit Y | LE U180 0.239 SUPP 0.734 NULL 0.551 | pattern n P 0.107
+  NO IC19 d180 3sig theta_joint r=    2: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=   -2: [ 34.245, 41.513] hit Y | LE U180 0.474 SUPP 0.944 NULL 0.977 | pattern Y P 0.552
+  NO IC19 d180 3sig theta_joint r=   -2: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=  1/2: [ 27.349, 29.978] hit Y | LE U180 0.287 SUPP 0.820 NULL 0.685 | pattern n P 0.148
+  NO IC19 d180 3sig theta_joint r=  1/2: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r= -1/2: [ 38.073, 42.681] hit Y | LE U180 0.381 SUPP 0.912 NULL 0.962 | pattern n P 0.258
+  NO IC19 d180 3sig theta_joint r= -1/2: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=    3: [ 20.692, 24.579] hit Y | LE U180 0.350 SUPP 0.897 NULL 0.902 | pattern n P 0.226
+  NO IC19 d180 3sig theta_joint r=    3: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=   -3: [ 33.030, 40.214] hit Y | LE U180 0.472 SUPP 0.943 NULL 0.977 | pattern Y P 0.540
+  NO IC19 d180 3sig theta_joint r=   -3: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=  1/3: [ 31.459, 35.783] hit Y | LE U180 0.369 SUPP 0.909 NULL 0.961 | pattern Y P 0.248
+  NO IC19 d180 3sig theta_joint r=  1/3: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r= -1/3: [ 38.531, 42.528] hit Y | LE U180 0.355 SUPP 0.902 NULL 0.923 | pattern n P 0.230
+  NO IC19 d180 3sig theta_joint r= -1/3: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=  3/2: [  7.102,  7.846] hit Y | LE U180 0.142 SUPP 0.493 NULL 0.302 | pattern n P 0.045
+  NO IC19 d180 3sig theta_joint r=  3/2: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r= -3/2: [ 35.145, 41.704] hit Y | LE U180 0.453 SUPP 0.935 NULL 0.973 | pattern Y P 0.446
+  NO IC19 d180 3sig theta_joint r= -3/2: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=  2/3: [ 21.947, 23.078] hit Y | LE U180 0.181 SUPP 0.601 NULL 0.399 | pattern n P 0.068
+  NO IC19 d180 3sig theta_joint r=  2/3: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r= -2/3: [ 37.438, 42.346] hit Y | LE U180 0.393 SUPP 0.916 NULL 0.965 | pattern n P 0.267
+  NO IC19 d180 3sig theta_joint r= -2/3: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 3sig theta_min   r=   -1: [ 36.367, 42.410] hit Y | LE U180 0.435 SUPP 0.929 NULL 0.970 | pattern n P 0.351
+  NO IC19 d180 3sig theta_joint r=   -1: [ 47.005, 53.651] hit Y | LE U180 0.455 SUPP 0.951 NULL 0.997 | pattern n P 0.617
+  NO IC19 d180 1sig theta_min   r=    2: [ 15.981, 16.183] hit n | LE U180 0.060 SUPP 0.224 NULL 0.117 | pattern n P 0.013
+  NO IC19 d180 1sig theta_joint r=    2: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=   -2: [ 40.305, 41.528] hit n | LE U180 0.190 SUPP 0.622 NULL 0.422 | pattern n P 0.070
+  NO IC19 d180 1sig theta_joint r=   -2: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=  1/2: [ 27.802, 28.325] hit n | LE U180 0.115 SUPP 0.410 NULL 0.239 | pattern n P 0.032
+  NO IC19 d180 1sig theta_joint r=  1/2: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r= -1/2: [ 40.248, 41.652] hit n | LE U180 0.205 SUPP 0.659 NULL 0.467 | pattern n P 0.080
+  NO IC19 d180 1sig theta_joint r= -1/2: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=    3: [ 23.627, 24.187] hit Y | LE U180 0.120 SUPP 0.426 NULL 0.257 | pattern n P 0.032
+  NO IC19 d180 1sig theta_joint r=    3: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=   -3: [ 38.902, 40.320] hit Y | LE U180 0.206 SUPP 0.661 NULL 0.471 | pattern n P 0.080
+  NO IC19 d180 1sig theta_joint r=   -3: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=  1/3: [ 32.118, 32.903] hit Y | LE U180 0.147 SUPP 0.507 NULL 0.312 | pattern n P 0.048
+  NO IC19 d180 1sig theta_joint r=  1/3: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r= -1/3: [ 39.632, 40.979] hit Y | LE U180 0.200 SUPP 0.648 NULL 0.455 | pattern n P 0.078
+  NO IC19 d180 1sig theta_joint r= -1/3: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=  3/2: [  7.795,  7.844] hit Y | LE U180 0.016 SUPP 0.060 NULL 0.029 | pattern n P 0.001
+  NO IC19 d180 1sig theta_joint r=  3/2: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r= -3/2: [ 41.321, 42.069] hit n | LE U180 0.143 SUPP 0.495 NULL 0.304 | pattern n P 0.046
+  NO IC19 d180 1sig theta_joint r= -3/2: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=  2/3: [ 22.189, 22.452] hit n | LE U180 0.073 SUPP 0.270 NULL 0.142 | pattern n P 0.017
+  NO IC19 d180 1sig theta_joint r=  2/3: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r= -2/3: [ 40.663, 42.106] hit n | LE U180 0.208 SUPP 0.666 NULL 0.477 | pattern n P 0.082
+  NO IC19 d180 1sig theta_joint r= -2/3: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC19 d180 1sig theta_min   r=   -1: [ 41.140, 42.633] hit n | LE U180 0.212 SUPP 0.676 NULL 0.487 | pattern n P 0.084
+  NO IC19 d180 1sig theta_joint r=   -1: [ 51.553, 52.704] hit n | LE U180 0.183 SUPP 0.508 NULL 0.486 | pattern n P 0.126
+  NO IC24 d  0 3sig theta_min   r=    2: [ 28.001, 30.156] hit Y | LE U180 0.258 SUPP 0.756 NULL 0.575 | pattern n P 0.137
+  NO IC24 d  0 3sig theta_joint r=    2: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=   -2: [ 37.189, 42.752] hit Y | LE U180 0.418 SUPP 0.925 NULL 0.966 | pattern n P 0.409
+  NO IC24 d  0 3sig theta_joint r=   -2: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=  1/2: [ 14.099, 16.097] hit Y | LE U180 0.248 SUPP 0.738 NULL 0.549 | pattern n P 0.127
+  NO IC24 d  0 3sig theta_joint r=  1/2: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r= -1/2: [ 33.404, 41.301] hit Y | LE U180 0.494 SUPP 0.952 NULL 0.980 | pattern Y P 0.639
+  NO IC24 d  0 3sig theta_joint r= -1/2: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=    3: [ 32.394, 36.150] hit Y | LE U180 0.344 SUPP 0.874 NULL 0.788 | pattern Y P 0.224
+  NO IC24 d  0 3sig theta_joint r=    3: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=   -3: [ 37.898, 42.475] hit Y | LE U180 0.380 SUPP 0.904 NULL 0.900 | pattern n P 0.293
+  NO IC24 d  0 3sig theta_joint r=   -3: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=  1/3: [ 20.207, 23.993] hit Y | LE U180 0.345 SUPP 0.875 NULL 0.790 | pattern n P 0.225
+  NO IC24 d  0 3sig theta_joint r=  1/3: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r= -1/3: [ 32.211, 39.863] hit Y | LE U180 0.486 SUPP 0.949 NULL 0.978 | pattern Y P 0.618
+  NO IC24 d  0 3sig theta_joint r= -1/3: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=  3/2: [ 22.311, 23.134] hit Y | LE U180 0.151 SUPP 0.509 NULL 0.343 | pattern n P 0.050
+  NO IC24 d  0 3sig theta_joint r=  3/2: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r= -3/2: [ 36.558, 42.420] hit Y | LE U180 0.428 SUPP 0.929 NULL 0.968 | pattern n P 0.438
+  NO IC24 d  0 3sig theta_joint r= -3/2: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=  2/3: [  6.916,  7.799] hit Y | LE U180 0.157 SUPP 0.526 NULL 0.354 | pattern n P 0.053
+  NO IC24 d  0 3sig theta_joint r=  2/3: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r= -2/3: [ 34.290, 41.921] hit Y | LE U180 0.486 SUPP 0.949 NULL 0.977 | pattern Y P 0.616
+  NO IC24 d  0 3sig theta_joint r= -2/3: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d  0 3sig theta_min   r=   -1: [ 35.497, 42.335] hit Y | LE U180 0.461 SUPP 0.940 NULL 0.974 | pattern n P 0.544
+  NO IC24 d  0 3sig theta_joint r=   -1: [ 46.394, 52.321] hit Y | LE U180 0.431 SUPP 0.929 NULL 0.988 | pattern n P 0.562
+  NO IC24 d180 3sig theta_min   r=    2: [ 14.479, 16.214] hit Y | LE U180 0.230 SUPP 0.712 NULL 0.587 | pattern n P 0.133
+  NO IC24 d180 3sig theta_joint r=    2: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=   -2: [ 34.507, 41.087] hit Y | LE U180 0.453 SUPP 0.936 NULL 0.972 | pattern Y P 0.496
+  NO IC24 d180 3sig theta_joint r=   -2: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=  1/2: [ 27.592, 29.957] hit Y | LE U180 0.271 SUPP 0.791 NULL 0.703 | pattern n P 0.174
+  NO IC24 d180 3sig theta_joint r=  1/2: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r= -1/2: [ 38.354, 42.526] hit Y | LE U180 0.363 SUPP 0.902 NULL 0.941 | pattern n P 0.301
+  NO IC24 d180 3sig theta_joint r= -1/2: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=    3: [ 20.815, 24.379] hit Y | LE U180 0.335 SUPP 0.877 NULL 0.880 | pattern n P 0.270
+  NO IC24 d180 3sig theta_joint r=    3: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=   -3: [ 33.282, 40.809] hit Y | LE U180 0.482 SUPP 0.947 NULL 0.977 | pattern Y P 0.585
+  NO IC24 d180 3sig theta_joint r=   -3: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=  1/3: [ 31.793, 35.694] hit Y | LE U180 0.351 SUPP 0.893 NULL 0.920 | pattern Y P 0.290
+  NO IC24 d180 3sig theta_joint r=  1/3: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r= -1/3: [ 39.056, 42.669] hit Y | LE U180 0.337 SUPP 0.879 NULL 0.887 | pattern n P 0.272
+  NO IC24 d180 3sig theta_joint r= -1/3: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=  3/2: [  7.115,  7.814] hit Y | LE U180 0.137 SUPP 0.476 NULL 0.325 | pattern n P 0.051
+  NO IC24 d180 3sig theta_joint r=  3/2: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r= -3/2: [ 35.413, 42.119] hit Y | LE U180 0.457 SUPP 0.937 NULL 0.972 | pattern n P 0.503
+  NO IC24 d180 3sig theta_joint r= -3/2: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=  2/3: [ 22.097, 23.104] hit Y | LE U180 0.170 SUPP 0.568 NULL 0.410 | pattern n P 0.077
+  NO IC24 d180 3sig theta_joint r=  2/3: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r= -2/3: [ 37.717, 42.630] hit Y | LE U180 0.394 SUPP 0.916 NULL 0.964 | pattern n P 0.339
+  NO IC24 d180 3sig theta_joint r= -2/3: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  NO IC24 d180 3sig theta_min   r=   -1: [ 36.642, 42.113] hit Y | LE U180 0.414 SUPP 0.923 NULL 0.966 | pattern n P 0.377
+  NO IC24 d180 3sig theta_joint r=   -1: [ 47.184, 53.191] hit Y | LE U180 0.434 SUPP 0.932 NULL 0.989 | pattern n P 0.568
+  IO IC19 d  0 3sig theta_min   r=    2: [ 28.050, 30.267] hit Y | LE U180 0.262 SUPP 0.793 NULL 0.733 | pattern n P 0.229
+  IO IC19 d  0 3sig theta_joint r=    2: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=   -2: [ 36.505, 42.456] hit Y | LE U180 0.432 SUPP 0.927 NULL 0.968 | pattern n P 0.514
+  IO IC19 d  0 3sig theta_joint r=   -2: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=  1/2: [ 13.849, 16.070] hit Y | LE U180 0.262 SUPP 0.794 NULL 0.733 | pattern n P 0.229
+  IO IC19 d  0 3sig theta_joint r=  1/2: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r= -1/2: [ 32.754, 41.203] hit Y | LE U180 0.511 SUPP 0.957 NULL 0.981 | pattern Y P 0.691
+  IO IC19 d  0 3sig theta_joint r= -1/2: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=    3: [ 32.457, 36.418] hit Y | LE U180 0.354 SUPP 0.902 NULL 0.955 | pattern Y P 0.399
+  IO IC19 d  0 3sig theta_joint r=    3: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=   -3: [ 37.211, 42.733] hit Y | LE U180 0.416 SUPP 0.922 NULL 0.966 | pattern n P 0.491
+  IO IC19 d  0 3sig theta_joint r=   -3: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=  1/3: [ 19.829, 23.945] hit Y | LE U180 0.360 SUPP 0.905 NULL 0.959 | pattern n P 0.407
+  IO IC19 d  0 3sig theta_joint r=  1/3: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r= -1/3: [ 31.578, 39.767] hit Y | LE U180 0.503 SUPP 0.954 NULL 0.980 | pattern Y P 0.673
+  IO IC19 d  0 3sig theta_joint r= -1/3: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=  3/2: [ 22.346, 23.155] hit Y | LE U180 0.150 SUPP 0.524 NULL 0.383 | pattern n P 0.077
+  IO IC19 d  0 3sig theta_joint r=  3/2: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r= -3/2: [ 35.877, 42.607] hit Y | LE U180 0.458 SUPP 0.936 NULL 0.971 | pattern n P 0.565
+  IO IC19 d  0 3sig theta_joint r= -3/2: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=  2/3: [  6.772,  7.779] hit Y | LE U180 0.170 SUPP 0.581 NULL 0.446 | pattern n P 0.101
+  IO IC19 d  0 3sig theta_joint r=  2/3: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r= -2/3: [ 33.629, 42.021] hit Y | LE U180 0.509 SUPP 0.956 NULL 0.981 | pattern Y P 0.689
+  IO IC19 d  0 3sig theta_joint r= -2/3: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d  0 3sig theta_min   r=   -1: [ 34.824, 42.139] hit Y | LE U180 0.476 SUPP 0.943 NULL 0.976 | pattern Y P 0.599
+  IO IC19 d  0 3sig theta_joint r=   -1: [ 45.930, 52.239] hit Y | LE U180 0.445 SUPP 0.943 NULL 0.995 | pattern n P 0.591
+  IO IC19 d180 3sig theta_min   r=    2: [ 14.494, 16.244] hit Y | LE U180 0.231 SUPP 0.719 NULL 0.528 | pattern n P 0.099
+  IO IC19 d180 3sig theta_joint r=    2: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=   -2: [ 34.592, 41.631] hit Y | LE U180 0.467 SUPP 0.941 NULL 0.976 | pattern Y P 0.516
+  IO IC19 d180 3sig theta_joint r=   -2: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=  1/2: [ 27.360, 29.955] hit Y | LE U180 0.285 SUPP 0.818 NULL 0.687 | pattern n P 0.145
+  IO IC19 d180 3sig theta_joint r=  1/2: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r= -1/2: [ 38.447, 42.909] hit Y | LE U180 0.375 SUPP 0.910 NULL 0.962 | pattern n P 0.253
+  IO IC19 d180 3sig theta_joint r= -1/2: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=    3: [ 20.852, 24.565] hit Y | LE U180 0.342 SUPP 0.890 NULL 0.883 | pattern n P 0.218
+  IO IC19 d180 3sig theta_joint r=    3: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=   -3: [ 33.364, 40.181] hit Y | LE U180 0.461 SUPP 0.938 NULL 0.974 | pattern Y P 0.480
+  IO IC19 d180 3sig theta_joint r=   -3: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=  1/3: [ 31.449, 35.668] hit Y | LE U180 0.365 SUPP 0.907 NULL 0.961 | pattern Y P 0.244
+  IO IC19 d180 3sig theta_joint r=  1/3: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r= -1/3: [ 38.472, 42.344] hit Y | LE U180 0.350 SUPP 0.898 NULL 0.916 | pattern n P 0.224
+  IO IC19 d180 3sig theta_joint r= -1/3: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=  3/2: [  7.113,  7.792] hit Y | LE U180 0.135 SUPP 0.472 NULL 0.290 | pattern n P 0.037
+  IO IC19 d180 3sig theta_joint r=  3/2: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r= -3/2: [ 35.500, 41.575] hit Y | LE U180 0.436 SUPP 0.930 NULL 0.970 | pattern n P 0.343
+  IO IC19 d180 3sig theta_joint r= -3/2: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=  2/3: [ 21.981, 23.118] hit Y | LE U180 0.182 SUPP 0.604 NULL 0.407 | pattern n P 0.067
+  IO IC19 d180 3sig theta_joint r=  2/3: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r= -2/3: [ 37.809, 42.249] hit Y | LE U180 0.374 SUPP 0.910 NULL 0.962 | pattern n P 0.253
+  IO IC19 d180 3sig theta_joint r= -2/3: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC19 d180 3sig theta_min   r=   -1: [ 36.732, 42.584] hit Y | LE U180 0.428 SUPP 0.927 NULL 0.968 | pattern n P 0.300
+  IO IC19 d180 3sig theta_joint r=   -1: [ 47.241, 53.692] hit Y | LE U180 0.450 SUPP 0.948 NULL 0.997 | pattern n P 0.602
+  IO IC24 d  0 3sig theta_min   r=    2: [ 28.091, 30.165] hit Y | LE U180 0.253 SUPP 0.768 NULL 0.671 | pattern n P 0.187
+  IO IC24 d  0 3sig theta_joint r=    2: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=   -2: [ 37.279, 42.648] hit Y | LE U180 0.411 SUPP 0.921 NULL 0.965 | pattern n P 0.437
+  IO IC24 d  0 3sig theta_joint r=   -2: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=  1/2: [ 14.108, 16.050] hit Y | LE U180 0.244 SUPP 0.752 NULL 0.639 | pattern n P 0.173
+  IO IC24 d  0 3sig theta_joint r=  1/2: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r= -1/2: [ 33.486, 41.108] hit Y | LE U180 0.485 SUPP 0.948 NULL 0.978 | pattern Y P 0.615
+  IO IC24 d  0 3sig theta_joint r= -1/2: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=    3: [ 32.513, 36.134] hit Y | LE U180 0.338 SUPP 0.891 NULL 0.921 | pattern Y P 0.329
+  IO IC24 d  0 3sig theta_joint r=    3: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=   -3: [ 37.989, 42.570] hit Y | LE U180 0.380 SUPP 0.911 NULL 0.962 | pattern n P 0.382
+  IO IC24 d  0 3sig theta_joint r=   -3: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=  1/3: [ 20.238, 23.904] hit Y | LE U180 0.340 SUPP 0.892 NULL 0.924 | pattern n P 0.330
+  IO IC24 d  0 3sig theta_joint r=  1/3: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r= -1/3: [ 32.289, 39.675] hit Y | LE U180 0.478 SUPP 0.945 NULL 0.976 | pattern Y P 0.590
+  IO IC24 d  0 3sig theta_joint r= -1/3: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=  3/2: [ 22.372, 23.160] hit Y | LE U180 0.147 SUPP 0.513 NULL 0.354 | pattern n P 0.066
+  IO IC24 d  0 3sig theta_joint r=  3/2: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r= -3/2: [ 36.647, 42.565] hit Y | LE U180 0.430 SUPP 0.927 NULL 0.968 | pattern n P 0.476
+  IO IC24 d  0 3sig theta_joint r= -3/2: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=  2/3: [  6.907,  7.768] hit Y | LE U180 0.155 SUPP 0.535 NULL 0.373 | pattern n P 0.070
+  IO IC24 d  0 3sig theta_joint r=  2/3: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r= -2/3: [ 34.374, 42.119] hit Y | LE U180 0.489 SUPP 0.949 NULL 0.979 | pattern Y P 0.624
+  IO IC24 d  0 3sig theta_joint r= -2/3: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d  0 3sig theta_min   r=   -1: [ 35.584, 42.184] hit Y | LE U180 0.454 SUPP 0.935 NULL 0.971 | pattern n P 0.527
+  IO IC24 d  0 3sig theta_joint r=   -1: [ 46.445, 52.162] hit Y | LE U180 0.423 SUPP 0.921 NULL 0.984 | pattern n P 0.547
+  IO IC24 d180 3sig theta_min   r=    2: [ 14.516, 16.182] hit Y | LE U180 0.225 SUPP 0.698 NULL 0.507 | pattern n P 0.101
+  IO IC24 d180 3sig theta_joint r=    2: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=   -2: [ 34.681, 41.032] hit Y | LE U180 0.446 SUPP 0.934 NULL 0.971 | pattern Y P 0.473
+  IO IC24 d180 3sig theta_joint r=   -2: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=  1/2: [ 27.651, 29.945] hit Y | LE U180 0.267 SUPP 0.780 NULL 0.614 | pattern n P 0.137
+  IO IC24 d180 3sig theta_joint r=  1/2: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r= -1/2: [ 38.541, 42.567] hit Y | LE U180 0.357 SUPP 0.895 NULL 0.837 | pattern n P 0.228
+  IO IC24 d180 3sig theta_joint r= -1/2: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=    3: [ 20.895, 24.328] hit Y | LE U180 0.329 SUPP 0.867 NULL 0.761 | pattern n P 0.203
+  IO IC24 d180 3sig theta_joint r=    3: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=   -3: [ 33.449, 40.826] hit Y | LE U180 0.478 SUPP 0.946 NULL 0.977 | pattern Y P 0.590
+  IO IC24 d180 3sig theta_joint r=   -3: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=  1/3: [ 31.865, 35.636] hit Y | LE U180 0.345 SUPP 0.883 NULL 0.804 | pattern Y P 0.217
+  IO IC24 d180 3sig theta_joint r=  1/3: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r= -1/3: [ 39.154, 42.640] hit Y | LE U180 0.331 SUPP 0.870 NULL 0.768 | pattern n P 0.208
+  IO IC24 d180 3sig theta_joint r= -1/3: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=  3/2: [  7.119,  7.788] hit Y | LE U180 0.133 SUPP 0.463 NULL 0.281 | pattern n P 0.043
+  IO IC24 d180 3sig theta_joint r=  3/2: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r= -3/2: [ 35.591, 42.063] hit Y | LE U180 0.450 SUPP 0.935 NULL 0.973 | pattern n P 0.490
+  IO IC24 d180 3sig theta_joint r= -3/2: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=  2/3: [ 22.143, 23.123] hit Y | LE U180 0.167 SUPP 0.558 NULL 0.368 | pattern n P 0.064
+  IO IC24 d180 3sig theta_joint r=  2/3: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r= -2/3: [ 37.903, 42.640] hit Y | LE U180 0.386 SUPP 0.911 NULL 0.923 | pattern n P 0.259
+  IO IC24 d180 3sig theta_joint r= -2/3: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+  IO IC24 d180 3sig theta_min   r=   -1: [ 36.824, 42.104] hit Y | LE U180 0.407 SUPP 0.921 NULL 0.966 | pattern n P 0.329
+  IO IC24 d180 3sig theta_joint r=   -1: [ 47.303, 53.103] hit Y | LE U180 0.426 SUPP 0.924 NULL 0.986 | pattern n P 0.553
+
+expected counts (sum of LE over ALL tests) vs observed hits
+  1sig theta_min  : 26 tests; observed 11; expected U180 3.94, SUPP 13.18, NULL 9.59; tests with LE_NULL < 0.05: 1, of them hits: 1
+  1sig theta_joint: 26 tests; observed 0; expected U180 4.67, SUPP 12.97, NULL 12.33; tests with LE_NULL < 0.05: 0, of them hits: 0
+  1sig theta_both : 52 tests; observed 11; expected U180 8.61, SUPP 26.15, NULL 21.92; tests with LE_NULL < 0.05: 1, of them hits: 1
+  3sig theta_min  : 104 tests; observed 104; expected U180 36.67, SUPP 87.15, NULL 84.18; tests with LE_NULL < 0.05: 0, of them hits: 0
+  3sig theta_joint: 104 tests; observed 104; expected U180 45.70, SUPP 97.48, NULL 103.10; tests with LE_NULL < 0.05: 0, of them hits: 0
+  3sig theta_both : 208 tests; observed 208; expected U180 82.37, SUPP 184.63, NULL 187.28; tests with LE_NULL < 0.05: 0, of them hits: 0
+
+  r = 3/2, NO IC19 d180, 1sig theta_min [7.795, 7.844]: LE U180 0.016, SUPP 0.060, NULL 0.029; 360/d inside: [46]
+  same r, 3sig: [7.102, 7.846], 360/d inside: [46, 47, 48, 49, 50]
+
+pattern angles, 3sig intervals: observed 31 of 208; expected under NULL 94.75 (theta_min 34.33 expected vs 31 observed; theta_joint 60.42 vs 0)
+
+DONE  [468 s]
+# exit 0

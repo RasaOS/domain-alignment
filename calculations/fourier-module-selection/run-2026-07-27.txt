@@ -1,0 +1,138 @@
+# run capture — fourier-module-selection
+# date: 2026-07-27T17:43:54Z
+# host: Darwin 25.5.0 arm64
+# python: Python 3.13.7
+# numpy: 2.4.4  (scipy: not installed)
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98
+# git-sha: ad387d8 (pre-commit; script uncommitted at run time)
+# note: calibrated after adversarial verification wf_fbceab8d-647 (task wcz7aof5e, 5 lenses + synth):
+#       added ℤ[φ]-unit sharpening (§1), N=360 divisor-rich stress test (§2b), model-set
+#       diffraction theorem note, and the two-level (pointwise-uncorrelated / regime-opposed) verdict.
+# cmd: python3 fourier_module_selection.py
+# ------------------------------------------------------------------------
+========================================================================
+ 1. The 1-D Fibonacci Fourier module: which harmonics 'persist'?
+========================================================================
+  Brightest Bragg peaks (excluding trivial k=0):
+    (m*,n*)     k∥        |k⊥|      intensity
+    (+8,+5)   +59.275    0.298   0.9861
+    (-8,-5)   -59.275    0.298   0.9861
+    (+5,+3)   +36.634    0.482   0.9639
+    (-5,-3)   -36.634    0.482   0.9639
+    (+3,+2)   +22.641    0.780   0.9076
+    (-3,-2)   -22.641    0.780   0.9076
+    (+2,+1)   +13.993    1.262   0.7726
+    (-2,-1)   -13.993    1.262   0.7726
+  corr( |k⊥| , log I ) = -0.737 (negative, moderate, method-dependent — the sinc²
+  sidelobes blur it; direct-FFT gives ~−0.47). The ROBUST, exact statement is a THEOREM:
+  for a regular model set the diffraction is I(k) = dens²·|Ŵ(k⊥)|² (Hof 1995 /
+  Schlottmann), Ŵ = FT of the window; |Ŵ(0)|=vol(W) is the max and |Ŵ|→0 (Riemann–
+  Lebesgue). So 'bright ⟺ small Galois-conjugate k⊥' is RIGOROUS, not a fitted correlation.
+  brightest peak has the smallest |k⊥|: True. [ok]
+
+  ℤ[φ]-unit sharpening: bright peak (m,n) ↔ ring element (m−nφ), norm m²−mn−n².
+    (+8,+5): norm = -1  UNIT (±1)
+    (-8,-5): norm = -1  UNIT (±1)
+    (+5,+3): norm = +1  UNIT (±1)
+    (-5,-3): norm = +1  UNIT (±1)
+    (+3,+2): norm = -1  UNIT (±1)
+    (-3,-2): norm = -1  UNIT (±1)
+  ⇒ the brightest peaks are all ℤ[φ] UNITS (norm ±1). Persistence selects the
+    divisibility-TRIVIAL elements — the antithesis of D₃₆₀'s 24 divisors. [ok]
+
+  φ-self-similarity: the GL(2,ℤ) map (m*,n*)→(m*+n*, m*) [det=−1] scales k∥ by φ,
+  k⊥ by φ' (shrinks) — the module maps to itself, brightening toward the centre:
+    (1,0)→(1,1): k∥ +5.345→+8.648 (×1.6180) ; |k⊥| 3.303→2.042 (×0.6180)
+    (0,1)→(1,0): k∥ +3.303→+5.345 (×1.6180) ; |k⊥| 5.345→3.303 (×0.6180)
+    (1,1)→(2,1): k∥ +8.648→+13.993 (×1.6180) ; |k⊥| 2.042→1.262 (×0.6180)
+    (1,2)→(3,1): k∥ +11.951→+19.338 (×1.6180) ; |k⊥| 7.386→4.565 (×0.6180)
+  ⇒ the bright peaks are the consecutive-FIBONACCI indices; the module is φ-self-
+     similar (×φ preserves it, brightening toward the centre). [ok]
+
+========================================================================
+ 2. THE CRUX — on a periodic approximant (cycle N), is 'persist' = 'divide N'?
+========================================================================
+  A 'cycle' of N sites: framework predicts persistent harmonics = divisors(N).
+  Quasicrystal predicts: the small-conjugate (φ-selected) harmonics. Compare:
+
+    N   fact(N)        #div  top-8 bright harmonics j        overlap(bright,div)  corr(isdiv,I)
+     13 13^1              2   [8, 5, 10, 11, 12, 9, 7, 6]      0/2=0.00        -0.154
+     21 3^1·7^1           4   [20, 13, 8, 18, 12, 15, 11, 19]   0/4=0.00        -0.192
+     34 2^1·17^1          4   [21, 13, 26, 29, 31, 8, 16, 18]   0/4=0.00        -0.090
+     55 5^1·11^1          4   [54, 34, 21, 53, 33, 47, 52, 42]   0/4=0.00        -0.069
+     89 89^1              2   [55, 34, 68, 76, 81, 21, 42, 47]   0/2=0.00        -0.019
+    144 2^4·3^2          15   [143, 89, 55, 142, 88, 123, 141, 110]   0/15=0.00        -0.058
+
+  mean bright∩divisor overlap = 0% ; mean corr(is-divisor, intensity) = -0.097
+  ⇒ the quasicrystal's bright harmonics are NOT the divisors of the cycle. The two
+    selection rules are ~uncorrelated. 'Divide the cycle' does NOT reincarnate. [ok]
+
+  And the quasicrystal's natural cycle-lengths are Fibonacci — which are divisor-POOR
+  (consecutive Fibonaccis are COPRIME); the framework wants divisor-RICH moduli (360).
+    Fibonacci moduli [13, 21, 34, 55, 89, 144, 233, 377]
+    #divisors:       [2, 4, 4, 4, 2, 15, 2, 4]  (mostly 2-4: many are prime)
+    vs 360 = 2³·3²·5 has 24 divisors. φ (most-irrational) ↔ Fibonacci/coprime is the
+    exact OPPOSITE of divisor-rich commensurability.
+
+  2b. STRESS TEST — divisor-RICH non-Fibonacci cycles, incl. the framework's OWN 360:
+      a golden-word approximant truncated to N sites, N divisor-rich. Do divisors light up?
+      N    #div   overlap(bright,div)   corr(isdiv,I)   brightest j   (N/φ ≈)
+       60    12     0/12 = 0.00          -0.102           37      (37)
+      120    16     0/16 = 0.00          -0.060           74      (74)
+      240    20     0/20 = 0.00          -0.041          148      (148)
+      360    24     0/24 = 0.00          -0.038          222      (222)
+  ⇒ 0 divisors among the bright peaks even at N=360 (the framework's OWN modulus); the
+    brightest peak sits at ≈N/φ, not at a divisor. The divisor law fails on its own
+    turf once the substrate is a φ-quasicrystal — not a Fibonacci-modulus artifact. [ok]
+
+========================================================================
+ 3. Icosahedral (6-D) confirmation: same φ³-self-similar, small-conjugate law
+========================================================================
+  icosahedral reciprocal module (n∈ℤ⁶): corr(|k⊥|, log I) = -0.757
+  ⇒ SAME law in the real 6-D substrate: bright ⟺ small Galois-conjugate k⊥, and
+    (six-d-embedding §4a) the inflation that preserves brightness is φ³, an integer
+    map on ℤ⁶ — φ-self-similar, NOT divisor-based. [ok]
+
+========================================================================
+ VERDICT — resolution (c), calibrated after adversarial verification
+========================================================================
+  On a quasicrystal substrate the harmonic-persistence law is well-defined (a THEOREM,
+  §1): a harmonic persists (bright Bragg peak) iff its GALOIS-CONJUGATE k⊥ is small ⟺
+  its ring element is a ℤ[φ] UNIT (norm ±1). The law is SELF-SIMILAR under the
+  substrate's quadratic irrational (φ / ×φ³-integer here; it would be 1+√2 for an
+  octagonal substrate, √3 for dodecagonal — the general law is 'small algebraic-
+  conjugate', with 'divide the cycle' the crystalline/rational degenerate limit).
+
+  WHAT TRANSFERS and what does NOT (the honest split):
+   · The abstract PRINCIPLE 'persistence = closure under the substrate's natural
+     symmetry' DOES transfer — but as a MULTIPLICATIVE ×φ closure (a unit-orbit), not
+     the framework's gcd/LCM divisor lattice. (This skeleton is nearly content-free —
+     any diffraction is closed under its point group — so it is not a rescue.)
+   · The CONCRETE law — 'persistent harmonics = divisors of the cycle' + gcd/LCM
+     composition — does NOT transfer. Four reincarnation readings were tested and all
+     fail; the strongest (ℤ[φ]-divisibility) INVERTS: bright = units = divisibility-
+     trivial, the antithesis of D₃₆₀. And the module composes by ADDITION (free rank-2
+     ℤ-module), which carries no gcd/LCM divisor structure.
+
+  TWO LEVELS, kept separate (verifier calibration):
+   · POINTWISE, on a fixed cycle: the two rules are UNCORRELATED (corr(is-div,I) ≈ −0.1,
+     ~0 — NOT anti-correlation). Bright and divisor sets are structurally DISJOINT
+     (bright = high-freq Fibonacci/unit indices; divisors = small arithmetic factors);
+     0 divisors among the bright peaks even at N=360 (§2b), so the '0%' is real but is
+     a disjointness statement, not a claim that divisors are 'absent' as Bragg peaks.
+   · At the SUBSTRATE/REGIME level: OPPOSED — φ is the most-irrational number, its
+     Fibonacci convergents are the divisor-poorest/coprime integers, and bright = ℤ[φ]
+     units (anti-divisor); the opposite pole from divisor-rich 360 on the one axis both
+     laws care about (rational approximability). 'Opposed' is this structural claim,
+     NOT the −0.1 correlation.
+
+  ⇒ SUPERSEDED — as a SUBSTRATE-CONDITIONAL: *if* the substrate is the icosahedral
+    φ-quasicrystal, *then* 'divide the cycle' is replaced by 'small Galois-conjugate /
+    φ-self-similar'. (This says NOTHING about the divisor law on a divisor-rich
+    CRYSTALLINE cycle — its home — where it is untouched.) The load-bearing deliverable
+    is a SUBSTRATE DICHOTOMY, not a refutation: the framework cannot carry the ℤ/N-
+    divisor law and the ℤ[φ]-φ law on ONE object; it must CHOOSE. Which substrate is
+    CKR's to decide — this is a computed dichotomy, not a ruling.
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

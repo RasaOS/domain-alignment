@@ -1,0 +1,161 @@
+# run capture — six-d-embedding-icosahedral
+# date: 2026-07-27T17:01:35Z
+# host: Darwin 25.5.0 arm64
+# python: Python 3.13.7
+# numpy: 2.4.4  (scipy: not installed — ball window used, no convex hull)
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98
+# git-sha: ad387d8 (pre-commit; script uncommitted at run time)
+# note: calibrated after adversarial verification wf_0733da0d-fa2 (task wc0n7af9b, 5 lenses + synth)
+# cmd: python3 six_d_embedding_icosahedral.py
+# ------------------------------------------------------------------------
+========================================================================
+ 1. The orthogonal split ℝ⁶ = E∥ ⊕ E⊥ (a genuine ℤ⁶ / hypercubic basis)
+========================================================================
+  columns b_i = (a_i, φ·a'_i) ∈ ℝ⁶ :  Gram off-diagonal max = 5.55e-16
+  equal norms |b_i|² = 7.236068 = 4+2φ = 7.236068
+  => the 6 b_i are an ORTHOGONAL equal-norm basis ⇒ a scaled ℤ⁶ hypercubic
+     lattice, split orthogonally into E∥ (rows 0-2) ⊕ E⊥ (rows 3-5). [ok]
+
+========================================================================
+ 2. E∥ columns ARE the icosahedral 5-fold axes (pairwise cos = ±1/√5)
+========================================================================
+  all |a_i|² = 2+φ = 3.618034 : True
+  all pairwise |cos| = 1/√5 = 0.447214 : True
+     (1/√5 = arccos 63.435° — the icosahedral 5-fold-axis angle)
+  => the 6 physical-space columns are the icosahedron's six 5-fold axes. [ok]
+
+========================================================================
+ 3. THE MECHANISM: E⊥ = Galois conjugate of E∥ (φ enters via √5↦−√5)
+========================================================================
+  φ' = 1−φ = -0.618034 = −1/φ = -0.618034 ; φ·φ' = -1.000 (= −1)  [ok]
+  E⊥ is obtained from E∥ by the field automorphism σ of ℚ(√5): √5 ↦ −√5.
+  ⇒ the lattice ℤ⁶ is defined over ℤ (INTEGERS — commensurate); the irrational φ
+    of the quasicrystal is ENTIRELY a projection artifact of the Galois-conjugate
+    direction E⊥. Commensurate upstairs; φ only in the shadow.
+
+========================================================================
+ 4a. φ-inflation is an INTEGER lattice map (exact self-similarity upstairs)
+========================================================================
+  scale  φ on E∥ (σ(φ) on E⊥): M is not integer (max frac 0.500)
+  scale φ² on E∥ (σ(φ²) on E⊥): M is not integer (max frac 0.500)
+  scale φ³ on E∥ (σ(φ³) on E⊥): M is INTEGER, det=-1
+  => smallest integer inflation is scale φ³: M ∈ GL(6,ℤ), det=-1,
+     eigenvalues [-0.2361 -0.2361 -0.2361  4.2361  4.2361  4.2361] = {φ³(×3)=4.2361, σ(φ³)(×3)=-0.2361}. [ok]
+     The incommensurate φ³-inflation of the quasicrystal IS an integer
+     linear map on ℤ⁶ — self-similarity is commensurate upstairs.
+
+========================================================================
+ 4b. The icosahedral GROUP acts on ℤ⁶ by integer matrices (5-fold = signed perm)
+========================================================================
+  R5 = rotation 2π/5 about a₁ maps each axis a_i to ±a_j (signed permutation): True
+  P is integer, P⁵ = I (order 5): True
+  P commutes with the inflation M (both ℤ[φ]-linear): True
+  => the icosahedral group AND the φ-inflation are BOTH integer maps on the same
+     ℤ⁶ — the whole structure is commensurate upstairs. [ok]
+
+========================================================================
+ 4c. Cut-and-project: the 3-D shadow is a genuine quasicrystal (5-fold, φ-scaled)
+========================================================================
+  ℤ⁶ box [-4,4]⁶ = 531441 points ; accepted (|E⊥|≤1.4) = 3549 model-set points
+  φ-inflation closure: 100.0% of accepted points stay accepted under φ-scaling
+     (exact: internal scales by φ'=-0.6180, |φ'|<1 ⇒ contracts into the window)
+  of the 12 shortest physical vectors, 12/12 lie along the icosahedral 5-fold axes
+  => the shadow is a model set consistent with an icosahedral quasicrystal. [ok]
+     CAVEAT (verifier): this is CORROBORATING, not load-bearing — 100% closure holds for
+     ANY origin-symmetric window under a |φ'|<1 contraction, and 12/12-on-axes is near-
+     tautological (basis vectors ±e_i project to ±a_i by construction). The real proof of
+     commensurate self-similarity is the integer M (§4a) + commuting P (§4b). Also: a ball
+     window is a valid model set but not the physical rhombic-triacontahedron i-phase.
+
+========================================================================
+ 4d. SCOPE of §4a (steelman/completeness): φ³ is PRIMITIVE-lattice-specific
+========================================================================
+  φ and φ² gave non-integer M with maxfrac EXACTLY 0.5 — the signature that those
+  powers map primitive→(face/body-)centered icosahedral, not primitive→primitive.
+  On the FACE-CENTRED (F) icosahedral lattice (real AlPdMn quasicrystals) φ ITSELF is
+  the integer inflation. So 'smallest inflation = φ³' is a property of the CHOSEN
+  primitive lattice — NOT a divisor fact, and the only arithmetic '2' here is the P→F
+  centring index 2, not anything from {2,3,5}-as-primes.
+  And note: the surviving self-similarity is φ³ — an IRRATIONAL Pisot factor
+  (eigenvalues 4.2361 / -0.2361). What is integer is the lattice MAP M, not the
+  SCALE. So 'commensurate' upstairs means integer-lattice-preserving, NOT rational-ratio.
+
+========================================================================
+ 5. VERDICT A — the MATHEMATICAL tension resolves; the framework's LAW does not
+========================================================================
+  WHAT IS TRUE (survives every red-team): the incommensurate icosahedral φ-quasicrystal
+  IS the cut-and-project shadow of an honest INTEGER lattice ℤ⁶; φ enters only via the
+  Galois conjugation σ:√5↦−√5 (E⊥=σ(E∥)); even the φ³-inflation is an integer
+  M∈GL(6,ℤ) and the icosahedral group is an integer signed-permutation P commuting with M.
+  ⇒ the objection 'φ is IRREDUCIBLY incommensurate' is DEFEATED. (But this is standard —
+    every icosahedral quasicrystal is a model set; being a projection of a periodic
+    higher-D lattice is the DEFINITION, so it carries ~zero framework-specific content.)
+
+  THE EQUIVOCATION (four of five verifiers caught it): 'commensurate' has TWO senses —
+    (a) crystallographic: the lattice is integer-generated/periodic  ✓  (this is proven)
+    (b) the framework's:  'divide the CYCLE' = a divisor selection on a MODULUS (360, D₃₆₀)
+  ℤ⁶ is FREE and INFINITE — it has NO cycle, NO modulus, NO divisor relation. So the
+  tension resolved is IRRATIONAL-vs-INTEGER, *not* φ-vs-the-divide-the-cycle law. And the
+  operative selection rule upstairs is the acceptance WINDOW (|E⊥|≤r) — a geometric cut —
+  NOT 'harmonics that divide the cycle'. Resolving the tension SUBSTITUTES the standard
+  quasicrystal window-mechanism for the framework's core law: it DISPLACES the law, it
+  does not vindicate it.
+
+  THE COST LEDGER (what the framework pays to buy 'commensurate upstairs'):
+   1. it abandons 360 = 2³·3²·5 and the 3-D divisor lattice as fundamental — the
+      fundamental object becomes uniform hypercubic ℤ⁶ with NO divisor structure, NO 360;
+   2. it relocates the substrate from OBSERVED 3-D to UNOBSERVABLE periodic 6-D (E⊥ has no
+      ontological status in the tenets);
+   3. the observable 3-D substrate stays incommensurate; 'resolved upstairs' relocates the
+      tension into an auxiliary space, it does not make reality commensurate.
+  ⇒ VERDICT A = PARTIAL. Math tension resolved (standardly); the divisor-commensurate law
+    is DISPLACED. And A's success IS B's failure: buying ℤ⁶ is exactly what severs 360.
+
+========================================================================
+ 6. VERDICT B — BRIDGE (ii): do the two {2,3,5}s actually connect?
+========================================================================
+  Minimal INTEGER-lattice (crystallographic) embedding dimension by symmetry:
+    n-fold cyclic → Euler-φ(n) = deg ℚ(ζ_n):  5-fold→4-D  8-fold→4-D  10-fold→4-D  12-fold→4-D  7-fold→6-D  
+    icosahedral (3-D, needs 5-fold) → 6-D = the 3+3' Galois-paired irreps of ℚ(√5).
+
+  The {2,3,5} accounting in the 6-D embedding vs the divisor lattice of 360:
+    ┌ role ─────────────┬ 6-D icosahedral embedding ─────┬ divisor lattice 2³·3²·5 ┐
+    │  '2'              │ [ℚ(√5):ℚ]=2 = # Galois copies   │ the PRIME 2 (exp 3)     │
+    │  '3'              │ dim E∥ = spatial irrep = 3      │ the PRIME 3 (exp 2)     │
+    │  '5'              │ radicand of √5 / the 5-fold     │ the PRIME 5 (exp 1)     │
+    │  dimension        │ 6 = 2·3 (ℤ⁶); physical 3        │ 3 = # distinct primes   │
+    └───────────────────┴─────────────────────────────────┴─────────────────────────┘
+  '2' and '5' play entirely unrelated roles (field degree / radicand vs prime factors);
+  the only MEANING-coincidence is '3 = spatial dimension' — and 3-D is the EXPLANANDUM,
+  not evidence. Dimensions don't even align (embedding 6=2·3 vs divisor-lattice dim 3).
+
+  — STEELMAN (computed, so it isn't hand-waved): the honest reading is COMMON CAUSE, not
+    bare coincidence — both objects are 5-SMOOTH because both sit at the prime-5 frontier.
+    · rad(360) = 30 = 2·3·5 ; and the ACCEPTANCE WINDOW (shadow of the 6-cube) is the
+      rhombic triacontahedron: 30 faces = 30 icosahedron edges = rad(360).
+      ⇒ the SQUAREFREE core {2,3,5} IS natively present in the embedding.
+    · |I|=60={2: 2, 3: 1, 5: 1}, |I_h|=120={2: 3, 3: 1, 5: 1}, 360={2: 3, 3: 2, 5: 1}: share 2³ and 5,
+      differ by one power of 3; 360 = 3·120 = 60·6 = 12·30 (V·E) — all 5-smooth.
+    · 360 is the SMALLEST integer with 24 divisors: max d(m) for m<360 is 20, d(360)=24.
+    · E8 rescue FAILS: |Weyl(E8)| primes = [2, 3, 5, 7] — introduces 7, foreign to 360;
+      the H3⊂H4⊂E8 tower DILUTES the {2,3,5} content, not sharpens it.
+    · flag the 24-collision (do NOT build on it): d(360)=24 AND A₅ has 24
+      order-5 elements — unrelated mechanisms (4·3·2 exponent-product vs 6 axes×4 rot);
+      24=|S₄| is OCTAHEDRAL, ubiquitous. Coincidence.
+
+  WHY THE STEELMAN DIES: 5-smoothness is a FILTER, not a MAP — a common cause forces a
+  shared alphabet {2,3,5} WITHOUT deriving one object from the other. The embedding
+  natively reaches rad(360)=30 (squarefree) and STOPS; the exponent-lift to 2³·3²·5 is
+  supplied DOWNSTAIRS by number theory (360 = smallest 24-divisor number — a NON-geometric
+  fact), and 120/720/30 are equally natural 5-smooth icosahedral outputs with no privilege.
+  No entry carries the embedding's multiplicity-3 for '2' or multiplicity-2 for '3'.
+
+  ⇒ BRIDGE (ii) is NOT built. Calibrated from 'coincidence' to 'COMMON CAUSE at the
+    prime-5 frontier; rad(360)=30 present; 360 re-expressible but non-privileged' — same
+    bottom line: NO structure-preserving map. The {2,3,5} match is a shared alphabet, not
+    a derivation. (Open branch, resolution (c): the divisor lattice may be SUPERSEDED by
+    the quasicrystal, not connected to it — and 'divide the cycle' may be the wrong
+    operationalization, replaced on a quasicrystal by φ-self-similar Fourier selection.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

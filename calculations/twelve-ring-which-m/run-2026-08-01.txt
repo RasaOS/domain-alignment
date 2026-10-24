@@ -1,0 +1,118 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.27.0 | cmd: python3 twelve_ring_which_m.py
+twelve-ring-which-m — what m does a 12-site ring actually give?
+==============================================================================
+
+(A) THE SECTORS OF A 12-SITE RING
+    Z_12 has d(12) = 6 sectors, one per divisor m | 12:
+      m= 1: V_m = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]   (12 modes, field period 12)
+      m= 2: V_m = [0, 2, 4, 6, 8, 10]   (6 modes, field period 6)
+      m= 3: V_m = [0, 3, 6, 9]   (4 modes, field period 4)
+      m= 4: V_m = [0, 4, 8]   (3 modes, field period 3)
+      m= 6: V_m = [0, 6]   (2 modes, field period 2)
+      m=12: V_m = [0]   (1 modes, field period 1)
+    GATE (6 sectors; V_3 = [0,3,6,9]): PASS
+
+(B) DOES THE SYMMETRY PICK ONE? NO — it gives the LATTICE, not a choice
+    The context symmetry Z_12 determines WHICH sectors exist (6 of
+    them) — it does not say which one the system occupies. Every V_m is
+    equally symmetry-protected: each is the fixed-point set of translation
+    by 12/m, and all 6 are legitimate.
+    => A BARE 12-RING FAILS THE PRE-REGISTRATION PRECONDITION. With 6
+       candidates, a post-hoc m fits almost any observed comb — the exact
+       trap that killed the ICR {1,3,5,15} match.
+
+(C) DOES Truth = argmin 𝓕 PICK m? (testing the framework's own principle)
+    Gradient energy of a unit-amplitude field confined to sector m:
+    its lowest nonzero mode is k=m, and 𝓔 ∝ k² on the ring.
+      m= 1: lowest nonzero mode k= 1, 𝓔_min ∝   1
+      m= 2: lowest nonzero mode k= 2, 𝓔_min ∝   4
+      m= 3: lowest nonzero mode k= 3, 𝓔_min ∝   9
+      m= 4: lowest nonzero mode k= 4, 𝓔_min ∝  16
+      m= 6: lowest nonzero mode k= 6, 𝓔_min ∝  36
+      m=12: lowest nonzero mode k=12, 𝓔_min ∝ 144
+    -> 𝓔 is MONOTONIC in m, so argmin 𝓕 always prefers the SMALLEST m.
+       m=1 is V_1 = all 12 modes = NO selection at all; and the true
+       minimizer is the uniform k=0 state (the trivial fixed point already
+       found in calculations/derive-the-dynamics/).
+    => THE THEORY DOES NOT SELECT A NONTRIVIAL m BY ITSELF. Its own
+       variational principle drives to the trivial sector. Something
+       EXTERNAL must fix m. GATE: PASS
+
+(D) THE DRIVE FIXES m: m = gcd(n_drive, 12), exactly
+    A nonlinear cascade from drive mode n generates {n, 2n, 3n, ...} mod N
+    = the cyclic subgroup <n>, which is exactly V_gcd(n,N):
+     n_drive  gcd(n,12)                <n> (cascade reach)  = V_m?
+           1          1 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]    True
+           2          2                [0, 2, 4, 6, 8, 10]    True
+           3          3                       [0, 3, 6, 9]    True
+           4          4                          [0, 4, 8]    True
+           5          1 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]    True
+           6          6                             [0, 6]    True
+           7          1 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]    True
+           8          4                          [0, 4, 8]    True
+           9          3                       [0, 3, 6, 9]    True
+          10          2                [0, 2, 4, 6, 8, 10]    True
+          11          1 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]    True
+          12         12                                [0]    True
+    GATE (cascade reach == V_gcd for all n): PASS
+    -> THIS IS THE ANSWER TO CKR'S QUESTION: a 12-ring gives m = gcd(n,12),
+       once you say what you drive. Zero free parameters. Note the
+       structure: driving n=5, 7 or 11 (coprime to 12) reaches ALL 12
+       modes (m=1, no selection); n=2 or 10 gives the evens; n=3 or 9
+       gives [0, 3, 6, 9]; n=4 or 8 gives [0, 4, 8]; n=6 gives [0, 6].
+       This IS the corpus's gcd composition rule, doing real work.
+
+(E) IS THAT DISCRIMINATING? The cascade content: NO. The injection: YES.
+    The cascade reaching <n> is STANDARD: any nonlinear coupling driven at
+    mode n generates kn mod N. Standard physics predicts the identical set.
+    Likelihood ratio 1 — a comb confined to V_gcd(n,12) confirms both.
+    THE DISCRIMINATING MOVE (P1 of the pre-registration, made concrete):
+      1. Drive mode n = 2  ->  m = gcd(2,12) = 2, so V_2 = evens.
+      2. Then DIRECTLY INJECT an odd mode (say k=3) with a second actuator
+         — do NOT let the cascade make it; put it in by hand.
+      3. Measure its decay rate / steady amplitude against the SAME mode
+         driven on a ring where it IS allowed (drive n=3 -> m=3, k=3 allowed).
+    PREDICTIONS, and they differ:
+      STANDARD : k=3 is a legitimate ring mode. Its damping is whatever the
+                 ring's dissipation gives — the SAME in both configurations.
+      FRAMEWORK: in the m=2 configuration k=3 is OUTSIDE the sector and
+                 carries the extra mass lambda -> anomalously suppressed;
+                 in the m=3 configuration it is allowed -> R = 1 EXACTLY.
+    -> the SAME physical mode, the SAME ring, the SAME injector, compared
+       across two drive settings. The ring's dissipation, geometry and
+       actuator response cancel in the ratio. What remains is purely the
+       arithmetic. THIS is a genuine discriminator, and m is fixed in
+       ADVANCE by the drive — the precondition is met by construction.
+
+==============================================================================
+VERDICT: gates PASS.
+WHAT m DOES A 12-SITE RING GIVE? — a two-part answer.
+  (1) A BARE RING GIVES SIX, NOT ONE. Z_12 has d(12) = 6 sectors
+      (m = 1, 2, 3, 4, 6, 12), each equally symmetry-protected. The context
+      symmetry supplies the LATTICE of available sectors, never a selection.
+      So a bare 12-ring does NOT discharge the pre-registration precondition,
+      and picking m after seeing the comb is the ICR post-hoc trap.
+  (2) NOR DOES THE THEORY PICK ONE: its own Truth = argmin 𝓕 is monotonic in
+      m (𝓔 ∝ m²), so it drives to the TRIVIAL sector — m=1 (no selection) and
+      ultimately the uniform state. The framework cannot select a nontrivial
+      m by itself; something external must.
+  (3) BUT THE DRIVE FIXES IT EXACTLY: m = gcd(n_drive, 12), verified for all
+      n — the cascade from mode n reaches precisely the cyclic subgroup <n>,
+      which IS V_gcd(n,12). Zero free parameters, and it is the corpus's own
+      gcd composition rule doing genuine work. Drive 5, 7 or 11 -> all modes
+      (m=1); drive 2 -> evens; drive 3 -> {0,3,6,9}; drive 4 -> {0,4,8}.
+  (4) THE CASCADE CONTENT IS NOT DISCRIMINATING (standard nonlinear mixing
+      gives the same subgroup — likelihood ratio 1), BUT THE INJECTION TEST
+      IS: drive n=2 (m=2), inject k=3 by a second actuator, and compare its
+      response against the n=3 (m=3) configuration where k=3 is allowed.
+      Standard predicts the SAME damping both ways; the framework predicts
+      suppression by lambda in the first and R=1 EXACTLY in the second. The
+      ring's dissipation, geometry and actuator response cancel in the ratio;
+      only the arithmetic survives.
+NET: the 12-ring answers 'which m' only once you name the drive — and then
+it answers with zero freedom. That is the pre-registration precondition MET
+BY CONSTRUCTION, and it converts the corpus's own device into the first
+genuinely discriminating experiment this investigation has produced.
+==============================================================================

@@ -1,0 +1,73 @@
+=== run: rotational-dof-selection ===
+date: 2026-07-28T00:19:26Z
+host: Darwin 25.5.0 arm64
+python: Python 3.13.7
+numpy: 2.4.4
+git-HEAD: 621cfb9
+note: rev2 — Block-2 3×DOF gate made real (CG dim sum); Berry gate signed −Ω/2; pun-overlap wording.
+======================================================================
+==========================================================================
+ BLOCK 1 — the SO(3) selection rule: icosahedral-invariant harmonics
+==========================================================================
+  [ok ] all scalar invariant-counts are integers (rep theory consistent)
+  invariant scalar l (group I, chiral, 0..30):  [0, 6, 10, 12, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28, 30]
+  invariant scalar l (group I_h, +inversion) :  [0, 6, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30]
+  [ok ] l=0 invariant; l=1..5 ALL forbidden (no low harmonic, no invariant vector)
+  [ok ] l=6 is THE first non-trivial icosahedral invariant (the famous one)
+  [ok ] l=10, 12 invariant (next even ones)
+  [ok ] first CHIRAL pseudoscalar at l=15 (invariant under I, ODD under inversion)  first odd invariant l = 15
+  ⇒ the ORIENTATION selection rule is {6,10,12,15,16,18,...}, NOT divisors of
+    360 — a DIFFERENT, richer rule. l=15 is a parity marker (chiral-only).
+
+==========================================================================
+ BLOCK 2 — scalar vs vector DOF: the concrete under-count
+==========================================================================
+  [ok ] n_vector(l) = n_scalar(l−1)+n_scalar(l)+n_scalar(l+1)  (Clebsch–Gordan)
+  invariant SCALAR l : [0, 6, 10, 12, 15, 16, 18, 20, 21, 22, 24]
+  invariant VECTOR l : [1, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  [ok ] l=5 is scalar-FORBIDDEN but vector-ALLOWED (orientation opens a closed channel)  n_scalar(5)=0, n_vector(5)=1
+  [ok ] a vector mode carries 3× the DOF of a scalar mode per level (Σ dims of D^{l−1}⊕D^l⊕D^{l+1} == 3·(2l+1), checked l=1..19)
+  ⇒ tracking only the SCALAR phase misses (a) whole orientation channels the
+    scalar rule forbids — l=5 is allowed once polarization is included — and
+    (b) a factor-3 of DOF per level (the polarization vector itself).
+
+==========================================================================
+ BLOCK 3 — the non-abelian residue: so(3), spin double-cover, Berry phase
+==========================================================================
+  [ok ] so(3) is NON-abelian: [Jx,Jy]=iJz cyclically (rotations compound, don't commute)  max residual = 2.2e-16
+  [ok ] spin-½: a 2π rotation = −𝟙 (NOT the identity) — the hidden 2-valued orientation DOF
+  [ok ] spin-½: a 4π rotation = +𝟙 (the true period is 720°)
+  [ok ] spin-1 (integer): a 2π rotation = +𝟙 (single-valued) — spinors are the half-integer case
+  [ok ] Berry phase around a closed orientation loop = −½·(solid angle), SIGNED (CCW sweep) — a residue of pure compounding  berry=-2.0032 rad, −Ω/2=-2.0032 rad
+  ⇒ carrying an orientation around a CLOSED loop and back leaves a phase
+    residue set by the enclosed solid angle — nothing a scalar phase records.
+
+==========================================================================
+ ALL GATES PASSED
+==========================================================================
+
+ VERDICT — the orientation sector is a real, distinct, UNDER-COUNTED layer
+ (an enrichment / gap-map; NOT a new prediction, NOT a derivation of spin/parity)
+
+   • The substrate's ORIENTATIONAL selection rule (icosahedral-invariant
+     harmonics l = 6,10,12,15,16,18,…) is a DIFFERENT and richer object than the
+     scalar 'divide the cycle' rule — it is the SO(3) analog, not the divisor set.
+     (l-values ≠ divisors of 360 ≠ |I|=60; the overlap with divisors is
+      SUBSTANTIAL — ~half the l≤30 — a coincidence this calc deliberately unused.)
+   • A real mode carries a POLARIZATION VECTOR, so it lives in D^l⊗D^1: the
+     orientation sector opens channels the scalar rule forbids (l=5) and carries
+     3× the DOF per level. A scalar-phase treatment structurally under-counts it.
+   • The 'compounding' is real and non-abelian: so(3) doesn't commute; SO(3) is
+     doubly connected, so orientation hides a 2-valued (spinor) structure — SPIN
+     lives in the topology of the rotational DOF; and closed-loop transport leaves
+     a Berry-phase residue = ½·solid-angle.
+   • The l=15 CHIRAL pseudoscalar (invariant under I, odd under inversion) is a
+     parity marker built into the orientation sector — the natural contact point
+     with the parity-violation thread and with substrate-symmetry-and-piezo (which
+     needs inversion-breaking to turn on the sound↔EM hinge). A CONNECTION to
+     flag, NOT a derivation of parity violation.
+
+ The reachable prize here is DIMENSIONLESS (the invariant l-set, the chiral
+ pseudoscalar, Berry solid-angles) — the only currency scale-freedom permits.
+
+done.

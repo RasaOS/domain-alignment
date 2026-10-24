@@ -1,0 +1,29 @@
+# calculations run capture - topic: theta23-harmonic-label (VALIDATOR, unitarity identity / mirror / Jarlskog determinant, item #28)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-harmonic-label/validate-t3-jarlskog.py
+
+(1) r*_23 = 1 + U_e2 U_e3/(U_tau2 U_tau3), real U (delta 0, 180)
+  max relative |lhs - rhs| over 8 data cells + 2000 random real U: 8.3e-16
+  (1) identity exact (tol 1e-12) -> PASS
+
+(2) mu <-> tau mirror: r*(180) vs 1/r*(0)
+  NO IC19: r*(180) = 1.217989, 1/r*(0) = 1.223938 (diff -5.95e-03); exact mirror 1/r*(0; 90 - th23) = 1.217989 (diff +0.0e+00)
+  NO IC24: r*(180) = 1.222114, 1/r*(0) = 1.219226 (diff +2.89e-03); exact mirror 1/r*(0; 90 - th23) = 1.222114 (diff +0.0e+00)
+  IO IC19: r*(180) = 1.219680, 1/r*(0) = 1.225900 (diff -6.22e-03); exact mirror 1/r*(0; 90 - th23) = 1.219680 (diff +0.0e+00)
+  IO IC24: r*(180) = 1.219874, 1/r*(0) = 1.224871 (diff -5.00e-03); exact mirror 1/r*(0; 90 - th23) = 1.219874 (diff +0.0e+00)
+  at theta23 = 45: max |r*(180) r*(0) - 1| = 4.4e-16
+  (2) mirror exact at theta23 = 45 and under theta23 -> 90 - theta23 (tol 1e-12) -> PASS
+
+(3) det[Phi, H_nu] vs 2i J (n_mu-n_e)(n_tau-n_mu)(n_tau-n_e)(m2^2-m1^2)(m3^2-m2^2)(m3^2-m1^2)
+  NO IC19 (delta 177, m_l 0.01): J = +1.736767e-03 (PDG closed form +1.736767e-03); det = 1.035530e-26+3.242397e-12j; formula = 0.000000e+00+3.242397e-12j; det/formula = 1.000000000000-0.000000000000j
+  NO IC24 (delta 212, m_l 0.01): J = -1.776492e-02 (PDG closed form -1.776492e-02); det = -3.712089e-26-3.260987e-11j; formula = 0.000000e+00-3.260987e-11j; det/formula = 1.000000000000-0.000000000000j
+  IO IC19 (delta 285, m_l 0.01): J = -3.225408e-02 (PDG closed form -3.225408e-02); det = -3.724383e-26-5.906320e-11j; formula = -0.000000e+00-5.906320e-11j; det/formula = 1.000000000000-0.000000000000j
+  IO IC24 (delta 274, m_l 0.01): J = -3.344028e-02 (PDG closed form -3.344028e-02); det = 1.604019e-26-5.995400e-11j; formula = -0.000000e+00-5.995400e-11j; det/formula = 1.000000000000+0.000000000000j
+  det/formula over 12 data cases + random points: real part 0.999999999993 .. 1.000000000002, max |imag| 9.4e-12
+  (3) det[Phi, H_nu] = +2i J (n_mu-n_e)(n_tau-n_mu)(n_tau-n_e) Dm21 Dm32 Dm31, to 1e-9 relative -> PASS
+  consequence: the labels enter only through the Vandermonde factor (n_mu-n_e)(n_tau-n_mu)(n_tau-n_e); the CP-odd
+  invariant is J times label- and mass-differences, so labels rescale it and cannot orient through it.
+
+ALL CHECKS PASSED
+# exit 0

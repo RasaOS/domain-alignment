@@ -1,0 +1,97 @@
+# run capture — prime-dimension-ladder
+# date: 2026-07-27T19:54:09Z
+# host: Darwin 25.5.0 arm64   python: Python 3.13.7   numpy: 2.4.4
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98   git-sha: aeaee55 (pre-commit)
+# note: calibrated after adversarial verification wf_46c4e393-737 (task wgbbhvhlz, 3 lenses + synth):
+#       φ(n)=min-dim only for prime powers (Ord(15)=6≠φ(15)=8; ladder unaffected); SUPERSPACE vs
+#       PHYSICAL dim distinguished (single-prime QC is 2-D physical, E⊥ climbs); {2,3,5} is 3-D
+#       physical because it's the GROUP not a lone rotation — so 7 is even less like it.
+# cmd: python3 prime_dimension_ladder.py
+# ------------------------------------------------------------------------
+========================================================================
+ 1. Is 7 a 'bridge' among 7,11,13,17? — no: they're all just hyperbolic
+========================================================================
+    (2,3, 5): ½+⅓+1/5 = 1.033  SPHERICAL
+    (2,3, 6): ½+⅓+1/6 = 1.000  FLAT
+    (2,3, 7): ½+⅓+1/7 = 0.976  HYPERBOLIC
+    (2,3,11): ½+⅓+1/11 = 0.924  HYPERBOLIC
+    (2,3,13): ½+⅓+1/13 = 0.910  HYPERBOLIC
+    (2,3,17): ½+⅓+1/17 = 0.892  HYPERBOLIC
+  ⇒ 7,11,13,17 are ALL hyperbolic; 7 is the FIRST past the flat wall (6), NOT a bridge
+    between the others. As plain primes they just continue with no linking structure. [ok]
+
+========================================================================
+ 2. The REAL structure: a DIMENSION LADDER, min dim = φ(n) (constructed)
+========================================================================
+  prime p → build companion(Φ_p): integer, size p−1, order exactly p, det ±1 (∈ GL(p−1,ℤ)):
+     5-fold → dim φ(5)= 4: Cᵖ=I True, order exactly 5 True, det=+1  [ok]
+     7-fold → dim φ(7)= 6: Cᵖ=I True, order exactly 7 True, det=+1  [ok]
+    11-fold → dim φ(11)=10: Cᵖ=I True, order exactly 11 True, det=+1  [ok]
+    13-fold → dim φ(13)=12: Cᵖ=I True, order exactly 13 True, det=+1  [ok]
+    17-fold → dim φ(17)=16: Cᵖ=I True, order exactly 17 True, det=+1  [ok]
+  ⇒ each prime p is REALIZED as an order-p rotation in exactly p−1 dims — no fewer. [ok]
+
+  the φ(n) = deg ℚ(ζ_n) landscape (n=3..18):
+    3:2  4:2  5:4  6:2  7:6  8:4  9:6  10:4  11:10  12:4  13:12  14:6  15:8  16:8  17:16  18:6
+    the 'cheap' (φ=4) symmetries are 5,8,10,12 — the common 2-D quasicrystals (Penrose,
+    octagonal, decagonal, dodecagonal). 7,9,14,18 cost φ=6. Primes cost φ(p)=p−1 (linear).
+  NOTE (verifier): the MINIMAL rotation dimension equals φ(n) only for PRIME POWERS. In
+  general it is Ord(n)=Σφ(pᵢ^{aᵢ}) over prime-power parts (Hiller) — e.g. Ord(15)=φ(3)+φ(5)
+  =2+4=6, not φ(15)=8. The PRIME ladder φ(p)=p−1 is exact and unaffected (primes are prime powers).
+
+========================================================================
+ 3. Physical reading — SUPERSPACE climbs, PHYSICAL stays 2-D (verifier-corrected)
+========================================================================
+    symmetry        superspace φ(p)   physical (E∥)   internal (E⊥)
+    5-fold  (Penrose)        4-D           2-D           2-D
+    7-fold  (heptagonal)     6-D           2-D           4-D
+    11-fold                 10-D           2-D           8-D
+    13-fold                 12-D           2-D           10-D
+    17-fold                 16-D           2-D           14-D
+  So the ladder φ(p)=p−1 is a SUPERSPACE (internal-dimension) ladder — every SINGLE-prime QC
+  is a 2-D PHYSICAL object; only E⊥ grows (2,4,8,10,14). The primes climb in SUPERSPACE, not
+  in physical 3-D — they do not connect there.
+
+  WHY {2,3,5} IS DIFFERENT (the real point): the icosahedral 6-D is NOT on the φ(p) ladder
+  (φ(5)=4, not 6). It is a GROUP fact — icosahedral 6 = deg ℚ(√5)=2 × spatial-dim 3 (a 3+3
+  Galois-paired split), giving a 3-D PHYSICAL substrate. The 7-fold 6-D is φ(7) = a 2+4 split
+  giving a 2-D physical tiling. Both equal 6 for UNRELATED reasons — a numerical coincidence,
+  NOT peerhood. {2,3,5} reaches 3-D physical precisely because it is the icosahedral GROUP
+  (three axis types 2,3,5 acting together), not a lone rotation — which is exactly why 7 (a
+  single rotation) CANNOT extend it. So 7 is even LESS like {2,3,5} than 'same floor' suggests.
+
+========================================================================
+ 4. The ONE honest co-occurrence of {2,3,5,7,11,13,17}: the Monster (flag, not physics)
+========================================================================
+  |Monster| = 2⁴⁶·3²⁰·5⁹·7⁶·11²·13³·17·19·23·29·31·41·47·59·71 = product matches |M|: True
+  its primes (= the SUPERSINGULAR primes; Ogg: X₀(p)⁺ genus 0): [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]
+  first seven = [2, 3, 5, 7, 11, 13, 17]  ← exactly 2,3,5,7,11,13,17. [ok]
+  BUT the list STOPS at 71: [37, 43, 53, 61, 67] are NOT supersingular. It is NOT 'all primes', and it is
+  about MODULAR CURVES / the Monster group / the j-function — NOT a crystalline substrate.
+  Real and famous; a coincidence to KNOW, not to build on. (Do not read the substrate as 'the Monster'.)
+
+========================================================================
+ VERDICT — 7 is not a bridge; the primes climb a DIMENSION ladder
+========================================================================
+  Past the icosahedral ceiling {2,3,5}, there is no sideways 'bridge' linking 7,11,13,17 —
+  they are all just successive (hyperbolic) primes. The genuine structure is a SUPERSPACE
+  DIMENSION LADDER: each prime p, as a single rotational symmetry, is a 2-D PHYSICAL
+  quasicrystal whose minimal SUPERSPACE is φ(p)=p−1 (constructed above as integer order-p
+  rotations); the INTERNAL space E⊥ climbs 5→2, 7→4, 11→8, 13→10, 17→14. They climb in
+  superspace, NOT in physical 3-D — and do not nest or bridge there.
+
+  {2,3,5} is the EXCEPTION, and for a precise reason: it is not a lone rotation but the
+  icosahedral GROUP (axis orders 2,3,5 together), which is why it reaches 3-D physical space
+  (6-D superspace = 2×3, off the φ(p) ladder). A single prime 7 cannot supply that — so 7 is
+  even LESS like {2,3,5} than a shared '6-D floor' suggests.
+
+  This unifies the brainstorm: whether you approach 7 via CURVATURE (thread A: hyperbolic,
+  a different geometry) or via DIMENSION (this calc: its own superspace, and only a 2-D
+  physical tiling), the answer is the same — 7 is a DIFFERENT substrate, not an extension of
+  {2,3,5}. The only real growth directions stay φ-SCALE and DIMENSION (thread B), never
+  adding/bridging primes sideways. The {2,3,5,7,11,13,17}=supersingular-primes fact is real
+  but is Monster/moonshine mathematics, not evidence about a physical substrate. (Computed,
+  not a canon ruling.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

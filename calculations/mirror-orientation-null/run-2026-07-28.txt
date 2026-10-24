@@ -1,0 +1,25 @@
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+============================================================================
+measured mixing angles (deg): {'theta23': 49.0, 'theta12': 33.4, 'theta13': 8.6}
+maximal 2-state mixing = 45 deg (theta23 is NEAR it: deviation ~4 deg)
+
+Q1  divisor-lattice mirror-SSB (n=2):
+   M= 12: dphi* =  137.6 deg | dev-from-maximal =  42.4 deg | theta=dphi*/2 =  68.8 deg
+   M= 30: dphi* =  270.6 deg | dev-from-maximal =  90.6 deg | theta=dphi*/2 = 135.3 deg
+   M= 60: dphi* =   44.5 deg | dev-from-maximal = 135.5 deg | theta=dphi*/2 =  22.2 deg
+   M=360: dphi* =  157.4 deg | dev-from-maximal =  22.6 deg | theta=dphi*/2 =  78.7 deg
+
+Q2  NULL (20000 random 24-harmonic subsets of 1..360):
+   divisor dev-from-maximal = 22.6 deg
+   null dev distribution: min 0.0, median 96.3, max 179.4 deg
+   -> divisor value is at the 12th percentile (GENERIC / bulk)
+   3.3% of random subsets give theta=dphi/2 within 3 deg of theta23=49 -> a single-angle 'match' is not cheap
+
+============================================================================
+READ-OUT:
+ Q1/Q2: whether the divisor lattice sits near maximal is judged against the
+        null. Bulk percentile = generic (no specific prediction). Tail = a
+        real, flagged lead. The theta=dphi/2 angle map is a CHOICE; the
+        single-angle match is only meaningful if the null says it's NOT cheap.
+============================================================================

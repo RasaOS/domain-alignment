@@ -1,0 +1,73 @@
+### can-structure-force-scale — run capture 2026-07-30
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7 | numpy: 2.4.4
+### cmd: python3 calculations/can-structure-force-scale/can_structure_force_scale.py
+
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+can-structure-force-scale — floor, ceiling, and whether structure forces it
+============================================================================
+
+(A) THE PHYSICAL FLOOR & CEILING (two real numbers)
+    floor   l_P = √(ℏG/c³) = 1.6163e-35 m   (known 1.616e-35)
+    ceiling L_H = c/H₀     = 1.3725e+26 m   (known ~1.37e26)
+    ratio   N = L_H/l_P    = 8.492e+60   (~10^60.9)
+    N²                     = 7.211e+121   (~10^121.9)
+    Λ in Planck units ~ 1/N² = 1.39e-122   (observed Λl_P² ~ 1e-122)
+    -> floor & ceiling are REAL — but both BUILT from ℏ,G,c,H₀ (inputs).
+       Their ratio N~10^61 (N²~10^122) IS the cosmological-constant / 
+       hierarchy problem — the deepest UNSOLVED scale puzzle. GATE: PASS
+
+(B) THE STRUCTURAL FLOOR & CEILING (divisor lattice D_N)
+    context N=  360:  floor=min divisor=1, ceiling=max=360,  dimensionless ratio = 360 (= N)
+    context N= 2160:  floor=min divisor=1, ceiling=max=2160,  dimensionless ratio = 2160 (= N)
+    context N= 5040:  floor=min divisor=1, ceiling=max=5040,  dimensionless ratio = 5040 (= N)
+    -> the structure gives a bounded RANGE [1, N] with ratio N — but N is the
+       CONTEXT choice (a free input), and mapping [1,N] to a PHYSICAL
+       [l_P, L_H] needs a physical anchor (a second input). Structure fixes
+       the SHAPE (a bounded range); it fixes NEITHER the size N NOR the scale.
+
+(C) REVERSE-ENGINEER NULL — 'hard-input the value, then derive it'
+    target log10(N) = 60.929
+    simple base^integer expressions within 0.5% of it: 15
+        φ^291       (rel err in exponent 1.9e-03)
+        φ^292       (rel err in exponent 1.6e-03)
+        2^202       (rel err in exponent 2.0e-03)
+        2^203       (rel err in exponent 3.0e-03)
+        3^128       (rel err in exponent 2.3e-03)
+        5^87        (rel err in exponent 1.9e-03)
+        e^140       (rel err in exponent 2.1e-03)
+        π^122       (rel err in exponent 4.5e-03)
+    NULL: over 2000 random huge targets in 10^[40,120], the AVERAGE target is
+          hit by 10.3 simple base^int expressions within 0.5% (10^61
+          gets 15). EVERY huge number matches ~10 of them.
+    -> a HUGE number is hit by simple expressions trivially (exponents are
+       cheap; ~10 per target on average). Reverse-engineering 10^61 (or
+       any specific huge number) carries ~ZERO information — the 137 numerology
+       null, at cosmic scale, even more decisive.
+
+(D) THE ONE NON-NUMEROLOGICAL FORCING ROUTE — dimensional transmutation
+    A scale CAN be forced from a DIMENSIONLESS input — but only via RUNNING
+    to a fixed point / pole (QCD: Λ from α_s; asymptotic safety: the Higgs).
+    toy β: dg/dlnμ = -b g³, b=0.5, dimensionless g0=0.3 at μ0=1.0
+    → a scale is GENERATED at Λ = μ0·exp(-1/(2b g0²)) = 1.4945e-05·μ0
+      (change g0 → the generated scale moves exponentially: g0=0.25→1.13e-07, g0=0.35→2.85e-04)
+    -> a dimensionless coupling + RUNNING forces a scale RATIO Λ/μ0. This is
+       the ONLY honest route. HONEST CATCH: it trades an explicit scale for
+       the reference μ0 (the transmutation trap) — the RATIO is forced, an
+       absolute scale still needs μ0. And the framework has SELECTION but NO
+       RUNNING: no β-function on the drive, so it cannot transmute at all.
+
+============================================================================
+VERDICT: NO — the selection structure ALONE cannot force the scale.
+• The physical floor (Planck) & ceiling (Hubble) are real but are BUILT from
+  dimensionful inputs; their ratio N~10^61 IS the cosmological-constant problem.
+• The structure gives a bounded dimensionless RANGE [1,N], but N is a context
+  choice and the physical anchor is a second input — no scale is fixed.
+• Reverse-engineering the value (10^61) is pure numerology (137 null, worse).
+• The ONLY non-numerological forcing route is a fixed-point + RUNNING
+  (dimensional transmutation), which forces a RATIO (not an absolute scale)
+  and which the framework LACKS — selection has no β-function.
+CONCRETE NEXT STEP (not another number hunt): give the drive 𝓕 a running and
+ask whether the selection structure has a FIXED POINT. That is the one route
+by which structure could force a scale ratio. Until then: structure, not scale.
+============================================================================

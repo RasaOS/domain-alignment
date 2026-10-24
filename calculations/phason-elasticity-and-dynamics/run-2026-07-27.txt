@@ -1,0 +1,93 @@
+# run capture — phason-elasticity-and-dynamics
+# date: 2026-07-27T19:32:59Z
+# host: Darwin 25.5.0 arm64   python: Python 3.13.7   numpy: 2.4.4  (scipy: not installed)
+# git-branch: claude/4d-emergent-triadic-closure-2ebb98   git-sha: aeaee55 (pre-commit)
+# note: calibrated after adversarial verification wf_3c05513f-5fe (task w0v6wncub, 5 lenses + synth)
+# cmd: python3 phason_elasticity_and_dynamics.py
+# ------------------------------------------------------------------------
+========================================================================
+ §1 PHONON SECTOR — does icosahedral symmetry FORCE elastic isotropy?
+========================================================================
+  elasticity tensor decomposes under SO(3) as 2·(ℓ=0) ⊕ 2·(ℓ=2) ⊕ 1·(ℓ=4) (dim 21).
+  #constants(G) = 2·a₀ + 2·a₂ + a₄, a_ℓ = # of G-invariant degree-ℓ harmonics:
+
+    group                   a0 a2 a4   #elastic constants   isotropic?
+    octahedral O (cubic)     1  0  1        3            no (anisotropic)
+    icosahedral I            1  0  0        2            YES (=isotropic, 2)
+    isotropic SO(3)          1  0  0        2            YES (λ, μ)
+
+  ⇒ ICOSAHEDRAL: a₂=a₄=0 (first invariant ℓ=6 > 4) ⇒ 2 constants = ELASTICALLY
+    ISOTROPIC. CUBIC: a₄=1 (cubic has an ℓ=4 invariant) ⇒ 3 constants, anisotropic.
+    [ok]  This is the SAME ℓ=6 fact from crystallographic-restriction. It
+    is CONSISTENT WITH a measured property: real i-QCs (Al-Pd-Mn, Al-Cu-Fe...) ARE elastically
+    isotropic in the PHONON sector. BUT it is NON-DISCRIMINATING — elastic isotropy follows
+    from ANY icosahedral medium (pure group theory) and is shared by glasses/liquids; it does
+    NOT distinguish CKR's framework from a generic icosahedral solid. Contact-via-import, not
+    a prediction. (And '2 constants' is the phonon sector only; the full i-QC tensor has 5:
+    2 phonon + 2 phason K₁,K₂ + 1 coupling K₃ — see §3, the discriminating direction.)
+
+========================================================================
+ §2 PHASON SECTOR — the inertia test (corrected: over-damped, NOT non-inertial)
+========================================================================
+   Phonon (physical, momentum-conserving) is inertial-undamped ⇒ ω=±c·k, PROPAGATING — fine,
+   the framework's 'mass=phase inertia' maps to it. The question is the PHASON (internal).
+   Model a phason that DOES carry inertia (ρ≠0) AND is damped (Γ≠0):
+
+     k                     : [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+     ω_slow  (ρ=1, MASSIVE) : [0j, -0.016j, -0.064j, -0.268j, -2j, (3.464-2j), (7.746-2j)]
+     ω_slow  (ρ→0, massless): [0j, -0.016j, -0.063j, -0.25j, -1j, -4.004j, -16.065j]
+     −iKk²/Γ  (ρ-independent): [-0j, -0.016j, -0.062j, -0.25j, -1j, -4j, -16j]
+
+   crossover k* = Γ/(2√(ρK)) = 2.00. For k ≪ k*: the inertial term ρω²(~k⁴) is SWAMPED
+   by the damping Γω(~k²), so BOTH the massive (ρ=1) and massless (ρ→0) phason give the SAME
+   measured ω=−iKk²/Γ — the inertia is INVISIBLE at long wavelength: True
+   For k ≳ k*: the MASSIVE phason develops a PROPAGATING branch (Re ω≠0): True  [ok]
+
+   ROOT CAUSE (rigorous): phason diffusivity is the absence of a conserved MOMENTUM conjugate
+   to the phason field (Lubensky-Ramaswamy-Toner 1985) — NOT literally 'zero mass'. Measured
+   long-λ phasons are diffusive (de Boissieu, neutron spin-echo, i-AlPdMn); at shorter λ they
+   cross over toward propagating (generalized hydrodynamics).
+
+========================================================================
+ VERDICT (calibrated after adversarial verification — §2 was TOO HARSH)
+========================================================================
+  §1 (PHONON): a real, scale-free match to data, but NON-DISCRIMINATING. Icosahedral
+     symmetry forces phonon elastic ISOTROPY (2 constants), and real i-QCs are measured
+     isotropic — the ℓ=6 result showing up as a physical property. BUT elastic isotropy
+     follows from ANY icosahedral medium (and glasses have it too), so it does not
+     distinguish CKR's framework from a generic icosahedral solid. Contact-via-import.
+
+  §2 (PHASON): CORRECTED (was too harsh; now guard the OTHER direction too). The earlier
+     'phason diffusive ⇒ framework's internal phase must be NON-inertial' does NOT follow —
+     for a gapless mode the inertial ρω²(~k⁴) is SWAMPED by damping Γω(~k²) at long λ, so a
+     MASSIVE-but-over-damped phason gives the SAME measured ω=−iDk² as an inertia-free one
+     (verified: massive ρ=1 and massless ρ→0 coincide below k*). The data cannot see the
+     inertia. BUT the honest status is 'mass=phase inertia is NOT EXCLUDED', not 'survives':
+     standard phason dynamics is FIRST-ORDER (Model A, Γ∂ₜw=K∇²w, NO inertial term); keeping
+     'mass=phase inertia' means ADDING a ρ∂ₜ²w term that is invisible at long λ — compatibility
+     by an unfalsifiable-at-long-λ parameter, not support. Root cause of diffusivity: no
+     conserved momentum conjugate to the phason (Lubensky-Ramaswamy-Toner), not 'zero mass'.
+
+  ⇒ PHASON-IDENTITY STATUS: ALIVE-BUT-NON-DISCRIMINATING (not dead — the harsh 'non-inertial'
+    verdict is withdrawn; not confirmed — nothing here is framework-specific). Three readings,
+    all viable: (a) internal phase inertia-free ⇒ it is the phason; (b) framework's phase is
+    the phonon, phason a second thing; (c) internal phase inertial-but-over-damped ⇒ it is the
+    phason with 'mass=phase inertia' NOT EXCLUDED. Reading (c)'s propagating branch above
+    k*=Γ/2√(ρK) is FALSIFIABLE but NON-DISCRIMINATING: a massless Maxwell-Cattaneo/telegraph
+    mode (finite relaxation time τ, ZERO mass) gives the IDENTICAL branch (k*=1/2√(τD)). So
+    seeing a propagating phason confirms 'finite relaxation time', NOT 'mass=phase inertia' —
+    the same non-discriminating trap as §1. (My earlier 'CKR-favorable' label was over-generous.)
+
+  THE SHARP, DISCRIMINATING NEXT TEST (what §1 could NOT give): apply the SAME icosahedral
+  group theory to the INTERNAL (phason) sector → 2 phason elastic constants K₁,K₂ (verified
+  by character projection: 2 phonon + 2 phason + 1 coupling = the 5 i-QC elastic constants).
+  The dimensionless ratio K₂/K₁ is DISCRIMINATING (it separates a real i-QC from an isotropic
+  glass, which §1's phonon isotropy cannot) — BUT symmetry fixes only the NUMBER (2), NOT the
+  ratio: K₂/K₁ is MATERIAL-dependent, bounded only by phason stability. So to make it a
+  PREDICTION the framework must supply an internal-sector variational/closure principle beyond
+  symmetry. That is the first place a discriminating dimensionless prediction could live —
+  and whether the closure rule pins K₂/K₁ into a sub-band is the next calc. Scale-freedom wall
+  unbroken. (Computed, not a canon ruling — which reading (a)/(b)/(c) holds is CKR's to decide.)
+done.
+# ------------------------------------------------------------------------
+# EXIT: 0

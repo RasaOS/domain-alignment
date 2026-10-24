@@ -1,0 +1,117 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.20.5 | cmd: python3 derive_n_from_symmetry.py
+derive-n-from-symmetry (REWORKED) — a TRILEMMA, not a refutation
+==============================================================================
+
+(A) YES: N IS DERIVABLE — and the framework's composition axiom is RIGHT
+    For a context with cyclic symmetry, N = ORDER of the cyclic group.
+      benzene C6 -> N=6 | an M-site ring -> N=M | crystals: N in {1,2,3,4,6}
+    CREDIT WHERE DUE (the first draft under-credited this): the divisors of
+    N are in EXACT bijection with the SUBGROUPS of Z_N, and the subgroup
+    lattice's meet/join ARE gcd/LCM — precisely the framework's own
+    composition rule. The framework identified the right algebraic object.
+      Z_12: 6 divisors <-> 6 subgroups; meet=gcd, join=LCM ✓
+      Z_60: 12 divisors <-> 12 subgroups; meet=gcd, join=LCM ✓
+    Gauss sum_(d|N) phi(d) = N (the Q-irrep dimension count, x^N-1 = prod Phi_d): PASS
+    Z_12 characters complete (W W^dag = I): PASS
+
+(B) READING R1 — allowed set = D_N as MODE INDICES: three kill shots
+    B1 CLOSURE UNDER ADDITION (needed: U_int[P_D A] must not make forbidden
+       modes; a pointwise vertex convolves = ADDS mode indices):
+       D_N closed under + mod N only for N in [1, 2]  (exhaustive N<=200)
+       N=  6:   5 violating pairs (e.g. 2+3=5 not in D_6)
+       N= 12:  15 violating pairs (e.g. 4+1=5 not in D_12)
+       N=360: 417 violating pairs (e.g. 20+60=80 not in D_360)
+       => range(P_D) is NOT a subalgebra: the projected field's own
+          self-interaction repopulates forbidden modes at the FIRST vertex.
+          GATE: PASS
+    B2 CLOSURE UNDER NEGATION k -> N-k (needed for a REAL field, since
+       reality means A_{-k} = conj(A_k)):
+       closed only for N in [1, 2]  (proof: 1 in D_N forces N-1 | N)
+       P_D on a REAL field (Z_12): max|Im| = 0.683  <- COMPLEX output
+       a genuine subgroup projector:  max|Im| = 1.6e-15  <- stays real
+       => THE FRAMEWORK'S PROJECTOR IS NOT DEFINED ON A REAL SCALAR FIELD.
+          GATE: PASS
+    B3 Aut(Z_N)-INVARIANCE — the framework's OWN [P,H]=0 criterion, applied
+       to the FULL symmetry group (translations AND reflections):
+       benzene N=6: ||[P_D, H]||     = 3.27e-15   (commutes with H)
+                    ||[P_D, sigma_v]|| = 2.000   <- VIOLATES reflection
+       D_6 as residues = [0, 1, 2, 3]; reflection swaps 1<->5 and
+       2<->4, but 1 is allowed while 5 is forbidden. The divisor projector
+       takes exactly ONE member of each degenerate doublet.
+       => P_D fails [P,H]=0 for the FULL symmetry group — the framework's
+          own criterion rules it out at benzene, with NO chemistry invoked.
+          GATE: PASS
+
+(C) THE REPAIR: a closed, real, symmetry-protected divisor-INDEXED family
+    The sub-cycle sectors V_p = {k : (N/p) divides k} — one per p | N — ARE
+    closed under mode addition, real, and protected by the residual
+    translation symmetry (a genuine superselection / decoherence-free sector,
+    and they compose by gcd/LCM):
+      N=12, p=6: V = [0, 2, 4, 6, 8, 10]  closed under +/-: True
+      N=12, p=4: V = [0, 3, 6, 9]  closed under +/-: True
+      N=12, p=3: V = [0, 4, 8]  closed under +/-: True
+    BUT their content is MULTIPLES of N/p, NOT divisors of N:
+      Z_12 period-6 sector = [0, 2, 4, 6, 8, 10] — CONTAINS non-divisors 8,10 and
+      EXCLUDES divisors 1,3.
+    => THE FRAMEWORK HAS THE DIVISIBILITY BACKWARDS. The closed,
+       dynamically meaningful law is 'harmonics that THE SUB-CYCLE DIVIDES
+       persist' (k = 0 mod m), not 'harmonics that divide the cycle'.
+       That is a ONE-WORD repair with real physics behind it (Bloch folding,
+       commensurate superlattices, CDW lock-in) — but it is INCOMPATIBLE
+       with every existing D_N prediction, including the two-level residual
+       pattern, which would become 'k = 0 mod m', not 'k | N'.
+
+(D) PERSIST vs EXIST — the equivocation, conceded and then closed
+    CONCEDED: 'persist' is a survival verb; benzene's pi MOs are stationary
+    eigenstates of a closed Hermitian system where EVERY mode persists
+    trivially. The first draft slid from 'exists' to 'persists' silently.
+    CORRECTED BENZENE FACT: occupied = {0,1,5} (pairs (1,5) and (2,4));
+    k=5 is OCCUPIED and forbidden; k=4 is the LUMO. The draft's 'k=4,5
+    are a degenerate pair, occupied' was FALSE.
+    BUT THE FRAMEWORK'S OWN FORMALISM FORECLOSES THE DYNAMICAL READING:
+    lambda*(I - P_D) is a MASS term — a spectral statement. It raises
+    forbidden modes to m^2 + lambda; it does not damp them or make them
+    decay. To get persistence you need lambda -> i*Gamma, a decay RATE,
+    which requires naming a BATH or a DRIVE — i.e. structure OUTSIDE the
+    context's symmetry, which is exactly the missing mechanism.
+
+==============================================================================
+VERDICT: gates PASS.
+CAN N BE DERIVED FROM THE CONTEXT'S SYMMETRY? YES — and the result is a
+TRILEMMA over what the founding law then means. Each reading fails
+differently, and the repair paths differ:
+  R1 MODE-INDEX reading (allowed set = D_N as mode indices): FALSE.
+     D_N is not closed under addition (so the projected field's own vertex
+     repopulates forbidden modes), not closed under negation (so P_D maps a
+     REAL field to a COMPLEX one — it is not even a legitimate operation on
+     a real scalar field), and not Aut(Z_N)-invariant (so it VIOLATES the
+     reflection symmetry and fails the framework's OWN [P,H]=0 criterion
+     against the full symmetry group — verified at benzene: ||[P_D,H]||~1e-15
+     but ||[P_D,sigma_v]||=2.0). All three thresholds coincide at N<=2.
+  R2 PERIOD reading ('harmonic' = spatial period): VACUOUS-but-TRUE. On Z_N
+     the realizable periods ARE exactly the divisors of N — so the law is
+     literally true and excludes nothing.
+  R3 TEMPORAL/FLOQUET reading (a mode survives cycle-averaging iff its
+     period divides the drive period): TRUE and NON-VACUOUS — this is
+     textbook secular averaging / commensurability, and it is the law's
+     best home. BUT N is then the DRIVE PERIOD: externally imposed, NOT
+     derived from the context's symmetry. THE CHARITABLE READING SAVES THE
+     LAW AND KILLS THE v0.17.0 EMERGENCE PIVOT.
+SO THE HONEST ANSWER TO CKR'S QUESTION: N is derivable (the cyclic order),
+and the gcd/LCM composition axiom is EXACTLY RIGHT — the divisors are in
+bijection with the subgroups of Z_N and the lattice operations are meet/join.
+The framework found the right algebraic object. What fails is the SELECTION
+axiom: as a mode filter D_N is not a subgroup, not a subalgebra, not
+conjugation-closed, and not Aut-invariant. And the one closed, real,
+symmetry-protected divisor-INDEXED family runs the other way — 'multiples of
+N/p', not 'divisors of N'. The framework has the divisibility BACKWARDS, and
+fixing it is a one-word change that invalidates every D_N prediction while
+landing the theory on real, standard physics (Bloch folding, commensurate
+lock-in).
+NOT CLAIMED (the first draft over-reached): that this 'closes the framework'.
+It closes ONE reading of N and the mode-index selection rule. R3 remains a
+live and TRUE law — at the price of the emergence pivot. That dilemma, not a
+flat refutation, is the result.
+==============================================================================

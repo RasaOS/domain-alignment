@@ -1,0 +1,87 @@
+# calculations run capture — topic: spectral-dimension
+# date: 2026-07-27 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# Python 3.13.7 | numpy 2.4.4 | scipy not used
+# question: does the substrate FORCE a dimension? hard-coded (#primes) vs emergent — over 360 and 2160 and all graph options
+# calibrated after adversarial review (wf_f64ff29d): static-builder scope; CDT emergence exists; {2,3,5} icosahedral note; embedding vs spectral
+# cmd: python3 spectral_dimension.py
+
+========================================================================
+ VALIDATION — method on lattices of KNOWN dimension
+========================================================================
+  ring N=360 (1D)     : d_s = 1.08  (band 1.05–1.25)  expect 1  ok
+  torus 20×18 (2D)    : d_s = 2.41  (band 2.32–2.56)  expect 2  ok
+  torus 6×6×10 (3D)   : d_s = 3.89  (band 2.75–4.11)  expect 3  CHECK
+  grid 8×8×8 (3D)     : d_s = 2.88  (band 2.70–3.09)  expect 3  ok
+
+========================================================================
+ VALIDATION (cont.) — a 4-D torus (4-prime moduli give 4-D)
+========================================================================
+  torus 5×5×5×4 (4D): d_s = 4.02  (band 2.51–5.24)  expect 4  ok
+
+========================================================================
+ THE CRUX — is the dimension HARD-CODED (#primes) or EMERGENT?
+========================================================================
+ Divisor lattice of n = grid ∏ C_{a_i+1}  ⇒  its dimension = ω(n) = #distinct primes.
+  n=   360 = 2^3·3^2·5^1    : 3-D grid (4, 3, 2) (24 divisors) → dim = 3 primes ; spectral d_s = 2.95
+  n=  2160 = 2^4·3^3·5^1    : 3-D grid (5, 4, 2) (40 divisors) → dim = 3 primes ; spectral d_s = 2.89
+  n=  2520 = 2^3·3^2·5^1·7^1 : 4-D grid (4, 3, 2, 2) (48 divisors) → dim = 4 primes ; spectral d_s = 3.36
+  n=  5040 = 2^4·3^2·5^1·7^1 : 4-D grid (5, 3, 2, 2) (60 divisors) → dim = 4 primes ; spectral d_s = 3.41
+  n= 30030 = 2^1·3^1·5^1·7^1·11^1·13^1 : 6-D grid (2, 2, 2, 2, 2, 2) (64 divisors) → dim = 6 primes ; spectral d_s = 3.08
+  360 (2³·3²·5) and 2160 (2⁴·3³·5) BOTH have 3 primes → BOTH 3-D. 2160's
+  lattice is bigger (40 vs 24 divisors), so its d_s reads a cleaner ~3 —
+  'better results' NUMERICALLY, identical dimension STRUCTURALLY. To reach
+  4-D you must ADD a prime (2520 = 2³·3²·5·7). => dimension = the #PRIMES
+  YOU PUT IN, not something derived.
+
+========================================================================
+ SUBSTRATE CANDIDATES per modulus — does ANY construction DERIVE a dimension?
+========================================================================
+  --- n = 360  (2^3·3^2·5^1) ---
+    plain cycle C_n                   : d_s =  1.08  (band 1.05–1.25)
+    divisor lattice (3-D grid)        : d_s =  2.95  (band 2.05–3.54)
+    Cayley, gens=divisors≤n/2         : d_s =  5.50  (band 3.40–7.95)
+    triadic n→2n,3n                   : d_s =  2.55  (band 1.72–3.18)
+    divisor coupling (gcd)            : d_s =  1.99  (band 1.18–3.14)
+  --- n = 2160  (2^4·3^3·5^1) ---
+    plain cycle C_n                   : d_s =  1.03  (band 1.01–1.13)
+    divisor lattice (3-D grid)        : d_s =  2.89  (band 2.18–3.02)
+    Cayley, gens=divisors≤n/2         : d_s =  7.17  (band 4.06–9.47)
+    triadic n→2n,3n                   : d_s =  2.78  (band 1.92–3.15)
+    divisor coupling (gcd)            : d_s =  1.66  (band 0.96–2.67)
+  The bare cycle is 1-D for ANY n. 3-D appears ONLY under divisor connectivity —
+  which IS the prime factorization. Among these STATIC builders none derives a
+  dimension without first choosing the primes/connectivity; the others give their
+  own (non-3) values.
+
+========================================================================
+ SCOPE & HONEST BOUNDARY (post adversarial review, wf_f64ff29d)
+========================================================================
+  1. EXACT fact: divisor lattice ≅ grid ∏C_{a_i+1} (verified by isomorphism), so its
+     EMBEDDING dimension = ω(n) = #primes — a THEOREM. The spectral d_s above is an
+     intermediate-window ESTIMATE of it (a finite grid's true-IR d_s → 0).
+  2. This search covered STATIC maps n→graph ONLY. DYNAMICAL emergent-geometry
+     mechanisms exist and genuinely OUTPUT a dimension from an action/ensemble —
+     CDT (spectral dim flows 2→4, not hard-coded), critical percolation (d_s=4/3).
+     So dimension CAN emerge; but none of these forces THREE or the primes {2,3,5} —
+     they trade 'choose the primes' for 'choose the action/tuning'. Framework-scoped
+     verdict (this static substrate is hard-coded) stands; a universal 'no emergence'
+     claim does NOT.
+  3. The strongest {2,3,5} hook is real: (2,3,5) is the LAST finite spherical triangle
+     group (1/2+1/3+1/5 = 31/30 > 1) — the ICOSAHEDRAL group, tied to the binary
+     icosahedral group and E8 (McKay). Genuinely special. But no one DERIVES 'the
+     substrate must be 2^a·3^b·5^c' from it (and the corpus's own 2-3-5→SU(3) was
+     retracted, v0.20.2). Evocative resonance, not a forcing argument.
+
+========================================================================
+ SCALE vs DIMENSION
+========================================================================
+  n=360: the factorization 2^3·3^2·5^1 encodes BOTH — dimension = 3 (#primes), per-axis extents = (4, 3, 2) (exponents+1).
+  n=2160: the factorization 2^4·3^3·5^1 encodes BOTH — dimension = 3 (#primes), per-axis extents = (5, 4, 2) (exponents+1).
+  Dimension and 'scale' are two readings of ONE object (the factorization); a
+  dimension IS a scaling exponent (content ~ size^d). Caveat (adversarial): these
+  grids are ANISOTROPIC, so N=ℓ^d with a single ℓ is an ANALOGY, not literal — the
+  exponents are per-axis extents, not one uniform scale. And all of it is
+  dimensionless; a physical LENGTH still needs a lattice spacing (an input). That
+  last step is the scale-freedom wall: the exponent (dimension) is reachable, the
+  unit-bearing scale is not.
+done.

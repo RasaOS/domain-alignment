@@ -22,16 +22,27 @@ theory is unclear, return to this page.
 
 The whole theory unifies under a single harmonic law:
 
-> **"Only harmonics that divide the cycle persist."**
+> **"Only harmonics the sub-cycle divides persist."**
 
 **And the cycle is the context's own** (the emergence pivot,
 2026-07-14): nothing divides 360 by cosmic decree — each system brings
-its cycle, and alignment is divisibility relative to it. The menu is
-written by the context's own symmetry; when contexts combine, their
-cycles do ratio arithmetic (gcd, LCM). 360 remains the founding
-instance — the most generous of cycles, 2³·3²·5 — the number the
-theory learned the law on, not the number the universe runs on.
-Emergence, not decree.
+its cycle, and alignment is relative to it. The menu is written by the
+context's own symmetry; when contexts combine, their cycles do ratio
+arithmetic (gcd, LCM). 360 remains the founding instance — the most
+generous of cycles, 2³·3²·5 — the number the theory learned the law
+on, not the number the universe runs on. Emergence, not decree.
+
+**And the divisibility runs from the sub-cycle** (the sub-cycle
+correction, v0.27.0): a context of cycle N carries **d(N) sectors**,
+one per divisor m | N, and the modes that persist in sector m are the
+**multiples of m** — `V_m = { n : m | n }`. A surviving field therefore
+has period N/m: a **commensurate superstructure**. The divisors are
+the theory's true skeleton, but as the **index of the sectors**, not as
+the modes themselves — they are exactly the d(N) mode-sets closed under
+the mixing that any nonlinear interaction performs, and each is a
+symmetry-protected sector. The gcd/LCM arithmetic above is untouched;
+it is now a theorem rather than an assertion. Full statement and
+provenance: [harmonic-law.md](framework/harmonic-law.md).
 
 And its invitation:
 

@@ -1,0 +1,90 @@
+### entropy-as-drive — run capture 2026-07-30 (framing corrected post adversarial-verify wf_fcb0f315-df3; c-attribution fixed, over-credit dialed back)
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7 | numpy: 2.4.4
+### cmd: python3 calculations/entropy-as-drive/entropy_as_drive.py
+
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+entropy-as-drive — black-hole/entanglement entropy as the drive
+============================================================================
+
+(1) BLACK-HOLE ENTROPY IS A REAL THERMODYNAMIC DRIVE (Schwarzschild)
+      M      S=A/4      T=1/8πM     T·dS/dM (→1)   2·T·S (→M)
+      1.0     12.566   0.039789     1.000000       1.0000
+      2.0     50.265   0.019894     1.000000       2.0000
+      5.0    314.159   0.007958     1.000000       5.0000
+     10.0   1256.637   0.003979     1.000000       10.0000
+    -> first law dM=T dS and Smarr M=2TS hold exactly. Entropy IS a
+       thermodynamic drive with a real conjugate structure. GATE: PASS
+
+(2a) 1D CRITICAL CHAIN — Calabrese-Cardy: S = (c/3)·ln[(N/π)sin(πℓ/N)]+k
+      the log-STRUCTURE is unambiguous; the coefficient c is regulator-
+      limited and → 1 (free boson) as the mass m² → 0:
+        m² = 1e-04:   c = 0.4861
+        m² = 1e-06:   c = 0.9124
+        m² = 1e-08:   c = 0.9907
+        m² = 1e-10:   c = 0.9992
+      -> c → 1 to ~3 digits as m² → 0. The fitted value at a FIXED m² is a
+         regulator-limited UNDERestimate (NOT finite size — at fixed m²,
+         larger N makes c worse; the control parameter is m·N). Only the
+         STRUCTURE (the log area law) is scale-free; the coefficient needs
+         the critical limit. GATE (c→1 as m²→0): PASS
+
+(2b) 1D GAPPED CHAIN (m²=1) — strict area law: S saturates to a constant
+      ℓ=  8:  S = 0.1118
+      ℓ= 16:  S = 0.1118
+      ℓ= 32:  S = 0.1118
+      ℓ= 64:  S = 0.1118
+      -> gapped: S is CONSTANT in ℓ (boundary=2 pts, doesn't grow with volume). Strict area law. GATE: PASS
+
+(2c) 2D LATTICE (gapped, m²=1) — S ∝ BOUNDARY (perimeter), NOT volume
+      region ℓ×ℓ   perimeter 4ℓ   S        S/(4ℓ)     S/ℓ²
+        3×3            12         0.281    0.0234     0.0313
+        4×4            16         0.383    0.0239     0.0239
+        5×5            20         0.485    0.0242     0.0194
+        6×6            24         0.586    0.0244     0.0163
+        7×7            28         0.688    0.0246     0.0140
+        8×8            32         0.790    0.0247     0.0123
+      linear fit S=a·ℓ+b residual  = 4.2366e-10  (S ∝ perimeter)
+      volume fit S=a·ℓ²+b residual = 3.1367e-03  (S ∝ area/volume)
+      -> S scales with the BOUNDARY (perimeter ∝ ℓ), not the enclosed
+         area (∝ ℓ²): the AREA LAW. This is the microscopic origin of
+         S=A/4. GATE (linear beats quadratic): PASS
+
+(3) WHAT THE ENTROPY DRIVE REACHES (cited, not computed here) + THE SCALE
+    - GRAVITY, as a thermodynamic equation of state: JACOBSON (1995) showed
+      δQ=T δS on all local horizons, with S=A/4, makes Einstein's field
+      equations G_μν=8πG T_μν EMERGE. This calc validates the two INPUTS to
+      that argument (BH first law, Part 1; entanglement area law, Part 2); it
+      does NOT derive Einstein's equations — that step is CITED from Jacobson.
+      It yields the classical spin-2 FIELD-EQUATION STRUCTURE — NOT a graviton,
+      not a quantum theory, not the value of G. (And whether δQ=TδS is a
+      derivation or a consistency statement is itself debated — Jacobson 2015.)
+    - vs the gauge drive: the gauge route (drive-gauge-forcing) tops out at
+      spin-1 (EM) + the Weinberg-Witten firewall for a graviton-as-gauge-boson;
+      the entropy route reaches the classical spin-2 field equations — one rung
+      up the SPIN ladder, but as an equation of state (a different, arguably
+      WEAKER kind of result: no particle, no quantization, no scale). It doesn't
+      'evade' W-W so much as fall OUTSIDE its scope (W-W constrains a spin>1
+      PARTICLE with a conserved covariant stress tensor; Jacobson has neither).
+    - THE SCALE: S=A/(4G) → G IS the entropy-per-area coefficient (input); the
+      area-law coefficient is separately UV-cutoff-dependent (Srednicki 1993).
+      Only the STRUCTURE (area law; universal log-coeff) is scale-free. NO scale
+      is produced — the wall holds exactly.
+    - CORROBORATION-NEUTRAL: this reaches gravity by REPLACING the framework's
+      own drive 𝓕 with entropy — so it corroborates Alignment NOT AT ALL. The
+      destination is 100% standard physics (Bekenstein-Hawking S=A/4; the area
+      law, Bombelli-Koul-Lee-Sorkin 1986 / Srednicki 1993; Peschel's method as
+      the tool; Jacobson 1995). The framework contributes only the word 'drive'.
+
+============================================================================
+VERDICT: ALL GATES PASS.
+Entropy IS a genuine thermodynamic drive (BH first law exact; area law
+validated — 1D log c→1 as m²→0, 2D perimeter-scaling). Used as the drive via
+Jacobson it reaches ONE RUNG higher than the gauge drive — the classical
+spin-2 Einstein FIELD EQUATIONS (an equation of state) vs spin-1 Maxwell — a
+real structural difference. BUT it is entirely OWNED 1986-1995 physics, it
+discards 𝓕 so it corroborates the framework not at all (arguably mild evidence
+AGAINST the framework contributing to gravity), it produces no particle and no
+theory of G, and the scale (G at the entropy coefficient) is still the input.
+Structure, not scale — one rung higher, on borrowed ground.
+============================================================================

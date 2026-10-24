@@ -1,0 +1,28 @@
+# calculations run capture - topic: theta23-majorana-phase (VALIDATOR, eta <-> J_tau map, item #23 / T2 challenge item 4)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-majorana-phase/eta-jtau-map.py
+
+T1 J_tau (capture): {('SM', None): -2.8014e-05, ('MSSM', 5): 0.00033201, ('MSSM', 10): 0.0013068, ('MSSM', 30): 0.012807, ('MSSM', 50): 0.045517}
+T1 PART 5 MSSM tb=50 J_tau range: 4.3337e-02 .. 4.8459e-02
+  T1 J values parsed (5 models, PART 5 >= 6) -> PASS
+
+(1)+(2) same point: m_l = 0.01; E = diag(e^-Je, e^-Jmu, e^-Jtau) with T1's J; rule +sign(C) sign(Dm2_atm)
+  NO IC19 SM J_tau=-2.8014e-05: rule -1; last seed d23 full -0.001104, probe(eta=J_tau) -0.001108
+  NO IC19 MSSM tb=50 J_tau=+4.5517e-02: rule +1; last seed d23 full +1.797463, probe(eta=J_tau) +1.803671
+  IO IC19 SM J_tau=-2.8014e-05: rule +1; last seed d23 full +0.000988, probe(eta=J_tau) +0.000991
+  IO IC19 MSSM tb=50 J_tau=+4.5517e-02: rule -1; last seed d23 full -1.600355, probe(eta=J_tau) -1.605914
+  max relative |d23(full E) - d23(eta = J_tau only)| = 3.48e-03 (J_mu/J_tau = 3.46e-03)
+  T2 rule sign(eta) sign(Dm2_atm) with eta = J_tau equals T1 rule +sign(C) sign(Dm2_atm) at every seed (both seeds) -> PASS
+  dropping J_e, J_mu (T2 probe) changes d23 by < 1% relative -> PASS
+
+(3) reach: T2 Part 3b rows, eta needed vs J_tau available
+  parsed 96 rows with a root
+  96 probe rows parsed -> PASS
+  NO IC19: needed eta sign(s) [1]; LCDM-allowed rows 24/24; |eta| 0.0381-0.3775; reachable MSSM tb50 (eta>0, <= 4.5517e-02): 2/24 (with PART 5 max 4.8459e-02: 2); SM (eta<0, |eta| <= 2.80e-05): 0/24; SM shortfall min|eta|/|J_SM| = 1360
+  NO IC24: needed eta sign(s) [-1]; LCDM-allowed rows 24/24; |eta| 0.0183-0.1921; reachable MSSM tb50 (eta>0, <= 4.5517e-02): 0/24 (with PART 5 max 4.8459e-02: 0); SM (eta<0, |eta| <= 2.80e-05): 0/24; SM shortfall min|eta|/|J_SM| = 653
+  IO IC19: needed eta sign(s) [-1]; LCDM-allowed rows 16/24; |eta| 0.0848-0.1867; reachable MSSM tb50 (eta>0, <= 4.5517e-02): 0/16 (with PART 5 max 4.8459e-02: 0); SM (eta<0, |eta| <= 2.80e-05): 0/16; SM shortfall min|eta|/|J_SM| = 3027
+  IO IC24: needed eta sign(s) [-1]; LCDM-allowed rows 16/24; |eta| 0.0680-0.1508; reachable MSSM tb50 (eta>0, <= 4.5517e-02): 0/16 (with PART 5 max 4.8459e-02: 0); SM (eta<0, |eta| <= 2.80e-05): 0/16; SM shortfall min|eta|/|J_SM| = 2427
+
+ALL CHECKS PASSED
+# exit 0

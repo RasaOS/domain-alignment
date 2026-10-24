@@ -1,0 +1,40 @@
+==========================================================================
+env: 3.13.7 | numpy 2.4.4
+==========================================================================
+N = 360: 24 allowed harmonics (divisors)
+  divisors : [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360]
+  phi(d)   : [1, 1, 2, 2, 4, 2, 4, 6, 4, 4, 8, 6, 8, 8, 8, 12, 16, 24, 16, 24, 24, 32, 48, 96]   (sum = 360 = N ok)
+
+GROUND TRUTH span (dimensionless):
+  all 9 charged fermions : 5.53 decades
+  charged leptons e,mu,tau: 3.54 decades
+
+PRE-REGISTERED per-mode weight laws -- span each can produce:
+  phi(d)  [multiplicity, H1]     span = 1.98 decades   [TOO COMPRESSED]
+  d       [harmonic number]      span = 2.56 decades   [TOO COMPRESSED]
+  1/d     [wavelength]           span = 2.56 decades   [TOO COMPRESSED]
+  phi(d)/d[primitive density]    span = 0.57 decades   [TOO COMPRESSED]
+  d/phi(d)                       span = 0.57 decades   [TOO COMPRESSED]
+  sigma(d)[sum of divisors]      span = 3.07 decades   [TOO COMPRESSED]
+  tau(d)  [num divisors]         span = 1.38 decades   [TOO COMPRESSED]
+
+STRUCTURAL BOUND:
+  Any weight that is a function of d (or phi(d)) is bounded by d <= N = 360.
+  So the max achievable span is log10(N) = 2.56 decades
+  (divisors run 1..360). The fermion hierarchy needs 5.53 decades.
+  To reach it with a per-mode weight you'd need N >= 10^5.53 ~= 3e+05,
+  which destroys the '24 divisors = structure' picture. Multiplicity gives
+  NO exponentiation; the hierarchy is exponential. Door does not open here.
+
+LOOK-ELSEWHERE (the only regime multiplicity could plausibly touch --
+  O(1) mixing angles, span < 1 decade -- where near-hits are cheap):
+  target th12/th23 = 0.682; 3.4% of phi(d)/phi(d') ratios
+  land within 5% of it -- i.e. a 'match' is expected by chance. Not evidence.
+
+==========================================================================
+VERDICT: multiplicity(phi(d)) is a SYMMETRIC, compressed weight. It cannot
+produce the exponential fermion hierarchy (structural bound), and any O(1)
+angle 'match' is look-elsewhere. The amplitude is NOT the multiplicity.
+The compression is the tell: a symmetric selection-weight gives a symmetric
+(flat) spectrum. The real amplitudes are ASYMMETRIC -> the mirror side.
+==========================================================================

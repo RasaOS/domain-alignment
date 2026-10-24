@@ -1,0 +1,119 @@
+==============================================================================
+env: python 3.13.7 | numpy 2.4.4
+date 2026-08-01 | corpus v0.20.5 | cmd: python3 sub_cycle_repair_vs_corpus.py
+sub-cycle-repair-vs-corpus — does the one-word repair actually work?
+==============================================================================
+
+(A) THE THREE KILL-SHOTS RE-RUN: D_N (corpus) vs V_m (repair)
+    test                                   D_N (corpus)     V_m (repair)
+    closed under + mod N               FAILS for all N>2 HOLDS for all m|N
+    closed under negation (reality)    FAILS for all N>2 HOLDS for all m|N
+    max|Im| on a REAL field (Z_12)                0.683          7.9e-16
+    ||[P, sigma_v]|| at benzene N=6               2.000          9.3e-16
+    -> THE REPAIR FIXES ALL THREE KILL-SHOTS EXACTLY. V_m is a SUBGROUP of
+       Z_N, hence closed under +, closed under negation (so real), and
+       Aut(Z_N)-invariant (a*mZ_N = mZ_N for gcd(a,N)=1). GATES: PASS
+
+(B) NON-VACUITY: what singles out the allowed sets, and where divisors live
+    [P,H]=0 is VACUOUS: all 2^N Fourier-diagonal masks commute with a
+    translation-invariant H. But CLOSURE UNDER MODE ADDITION — precisely
+    what a nonlinear vertex demands (a pointwise product convolves = ADDS
+    indices) — is NOT vacuous. Exhaustive search over all 2^N subsets:
+      Z_ 6:    64 subsets ->  4 closed under + = d(6) = 4 ✓  (exactly the subgroups mZ_6)
+      Z_ 8:   256 subsets ->  4 closed under + = d(8) = 4 ✓  (exactly the subgroups mZ_8)
+      Z_12:  4096 subsets ->  6 closed under + = d(12) = 6 ✓  (exactly the subgroups mZ_12)
+    -> THE DEEP RECONCILIATION: there are EXACTLY d(N) admissible allowed
+       sets, ONE PER DIVISOR of N. So THE DIVISORS DO INDEX THE ALLOWED
+       SETS — as LABELS of the subgroups, not as their elements. The
+       corpus's intuition (divisors are the organizing structure) is
+       CORRECT; the error was identifying the index WITH the content.
+    And each V_m is physically protected: modes that are multiples of m
+    are exactly the functions invariant under translation by N/m — a
+    genuine symmetry-protected (superselection) sector, not a stipulation.
+
+(C) THE gcd/LCM COMPOSITION AXIOM under the repair
+    over ALL pairs m1,m2 | 360:
+      V_m1 INTERSECT V_m2 = V_lcm(m1,m2) : True
+      V_m1   +   V_m2     = V_gcd(m1,m2) : True
+    -> the composition axiom SURVIVES EXACTLY, and now it is a THEOREM
+       about subgroups rather than an assertion about divisor lists.
+       This is the corpus's strongest axiom and the repair KEEPS it.
+
+(D) THE COST: what changes in the corpus
+    D_360 (corpus)  = 24 elements
+       m  |V_m|  |D_360 ∩ V_m|  overlap with the corpus set
+       1    360             24  (100% of D_360)
+       2    180             18  (75% of D_360)
+       3    120             16  (67% of D_360)
+       5     72             12  (50% of D_360)
+       8     45              6  (25% of D_360)
+      15     24              8  (33% of D_360)
+      24     15              4  (17% of D_360)
+      60      6              4  (17% of D_360)
+    -> only m=1 reproduces anything like the corpus set, and m=1 means
+       V_1 = ALL modes (no selection at all). For every m>1 the allowed
+       set is a DIFFERENT OBJECT, not a refinement of D_360.
+    THE '24 DIVISORS OF 360' LOSES ITS BASIS: under the repair the count
+    of allowed modes is |V_m| = 360/m (an arbitrary divisor-indexed size),
+    and 24 appears only as the NUMBER OF SECTORS d(360)=24 — i.e. 24 is
+    how many allowed SETS there are, not how many modes are allowed.
+    THE TESTABLE PREDICTION CHANGES SHAPE: predicted-ratio-a7-a6's
+    two-level step keyed to 'k | N' becomes keyed to 'k = 0 mod m'.
+      m=2: forbidden among n=1..12 -> [1, 3, 5, 7, 9, 11]
+      m=3: forbidden among n=1..12 -> [1, 2, 4, 5, 7, 8, 10, 11]
+      m=6: forbidden among n=1..12 -> [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]
+      => the first forbidden index is 1 (for m>1), not 7, and the pattern
+         is a PERIODIC comb, not an arithmetic divisor pattern. Every
+         D_N-based prediction in the corpus must be re-derived.
+
+(E) WHAT THE FRAMEWORK BECOMES UNDER THE REPAIR
+    'Only modes that are multiples of m survive' = the field has spatial
+    period N/m = a COMMENSURATE SUPERSTRUCTURE. This is standard physics:
+      - Bloch folding / reduced Brillouin zone (superlattice of period N/m)
+      - charge-density-wave lock-in at commensurate wavevectors
+      - umklapp selection; devil's-staircase commensurability
+      - discrete time crystals in Z_N clock models (period multiplication
+        n must divide N — the temporal analogue)
+    So the repair makes the selection rule TRUE, MATHEMATICALLY CLEAN, and
+    PHYSICALLY REAL — at the cost of it being ALREADY KNOWN. The likelihood-
+    ratio-1 problem returns in full: a correct theory that reproduces
+    commensurability physics predicts exactly what standard physics predicts.
+
+==============================================================================
+VERDICT: gates PASS.
+THE REPAIR WORKS MATHEMATICALLY, PRESERVES THE CORPUS'S BEST AXIOM, AND
+COSTS IT EVERY SPECIFIC PREDICTION.
+  FIXED (all three kill-shots, exactly): V_m = mZ_N is a SUBGROUP, so it is
+    closed under mode addition (the nonlinear vertex is now consistent —
+    U_int[P_V A] cannot generate forbidden modes), closed under negation (so
+    P_V keeps a REAL field real: max|Im| 1e-16 vs 0.68 for D_N), and
+    Aut(Z_N)-invariant (at benzene ||[P_V,sigma_v]|| = 1e-16 vs 2.000).
+  RECONCILED (the deep result): closure under mode addition — exactly what a
+    nonlinear vertex demands — singles out EXACTLY d(N) admissible sets, ONE
+    PER DIVISOR (verified exhaustively over all 2^N subsets for N=6,8,12).
+    So THE DIVISORS GENUINELY DO ORGANIZE THE ALLOWED SETS — as LABELS of
+    the subgroups. The corpus's intuition was right; identifying the index
+    WITH the content was the error. And each V_m is a genuine symmetry-
+    protected sector (functions invariant under translation by N/m).
+  PRESERVED: the gcd/LCM composition axiom survives EXACTLY, now as a
+    theorem (V_m1 ∩ V_m2 = V_lcm, V_m1 + V_m2 = V_gcd, verified over all
+    pairs of divisors of 360). The corpus's strongest axiom is untouched.
+  BROKEN: every specific allowed set. For m>1 the overlap with D_360 is a
+    different object, not a refinement; only m=1 'agrees', and m=1 means no
+    selection at all. The '24 divisors of 360' loses its basis — under the
+    repair 24 is the number of SECTORS, not the number of allowed modes.
+    The testable two-level pattern re-keys from 'k | N' to 'k = 0 mod m',
+    moving the first forbidden index from 7 to 1 and turning an arithmetic
+    signature into a periodic comb. Every D_N prediction must be re-derived.
+  AND THE COST THAT MATTERS: 'only multiples of m survive' IS a commensurate
+    superstructure — Bloch folding, CDW lock-in, umklapp, Z_N discrete time
+    crystals. The repair makes the framework CORRECT and STANDARD in one
+    move. Likelihood ratio 1 returns: a theory that reproduces
+    commensurability physics predicts what commensurability physics predicts.
+NET: the corpus can be made mathematically sound by changing one word, and
+the change keeps its best axiom (gcd/LCM) while explaining WHY divisors were
+always the right organizing structure. What it cannot do is stay novel: the
+repaired law is a rediscovery of commensurate lock-in. The honest choice is
+between a NOVEL law that is mathematically inconsistent and a SOUND law that
+is already in the textbooks.
+==============================================================================

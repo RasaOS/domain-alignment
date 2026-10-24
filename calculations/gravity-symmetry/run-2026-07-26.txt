@@ -1,0 +1,58 @@
+# calculations run capture — topic: gravity-symmetry
+# date: 2026-07-26 | corpus: v0.24.0 | session branch: claude/4d-emergent-triadic-closure-2ebb98
+# python 3.13.7 | numpy 2.4.4 (unused) | scipy not installed (not required)
+# cmd: python3 gravity_symmetry.py
+
+========================================================================
+ GROUND TRUTH
+========================================================================
+  (1) |F(Earth->Sun) - F(Sun->Earth)| = 0.000e+00 N  -> symmetric (PASS)
+  (2) Sun-Earth barycenter = 449 km from Sun centre (R_sun = 695,700 km) -> INSIDE the Sun
+      Sun-Jupiter barycenter = 742,451 km = 1.067 R_sun -> OUTSIDE the Sun
+  (3) a_Earth/a_Sun = 332,944  vs  M_Sun/M_Earth = 332,944  (PASS)
+
+========================================================================
+ RESULT A — both bodies fall TOWARD each other (mutual attraction)
+========================================================================
+  Force magnitude (each on the other): 3.542e+22 N  (identical both ways)
+  Sun's acceleration toward Earth : 1.781e-08 m/s^2  (NONZERO — the Sun does fall)
+  Earth's acceleration toward Sun : 5.930e-03 m/s^2  (332,944x larger)
+  BOTH accelerations point INWARD (toward the other body). There is no
+  outward force anywhere -> mutual ATTRACTION, not attraction+repulsion.
+  Earth doesn't fall IN because it moves sideways at ~30 km/s (orbit),
+  not because the Sun's size exempts it.
+
+========================================================================
+ RESULT B — gravity is size(mass)-scaled but material-BLIND
+========================================================================
+  F between two 1 kg masses at 1 m, 'iron' vs 'copper' tag: 6.6743e-11 N either way -> composition irrelevant, only mass.
+  (Equivalence principle: all materials gravitate/fall identically per
+   unit mass, measured to 1 part in 1e15 — MICROSCOPE 2022.)
+  Contrast magnetism: a magnet grabs iron, ignores equal-mass copper.
+  So 'depends on size' = depends on MASS (amount), NOT on material (kind).
+
+========================================================================
+ RESULT C — the ONE real gravitational repulsion: negative pressure
+========================================================================
+  GR source of the cosmic (de)acceleration:  a''/a = -(4 pi G/3)(rho + 3 p/c^2)
+       equation of state   rho + 3p/c^2    a-doubledot
+            matter (p=0)          +1.00   ATTRACT (decelerate)
+  radiation (p=rho c^2/3)          +2.00   ATTRACT (decelerate)
+  dark energy (p=-rho c^2)          -2.00     REPEL (accelerate)
+     cosmological Lambda          -2.00     REPEL (accelerate)
+
+  Repulsion appears ONLY when p < -rho c^2/3 (negative PRESSURE). It is
+  NOT produced by size, and NOT by the two-body Sun-Earth case (both there
+  are ordinary matter -> pure attraction).
+
+========================================================================
+ VERDICT
+========================================================================
+  Two-body gravity (Sun-Earth): mutual ATTRACTION, symmetric force, the
+  small body just accelerates more (a=F/m). No repulsion, not size-
+  selective by kind. Real gravitational repulsion exists but is a
+  NEGATIVE-PRESSURE (dark-energy) effect, not a size or two-body effect.
+  None of this makes gravity behave like magnetism (which is material/
+  charge-selective and repels between like poles).
+
+done.

@@ -1,0 +1,127 @@
+# calculations run capture - topic: theta23-littlest-seesaw (VALIDATOR, item #60: independent reproduction of the D12 rerun)
+# date: 2026-10-24 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-littlest-seesaw/validate-ls2.py 12000 6000   (python3 = crew venv files/venv/bin/python)
+
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+delta convention: numeric delta at paper n=3 point = 272.22; CONV = +1
+  NO IC19: delta bfp (177.0, 19.0, 20.0) 3sigma (96.0, 422.0); window (41.0, 50.5)
+  NO IC24: delta bfp (212.0, 26.0, 41.0) 3sigma (124.0, 364.0); window (41.3, 49.9)
+
+V0  validation
+  [PASS] NO IC19: piecewise Dchi2 = 0, 1, 1, 9, 9 at best fit / 1sigma / 3sigma edges: [0. 1. 1. 9. 9.]
+     delta = 270.7: piecewise 2.76, old 24.32; delta = 88: 10.43, 19.80
+  [PASS] NO IC24: piecewise Dchi2 = 0, 1, 1, 9, 9 at best fit / 1sigma / 3sigma edges: [0. 1. 1. 9. 9.]
+     delta = 270.7: piecewise 2.31, old 5.10; delta = 88: 18.78, 9.15
+  [PASS] SVD observables = eigh(M^H M) observables (theta13, theta23), 500 points: max 1.4e-13 deg
+
+V1  16 fits x NO IC19, NO IC24 (profiled scale, global grid + Nelder-Mead; piecewise delta)
+  [PASS] parsed 32 capture rows: 32
+  NO IC19:
+    n=2.5     norm: eta+: chi2   4.419 [4.419] th23 50.78 b9 [49.53,52.01] overlap | eta-: chi2   9.903 [9.903] th23 50.82 b9 [49.56,52.04] overlap
+    n=2.5     flip: eta+: chi2   6.197 [6.197] th23 39.15 b9 [37.93,40.40] outside | eta-: chi2   2.851 [2.851] th23 39.19 b9 [37.97,40.45] outside
+    n=3       norm: eta+: chi2   3.630 [3.630] th23 45.38 b9 [43.98,46.75] inside | eta-: chi2  11.285 [11.285] th23 45.43 b9 [43.90,46.79] inside
+    n=3       flip: eta+: chi2  10.654 [10.654] th23 44.51 b9 [43.16,45.96] inside | eta-: chi2   3.528 [3.528] th23 44.59 b9 [43.23,45.99] inside
+    n=1+sqrt6 norm: eta+: chi2   3.159 [3.159] th23 41.64 b9 [40.03,43.19] overlap | eta-: chi2   8.120 [8.120] th23 41.54 b9 [39.92,43.09] overlap
+    n=1+sqrt6 flip: eta+: chi2  10.544 [10.544] th23 48.38 b9 [46.83,49.98] inside | eta-: chi2   4.032 [4.032] th23 48.32 b9 [46.77,49.92] inside
+    n=4       norm: eta+: chi2   2.653 [2.653] th23 37.69 b9 [35.77,39.52] outside | eta-: chi2   4.994 [4.994] th23 37.55 b9 [35.61,39.40] outside
+    n=4       flip: eta+: chi2   9.473 [9.473] th23 52.34 b9 [50.50,54.28] outside | eta-: chi2   4.688 [4.688] th23 52.23 b9 [50.41,54.14] overlap
+  NO IC24:
+    n=2.5     norm: eta+: chi2   4.551 [4.551] th23 50.80 b9 [49.56,52.01] overlap | eta-: chi2  16.333 [16.333] th23 50.87 b9 [49.63,52.07] overlap
+    n=2.5     flip: eta+: chi2  11.701 [11.701] th23 39.08 b9 [37.87,40.31] outside | eta-: chi2   1.992 [1.992] th23 39.17 b9 [37.95,40.41] outside
+    n=3       norm: eta+: chi2   3.182 [3.182] th23 45.41 b9 [44.02,46.76] inside | eta-: chi2  19.594 [19.594] th23 45.49 b9 [43.99,46.84] inside
+    n=3       flip: eta+: chi2  19.753 [19.753] th23 44.40 b9 [43.07,45.99] inside | eta-: chi2   3.001 [3.001] th23 44.55 b9 [43.20,45.93] inside
+    n=1+sqrt6 norm: eta+: chi2   2.444 [2.444] th23 41.68 b9 [40.08,43.21] overlap | eta-: chi2  15.268 [15.268] th23 41.48 b9 [39.88,43.03] overlap
+    n=1+sqrt6 flip: eta+: chi2  17.871 [17.871] th23 48.39 b9 [46.85,49.98] overlap | eta-: chi2   3.842 [3.842] th23 48.26 b9 [46.73,49.84] inside
+    n=4       norm: eta+: chi2   1.633 [1.633] th23 37.69 b9 [35.80,39.55] outside | eta-: chi2   9.493 [9.493] th23 37.46 b9 [35.51,39.29] outside
+    n=4       flip: eta+: chi2  15.362 [15.362] th23 52.38 b9 [50.54,54.31] outside | eta-: chi2   5.012 [5.012] th23 52.15 b9 [50.35,54.02] outside
+  lower here than capture (calculator miss): none; higher here: none; cell-label differences: none
+  [PASS] chi2_min = capture (0.01 + 1e-3 rel) in all 32 rows: 32 of 32
+  [PASS] theta23 within 0.05 deg, Dchi2<=9 band edges within 0.1 deg, cell labels equal: max dth 0.005, max dband 0.069
+
+V2  nulls: A random vectors (12000 draws, fitted under new AND old delta term), B atm (0,1,1) + solar (1,a,b) (6000 draws)
+   null A: 2000/12000 [96 s]
+   null A: 4000/12000 [236 s]
+   null A: 6000/12000 [354 s]
+   null A: 8000/12000 [468 s]
+   null A: 10000/12000 [475 s]
+   null A: 12000/12000 [569 s]
+   null B: 2000/6000 [627 s]
+   null B: 4000/6000 [685 s]
+   null B: 6000/6000 [722 s]
+   null A NO IC19: chi2_min quantiles (0/5/25/50) [2.00000e-02 9.33200e+01 1.17645e+03 2.88363e+03]
+   null A NO IC24: chi2_min quantiles (0/5/25/50) [1.20000e-01 9.38900e+01 1.18406e+03 2.90122e+03]
+   null B NO IC19: chi2_min quantiles (0/5/25/50) [1.4000e-01 1.3900e+01 2.4702e+02 8.5674e+02]
+   null B NO IC24: chi2_min quantiles (0/5/25/50) [7.0000e-02 1.4300e+01 2.4844e+02 8.5955e+02]
+  [FAIL] null chi2_min 5/25/50% quantiles within 12% of the capture (both nulls): [('A', 'NO IC24', [0.1, 93.9, 1184.1, 2901.2], [0.08, 100.68, 1254.98, 3428.44])]
+
+V3  scoring
+   NO IC19 (window (41.0, 50.5)): 6 window-landing fits
+     null A (N=12000): best 3 p_fit over all 16: n=4 norm eta+ p 0.0018; n=2.5 flip eta- p 0.0020; n=1+sqrt6 norm eta+ p 0.0024
+     null A: window-landing p_fit 0.0027, 0.0030, 0.0037, 0.0108, 0.0109, 0.0120; p_min 0.0027 x8 = 0.0220, x16 = 0.0440, x54 = 0.1485
+     null A: conditional window fraction among null models at least as good (matched count; Wilson 95%):
+        n=1+sqrt6  norm (chi2 3.16, th23 41.64, overlap): [29] -> 0.172  [0.076, 0.345]
+        n=1+sqrt6  flip (chi2 4.03, th23 48.32, inside): [45] -> 0.178  [0.093, 0.313]
+        n=2.5      norm (chi2 4.42, th23 50.78, overlap): [58] -> 0.138  [0.072, 0.249]
+        n=2.5      flip (chi2 2.85, th23 39.19, outside): [24] -> 0.167  [0.067, 0.359]
+        n=3        norm (chi2 3.63, th23 45.38, inside): [36] -> 0.167  [0.079, 0.319]
+        n=3        flip (chi2 3.53, th23 44.59, inside): [33] -> 0.152  [0.067, 0.309]
+        n=4        norm (chi2 2.65, th23 37.69, outside): [22] -> 0.182  [0.073, 0.385]
+        n=4        flip (chi2 4.69, th23 52.23, overlap): [61] -> 0.131  [0.068, 0.238]
+     null A under the OLD (split-normal 1sigma) delta term, SAME draws (CSD chi2 from the new-delta fits re-evaluated is NOT available; use old-delta CSD fits below):
+     null B (N=6000): best 3 p_fit over all 16: n=4 norm eta+ p 0.0078; n=2.5 flip eta- p 0.0087; n=1+sqrt6 norm eta+ p 0.0102
+     null B: window-landing p_fit 0.0125, 0.0130, 0.0160, 0.0410, 0.0413, 0.0432; p_min 0.0125 x8 = 0.1000, x16 = 0.2000, x54 = 0.6750
+     null B: conditional window fraction among null models at least as good (matched count; Wilson 95%):
+        n=1+sqrt6  norm (chi2 3.16, th23 41.64, overlap): [61] -> 0.311  [0.209, 0.436]
+        n=1+sqrt6  flip (chi2 4.03, th23 48.32, inside): [96] -> 0.365  [0.275, 0.464]
+        n=2.5      norm (chi2 4.42, th23 50.78, overlap): [111] -> 0.396  [0.310, 0.489]
+        n=2.5      flip (chi2 2.85, th23 39.19, outside): [52] -> 0.231  [0.137, 0.361]
+        n=3        norm (chi2 3.63, th23 45.38, inside): [78] -> 0.372  [0.273, 0.483]
+        n=3        flip (chi2 3.53, th23 44.59, inside): [75] -> 0.360  [0.261, 0.473]
+        n=4        norm (chi2 2.65, th23 37.69, outside): [47] -> 0.213  [0.120, 0.349]
+        n=4        flip (chi2 4.69, th23 52.23, overlap): [120] -> 0.383  [0.301, 0.473]
+   NO IC24 (window (41.3, 49.9)): 5 window-landing fits
+     null A (N=12000): best 3 p_fit over all 16: n=4 norm eta+ p 0.0017; n=2.5 flip eta- p 0.0018; n=1+sqrt6 norm eta+ p 0.0023
+     null A: window-landing p_fit 0.0032, 0.0033, 0.0043, 0.0181, 0.0182; p_min 0.0032 x8 = 0.0260, x16 = 0.0520, x54 = 0.1755
+     null A: conditional window fraction among null models at least as good (matched count; Wilson 95%):
+        n=1+sqrt6  norm (chi2 2.44, th23 41.68, overlap): [28] -> 0.143  [0.057, 0.315]
+        n=1+sqrt6  flip (chi2 3.84, th23 48.26, inside): [51] -> 0.157  [0.082, 0.280]
+        n=2.5      norm (chi2 4.55, th23 50.80, overlap): [59] -> 0.136  [0.070, 0.245]
+        n=2.5      flip (chi2 1.99, th23 39.17, outside): [22] -> 0.182  [0.073, 0.385]
+        n=3        norm (chi2 3.18, th23 45.41, inside): [40] -> 0.150  [0.071, 0.291]
+        n=3        flip (chi2 3.00, th23 44.55, inside): [39] -> 0.154  [0.072, 0.297]
+        n=4        norm (chi2 1.63, th23 37.69, outside): [20] -> 0.150  [0.052, 0.360]
+        n=4        flip (chi2 5.01, th23 52.15, outside): [65] -> 0.138  [0.075, 0.243]
+     null A under the OLD (split-normal 1sigma) delta term, SAME draws (CSD chi2 from the new-delta fits re-evaluated is NOT available; use old-delta CSD fits below):
+     null B (N=6000): best 3 p_fit over all 16: n=4 norm eta+ p 0.0050; n=2.5 flip eta- p 0.0065; n=1+sqrt6 norm eta+ p 0.0095
+     null B: window-landing p_fit 0.0123, 0.0128, 0.0165, 0.0605, 0.0613; p_min 0.0123 x8 = 0.0987, x16 = 0.1973, x54 = 0.6660
+     null B: conditional window fraction among null models at least as good (matched count; Wilson 95%):
+        n=1+sqrt6  norm (chi2 2.44, th23 41.68, overlap): [57] -> 0.263  [0.166, 0.390]
+        n=1+sqrt6  flip (chi2 3.84, th23 48.26, inside): [99] -> 0.404  [0.313, 0.503]
+        n=2.5      norm (chi2 4.55, th23 50.80, overlap): [124] -> 0.387  [0.306, 0.475]
+        n=2.5      flip (chi2 1.99, th23 39.17, outside): [39] -> 0.154  [0.072, 0.297]
+        n=3        norm (chi2 3.18, th23 45.41, inside): [77] -> 0.325  [0.231, 0.435]
+        n=3        flip (chi2 3.00, th23 44.55, inside): [74] -> 0.311  [0.217, 0.423]
+        n=4        norm (chi2 1.63, th23 37.69, outside): [30] -> 0.000  [-0.000, 0.114]
+        n=4        flip (chi2 5.01, th23 52.15, outside): [130] -> 0.369  [0.291, 0.455]
+
+   DISCREPANCY TEST (null A, same draws): conditional fraction with the OLD delta term (CSD refit under it) vs the NEW one
+     NO IC19 n=2.5     norm (old-delta th23 50.59): old: chi2 32.94 [167] -> 0.132 | new: chi2 4.42 [58] -> 0.138
+     NO IC19 n=2.5     flip (old-delta th23 39.09): old: chi2 9.83 [37] -> 0.108 | new: chi2 2.85 [24] -> 0.167
+     NO IC19 n=3       norm (old-delta th23 45.19): old: chi2 20.33 [100] -> 0.130 | new: chi2 3.63 [36] -> 0.167
+     NO IC19 n=3       flip (old-delta th23 44.41): old: chi2 18.83 [95] -> 0.137 | new: chi2 3.53 [33] -> 0.152
+     NO IC19 n=1+sqrt6 norm (old-delta th23 41.41): old: chi2 13.61 [59] -> 0.119 | new: chi2 3.16 [29] -> 0.172
+     NO IC19 n=1+sqrt6 flip (old-delta th23 48.01): old: chi2 26.38 [138] -> 0.116 | new: chi2 4.03 [45] -> 0.178
+     NO IC19 n=4       norm (old-delta th23 37.39): old: chi2 7.38 [32] -> 0.094 | new: chi2 2.65 [22] -> 0.182
+     NO IC19 n=4       flip (old-delta th23 51.61): old: chi2 36.59 [194] -> 0.124 | new: chi2 4.69 [61] -> 0.131
+     NO IC24 n=2.5     norm (old-delta th23 50.73): old: chi2 11.39 [99] -> 0.141 | new: chi2 4.55 [59] -> 0.136
+     NO IC24 n=2.5     flip (old-delta th23 39.15): old: chi2 2.26 [20] -> 0.150 | new: chi2 1.99 [22] -> 0.182
+     NO IC24 n=3       norm (old-delta th23 45.35): old: chi2 6.09 [52] -> 0.135 | new: chi2 3.18 [40] -> 0.150
+     NO IC24 n=3       flip (old-delta th23 44.49): old: chi2 5.45 [46] -> 0.109 | new: chi2 3.00 [39] -> 0.154
+     NO IC24 n=1+sqrt6 norm (old-delta th23 41.62): old: chi2 3.57 [31] -> 0.161 | new: chi2 2.44 [28] -> 0.143
+     NO IC24 n=1+sqrt6 flip (old-delta th23 48.16): old: chi2 8.55 [73] -> 0.164 | new: chi2 3.84 [51] -> 0.157
+     NO IC24 n=4       norm (old-delta th23 37.69): old: chi2 1.63 [17] -> 0.118 | new: chi2 1.63 [20] -> 0.150
+     NO IC24 n=4       flip (old-delta th23 51.91): old: chi2 13.14 [112] -> 0.143 | new: chi2 5.01 [65] -> 0.138
+
+SOME CHECKS FAILED: ['null chi2_min 5/25/50% quantiles within 12% of the capture (both nulls)']  [736 s]
+# exit status: 1

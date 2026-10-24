@@ -1,0 +1,66 @@
+### drive-gauge-forcing — run capture 2026-07-30 (framing corrected post adversarial-verify wf_dd7ac1fd-dc8; numbers unchanged)
+### host: Darwin 25.5.0 arm64 | python: Python 3.13.7 | numpy: 2.4.4
+### cmd: python3 calculations/drive-gauge-forcing/drive_gauge_forcing.py
+
+============================================================================
+env: 3.13.7 | numpy 2.4.4
+drive-gauge-forcing — gauge the alignment drive; find what is forced + the scale
+============================================================================
+
+(A) GAUGE PRINCIPLE — apply a LOCAL orientation shift θ_i → θ_i + α_i
+    bare drive 𝓕[θ]  (no gauge field):  1148.168067 → 1136.205085   Δ = -11.9630
+    covariant 𝓕[θ, A] (A absorbs α):    1141.425252 → 1141.425252   Δ = +0.00e+00
+    -> the bare drive is NOT locally invariant; the covariant one IS (Δ=0.0).
+       IF we DEMAND local invariance (a postulate), a connection A is forced to
+       restore it — Weyl's gauge principle. NOTE: this is an algebraic IDENTITY
+       (D_μθ is built to absorb α), so Δ=0.0 verifies the construction is
+       correct, not a physical prediction. GATE: PASS
+
+(B) FIELD STRENGTH — F_□ = curl A (the plaquette / Wilson loop)
+    max|F_□ − F'_□| under the gauge transform: 1.78e-15
+    -> F_μν is gauge-invariant (to 1e-10): the forced kinetic term −¼F² is
+       well-defined. (Also an IDENTITY: F=curl A, curl(grad α)=0, so 1.8e-15 is
+       roundoff of an exact cancellation.) GATE: PASS
+
+(C) NOETHER — global shift symmetry ⇒ conserved current J^μ = D^μθ
+    max|∂_μ J^μ| (site divergence of the current at the relaxed solution): 3.80e-15
+    -> on a solution the Noether current is divergence-free (∂_μJ^μ=0 to 1e-6).
+       (This is the one non-trivial gate: stationarity of 𝓕 IS div J=0 — Noether
+       = the equation of motion.) GATE: PASS
+
+(D) SCALE-ENTRY — V(ρ)=λ(ρ²−v²)²; gauge mass m_A = g·v (Higgs mechanism)
+      v (VEV, by hand)   argmin_ρ V   m_A²(finite-diff)   g²v²(theory)   rel.err   m_A/v
+      v =   0.5           0.500           0.12250           0.1225   7.9e-09   0.7000
+      v =   1.0           1.000           0.49000           0.4900   7.9e-09   0.7000
+      v =   2.0           2.000           1.96000           1.9600   7.9e-09   0.7000
+      v =   5.0           5.000          12.25000          12.2500   7.9e-09   0.7000
+      v =  13.0          13.000          82.81000          82.8100   7.9e-09   0.7000
+    -> argmin_ρ = v for EVERY v (the vacuum manifold is v-parametrized; no
+       symmetry prefers any v). The finite-difference gauge mass reproduces
+       m_A = g·v; the scale enters ONLY through the hand-input v.
+       GATE (mass law m_A²=g²v²): PASS
+
+(E) SCALE-FREEDOM — the structure fixes the RELATION m_A = g·v, not the values:
+    m_A/v across all v: [0.7, 0.7, 0.7, 0.7, 0.7]  (all = g = 0.7, a HARDCODED
+    free input) -> m_A/v = g is a TAUTOLOGY of m_A=gv, NOT a prediction of g.
+    -> the structure determines NEITHER g NOR v. v is the sole DIMENSIONFUL
+       freedom; g and λ remain free dimensionless inputs (λ sets a second, Higgs,
+       mass whose ratio to m_A is also unfixed). No absolute scale emerges.
+
+============================================================================
+VERDICT: ALL GATES PASS.
+This is the standard Abelian-Higgs / compact-U(1) lattice gauge-Higgs result
+(gauge principle: Weyl 1929; photon mass: Higgs/London) — it derives NO new
+physics. Its honest content: the framework's drive 𝓕=∫½|∇θ|², IF its symmetry is
+demanded locally, LANDS ON the gauge principle — an EM-like (spin-1, U(1)) force —
+and locates the one dimensionful freedom at the Higgs VEV v, exactly where the
+Standard Model always puts it. It does not force a force from nothing, fix any
+coupling, or reach the scale; it names where the scale must enter.
+
+GRAVITY FIREWALL: this is the spin-1 (Maxwell-like) case ONLY. Gravity is the
+spin-2 / diffeomorphism case, HARDER and blocked by the Weinberg–Witten theorem
+(no emergent massless spin-2 from a theory with a Lorentz-covariant conserved
+stress tensor; GR evades it only via a covariantly-conserved pseudotensor). 'A
+force is forced' here MUST NOT slide into 'gravity is forced'. The graviton case
+is NOT shown and cannot be inferred from this U(1) success.
+============================================================================

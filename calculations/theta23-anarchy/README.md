@@ -6,13 +6,13 @@ date: 2026-10-23
 logged: 2026-10-23
 session: crew/flavor-obstruction-lab (calculator-6, item #41)
 authors: [CKR (direction), Claude (calculator-6, implementation)]
-status: ongoing (gate complete; scored run done for the runnable part: best-fit p_H on NuFIT 6.0, BF curve on Valencia 2020 grids; 3σ-box p_H pending)
+status: ongoing (gate complete; scored run done for the runnable part: best-fit p_H on NuFIT 6.0, BF curve on Valencia 2020 grids; 3σ-box p_H done on NuFIT 6.0 Table 1 ranges, item #54)
 version-context: "v0.27.1 → none (lab provenance only)"
-scripts: [anarchy_gate.py, anarchy_scored.py, validate-anarchy.py, anarchy_challenge.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt, run-2026-10-23-challenge.txt]
+scripts: [anarchy_gate.py, anarchy_scored.py, validate-anarchy.py, anarchy_challenge.py, anarchy_box.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt, run-2026-10-23-challenge.txt, run-2026-10-23-box.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Haar U(3) moments E|U_ij|² = 1/3, E|U_ij|⁴ = 2/(n(n+1)) = 1/6; bi-invariance of Haar; de Gouvêa–Murayama hep-ph/0301050 Eqs 6, 8–16, 18 and text (64% at sin²θ₁₃ = 0.05; CKM < 6e-6 from its Table I); de Gouvêa–Murayama arXiv:1204.1249 Eqs 3–9 and text (ε₃ = 0.054, P₃ᴷˢ = 44% at its Eq 2; > 24% inside 3σ, Fig 1); Schwetz–Tórtola–Valle arXiv:1108.1376v3 Table 1 (3σ ranges); Daya Bay arXiv:1203.1669 abstract (sin²2θ₁₃ = 0.092 ± 0.016 ± 0.005); the product-of-uniforms CDF vs scipy quadrature; scored run: Valencia 2020 grid checksums and nodes, evidence integrator vs closed forms (Gaussian L × truncated-normal prior; Gaussian L × Haar sin 2θ), prior normalizations]
-verdict: "GATE PASSED except one figure read-off: the statistic is reproduced exactly (64% → 0.6373, ε₃ 0.054478, 44% → 0.4437, CKM max 5.89e-6 < 6e-6) and is exactly a Haar p-value (MC fraction = P₃ᴷˢ within 4 se at four ε); dGM12's '> 24% inside 3σ' is NOT reproduced under our reading of its unlabelled Fig 1 edges (box minimum 0.2275; 24% needs a sin²θ₁₃ edge ≥ 0.0120). Statistic = three angles only, phases marginalized, no mass ratio, octant-blind. SCORED (item #45, reading revised #51): Haar is not disfavoured on the three-angle dGM statistic (p = 0.41–0.43: 0.410 / 0.427 / 0.412 / 0.419 at the NuFIT 6.0 NO IC19 / NO IC24 / IO IC19 / IO IC24 best fits); that statistic cannot detect closeness of θ₂₃ to 45° (exact 45° gives p_H 0.439–0.443); the Haar probability of θ₂₃ being this close to 45° is 0.122 / 0.059 / 0.125 / 0.101 (information, post hoc, not a registered trial). Known result (dGM12, 44% on 2012 data), reproduced and updated. The BF (Valencia 2020 2D χ², an unregistered substitution for NuFIT 6.0) is kept out of the verdict. 3σ-box p_H pending."
+verdict: "GATE PASSED except one figure read-off: the statistic is reproduced exactly (64% → 0.6373, ε₃ 0.054478, 44% → 0.4437, CKM max 5.89e-6 < 6e-6) and is exactly a Haar p-value (MC fraction = P₃ᴷˢ within 4 se at four ε); dGM12's '> 24% inside 3σ' is NOT reproduced under our reading of its unlabelled Fig 1 edges (box minimum 0.2275; 24% needs a sin²θ₁₃ edge ≥ 0.0120). Statistic = three angles only, phases marginalized, no mass ratio, octant-blind. SCORED (item #45, reading revised #51): Haar is not disfavoured on the three-angle dGM statistic (p = 0.41–0.43: 0.410 / 0.427 / 0.412 / 0.419 at the NuFIT 6.0 NO IC19 / NO IC24 / IO IC19 / IO IC24 best fits); that statistic cannot detect closeness of θ₂₃ to 45° (exact 45° gives p_H 0.439–0.443); the Haar probability of θ₂₃ being this close to 45° is 0.122 / 0.059 / 0.125 / 0.101 (information, post hoc, not a registered trial). Known result (dGM12, 44% on 2012 data), reproduced and updated. The BF (Valencia 2020 2D χ², an unregistered substitution for NuFIT 6.0) is kept out of the verdict. 3σ box (item #54, NuFIT 6.0 Table 1 independent 3σ ranges of sin²θ₁₂, sin²θ₁₃, θ₂₃): p_H ∈ [0.3526, 0.4847] (IC19 NO), [0.3547, 0.4868] (IC19 IO), [0.3583, 0.4859] (IC24 NO), [0.3621, 0.4880] (IC24 IO): Haar is not disfavoured on the dGM statistic anywhere in the box (min p = 0.353); the box maximum sits at θ₂₃ = 45°, the same blindness."
 canon: [none — lab provenance; draws on theta23-majorana-phase (μ–τ reflection fixes θ₂₃ = 45°, δ = ±90°, θ₁₂ and θ₁₃ free), theta23-sum-rules (PDG constructor and extract(), N_trials list), theta23-harmonic-frame (Mezzadri QR sampler, real case)]
 register: rigorous (numerical validation) for the gate; the scored question is not run
 ---
@@ -180,7 +180,7 @@ ln BF_joint by 1.69e-2 (NO), 6.29e-3 (IO): the systematic of the coarse δ grid.
 | IO IC24 | 0.04879 | 0.4187 | Haar is not disfavoured at p = 0.419 |
 
 N_trials = 1, so p_min × N_trials = 0.4099. P₂ᴷˢ(θ₁₃, θ₂₃), information only: 0.2725 / 0.2882 / 0.2744 / 0.2803.
-The 3σ-box range of p_H is **pending** (NuFIT 6.0 θ₁₂, θ₁₃ 3σ ranges not in our inputs). dGM12's "> 24% inside 3σ"
+The 3σ-box range of p_H, pending at #45, is now run: see "3σ-box p_H" below (item #54). dGM12's "> 24% inside 3σ"
 stays not reproduced (gate capture, box minimum 0.2275), recorded as is.
 
 **(2) BF_RA(σ) = Z_R/Z_A, Valencia 2020 2D χ², not NuFIT 6.0** (tabulated σ; the full 0.5° grid is in the capture):
@@ -239,6 +239,31 @@ in ln BF within 4 MC se + 5e-3 (max 0.33 of that band). Joint NO 0.437–1.287 a
 error of mine. I applied the data-regime formula 2s12² · 2min · 2(1 − c13⁴) to Haar draws. The general statistic
 folds each flat variable as 2 min(x, 1 − x), and the capture checks that the two forms are equal at every data
 point used (6.9e-18). The BF and p_H closed-form results were the same in that run.
+
+## 3σ-box p_H (item #54): `anarchy_box.py`, `run-2026-10-23-box.txt`
+
+Pre-registered (above): p_H over each variant's independent 3σ box, as dGM12 Fig 1. Inputs: NuFIT 6.0 Table 1,
+arXiv:2410.05380v2, transcribed from page images by the paper crew; copied unmodified to `data/nufit6/`
+(`PROVENANCE.md`; checksums verified by the script, 0 mismatches). Box variables: sin²θ₁₂ and sin²θ₁₃ 3σ ranges as
+printed, θ₂₃ 3σ range in degrees. ε₃ rises with sin²θ₁₂ and sin²θ₁₃ in these ranges and its θ₂₃ factor peaks at 45°
+(inside every window), so the minimum is at (low, low, θ₂₃ edge farthest from 45°) and the maximum at (high, high,
+45°); a dense scan of each box agrees (checks pass). The θ₁₂/θ₁₃ degree columns give the same box to ≤ 2e-4.
+
+| Variant | sin²θ₁₂ 3σ | sin²θ₁₃ 3σ | θ₂₃ 3σ (far edge) | p_H box | Reading |
+|---|---|---|---|---|---|
+| IC19 NO | 0.275–0.345 | 0.02023–0.02376 | 41.0–50.5 (50.5) | 0.3526–0.4847 | not disfavoured, min p = 0.353 |
+| IC19 IO | 0.275–0.345 | 0.02053–0.02397 | 41.4–50.6 (50.6) | 0.3547–0.4868 | not disfavoured, min p = 0.355 |
+| IC24 NO | 0.275–0.345 | 0.0203–0.02388 | 41.3–49.9 (49.9) | 0.3583–0.4859 | not disfavoured, min p = 0.358 |
+| IC24 IO | 0.275–0.345 | 0.0206–0.02409 | 41.5–49.8 (49.8) | 0.3621–0.4880 | not disfavoured, min p = 0.362 |
+
+Best fits from the sin² columns: 0.4096 / 0.4123 / 0.4276 / 0.4190, against 0.4099 / 0.4121 / 0.4273 / 0.4187 from the
+degree table used at #45 (rounding of the printed values). N_trials = 1; lowest box p_H = 0.3526.
+
+Reading (wording adopted at #51): Haar is not disfavoured on the three-angle dGM statistic anywhere in the NuFIT 6.0
+3σ box; that statistic cannot detect closeness of θ₂₃ to 45° (the box maximum is at exactly 45°); the θ₂₃-only Haar
+tail at the best fits (0.059–0.125) stays information. What this does not show: anything about the θ₂₃ tail over the
+box (not registered, not run), the mass ratio, or the octant; the box treats the ranges as independent, as dGM12 did,
+ignoring NuFIT correlations.
 
 ## Challenge edits (adversary-4, files/R2-D9-challenge.md; item #51): `anarchy_challenge.py`, `run-2026-10-23-challenge.txt`
 
@@ -341,6 +366,7 @@ pip install -r calculations/requirements.txt
 python3 calculations/theta23-anarchy/anarchy_gate.py
 python3 calculations/theta23-anarchy/anarchy_scored.py
 python3 calculations/theta23-anarchy/anarchy_challenge.py
+python3 calculations/theta23-anarchy/anarchy_box.py
 ```
 (Needs `calculations/theta23-sum-rules/sum_rules_gate.py` present: its `R`, `pdg_matrix`, `extract` are loaded by
 `ast`. Seed 20261023; about 12 s.)

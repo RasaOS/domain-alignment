@@ -1,0 +1,2 @@
+Source: crew flavor-obstruction-paper worktree analysis/data/, commit 2a25254 (theta12 columns added), transcribed from NuFIT 6.0 Table 1 (arXiv:2410.05380v2, JHEP 12 (2024) 216) by the paper literature members from page images. Copied by the manager 2026-10-23 for the lab (D7 line (a) on NuFIT, D9 3-sigma box, D12 refits). Not nu-fit.org downloads: nu-fit.org unreachable.
+Update 2026-10-23: nufit6_ranges.csv refreshed from paper commit 5cd2c19 (theta13, sin^2 theta13, dm21, dm3l columns per variant and ordering).

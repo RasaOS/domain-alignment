@@ -1,0 +1,39 @@
+# calculations run capture - topic: theta23-anarchy
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-anarchy/anarchy_box.py   (python3 = crew venv)
+
+# D9 3-sigma-box p_H on NuFIT 6.0 Table 1 ranges (dGM12 statistic)
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+
+GATE  data integrity and statistic
+  [PASS] nufit6 files match SHA256SUMS.txt: 0 mismatches
+  [PASS] statistic reproduces dGM12 Eq 2 central (44%): 0.4437
+  [PASS] four variant rows: IC19 w/o SK-atm NO, IC19 w/o SK-atm IO, IC24 with SK-atm NO, IC24 with SK-atm IO
+  [PASS] central values in ranges.csv match central.csv (theta12, theta13, theta23)
+
+BOX  p_H over the independent 3 sigma box, per variant
+  [PASS] IC19 NO: 45 deg inside the theta23 window, s12^2 < 1/2, c13^4 > 1/2 (monotonicity premises): theta23 [41.0, 50.5]
+  [PASS] IC19 NO: corner min/max = dense-scan min/max: scan 0.352640 / 0.484648
+  IC19 NO: s12^2 [0.275, 0.345], s13^2 [0.02023, 0.02376], theta23 [41.0, 50.5] (far edge 50.5): p_H box = [0.3526, 0.4847]  -> Haar is not disfavoured on the dGM statistic anywhere in the box (min p = 0.353)
+  [info] IC19 NO degree-column cross-check: box [0.3528, 0.4847]
+  [info] IC19 NO best fit: sin^2 columns p_H = 0.4096; degree columns p_H = 0.4099 (scored capture used degrees)
+  [PASS] IC19 IO: 45 deg inside the theta23 window, s12^2 < 1/2, c13^4 > 1/2 (monotonicity premises): theta23 [41.4, 50.6]
+  [PASS] IC19 IO: corner min/max = dense-scan min/max: scan 0.354691 / 0.486751
+  IC19 IO: s12^2 [0.275, 0.345], s13^2 [0.02053, 0.02397], theta23 [41.4, 50.6] (far edge 50.6): p_H box = [0.3547, 0.4868]  -> Haar is not disfavoured on the dGM statistic anywhere in the box (min p = 0.355)
+  [info] IC19 IO degree-column cross-check: box [0.3548, 0.4868]
+  [info] IC19 IO best fit: sin^2 columns p_H = 0.4123; degree columns p_H = 0.4121 (scored capture used degrees)
+  [PASS] IC24 NO: 45 deg inside the theta23 window, s12^2 < 1/2, c13^4 > 1/2 (monotonicity premises): theta23 [41.3, 49.9]
+  [PASS] IC24 NO: corner min/max = dense-scan min/max: scan 0.358331 / 0.485924
+  IC24 NO: s12^2 [0.275, 0.345], s13^2 [0.0203, 0.02388], theta23 [41.3, 49.9] (far edge 49.9): p_H box = [0.3583, 0.4859]  -> Haar is not disfavoured on the dGM statistic anywhere in the box (min p = 0.358)
+  [info] IC24 NO degree-column cross-check: box [0.3583, 0.4857]
+  [info] IC24 NO best fit: sin^2 columns p_H = 0.4276; degree columns p_H = 0.4273 (scored capture used degrees)
+  [PASS] IC24 IO: 45 deg inside the theta23 window, s12^2 < 1/2, c13^4 > 1/2 (monotonicity premises): theta23 [41.5, 49.8]
+  [PASS] IC24 IO: corner min/max = dense-scan min/max: scan 0.362083 / 0.487987
+  IC24 IO: s12^2 [0.275, 0.345], s13^2 [0.0206, 0.02409], theta23 [41.5, 49.8] (far edge 49.8): p_H box = [0.3621, 0.4880]  -> Haar is not disfavoured on the dGM statistic anywhere in the box (min p = 0.362)
+  [info] IC24 IO degree-column cross-check: box [0.3620, 0.4879]
+  [info] IC24 IO best fit: sin^2 columns p_H = 0.4190; degree columns p_H = 0.4187 (scored capture used degrees)
+  [info] lowest box p_H over the four variants: 0.3526; N_trials = 1
+
+SUMMARY: ALL CHECKS PASS
+# exit 0

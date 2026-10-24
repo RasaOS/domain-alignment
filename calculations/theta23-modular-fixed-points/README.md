@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-5, item #62 / R2-D10)
 authors: [CKR (direction), calculator-5 (implemented)]
 status: complete (gate #62; no scored run, no refit)
 version-context: "v0.27.1 -> none (calculation alone; no version bump)"
-scripts: [fixed_point_gate.py]
-runs: [run-2026-10-23.txt]
+scripts: [fixed_point_gate.py, validate-weinberg-tau-i.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy]
 ground-truth: [Feruglio 1706.08749 tau=i closed forms: Y ~ (1,1-sqrt3,-2+sqrt3), sin^2th12=(11-6sqrt3)/26, sin^2th23=(16-4sqrt3)/26, |Ue3|=(3-sqrt3)/6; constraint Y2^2+2Y1Y3=0; q-series Y1=1+12q+36q^2, Y2=-6q^(1/3)(1+7q), Y3=-18q^(2/3)(1+2q)]
 verdict: "Gate: D10 closes. G1 passes for the Weinberg-operator model (no coupling enters; the residual symmetry at tau=i fixes theta23 = 36.2 deg or 53.8 deg, outside every NuFIT 6.0 3-sigma window, with theta12 = 8.8 deg and a degenerate-pair spectrum). G2 fails: tau = i is the minimum only for a chosen discrete class (m=0, n!=0, P(j)=1) of the potential, which has free (m,n,P) data. No scored run is warranted."
@@ -134,6 +134,22 @@ departure of i). I did not re-derive the minima (reading only).
   statements, not a re-derivation of the minima.
 - **Not a verdict:** theta23 = 0.4862 from the S4 gCP fit lands in the window; per
   the family-wise rule that is not specialness without a null.
+
+## Independent reproduction (validator-6, item #63)
+
+`validate-weinberg-tau-i.py` (capture `run-2026-10-23-validate.txt`) uses a different route: the A4 level-3
+forms from Borwein cubic-theta lattice sums (Y1 = a^2, Y2 = -2ac, Y3 = -2c^2), not the eta log-derivatives, with
+the Ex. 1 matrix re-read from the TeX of 1706.08749. Agreement: Y(i)/Y1 vs (1, 1-sqrt3, -2+sqrt3) to 4.4e-16;
+the lattice forms vs the paper's q-series at tau = 0.31+0.97i to 2.1e-7 (series truncation), constraint 2.8e-17;
+m_nu(i) obeys S^T m S = -m (paper's rho(S)) to 1.1e-15; eigenvalues exactly (-(3 sqrt3-3), 0, +(3 sqrt3-3)) Y1,
+so |m1| = |m2|, m3 = 0, dm2_sol = 0; s13^2 = 0.04465820, s12^2 = 0.02337289 (theta12 = 8.794 deg),
+s23^2 = 0.34891526 / 0.65108474 (theta23 = 36.206 / 53.794 deg), all equal to the closed forms to the 8 printed
+digits. A complex rescaling of m_nu (the v_u^2/Lambda factor) leaves the angles unchanged (5 values), so no
+coupling enters; both values lie outside all four NuFIT 6.0 windows (CSV rows re-read). The calculator's
+script was also re-run; its output matches run-2026-10-23.txt line for line. Citations checked in the TeX:
+1706.08749 matrix and footnote values, 1905.11970 sin(delta) = sin(alpha21) = sin(alpha31) = 0 at CP-conserving
+tau (L1356), 2201.02020 "simplest choice P(j) = 1" (L720). Not reproduced: G2 minima (reading only, as stated);
+the Ex. 2/3 sweeps and the S4 gCP table (not covered by this check).
 
 ## Canon disposition
 

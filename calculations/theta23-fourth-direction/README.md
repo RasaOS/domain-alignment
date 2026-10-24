@@ -178,7 +178,7 @@ d enters PART B only). The capture is the run after those fixes.
 
 **Verdict.** D4 fails as a data-fixed θ23 mechanism: (a) exactly for mass-state operators, (b) via the free x, and the operator that works as a frame-setter does not beat a random frame. The "alive" condition (a non-inert operator oriented by measured fourth-column elements with a null fraction above 2× random) is not met.
 
-**Open questions for Chazz:** *is η in the relational class, and does the theory define H_e on the sterile direction (x)?*
+**Open questions for Chazz** (reworded, see Review edits item 1): *does a multi-state seesaw η (rank > 1) belong to the relational class, and does the theory define H_e on the sterile direction (x)?*
 
 **Independent reproduction (validator-2, item #33; scope: the gate + PART A, per the lead's note; PART B and C4
 not reproduced).** `validate-t4.py` (`run-2026-10-23-t4-validate.txt`, exit 0, all checks PASS) imports no
@@ -241,6 +241,29 @@ order m_τ² or larger, which is a choice and not an input. Logged with the exis
    trimmed scope). The ‖Q_act‖/‖ε-term‖ ratios (median 16–23× at m4² = 1 eV²; 5–95%: 0.8–54×), the 3σ-window fractions
    (A3 0.0756–0.0999, A2 0.0524–0.1040, random 0.0927–0.1066; ratios 0.57–1.03), and the θ₁₂′/θ₁₃′ shifts rest on my
    run alone. PART A (A1–A3, C1–C3, B2, B3 identities) was reproduced in exact arithmetic by the validator.
+
+## Review edits (item #50, from adversary-4's challenge `R1-T4-challenge`; captures untouched)
+
+Citations below come from the challenge and are **unfetched**; they are marked (unverified).
+
+1. **η in 3+1.** By the gate's own identity N N† = 1 − |u4⟩⟨u4| (exact), with N = (1 − η/2)·U_unit and η Hermitian, the polar decomposition gives
+   1 − η/2 = (N N†)^{1/2}, so η = 2(1 − √(1 − |u4|²)) |û4⟩⟨û4| ≈ |u4⟩⟨u4|: **rank one along u4**. Its compression on E is P_E u4 u4ᵀ P_E = Q_act/m4², so
+   η's E-frame is exactly the Q_act frame PART B tested (eigenvector P_E u4). In 3+1 no Y_ν is needed. The Chazz question is reworded
+   accordingly: *the 3+1 η adds nothing beyond Q_act; does a multi-state seesaw (rank > 1 η) belong in the relational class,
+   and does the theory define H_e on the sterile direction (x)?* This algebra is by hand from the identity, not a new run.
+2. **x and the natural H_e(4).** For a gauge singlet with no charged partner the structure-given extension is H_e ⊕ 0, i.e. x = 0
+   (a reading, Chazz can overrule). At x = 0 ψ₀ is definite and set by H_e and the sterile content of E, a functional of (H_e, H_ν) in 4D;
+   (b) then rests on T0's relational-class result, not on x being free. The x scan stays a sensitivity illustration only.
+3. **PART B is a consistency check, not a scored test.** θ₂₃′ is read from label-level N columns (not measurable at ε = 0),
+   and the same picked frame moves θ₁₃′ by +7.6 to +19.1° (median, option A3) against data θ₁₃ ≈ 8.5°. If the labels are physical the frame is excluded by θ₁₃
+   regardless of θ₂₃′; if not, a window score compares a label to data. The 2×-random threshold therefore decides nothing. The A2/random = 0.57–0.63 deficit at δ = 180 in every variant is a structured feature, not interpreted here.
+4. **Operators.** C5 already shows any Hermitian operator that is not a function of H_ν orients E with its own frame, so (a) is not the obstruction
+   for general operators; the question is which operator is *measured*. Candidates named by the challenge, acting on propagation rather than the vacuum frame and bounded near zero
+   (matter NSI ε_αβ; the non-unitarity-induced zero-distance terms; degenerate with the θ₂₃ octant): cite once verified (unverified).
+5. **The PrGlo17 box** is an exploratory non-null region: that fit is in appearance/disappearance tension (Dentler et al. 2018, unverified) and its |U_τ4|² edge 0.071 exceeds the IceCube 2024 range quoted in the pre-registration (0.035–0.057).
+   PART B magnitudes depend on the box.
+6. **PART A is standard 3+1 non-unitarity bookkeeping** (N N† = 1 − |u4⟩⟨u4|, the SBL limit, the four-column parametrization; Antusch et al. hep-ph/0607020 and
+   Fernández-Martínez et al. hep-ph/0703098, unverified). A1 is the one-line statement that a projector orthogonal to E vanishes on E; A2 is the T0 frame-label fact in 4D.
 
 ## Canon disposition
 

@@ -8,11 +8,11 @@ session: crew/flavor-obstruction-lab (calculator-6, item #41)
 authors: [CKR (direction), Claude (calculator-6, implementation)]
 status: ongoing (gate complete; scored run done for the runnable part: best-fit p_H on NuFIT 6.0, BF curve on Valencia 2020 grids; 3σ-box p_H pending)
 version-context: "v0.27.1 → none (lab provenance only)"
-scripts: [anarchy_gate.py, anarchy_scored.py, validate-anarchy.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt]
+scripts: [anarchy_gate.py, anarchy_scored.py, validate-anarchy.py, anarchy_challenge.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt, run-2026-10-23-challenge.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [Haar U(3) moments E|U_ij|² = 1/3, E|U_ij|⁴ = 2/(n(n+1)) = 1/6; bi-invariance of Haar; de Gouvêa–Murayama hep-ph/0301050 Eqs 6, 8–16, 18 and text (64% at sin²θ₁₃ = 0.05; CKM < 6e-6 from its Table I); de Gouvêa–Murayama arXiv:1204.1249 Eqs 3–9 and text (ε₃ = 0.054, P₃ᴷˢ = 44% at its Eq 2; > 24% inside 3σ, Fig 1); Schwetz–Tórtola–Valle arXiv:1108.1376v3 Table 1 (3σ ranges); Daya Bay arXiv:1203.1669 abstract (sin²2θ₁₃ = 0.092 ± 0.016 ± 0.005); the product-of-uniforms CDF vs scipy quadrature; scored run: Valencia 2020 grid checksums and nodes, evidence integrator vs closed forms (Gaussian L × truncated-normal prior; Gaussian L × Haar sin 2θ), prior normalizations]
-verdict: "GATE PASSED except one figure read-off: the statistic is reproduced exactly (64% → 0.6373, ε₃ 0.054478, 44% → 0.4437, CKM max 5.89e-6 < 6e-6) and is exactly a Haar p-value (MC fraction = P₃ᴷˢ within 4 se at four ε); dGM12's '> 24% inside 3σ' is NOT reproduced under our reading of its unlabelled Fig 1 edges (box minimum 0.2275; 24% needs a sin²θ₁₃ edge ≥ 0.0120). Statistic = three angles only, phases marginalized, no mass ratio, octant-blind. SCORED (item #45): Haar is not disfavoured at p = 0.410 / 0.427 / 0.412 / 0.419 (NuFIT 6.0 NO IC19 / NO IC24 / IO IC19 / IO IC24 best fits); BF of a μ–τ-reflection-centred prior over Haar on Valencia 2020 2D χ² (not NuFIT 6.0), σ 0.5–10°: joint (θ₂₃, δ) NO 0.44–1.29, IO 1.02–8.15; θ₂₃-only 0.59–3.53 (NO), 0.44–3.51 (IO); 3σ-box p_H pending."
+verdict: "GATE PASSED except one figure read-off: the statistic is reproduced exactly (64% → 0.6373, ε₃ 0.054478, 44% → 0.4437, CKM max 5.89e-6 < 6e-6) and is exactly a Haar p-value (MC fraction = P₃ᴷˢ within 4 se at four ε); dGM12's '> 24% inside 3σ' is NOT reproduced under our reading of its unlabelled Fig 1 edges (box minimum 0.2275; 24% needs a sin²θ₁₃ edge ≥ 0.0120). Statistic = three angles only, phases marginalized, no mass ratio, octant-blind. SCORED (item #45, reading revised #51): Haar is not disfavoured on the three-angle dGM statistic (p = 0.41–0.43: 0.410 / 0.427 / 0.412 / 0.419 at the NuFIT 6.0 NO IC19 / NO IC24 / IO IC19 / IO IC24 best fits); that statistic cannot detect closeness of θ₂₃ to 45° (exact 45° gives p_H 0.439–0.443); the Haar probability of θ₂₃ being this close to 45° is 0.122 / 0.059 / 0.125 / 0.101 (information, post hoc, not a registered trial). Known result (dGM12, 44% on 2012 data), reproduced and updated. The BF (Valencia 2020 2D χ², an unregistered substitution for NuFIT 6.0) is kept out of the verdict. 3σ-box p_H pending."
 canon: [none — lab provenance; draws on theta23-majorana-phase (μ–τ reflection fixes θ₂₃ = 45°, δ = ±90°, θ₁₂ and θ₁₃ free), theta23-sum-rules (PDG constructor and extract(), N_trials list), theta23-harmonic-frame (Mezzadri QR sampler, real case)]
 register: rigorous (numerical validation) for the gate; the scored question is not run
 ---
@@ -240,9 +240,74 @@ error of mine. I applied the data-regime formula 2s12² · 2min · 2(1 − c13�
 folds each flat variable as 2 min(x, 1 − x), and the capture checks that the two forms are equal at every data
 point used (6.9e-18). The BF and p_H closed-form results were the same in that run.
 
+## Challenge edits (adversary-4, files/R2-D9-challenge.md; item #51): `anarchy_challenge.py`, `run-2026-10-23-challenge.txt`
+
+All new numbers below are **information, post hoc, not registered trials** (D9 N_trials stays 1). Earlier captures
+are untouched. The new capture exits 0; it reproduces the scored joint BF at σ = 0.5/1/3/10 to 1.1e-5 rel.
+
+**(1) p_H is blind to closeness to 45°.** dGM12 Eq 5 enters θ₂₃ as 2 min(sin²θ₂₃, cos²θ₂₃), which is largest (most
+typical) at exactly 45°, so more maximal data score *higher*. The θ₂₃-only Haar tail that asks the R2 question,
+P_H(|sin²θ₂₃ − ½| ≤ observed) = 2|sin²θ₂₃ − ½| (sin²θ₂₃ flat under Haar; checked against the Haar U(3) sampler,
+max 1.61 se):
+
+| Variant | θ₂₃ | θ₂₃ tail P_H | p_H observed | p_H with θ₂₃ = 45.000° |
+|---|---|---|---|---|
+| NO IC19 | 48.5° | 0.1219 | 0.4099 | 0.4391 |
+| NO IC24 | 43.3° | 0.0593 | 0.4273 | 0.4412 |
+| IO IC19 | 48.6° | 0.1253 | 0.4121 | 0.4423 |
+| IO IC24 | 47.9° | 0.1011 | 0.4187 | 0.4428 |
+
+None of the four tails is below 0.05; NO IC24 is nearest, at 0.0593.
+
+**(2) Reading, reworded.** Haar is not disfavoured on the three-angle dGM statistic (p = 0.41–0.43); that statistic
+cannot detect closeness of θ₂₃ to 45°; the Haar probability of θ₂₃ being this close to 45° is 0.059–0.125
+(information, not a registered trial). This replaces the earlier reading "on this statistic, no orientation
+mechanism is required by the data" for the R2 question: a world with θ₂₃ = 45.000° would get the same p_H reading.
+
+**(3) BF data source: declared deviation.** The pre-registration named NuFIT 6.0 (2D table, else the product of the
+NuFIT 1D profiles). The run used Valencia 2020 grids, neither registered option: an **unregistered substitution**.
+Valencia's θ₂₃ best fits (49.26° NO, 49.46° IO, both upper octant) differ from the NuFIT variants (43.3–48.6°), and
+a reflection-centred prior gains most where θ₂₃ is close to 45°, so a NuFIT-based BF could differ materially (not
+computed). The BF is therefore **out of the verdict** until a NuFIT-based likelihood exists; the curves stay in the
+record as information.
+
+**(4) Hyperprior-marginal BF; the family is not nested with Haar.** Quoting the max over σ and its argmax is a
+hyperparameter maximisation, biased up; the argmax is dropped from the verdict. Summary over a stated hyperprior,
+σ log-uniform on [0.5°, 10°] (Valencia 2020 2D χ², not NuFIT 6.0; half-resolution |Δ ln BF| ≤ 4.9e-6):
+
+| Ordering | BF joint (θ₂₃, δ) | BF θ₂₃-only |
+|---|---|---|
+| NO | 0.8949 | 2.0865 |
+| IO | 4.6349 | 2.0051 |
+
+The H_R family is not nested with Haar: as σ → ∞ it tends to uniform in θ₂₃, not to Haar's sin 2θ₂₃, so the
+large-σ baseline is 0.6431 (NO) / 0.6432 (IO) on the θ₂₃-only line (validator: ≈ 0.64), not 1. Part of the curve's
+shape is that change of measure, not the centring.
+
+**(5) The δ prior puts half its mass on +90°**, which is outside all four NuFIT δ 3σ ranges (manager ruling,
+R2-plan.md). That is the registered model (reflection does not pick the sign of δ), but it caps the joint BF near
+half the one-peak value. One-peak (δ ~ N(270°, σ)) variant, information: NO 0.8759–2.5689, IO 2.0332–15.4759 over
+the tabulated σ (capture), against the registered two-peak 0.4380–1.2865 and 1.0166–7.7379 there.
+
+**(6) Known result; literature.** p_H is dGM12's result (44% on 2012 data) updated to 41–43%: known, reproduced and
+updated, not new. Anarchy-vs-structure papers, existence and authors checked on the arXiv abstract pages
+2026-10-23, **content not read** (conclusions unverified): Hall–Murayama–Weiner hep-ph/9911341 "Neutrino Mass
+Anarchy"; Haba–Murayama hep-ph/0009174 "Anarchy and Hierarchy"; Espinosa hep-ph/0306019 "Anarchy in the neutrino
+sector?"; Altarelli–Feruglio–Masina–Merlo arXiv:1207.0587 "Repressing Anarchy in Neutrino Mass Textures";
+Bergstrom–Meloni–Merlo arXiv:1403.4528 "A Bayesian comparison of U(1) lepton flavour models"; Lu–Murayama
+arXiv:1405.0547 "Neutrino Mass Anarchy and the Universe". Two corrections to the challenge's memory list: 1405.1069
+is an unrelated paper (tunnel-junction fabrication), the Lu–Murayama paper is 1405.0547; the 1403.4528 authors are
+Bergstrom–Meloni–Merlo.
+
+**(7) Mass ratio.** The statistic has no mass input, so p_H is a test of Haar-distributed *mixing*, not of anarchy:
+anarchy's known pressure point, the hierarchy Δm²₂₁/Δm²₃₁, is not tested here. "Haar is not disfavoured" is not
+"anarchy is not disfavoured". (The challenge's point that the omission does not bias θ₂₃, eigenvectors of a
+unitarily invariant ensemble being Haar and independent of eigenvalues, is from memory and not checked here.)
+
 **Interpretation (scored).** What the numbers show: with the dGM statistic, the NuFIT 6.0 best-fit angles are typical
 of a Haar-random U(3): p_H = 0.41–0.43 in all four variants, slightly below the 44% dGM12 found on 2012 data. Read
-per the pre-registration: on this statistic, no orientation mechanism is required by the data. The BF curve on the
+per the pre-registration this was "no orientation mechanism is required by the data"; that reading is withdrawn for
+the R2 question by the challenge edits (2) above. The BF curve on the
 Valencia 2020 grids: for NO the joint (θ₂₃, δ) BF stays within 0.44–1.29 at every width, so neither prior is
 preferred; for IO it reaches 8.15 at σ = 4°, driven by δ (Valencia IO δ = 288°, near the reflection value 270°;
 the θ₂₃-only line alone peaks at 3.51). θ₂₃ alone gives at most 3.53 in favour of a reflection-centred prior.
@@ -275,6 +340,7 @@ None. No `content/` file touched. Lab provenance only; no version change.
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-anarchy/anarchy_gate.py
 python3 calculations/theta23-anarchy/anarchy_scored.py
+python3 calculations/theta23-anarchy/anarchy_challenge.py
 ```
 (Needs `calculations/theta23-sum-rules/sum_rules_gate.py` present: its `R`, `pdg_matrix`, `extract` are loaded by
 `ast`. Seed 20261023; about 12 s.)

@@ -8,11 +8,11 @@ session: crew/flavor-obstruction-lab (calculator-4, items #25 gate and #27 T3b q
 authors: [CKR (direction), calculator-4 (implemented)]
 status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [harmonic_frame_gate.py, frame_lib.py, t3b_question.py, pattern_angle_coincidence.py, validate-t3b-question.py, validate-t3b-window.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-t3b.txt, run-2026-10-23-pattern.txt, run-2026-10-23-t3b-validate.txt, run-2026-10-23-t3b-window.txt]
+scripts: [harmonic_frame_gate.py, frame_lib.py, t3b_question.py, pattern_angle_coincidence.py, validate-t3b-question.py, validate-t3b-window.py, t3b_le_null.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-t3b.txt, run-2026-10-23-pattern.txt, run-2026-10-23-t3b-validate.txt, run-2026-10-23-t3b-window.txt, run-2026-10-23-t3b-le.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [T3b: θ_min(r*) = 0; single-axis and dense-Haar upper bounds; full diagonalisation closed form min over signed permutations t(U P S); θ_joint closed form min_α arccos|U_α2| (exact: M₁₂ = M₂₃ = 0 ⇔ ν₂ a Q-eigenvector); an independent 3000-axis ray-scan global minimum; GATE: Haar measure on SO(3) has rotation-angle density (1 − cos t)/π on [0, π], CDF (t − sin t)/π, mean π/2 + 2/π, E[t²] = π²/3 + 2; uniform unit quaternions and sign-fixed QR of a Gaussian matrix both sample Haar; Haar measure is left-invariant; for an SO(2)-conjugation-invariant 2×2 symmetric ensemble the eigenframe angle mod 90° is uniform; T3's closed-form r* = −U_μ2U_μ3/(U_τ2U_τ3) and its χ(r) (calculations/theta23-harmonic-label/); T0's frame-rotation table (calculations/theta23-premise-check/run-2026-10-23.txt:145-162)]
-verdict: "Gate passed. T3b fails as a data-fixed θ₂₃ mechanism. (b) fails by construction: the frame R is a free SO(3) input (question logged for Chazz). No label is special. Every r on the symmetric-residue grid needs a tilt θ_min ≤ 43°, so F < 0.05 holds for 100% of the grid (the pre-registered F yardstick does not discriminate). The small-denominator r sit at grid percentiles 0.08–1.00. Every 3σ divisor-angle coincidence has look-elsewhere ≥ 0.133; the one 1σ hit below 5% (r = 3/2, NO IC19, δ 180, 360°/46, LE 0.016) is a single-variant hit among 52 tests. Exact: aligning ν₂–ν₃ and the solar pair together means ν₂ is a Q-eigenvector, so θ_joint = min_α arccos|U_α2| = 47.2–52.2°, independent of the labels."
+verdict: "Gate passed. T3b fails as a data-fixed θ₂₃ mechanism. (b) fails by construction: the frame R is a free SO(3) input (question logged for Chazz). F < 0.05 holds for 100% of the grid (every θ_min ≤ 43°), so the pre-registered F yardstick does not discriminate. The within-grid percentile (small r at 0.08–1.00) is a consistency check that re-expresses T3's r*, not a data null: no small-r label is below the 8th grid percentile under counting measure. 360°/d-angle test (any 360/d with d ≤ 60, not divisors of 360; no context fixes the set): on θ_min's own null, 1σ hits are 11 observed vs 9.6 expected (θ_min, 26 tests) and 11 vs 21.9 (all 52 tests, all NO IC19, no cross-variant replication); 3σ 208 of 208 vs 187 expected. No coincidence beats chance (run-2026-10-23-t3b-le.txt). Known: aligning ν₂–ν₃ and the solar pair together means ν₂ is a Q-eigenvector, the residual-symmetry-fixes-one-column statement (King–Luhn 1301.1340, being verified by the paper crew); θ_joint = min_α arccos|U_α2| = 47.2–52.2°, independent of the labels. Real δ ∈ {0, 180} only."
 canon: [drew from calculations/theta23-harmonic-label/ (T3: r*, χ(r), functions reused by AST load via frame_lib.py), calculations/theta23-premise-check/ (T0 frame-label table); test design from files/R1-plan.md "T3b = D3b"; no content/ change]
 register: rigorous for the gate and for T3b PART 0 (closed forms, ray-scan global check) and the θ_joint closed form; exploratory for the T3b null comparisons (label grid, divisor set d ≤ 60 and F yardstick are choices); the T3b test design (external frame R, minimal angle, Haar null) is the manager's operationalization in R1-plan.md plus this record's pre-registration, not canon
 ---
@@ -228,9 +228,18 @@ example, 2/3 gives 7.18° at δ 0 and 22.31° at δ 180 for NO IC19, while 3/2 g
 10.0–10.3 / 33.8–36.6 / 39.6–42.3 / 41.3–42.9°. The share with F < 0.05 is
 **1.0000 in every cell**, and the share below 1° is 0.009–0.010. The small-r
 percentiles within the grid run 0.08–1.00. The lowest are 2/3 (δ 0) and 3/2
-(δ 180), both at 0.083.
+(δ 180), both at 0.083. *Consistency check: this re-expresses T3's r\*, not a data null* (#49, adversary-4 item 3).
+θ_min ranks with the projective distance |w − w\*| of the label direction (w = atan r) from T3's r\*. Spearman ρ is
+0.79–0.99 over all 1111 r and 0.97–0.998 over r > 0, in all 8 cells (`run-2026-10-23-t3b-le.txt`). So a low percentile
+means "near r\*", which is the unitarity identity of T3 (`theta23-harmonic-label/`, #28). The percentile also uses
+counting measure over the symmetric-residue grid. The reading is "no small-r label is below the 8th grid percentile
+under counting measure", not "no label is special" against data. A real data null (fixed r, Haar data frame) was not
+run.
 
-**Divisor angles (e), d = 2..60.**
+**360°/d angles (e), d = 2..60.** Here "divisor angle" means any 360°/d with d ≤ 60, not divisors of 360. No
+context fixes this set (projector-context rule; the hits include 360/46, /49, /50, /23, /13, /17, /25, /7, none of
+which divides 360). The LE values in this list use the record's original measure (uniform on [0°, 180°]). They are
+superseded by the support/null values below.
 - 3σ: every small r has a 360°/d inside its θ_min spread in every cell (spreads
   0.67–8.72°). Look-elsewhere is 0.133–0.518, so no coincidence beats chance.
 - θ_joint 3σ: hits 360°/7 with LE 0.43–0.46.
@@ -239,6 +248,34 @@ percentiles within the grid run 0.08–1.00. The lowest are 2/3 (δ 0) and 3/2
   δ 180: θ_min ∈ [7.795, 7.844]° contains 360°/46 = 7.826°, LE 0.016. The same r
   at 3σ in the other variants has LE 0.133–0.142.
 - θ_joint 1σ: 0 hits.
+
+**Look-elsewhere recomputed (#49, adversary-4 items 1–2; `t3b_le_null.py`, `run-2026-10-23-t3b-le.txt`).** θ_min never
+leaves [0°, 43°], and 360°/d is dense there, so uniform on [0°, 180°] understates the chance rate. LE is now computed
+for **every** test, hit or not, under three measures:
+- U180: the original measure, uniform on [0°, 180°];
+- SUPP: uniform on the support, [0, the cell's grid max of θ_min] for θ_min and [0, arccos(1/√3)] for θ_joint;
+- NULL: θ_min's empirical distribution over the cell's 1111-r grid, and for θ_joint a Haar data frame
+  (min_α arccos|U_α2|, 10⁶ draws).
+
+The expected count is the sum of LE over all tests:
+
+| tests | observed hits | expected U180 | SUPP | NULL |
+|---|---|---|---|---|
+| 1σ θ_min (26, NO IC19 only) | 11 | 3.94 | 13.18 | 9.59 |
+| 1σ θ_joint (26) | 0 | 4.67 | 12.97 | 12.33 |
+| 1σ all (52) | 11 | 8.61 | 26.15 | 21.92 |
+| 3σ θ_min (104) | 104 | 36.67 | 87.15 | 84.18 |
+| 3σ θ_joint (104) | 104 | 45.70 | 97.48 | 103.10 |
+
+The earlier "about 1.5 expected" summed LE over the 11 hits only. Over all tests, the observed counts sit at or
+below chance under the support and null measures.
+
+**The r = 3/2, δ 180, 1σ test** ([7.795, 7.844]°, contains 360°/46):
+- LE is 0.016 (U180), 0.060 (SUPP) and 0.029 (NULL). It is the only one of the 52 1σ tests with LE_NULL < 0.05,
+  where the 52 tests have 21.9 expected hits.
+- The same r at 3σ ([7.102, 7.846]°) contains 360/46, /47, /48, /49 and /50 together.
+- Every 1σ test is NO IC19, the only 1σ window relayed, so no cross-variant replication is possible.
+- "LE 0.016" is withdrawn from the verdict.
 
 ## T3b: interpretation
 
@@ -252,10 +289,11 @@ percentiles within the grid run 0.08–1.00. The lowest are 2/3 (δ 0) and 3/2
    generically close to any point, so F against a fixed point overstates
    specialness. The informative comparison is the within-grid percentile. No small
    r is below 0.083.
-3. **No divisor-angle coincidence survives look-elsewhere across variants.** The
-   single 1σ hit (r = 3/2, δ 180, 360°/46, LE 0.016) comes from one variant out of
-   52 1σ tests, against an expected count of about 1.5 coincidences. At 3σ its LE is
-   ≥ 0.133.
+3. **No 360°/d-angle coincidence beats chance.** On θ_min's own null, the 1σ hits are 11 observed against 9.6
+   expected for θ_min (26 tests) and 21.9 for all 52 tests. The single test with LE_NULL < 0.05 (r = 3/2, δ 180,
+   360°/46, LE_NULL 0.029, SUPP 0.060) is one of 52, all NO IC19, with no cross-variant replication possible. At
+   3σ the same r contains five consecutive 360/d. (The earlier "LE 0.016" and "expected about 1.5" used uniform
+   [0, 180] and summed over hits only: superseded, `run-2026-10-23-t3b-le.txt`.)
 
 Verdict: **fails as a data-fixed θ₂₃ mechanism** on (b). The "alive" condition
 (F < 0.05 in all four variants and a divisor match at LE < 5%) is not met on the
@@ -265,14 +303,20 @@ divisor leg, and its F leg is vacuous.
 - **Joint alignment carries no label information.** M₁₂ = M₂₃ = 0 exactly when ν₂
   is an eigenvector of Q. The minimal frame then rotates a label axis onto ν₂, with
   angle min_α arccos|U_α2|. That fixes ν₂ as an eigenvector and leaves the ν₁–ν₃
-  frame free. Its size (47–52°) is set by the data's |U_α2|.
+  frame free. Its size (47–52°) is set by the data's |U_α2|. *Known result:* a Hermitian Q with ν₂ as an
+  eigenvector generates a residual Z₂ that fixes one column of the mixing matrix. This is the
+  residual-symmetry-fixes-one-column statement of direct flavor models (King–Luhn, arXiv:1301.1340 §3; being
+  verified by the paper crew). θ_joint = arccos(1/√3) = 54.74° for every α exactly when |U_α2| = 1/√3 for all α,
+  i.e. TM2 (trimaximal ν₂). That pattern is scored in R2 D7 (`calculations/theta23-sum-rules/`, AR Eqs 10/14).
 - **Positive r needs less tilt than negative r** (7–36° vs 33–43°). At R = 1 the
   data needs r* ≈ 0.82 (δ 0) or 1.22 (δ 180), so r = 2/3 and 3/2 sit nearest.
 
 **What they do not show:**
 - Any frame the canon might fix. A canon R is scored once, not minimised.
-- Complex δ is not scored. The NuFIT values are relayed. The divisor set d ≤ 60 is
-  a choice; d is not tied to any context's cycle (D₃₆₀ rule: angles only).
+- Complex δ is not scored. The IO rows (data δ 285°/274°) and NO IC24 (212°) are scored at δ ∈ {0°, 180°} only,
+  32–95° from their data δ, as in T3. Generalized CP / μ–τ reflection (δ = ±90°, θ₂₃ = 45°) is unreachable in
+  this real case; it is covered by T2 (`theta23-majorana-phase/`). The NuFIT values are relayed. The 360°/d set
+  with d ≤ 60 is a choice, not tied to any context's cycle (projector-context rule: angles only, not D₃₆₀).
 - The PART 3 grid minima rest on SLSQP with structural and grid starts. The global
   ray-scan check covered the 13 small r in one cell (NO IC19, δ 0), not all 1111 r
   in all cells.
@@ -283,7 +327,9 @@ In direct flavor-model building a residual symmetry fixes pattern angles
 (`run-2026-10-23-pattern.txt`, parses the PART 2 intervals of the t3b capture) asks
 which 3σ/1σ θ_min and θ_joint intervals contain TBM arcsin(1/√3) = 35.2644°, GR
 arctan(1/φ) = 31.7175°, 45°, arccos(1/√3) = 54.7356° or arcsin(1/3) = 19.4712°:
-31 of 208 intervals (0.149). Every hit is TBM or GR, in θ_min at negative r
+31 of 208 intervals (0.149). **That rate is at or below chance** (#49, item 5; `run-2026-10-23-t3b-le.txt`). Centring
+each 3σ interval, at its own width, on the NULL distribution gives 94.75 expected hits over the 208: 34.33 for
+θ_min against the 31 observed, and 60.42 for θ_joint against 0 observed. Every hit is TBM or GR, in θ_min at negative r
 (−1/2, −1/3, −2/3, −1, −2, −3, −3/2) and at r = 3, 1/3 depending on cell. This is a
 coincidence between a required rotation angle and a mixing-angle value; this record
 does not claim they are related. King-Luhn (arXiv:1301.1340) is being verified by the
@@ -336,3 +382,17 @@ python3 calculations/theta23-harmonic-frame/harmonic_frame_gate.py
 python3 calculations/theta23-harmonic-frame/t3b_question.py   # ~45 min; exit 0 iff validation passes
 python3 calculations/theta23-harmonic-frame/pattern_angle_coincidence.py  # parses run-2026-10-23-t3b.txt
 ```
+
+**Record edits (#49, validator-2; adversary-4 challenge `files/R1-T3b-challenge.md`, all six items lead-adopted;
+verdict direction unchanged).**
+1. LE is recomputed on θ_min's support and own null, and LE 0.016 is removed from the verdict.
+2. LE is computed for every test, with the expected count summed over all 52 (and 208) tests. The 1σ tests are
+   noted as NO IC19 only.
+3. The within-grid percentile is labelled a consistency check re-expressing T3's r\* (Spearman 0.79–0.998).
+4. The joint result is cited as the known residual-symmetry column statement (King–Luhn, being verified), with
+   the TM2 diagnostic cross-linked to R2 D7.
+5. The pattern-angle rate is given a null (31 observed vs 94.75 expected). Generalized CP is pointed to T2, and the
+   IO / NO IC24 rows are flagged δ ∈ {0, 180} only.
+6. "Divisor angle" is renamed to 360°/d with d ≤ 60, not divisors of 360, with no context fixing the set.
+
+New script and capture: `t3b_le_null.py`, `run-2026-10-23-t3b-le.txt` (exit 0). No earlier capture was edited.

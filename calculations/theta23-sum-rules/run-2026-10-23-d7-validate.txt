@@ -1,0 +1,111 @@
+# calculations run capture - topic: theta23-sum-rules (VALIDATOR, item #43; Valencia 2020 2D chi^2, not NuFIT 6.0)
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-sum-rules/validate-d7-scored.py   (python3 = venv with numpy, scipy)
+
+# D7 scored-run VALIDATOR on Valencia 2020 2D chi^2, not NuFIT 6.0
+# python 3.11.9 | numpy 2.4.6
+
+PART 0  data integrity (own SHA256 loop, own grid checks)
+  [PASS] 12 files match SHA256SUMS-files.txt: 0 mismatches
+  [INFO] NO 23d: 101 x 51; x 0.35..0.7, y 0.0..2.0; min 0 
+  [INFO] NO 1213: 101 x 101; x 0.15..0.5, y 0.01..0.035; min 0 
+  [PASS] NO grids have min 0 (relative to own ordering): 
+  [INFO] IO 23d: 101 x 51; x 0.35..0.7, y 0.0..2.0; min 0 
+  [INFO] IO 1213: 101 x 101; x 0.15..0.5, y 0.01..0.035; min 0 
+  [PASS] IO grids have min 0 (relative to own ordering): 
+  [PASS] NO lin interpolant reproduces every 2D node (23d): max 0.0e+00
+  [PASS] NO cub interpolant reproduces every 2D node (23d): max 1.1e-13
+  [PASS] IO lin interpolant reproduces every 2D node (23d): max 0.0e+00
+  [PASS] IO cub interpolant reproduces every 2D node (23d): max 1.4e-13
+
+PART 1  1D profiles: best fits, 3-sigma sets, 2D-profile consistency
+   NO: best fit (parabola-refined / grid node): sin2th12 0.3181/0.3180  sin2th13 0.02201/0.02200  sin2th23 0.5756/0.5740  delta/pi 1.077/1.080
+   IO: best fit (parabola-refined / grid node): sin2th12 0.3181/0.3180  sin2th13 0.02220/0.02225  sin2th23 0.5761/0.5775  delta/pi 1.586/1.600
+  [PASS] NO stated minimum sin^2th23 = 0.574, delta/pi = 1.08 (Valencia README value): 
+  [PASS] NO: min over delta of the 2D grid equals the 1D sin^2 th23 profile: max |diff| 0.0e+00 (1D nodes interpolated on the 2D x grid)
+  [PASS] NO: min over sin^2 th23 of the 2D grid equals the 1D delta profile: max |diff| 0.0e+00
+  [PASS] IO: min over delta of the 2D grid equals the 1D sin^2 th23 profile: max |diff| 0.0e+00 (1D nodes interpolated on the 2D x grid)
+  [PASS] IO: min over sin^2 th23 of the 2D grid equals the 1D delta profile: max |diff| 0.0e+00
+   NO: delta/pi 3sigma edges [0.712, 1.994]; sin^2th23 3sigma edges [0.434, 0.6096] -> theta23 deg [41.2, 51.3]
+   IO: delta/pi 3sigma edges [1.1108, 1.9593]; sin^2th23 3sigma edges [0.4333, 0.6083] -> theta23 deg [41.2, 51.3]
+
+PART 2  rule curves swept in theta23 (TM1, TM2, Petcov) or delta (TM^2, TM^3)
+  [PASS] TM1/TM2 theta23-swept curve: defining |U_mu i|^2 on the PDG matrix (3 theta13 x 25 points each): max 2.2e-16
+
+PART 3  Haar null: polar-factor sampler vs analytic marginals; area p23
+  [PASS] Haar sin^2 th23 flat on [0,1] (10 bins within 4 se): max |bin - 0.1| 4.7e-04
+  [PASS] Haar delta (extracted, J sign) uniform on [0, 2pi) (10 bins within 4 se): max |bin - 0.1| 2.7e-04
+  [PASS] Haar sin^2 th23 and delta uncorrelated: r = 1.9e-04
+
+====================================================================================================
+SCORE  line (b) theta23(delta): Valencia 2020 2D chi^2, not NuFIT 6.0 (validator route)
+====================================================================================================
+
+--- NO: best fit sin^2 th13 = 0.022, sin^2 th12 = 0.318  (grid-node values; parabola-refined in PART 1)
+   TM1        : bilinear S =   5.478 at sin^2th23 = 0.5705, d/pi = 1.601 (cal 5.479) | cubic S =   5.473 | p area 0.0188 (cal 0.0187) MC 0.0188 | p x 10 = 0.188 not special | cubic p x 10 = 0.188
+   TM2        : bilinear S =   1.441 at sin^2th23 = 0.5810, d/pi = 1.225 (cal 1.441) | cubic S =   1.430 | p area 0.0038 (cal 0.0038) MC 0.0039 | p x 10 = 0.038 SPECIAL | cubic p x 10 = 0.039
+   TM^2       : bilinear S =   7.570 at sin^2th23 = 0.5112, d/pi = 1.120 (cal 7.57) | cubic S =   7.551 | p area 0.0426 (cal 0.0425) MC 0.0426 | p x 10 = 0.426 not special | cubic p x 10 = 0.424
+   TM^3       : bilinear S =   7.387 at sin^2th23 = 0.4888, d/pi = 1.160 (cal 7.387) | cubic S =   7.386 | p area 0.0398 (cal 0.0398) MC 0.0398 | p x 10 = 0.398 not special | cubic p x 10 = 0.400
+   Petcov TBM : bilinear S =   4.631 at sin^2th23 = 0.5740, d/pi = 1.474 (cal 4.631) | cubic S =   4.635 | p area 0.0146 (cal 0.0146) MC 0.0147 | p x 10 = 0.146 not special | cubic p x 10 = 0.147
+   Petcov GRA : bilinear S =   5.588 at sin^2th23 = 0.5705, d/pi = 1.632 (cal 5.589) | cubic S =   5.578 | p area 0.0194 (cal 0.0194) MC 0.0195 | p x 10 = 0.194 not special | cubic p x 10 = 0.194
+   Petcov GRB : bilinear S =   4.267 at sin^2th23 = 0.5740, d/pi = 1.441 (cal 4.267) | cubic S =   4.267 | p area 0.0132 (cal 0.0132) MC 0.0132 | p x 10 = 0.132 not special | cubic p x 10 = 0.132
+   Petcov HG  : bilinear S =   5.879 at sin^2th23 = 0.5705, d/pi = 1.716 (cal 5.879) | cubic S =   5.863 | p area 0.0216 (cal 0.0216) MC 0.0217 | p x 10 = 0.216 not special | cubic p x 10 = 0.216
+
+--- IO: best fit sin^2 th13 = 0.02225, sin^2 th12 = 0.318  (grid-node values; parabola-refined in PART 1)
+   TM1        : bilinear S =   0.034 at sin^2th23 = 0.5750, d/pi = 1.607 (cal 0.034) | cubic S =  -0.000 | p area 0.0001 (cal 0.0001) MC 0.0001 | p x 10 = 0.001 SPECIAL | cubic p x 10 = 0.001
+   TM2        : bilinear S =   3.765 at sin^2th23 = 0.5670, d/pi = 1.286 (cal 3.765) | cubic S =   3.755 | p area 0.0123 (cal 0.0123) MC 0.0122 | p x 10 = 0.123 not special | cubic p x 10 = 0.123
+   TM^2       : bilinear S =   8.076 at sin^2th23 = 0.5114, d/pi = 1.600 (cal 8.076) | cubic S =   8.069 | p area 0.0345 (cal 0.0345) MC 0.0344 | p x 10 = 0.345 not special | cubic p x 10 = 0.346
+   TM^3       : bilinear S =   8.073 at sin^2th23 = 0.4886, d/pi = 1.560 (cal 8.073) | cubic S =   8.065 | p area 0.0345 (cal 0.0345) MC 0.0344 | p x 10 = 0.345 not special | cubic p x 10 = 0.346
+   Petcov TBM : bilinear S =   0.506 at sin^2th23 = 0.5775, d/pi = 1.474 (cal 0.506) | cubic S =   0.488 | p area 0.0016 (cal 0.0016) MC 0.0015 | p x 10 = 0.016 SPECIAL | cubic p x 10 = 0.016
+   Petcov GRA : bilinear S =   0.102 at sin^2th23 = 0.5775, d/pi = 1.633 (cal 0.102) | cubic S =   0.072 | p area 0.0003 (cal 0.0003) MC 0.0003 | p x 10 = 0.003 SPECIAL | cubic p x 10 = 0.003
+   Petcov GRB : bilinear S =   0.807 at sin^2th23 = 0.5740, d/pi = 1.441 (cal 0.808) | cubic S =   0.795 | p area 0.0025 (cal 0.0025) MC 0.0025 | p x 10 = 0.025 SPECIAL | cubic p x 10 = 0.026
+   Petcov HG  : bilinear S =   0.862 at sin^2th23 = 0.5740, d/pi = 1.716 (cal 0.862) | cubic S =   0.844 | p area 0.0027 (cal 0.0027) MC 0.0027 | p x 10 = 0.027 SPECIAL | cubic p x 10 = 0.027
+  [PASS] line (b): bilinear S equals #42's S for all 16 (rule, ordering) cases to 0.01: tolerance 0.01: curve sampling differs (theta23-swept 4e5 pts vs delta-swept)
+  [PASS] line (b): Haar p23 (dense-grid area) equals #42's area p to 2e-4 for all 16 cases: 
+  [PASS] line (b): 'special' flags (p x 10 < 0.05) identical to #42's for all 16 cases: 
+  [PASS] Haar p23: polar-sampler MC (2e6) agrees with the dense-grid area within 4 se: 
+
+   sensitivity of the marginal case (TM2, NO): S and p x 10 by method and theta13 over the 3sigma range
+   lin: x13=0.01999: S=1.168, p x10=0.031 | x13=0.022: S=1.441, p x10=0.038 | x13=0.02405: S=1.671, p x10=0.045
+   cub: x13=0.01999: S=1.164, p x10=0.031 | x13=0.022: S=1.430, p x10=0.039 | x13=0.02405: S=1.665, p x10=0.046
+  [INFO] nearest-node S for TM2 NO: 1.104 (calculator's nearest-neighbour: 1.104)
+
+PART 4  exploratory control (calculator added after run 1): same curve shape with other K, log-uniform [0.2, 20], 2000 values
+   NO TM1: K_rule = 2.1951, S_rule = 5.478: fraction of K with S <= S_rule = 0.520 (cal 0.52); fraction with S <= 1: 0.000
+   NO TM2: K_rule = 4.6347, S_rule = 1.441: fraction of K with S <= S_rule = 0.130 (cal 0.13); fraction with S <= 1: 0.100
+   IO TM1: K_rule = 2.1806, S_rule = 0.034: fraction of K with S <= S_rule = 0.143 (cal 0.142); fraction with S <= 1: 0.671
+   IO TM2: K_rule = 4.6070, S_rule = 3.765: fraction of K with S <= S_rule = 0.681 (cal 0.681); fraction with S <= 1: 0.447
+  [PASS] control fractions equal #42's to 0.01 (different K grid alignment/curve sampling): 
+
+====================================================================================================
+SCORE  line (a) theta12(theta13) and QLC (D8 PART): Valencia 2020, not NuFIT 6.0
+====================================================================================================
+   NO TM1: 2D S(lin) = 0.005 (cal 0.005) at s13^2 = 0.02200; S(cub) = 0.001; p12 area 0.0000; rule s12^2 at best-fit th13 = 0.3183 (cal 0.3183), data 0.318, pull +0.02 sigma (cal 0.02), p(1D) 0.0007 (cal 0.0007) x10 = 0.0067
+   NO TM2: 2D S(lin) = 1.978 (cal 1.978) at s13^2 = 0.02200; S(cub) = 1.970; p12 area 0.0001; rule s12^2 at best-fit th13 = 0.3408 (cal 0.3408), data 0.318, pull +1.39 sigma (cal 1.39), p(1D) 0.0457 (cal 0.0457) x10 = 0.4566
+   IO TM1: 2D S(lin) = 0.003 (cal 0.003) at s13^2 = 0.02225; S(cub) = -0.006; p12 area 0.0000; rule s12^2 at best-fit th13 = 0.3182 (cal 0.3182), data 0.318, pull +0.01 sigma (cal 0.01), p(1D) 0.0003 (cal 0.0003) x10 = 0.0032
+   IO TM2: 2D S(lin) = 1.992 (cal 1.992) at s13^2 = 0.02225; S(cub) = 1.975; p12 area 0.0001; rule s12^2 at best-fit th13 = 0.3409 (cal 0.3409), data 0.318, pull +1.40 sigma (cal 1.39), p(1D) 0.0458 (cal 0.0458) x10 = 0.4584
+  [PASS] line (a) TM1/TM2: 2D S (0.02), rule s12^2 (1e-4), pull (0.03 sigma), pre-registered 1D p (4e-4) equal #42's: 
+  [PASS] CKM matrix unitary and |V_us|, |V_cb| reproduced: 
+   QLC order 1 NO: min over g of Delta chi^2 = 5.29 at g = 5.887 (s13^2 0.02339, s12^2 0.3353) (cal 5.29); s23^2 range over g [0.4452, 0.5290]
+   QLC order 1 IO: min over g of Delta chi^2 = 4.31 at g = 5.887 (s13^2 0.02339, s12^2 0.3353) (cal 4.31); s23^2 range over g [0.4452, 0.5290]
+   QLC order 2 NO: min over g of Delta chi^2 = 339.03 at g = 0.000 (s13^2 0.00056, s12^2 0.2804) (cal 339.03) [point outside the grid box: clamped value, understates]; s23^2 range over g [0.4653, 0.5347]
+   QLC order 2 IO: min over g of Delta chi^2 = 353.48 at g = 0.000 (s13^2 0.00056, s12^2 0.2804) (cal 353.48) [point outside the grid box: clamped value, understates]; s23^2 range over g [0.4653, 0.5347]
+  [PASS] QLC order 1 min Delta chi^2 within 0.05, order 2 within 0.5 of #42 (order 2 is clamped outside the box: only 'huge' is meaningful): 
+
+PART 5  D11 extremal point and octant (own interpolants)
+   NO delta/pi = 0.5: 1D 15.94 (cal 15.94) ; 2D at sin^2th23 = 0.5: bilinear 30.57, bicubic 30.63 (cal 30.57)
+  [PASS] NO D11 delta/pi = 0.5: 1D equals #42 to 0.01 and 2D bilinear to 0.02: 
+   NO delta/pi = 1.5: 1D 4.87 (cal 4.87) ; 2D at sin^2th23 = 0.5: bilinear 10.39, bicubic 10.40 (cal 10.39)
+  [PASS] NO D11 delta/pi = 1.5: 1D equals #42 to 0.01 and 2D bilinear to 0.02: 
+   NO wrong-octant min 1D Delta chi^2 = 5.81 at sin^2th23 = 0.4585; Delta chi^2 at 0.5: 7.76
+   IO delta/pi = 0.5: 1D 38.98 (cal 38.98) ; 2D at sin^2th23 = 0.5: bilinear 59.06, bicubic 59.16 (cal 59.06)
+  [PASS] IO D11 delta/pi = 0.5: 1D equals #42 to 0.01 and 2D bilinear to 0.02: 
+   IO delta/pi = 1.5: 1D 0.31 (cal 0.31) ; 2D at sin^2th23 = 0.5: bilinear 8.80, bicubic 8.79 (cal 8.8)
+  [PASS] IO D11 delta/pi = 1.5: 1D equals #42 to 0.01 and 2D bilinear to 0.02: 
+   IO wrong-octant min 1D Delta chi^2 = 6.43 at sin^2th23 = 0.4550; Delta chi^2 at 0.5: 8.48
+  [INFO] octant: #42 reports wrong-octant 5.81 (NO) / 6.43 (IO), at 0.5: 7.76 / 8.48; compare with the rows above
+
+==============================================================================
+VALIDATION PASSED
+# exit status: 0

@@ -8,8 +8,8 @@ session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7; calculator
 authors: [CKR (direction), calculator-5 (implemented)]
 status: ongoing (gate complete; D7 scored question run once on Valencia 2020 grids, NOT NuFIT 6.0; NuFIT-grid rerun open)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [sum_rules_gate.py, validate-sum-rules.py, ms_order1.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-validate.txt, run-2026-10-23-ms-order1.txt]
+scripts: [sum_rules_gate.py, sum_rules_d7_scored.py, ms_order1.py, validate-sum-rules.py, validate-d7-scored.py]
+runs: [run-2026-10-23.txt, run-2026-10-23-d7-scored.txt, run-2026-10-23-ms-order1.txt, run-2026-10-23-validate.txt, run-2026-10-23-d7-validate.txt]
 requires: [python3, numpy, scipy, sympy (validator script only)]
 ground-truth: [Valencia 2020 stated NO minimum (sin²θ₂₃ = 0.574, δ/π = 1.08) reproduced by the 1D and 2D grids; 2D profiled over one axis = the 1D profile; synthetic-paraboloid interpolation bound; analytic Haar marginals vs the QR sampler; Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
 verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; MS order 1 (run-2026-10-23-ms-order1.txt): Γ_δ = diag(1,1,e^{iδ}) from the MS TeX; Eqs 30/33/34 hold at the order written; paper Eq 36 constant term not reproduced: the construction gives ¼ sin²θ_C against the paper's ½ (robust over 12 variants; MS's own 0.025 uses ½), a factor 2, likely a typo or an unstated convention, no claim beyond that. D7 scored question run on the Valencia 2020 grids (labelled, not NuFIT 6.0): see 'D7 scored run' - by the registered rule p×10<0.05 the θ₂₃(δ) line is 'special' for TM1 (IO), TM2 (NO, marginal 0.038–0.045), Petcov variants (IO); the rule is weak (a control shows a one-parameter family of curves does as well); no verdict on NuFIT."
@@ -210,6 +210,20 @@ the 3σ window or do not exist (capture, (d)).
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-sum-rules/sum_rules_d7_scored.py
 ```
+
+### Independent reproduction of the D7 scored run (validator-4, item #43)
+
+`validate-d7-scored.py` -> `run-2026-10-23-d7-validate.txt` (exit 0, 0 FAIL). Every number: Valencia 2020 2D χ², not NuFIT 6.0.
+Different route: own SHA256 loop over the 12 grids (0 mismatches); scipy `RectBivariateSpline` bilinear (same clamping rule as #42) and
+bicubic; rule curves swept in θ₂₃ (cos δ = ∓K cot 2θ₂₃, from the sympy-validated relation of the gate reproduction) instead of in δ, TM²/TM³
+swept in δ; Haar null by polar factor (2×10⁶ draws, not QR) plus a 3001² dense-grid area; QLC and line (a) rebuilt with own matrices. Result:
+all 16 (rule, ordering) S values agree with #42's bilinear S to ≤0.001 (tolerance 0.01) and the area p to ≤1e-4 (tolerance 2e-4); the 16 "special" flags
+(p×10 < 0.05) are identical (TM2 NO 0.038, TM1 IO 0.001, Petcov IO 0.016/0.003/0.025/0.027); MC p agrees with the area within 4 se.
+Bicubic S differs from bilinear by ≤0.02 (TM1 IO −0.000, TM2 NO 1.430), TM2 NO p×10 = 0.039 bicubic, 0.031–0.046 over the θ₁₃ 3σ range with either
+interpolant (still < 0.05); nearest-node 1.104 reproduced. Exploratory-control fractions equal #42's (0.520/0.130/0.143/0.681; #42: 0.142 for IO TM1).
+Line (a): 2D S, rule sin²θ₁₂, pulls and 1D p equal #42's (TM1 0.0007/0.0003; TM2 0.0457/0.0458; one pull 1.40 vs 1.39 at the refined σ edge); QLC order 1 min Δχ² 5.29/4.31, order 2 339.03/353.48 (the order-2 point has sin²θ₁₃ = 0.00056, outside the grid box, so those values are clamped; only "far outside 3σ" is meaningful).
+D11 and octant rows equal #42's. The 1D cross-check: the 2D grid minimized over δ (or sin²θ₂₃) equals the 1D profile exactly, and the NO minimum (0.574, δ/π 1.08) is reproduced; a comparison against NuFIT 6.0 itself is not possible (its table is not in hand), only against the relayed IC19/IC24 rows (#42 gate 6, not repeated).
+**What this does not show.** It shares #42's choices of ΔΧ² clamping outside the box, the 1D 3σ set for δ, the grid-node best-fit θ₁₃/θ₁₂, the Haar-plane area definition of p, and the assumption that Valencia δ is the PDG δ_CP. It cannot test the Valencia→NuFIT 6.0 shift (the θ₂₃ NO minimum is 6° above the IC24 value). Record bookkeeping found: the `scripts:`/`runs:` header lacked `sum_rules_d7_scored.py` and `run-2026-10-23-d7-scored.txt`; both added.
 
 ## MS order-1 follow-up (item #40 A, calculator-5): Γ_δ fetched, Eq 36 constant term not reproduced
 

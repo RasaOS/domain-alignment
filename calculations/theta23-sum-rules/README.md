@@ -8,11 +8,11 @@ session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7; calculator
 authors: [CKR (direction), calculator-5 (implemented)]
 status: ongoing (gate complete; D7 scored question run once on Valencia 2020 grids, NOT NuFIT 6.0; NuFIT-grid rerun open)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [sum_rules_gate.py, sum_rules_d7_scored.py, ms_order1.py, validate-sum-rules.py, validate-d7-scored.py]
-runs: [run-2026-10-23.txt, run-2026-10-23-d7-scored.txt, run-2026-10-23-ms-order1.txt, run-2026-10-23-validate.txt, run-2026-10-23-d7-validate.txt]
+scripts: [d7_recount.py, sum_rules_gate.py, sum_rules_d7_scored.py, ms_order1.py, validate-sum-rules.py, validate-d7-scored.py]
+runs: [run-2026-10-23-d7-recount.txt, run-2026-10-23.txt, run-2026-10-23-d7-scored.txt, run-2026-10-23-ms-order1.txt, run-2026-10-23-validate.txt, run-2026-10-23-d7-validate.txt]
 requires: [python3, numpy, scipy, sympy (validator script only)]
 ground-truth: [Valencia 2020 stated NO minimum (sin²θ₂₃ = 0.574, δ/π = 1.08) reproduced by the 1D and 2D grids; 2D profiled over one axis = the 1D profile; synthetic-paraboloid interpolation bound; analytic Haar marginals vs the QR sampler; Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
-verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; MS order 1 (run-2026-10-23-ms-order1.txt): Γ_δ = diag(1,1,e^{iδ}) from the MS TeX; Eqs 30/33/34 hold at the order written; paper Eq 36 constant term not reproduced: the construction gives ¼ sin²θ_C against the paper's ½ (robust over 12 variants; MS's own 0.025 uses ½), a factor 2, likely a typo or an unstated convention, no claim beyond that. D7 scored question run on the Valencia 2020 grids (labelled, not NuFIT 6.0): see 'D7 scored run' - by the registered rule p×10<0.05 the θ₂₃(δ) line is 'special' for TM1 (IO), TM2 (NO, marginal 0.038–0.045), Petcov variants (IO); the rule is weak (a control shows a one-parameter family of curves does as well); no verdict on NuFIT."
+verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; MS order 1 (run-2026-10-23-ms-order1.txt): Γ_δ = diag(1,1,e^{iδ}) from the MS TeX; Eqs 30/33/34 hold at the order written; paper Eq 36 constant term not reproduced: the construction gives ¼ sin²θ_C against the paper's ½ (robust over 12 variants; MS's own 0.025 uses ½), a factor 2, likely a typo or an unstated convention, no claim beyond that. D7 scored question run on the Valencia 2020 grids (labelled, not NuFIT 6.0): see 'D7 scored run' - the registered p×10<0.05 flags are SUPERSEDED as a 'special' set by 'Record edits (item #52)': the registered p is non-discriminating (a same-shape curve family does as well for 13–68% of K), no rule is special on θ₂₃(δ); S is the consistency measure (TM1 IO 0.03, TM2 NO 1.44, TM1 NO 5.48, Valencia 2020); line (a) TM1 is a Valencia artifact (p×10 = 0.21 at NuFIT central sin²θ₁₂); known relations re-scored on 2020 data, no novelty claimed; no verdict on NuFIT 6.0."
 data: [data/valencia-2020/ (PROVENANCE.md, SHA256SUMS-files.txt) - Zenodo 4726908]
 canon: [files/R2-plan.md 'D7 (+ D11 PART)' and 'Plan-check answers'; drew from calculations/theta23-harmonic-label (NUFIT table), theta23-majorana-phase (μ–τ reflection); no content/ change]
 register: rigorous for the gate (exact algebra at 1e-12 to 1e-16, first-order MS formulas to stated tolerance); the pre-registered question is the manager's operationalization, not canon
@@ -189,13 +189,13 @@ Exploratory control (added after seeing run 1; not pre-registered): replacing K 
 52% of K (NO TM1), 13% (NO TM2), 14% (IO TM1), 68% (IO TM2), K log-uniform in [0.2, 20].
 
 ### Interpretation
-**Shows.** On the Valencia 2020 grids, TM1 (IO), TM2 (NO, marginally), the four Petcov variants (IO), and on line (a) TM1 and QLC order 1 pass the registered
-p×10 < 0.05 test; TM², TM³, TM1 (NO), TM2 (IO), Petcov (NO), TM2 on line (a), and QLC order 2 do not (QLC order 2 predicts sin²θ₁₃ = 0.00056, ΔΧ² > 300).
+**Shows.** [Superseded as to 'special' by 'Record edits (item #52)' below.] On the Valencia 2020 grids, TM1 (IO), TM2 (NO, marginally), the four Petcov variants (IO), and on line (a) TM1 and QLC order 1 pass the registered
+p×10 < 0.05 test (a flag, not a finding); TM², TM³, TM1 (NO), TM2 (IO), Petcov (NO), TM2 on line (a), and QLC order 2 do not (QLC order 2 predicts sin²θ₁₃ = 0.00056, ΔΧ² > 300).
 TM1's line (a) agreement is its sin²θ₁₂(θ₁₃) = 0.318 against 0.318. TM² and TM³ are pinned to sin²θ₂₃ ≈ 0.511 / 0.489 and score S ≈ 7.4–8.1 on both orderings; they are not 'special'.
 **Does not show.** (1) Anything about NuFIT 6.0: these grids are 2020, with the θ₂₃ best fit 6° above the relayed IC24 NO value; every verdict can move. (2) That the p test is discriminating:
 p only measures the area of the plane at least as good as the curve's best point, so any curve through the best-fit region gets a small p; the exploratory control shows a one-parameter
 family of same-shape curves reaches S ≤ S_TM1(IO) for 14% of K and S ≤ S_TM2(NO) for 13%, i.e. 'special' on this p is not evidence that the specific K is selected (no look-elsewhere correction for the curve's shape is in the registered test). (3) The IO rows carry no preference of IO over NO: ΔΧ² is relative to each ordering's own minimum
-(global NO/IO offset not in these files). (4) Octant: reported, not scored; TM1 NO is in the opposite octant from the data, TM2 IO too. (5) TM²/TM³ definitions remain inferred (gate caveat). (6) The (c) band score
+(global NO/IO offset not in these files). (4) Octant: reported, not scored; no octant pass/fail is drawn (the capture's '(data upper)' wording refers to Valencia's own best fit, which is superseded data for NO). (5) TM²/TM³ definitions remain inferred (gate caveat). (6) The (c) band score
 is a 2-cell Valencia analog only (the NuFIT 4-cell variants and their δ ranges are not available), and the Petcov curve was scanned only inside the grid box, so (c) is n/a for Petcov. (7) Petcov best-fit-δ θ₂₃ roots lie outside
 the 3σ window or do not exist (capture, (d)).
 
@@ -239,6 +239,34 @@ which compared against the *extracted PMNS* δ. The arXiv source of hep-ph/04050
   number D₂₃ = 0.025 ± 0.039 uses ½. Not resolved: either the paper's Eq 36 carries a factor 2, or my R23^m R12^m /
   V_CKM conventions differ from theirs in a way none of the 12 variants captures. The gate verdict "MS order-1 Eq 36 not
   reproduced" stands, now with the cause localised to the constant term.
+
+## Record edits (item #52, calculator-7): adversary-4's challenge (`files/R2-D7-challenge.md`), all eight adopted by the lead
+
+Run: `run-2026-10-23-d7-recount.txt` (script `d7_recount.py`; parses the committed Valencia capture, no grid reloaded; exit 0, validated by
+reproducing the captured line (a) p to 6e-5). The captures of #42 are untouched; this section supersedes the 'special' wording above.
+Valencia numbers stay "Valencia 2020 2D chi^2, not NuFIT 6.0".
+
+1. **Registered p is non-discriminating (post-hoc yardstick).** p scores a one-parameter curve against a point null, so any curve through the best-fit
+   region gets a small p. The same-shape control (K log-uniform [0.2, 20]; post hoc, labelled so) gives S ≤ S_rule for 0.520 (TM1 NO), 0.130 (TM2 NO), 0.142 (TM1 IO), 0.681 (TM2 IO);
+   on that yardstick p×10 ≥ 1.3 everywhere, so **no TM rule is special on θ₂₃(δ)**. Report S as the consistency measure: TM1 IO 0.03, TM2 NO 1.44, TM1 NO 5.48 (Valencia 2020). The control
+   is not defined for the constant-in-δ TM²/TM³ nor for the Petcov curves (no continuous K), so those are judged on the registered p only.
+2. **Line (a) TM1 'special' is a Valencia artifact.** Valencia sin²θ₁₂ = 0.318 equals the TM1 value 0.318. At the NuFIT central (relayed θ₁₂ = 33.68°, sin² = 0.3075)
+   TM1 gives p₁₂ = 0.021 (×10 = 0.21, ×20 = 0.43) on all four variants; pull +0.65σ and TM2 +2.0σ (p₁₂ = 0.067) use the **Valencia** σ (−0.0162/+0.0164); the NuFIT σ(sin²θ₁₂) is awaited and moves the pulls, not p₁₂.
+   Line (a) TM1 is not special on NuFIT central.
+3. **Family-wise recount** (N_trials = 10; × 2 orderings because the flag was taken in whichever ordering passes; × 2 lines if 'special on either' counts; R2-wide N = 27 is the adversary's assumed count, the lead's call).
+   Registered p×10 < 0.05 on line (b): TM1 IO 0.001, TM2 NO 0.038, Petcov TBM/GRA/GRB/HG IO 0.016/0.003/0.025/0.027. After ×2 orderings: TM1 IO 0.002, TBM 0.032, GRA 0.006 survive; TM2 NO 0.076, GRB 0.050, HG 0.054 do not.
+   After ×27: TM1 IO 0.003, TBM 0.043, GRA 0.008 survive; TM2 NO 0.103, GRB 0.068, HG 0.073 do not. After ×27 × 2: TM1 IO 0.005 and GRA 0.016 only. (Parsed p is the printed 4 decimals, so TM1 IO p is 0.0001 ± 0.00005; GRB 0.050 is at the line.) Those survivors are survivors of the registered p only, which item 1 shows is non-discriminating: **the special set is empty on the control yardstick**.
+4. **QLC order 1.** Flagged by the registered rule at S = 5.29 (NO) / 4.31 (IO) with the phase g fitted free: ≈ 2σ-level tension (2 dof), reported as 'g fitted'; **not** 'special'. A Haar null rewards any small-θ₁₃ ansatz (Haar weight 2(1 − x) on sin²θ₁₃), and g is an unpenalized fit parameter. 'Special versus Haar' is not 'consistent with the data'.
+5. MS order-1 Eq 36 discrepancy (the factor 2, item #40 A section) affects no D7/D8 score: D8 scores θ₁₃, θ₁₂ and uses exact matrices, not Eq 36. Closed as a recorded discrepancy.
+6. TM²/TM³ definitions are inferred (|U_μ3|² = ½, |U_τ3|² = ½ reproduce the relayed AR Eqs 28–32 exactly, and any definition giving those formulas gives the same δ-independent curves); no verdict depends on them (neither is flagged, S 7.4–8.1).
+7. Octant: no pass/fail. 'Data upper' in the Valencia NO row refers to Valencia's best fit (49.3°), 6° above the relayed IC24 NO value (43.3°); **no NO-row verdict leaves the record** until the NuFIT rerun (TM1 NO and TM2 NO can swap rank on IC24).
+   D11 precision (Valencia only): δ = 90° (δ/π = 0.5) is outside the 3σ set in both orderings (1D Δχ² 15.94 NO, 38.98 IO); δ = 270° (δ/π = 1.5) is inside (4.87 NO, 0.31 IO).
+8. **Literature.** D7 is standard sum-rule phenomenology re-scored on 2020 data; no novelty is claimed. Albright–Rodejohann 0812.0436 (TM1/TM2 relations) and Petcov 1405.6006 were used in the gate; Ballett–King–Luhn–Pascoli–Schmidt (arXiv:1308.4314, 1410.7573) and Girardi–Petcov–Titov (arXiv:1410.8056) are cited **from memory, unverified** (not fetched). The paper crew verifies and cites.
+
+**Shows.** The registered flags do not survive item 1 (post hoc control), item 2 (NuFIT central) or item 3 (multiplicity) as findings; S gives the consistency ordering on Valencia 2020.
+**Does not show.** The NuFIT 6.0 line (b) score (grids not obtained); the NuFIT σ(sin²θ₁₂); the right R2-wide N; whether the control is the right null (it is post hoc and covers only the K-family of TM1/TM2).
+
+Reproduce: `python3 calculations/theta23-sum-rules/d7_recount.py` (needs `run-2026-10-23-d7-scored.txt` beside it).
 
 ## Canon disposition
 

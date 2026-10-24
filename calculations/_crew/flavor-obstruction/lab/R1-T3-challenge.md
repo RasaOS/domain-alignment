@@ -1,0 +1,36 @@
+# R1-T3 challenge — adversary-3, item #21 (saved verbatim by the lead)
+
+Write refused for my role: lead, please save the text below verbatim to files/R1-T3-challenge.md. Read: theta23-harmonic-label/README.md (all, 429 lines), R1-plan.md:115-148, mirror-orientation-null/README.md:1-21, R1-literature.md:43. Python and WebSearch refused for my role: arithmetic below is by hand and labelled; citations marked (memory) are unfetched.
+---
+Verdict: proceed with changes
+
+The headline (D3 fails as a data-fixed theta23 mechanism, on (b) and on the small-denominator null) survives. The objections: the structural results are a unitarity identity, not harmonic content; the delta 0/180 cells double-count one result; the real-U scope drops the part the observable lesson said was open; and the whole label approach is the known charged-lepton residual-symmetry statement.
+
+## 1. r*, F2, the narrow reading-B windows and the octant = sign(cos delta) rule are one unitarity identity, not a property of harmonics
+Evidence: README:197 r* = -Umu2 Umu3/(Utau2 Utau3). For real U, orthogonality of columns 2 and 3 gives Ue2 Ue3 + Umu2 Umu3 + Utau2 Utau3 = 0, so r* = 1 + Ue2 Ue3/(Utau2 Utau3) exactly. Leading order (hand, labelled approximate): r* ~ 1 -/+ 2 tan(th12) sin(th13)/sin(2 th23) ~ 1 -/+ 0.20, i.e. ~0.80 / ~1.20 against the record 0.816-0.820 / 1.218-1.222 (README:263-264; the gap is the dropped s12 s13 c23 term in Utau2). Consequences that the record presents as findings: r* = 1 at th13 = 0 (F2, README:329-333) is Ue3 = 0; the reading-B r-window width ~0.007 for the whole 3 sigma range (README:333) is the flatness of sin(2 th23) at 45; the reading-B octant set by sign(cos delta) at >=99.9 pct (README:334-337) is the subleading Re(Ue3)-dependent term in Utau2, the only piece that breaks th23 <-> 90-th23.
+Path: put the identity in the record as the explanation of PART 1-2 and of the reading-B octant, and relabel those bullets consistency checks, unitarity. State that reading B inverts a function stationary at 45, so its th23 is ill-conditioned by construction. No rerun.
+
+## 2. The delta 0 and delta 180 cells are one result counted twice (mu <-> tau relabelling)
+Evidence: r*(180) is the reciprocal of r*(0): 1/0.8157 = 1.226, 1/0.8202 = 1.219 against 1.218-1.222 (hand). PART 7 smallest r pairs 4/5 <-> 5/4 and 9/11 <-> 11/9 (README:295-297, 388). Swapping the mu and tau labels sends r -> 1/r; with the PDG mu-tau map (th23 -> 90-th23, delta -> delta+180) the two delta columns are mirror images. So 6 of 8 cells >= 5 pct (README:318-319) and the 8-cell q_min table (README:284-290) carry about 4 independent cells.
+Path: state the mirror in the record and quote per-variant results once, or keep both columns labelled as mirrors. Verdict unchanged.
+
+## 3. Real-SO(2) scope scores IO at a delta the data are far from, and drops the CP-odd part the observable lesson named as untested
+Evidence: README:172-174 sets delta in {0,180}. Data delta: IO 285/274, NO IC24 212 (README:40 of theta23-majorana-phase; arg obstruction up to 11.41 deg, README:265-266). IO is 85-95 deg from both 0 and 180, so the IO cells score a non-data configuration. mirror-orientation-null:18 says the symmetric part already gives alignment and leaves only the antisymmetric/CP-odd (commutator/Jarlskog) structure untested; T3 runs only the symmetric, real part.
+Cheaper path, no run: the CP-odd label invariant is fixed in closed form. For diagonal Phi-hat and H_nu = U diag(m^2) U^dag, det[Phi-hat, H_nu] = 2i J (n_mu-n_e)(n_tau-n_mu)(n_tau-n_e) (m2^2-m1^2)(m3^2-m2^2)(m3^2-m1^2) (Jarlskog, PRL 55 (1985) 1039, standard; memory). The labels only rescale J by a Vandermonde factor, so they cannot orient through the CP-odd part either; T0 #7 already found the ImTr([He,Hn]^3) minimiser at th23 = 45 (J extremum). Add that line, and flag the IO rows as delta in {0,180} only, not data delta.
+
+## 4. The null measure sets the generic leg, and PART 7 must not be read as a hit
+Evidence: the 3 sigma hit fraction weights every canonical-residue tuple equally (README:207-210); that is one measure on r among many, and reading-A linear 4.8-6.5 pct straddles the 5 pct threshold (README:273, 318). F3 (README:189-191) proves the sector pooling adds nothing, and README:300-301 shows N plays no role for linear labels, so N <= 60 plus sectors is not a richer null, only Farey density up to 60. The look-elsewhere question is moot for the verdict (no assignment was claimed special), but PART 7 lists r = 9/11 hitting all four variants (README:296): the reading-B 3 sigma interval [0.813, 0.821] contains 9/11 = 0.8182, and the record own null says such a q <= 11 rational is found with P = 0.88-1.00 (README:286). 9/11 is also just outside the NO IC19 1 sigma interval [0.81607, 0.81812] (hand).
+Path: label leg 3 (generic) measure-dependent; summarize PART 7 as expected under the null; the R1 summary must not quote 9/11 or 11/9.
+
+## 5. The label approach is the known charged-lepton residual-symmetry statement
+Evidence: the unitary form W = diag(exp(2 pi i n_alpha/N)) (README:180-183) is exactly the generator T of a residual Z_N symmetry of the charged-lepton sector in the discrete-flavor-symmetry approach (King-Luhn, Rep. Prog. Phys. 76 (2013) 056201, arXiv:1301.1340; listed but not opened, R1-literature.md:43; content from memory). There T fixes only the charged-lepton eigenbasis, already H_e (F1: Phi-hat = p(H_e)); the mixing angles come only from the neutrino-side residual symmetry (Klein group) embedded in a larger group. Integer flavor charges on e, mu, tau are also Froggatt-Nielsen U(1) charges (Froggatt-Nielsen 1979, memory), known to set hierarchies up to O(1) coefficients, not angles. So T3 confirms a known no-go for flavor-diagonal labels.
+Path: label the verdict consistency check, known, with these citations.
+
+## Blast radius
+T3 README wording and the R1 summary only; no capture, script or canon change. T3b (R1-plan.md:140-148) is the neutrino-side residual-symmetry setup of item 5 with a Haar null: before its question runs, it should state what direct flavor models already give (tri-bimaximal and its th13 = 0 failure, the groups and generalized-CP extensions needed for th13 != 0; King-Luhn, memory), or T3b re-derives known results. If item 3 is not closed, someone may later reopen D3 for the CP-odd part that the Jarlskog identity already closes.
+
+## Assumptions
+That excluding mass-state labels is right: I agree (README:162-164; commutes with H_nu by construction), no objection. That the NuFIT values relayed via T2 script are right (shared, unchanged). That uniform canonical-residue tuples are a fair null (item 4). My leading-order arithmetic in items 1-2 is approximate and labelled so; the exact identity in item 1 is algebra. Citations marked memory are unfetched.
+
+## What would change the verdict
+To proceed: items 1, 2, 5 relabelled with the identity and citations, item 3 Jarlskog line added and IO rows flagged, item 4 PART 7 framed as null-expected. To stop (D3 alive): canon fixes the labels (Chazz answer to the logged question) and that single fixed assignment lands in all four 3 sigma windows in reading B with the data delta, scored once, not scanned. Nothing in this record does that.

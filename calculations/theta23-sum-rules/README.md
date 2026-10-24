@@ -6,14 +6,14 @@ date: 2026-10-23
 logged: 2026-10-23
 session: crew/flavor-obstruction-lab (calculator-5, item #38 / R2-D7; calculator-7, item #42 scored run)
 authors: [CKR (direction), calculator-5 (implemented)]
-status: ongoing (gate complete; D7 scored question run once on Valencia 2020 grids, NOT NuFIT 6.0; NuFIT-grid rerun open)
+status: ongoing (line (a) rerun on NuFIT 6.0 sigma done, item #55; gate complete; D7 scored question run once on Valencia 2020 grids, NOT NuFIT 6.0; NuFIT-grid rerun open)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [d7_recount.py, sum_rules_gate.py, sum_rules_d7_scored.py, ms_order1.py, validate-sum-rules.py, validate-d7-scored.py]
-runs: [run-2026-10-23-d7-recount.txt, run-2026-10-23.txt, run-2026-10-23-d7-scored.txt, run-2026-10-23-ms-order1.txt, run-2026-10-23-validate.txt, run-2026-10-23-d7-validate.txt]
+scripts: [d7_line_a_nufit.py, d7_recount.py, sum_rules_gate.py, sum_rules_d7_scored.py, ms_order1.py, validate-sum-rules.py, validate-d7-scored.py]
+runs: [run-2026-10-23-d7-line-a-nufit.txt, run-2026-10-23-d7-recount.txt, run-2026-10-23.txt, run-2026-10-23-d7-scored.txt, run-2026-10-23-ms-order1.txt, run-2026-10-23-validate.txt, run-2026-10-23-d7-validate.txt]
 requires: [python3, numpy, scipy, sympy (validator script only)]
 ground-truth: [Valencia 2020 stated NO minimum (sin²θ₂₃ = 0.574, δ/π = 1.08) reproduced by the 1D and 2D grids; 2D profiled over one axis = the 1D profile; synthetic-paraboloid interpolation bound; analytic Haar marginals vs the QR sampler; Albright–Rodejohann 0812.0436 Eqs 14–16, 20, 22–25 (as relayed in files/R2-inputs.md, moduli relations, not their Table 1); King–Luhn 1301.1340 (3.34)–(3.39); Petcov 1405.6006 Eq 30 → Eq 31 (cos δ = −0.0851 at sin²θ₁₂ = 0.308, sin²θ₂₃ = 0.425, sin²θ₁₃ = 0.0234); Minakata–Smirnov hep-ph/0405088 Eqs 30, 33, 34, 36, 43, 45–47; Haar sin²θ₂₃ flat; PDG 2024 CKM Eq 12.28; the adversary-4 hand numbers in files/R2-plan-challenge.md]
 verdict: "Gate passed for TM1, TM2, King–Luhn, first-principles cos δ, TM²/TM³ relations (definitions inferred), Petcov Eq 31, the μ–τ point, MS order 2 (first order), and the hand numbers; MS order 1 (run-2026-10-23-ms-order1.txt): Γ_δ = diag(1,1,e^{iδ}) from the MS TeX; Eqs 30/33/34 hold at the order written; paper Eq 36 constant term not reproduced: the construction gives ¼ sin²θ_C against the paper's ½ (robust over 12 variants; MS's own 0.025 uses ½), a factor 2, likely a typo or an unstated convention, no claim beyond that. D7 scored question run on the Valencia 2020 grids (labelled, not NuFIT 6.0): see 'D7 scored run' - the registered p×10<0.05 flags are SUPERSEDED as a 'special' set by 'Record edits (item #52)': the registered p is non-discriminating (a same-shape curve family does as well for 13–68% of K), no rule is special on θ₂₃(δ); S is the consistency measure (TM1 IO 0.03, TM2 NO 1.44, TM1 NO 5.48, Valencia 2020); line (a) TM1 is a Valencia artifact (p×10 = 0.21 at NuFIT central sin²θ₁₂); known relations re-scored on 2020 data, no novelty claimed; no verdict on NuFIT 6.0."
-data: [data/valencia-2020/ (PROVENANCE.md, SHA256SUMS-files.txt) - Zenodo 4726908]
+data: [data/valencia-2020/ (PROVENANCE.md, SHA256SUMS-files.txt) - Zenodo 4726908, data/nufit6/ (NuFIT 6.0 Table 1 ranges, transcribed from arXiv:2410.05380v2; sha256-checked by the script)]
 canon: [files/R2-plan.md 'D7 (+ D11 PART)' and 'Plan-check answers'; drew from calculations/theta23-harmonic-label (NUFIT table), theta23-majorana-phase (μ–τ reflection); no content/ change]
 register: rigorous for the gate (exact algebra at 1e-12 to 1e-16, first-order MS formulas to stated tolerance); the pre-registered question is the manager's operationalization, not canon
 ---
@@ -267,6 +267,41 @@ Valencia numbers stay "Valencia 2020 2D chi^2, not NuFIT 6.0".
 **Does not show.** The NuFIT 6.0 line (b) score (grids not obtained); the NuFIT σ(sin²θ₁₂); the right R2-wide N; whether the control is the right null (it is post hoc and covers only the K-family of TM1/TM2).
 
 Reproduce: `python3 calculations/theta23-sum-rules/d7_recount.py` (needs `run-2026-10-23-d7-scored.txt` beside it).
+
+## Line (a) on NuFIT 6.0 sigma (item #55, calculator-8)
+
+Pre-registered (script header of `d7_line_a_nufit.py`, written before the run). **Question:** with NuFIT 6.0 Table 1 sin²θ₁₂ (±1σ, 3σ) and sin²θ₁₃ (±1σ, 3σ)
+as printed, per variant (IC19 w/o SK-atm, IC24 with SK-atm; NO, IO), do TM1 / TM2 / QLC (both orders) agree with θ₁₂ once θ₁₃ is propagated, and does any survive
+the stated multiplicity N = 27 × 2 = 54 as 'special'? **Ground truth:** rule formulas from U_TBM × rotation matrices (1e-12); the registered p reproduces the captured Valencia
+line (a) p (4 decimals); QLC exact matrices reproduce the captured Valencia-run ranges over g; the area routine reproduces πr². **Refutation:** 'TM1 line (a) is not special'
+(item #52) is refuted if any variant has TM1 p₁₂ × 54 < 0.05; TM2 was expected beyond 2σ and is refuted if its total pull < 2 in any variant.
+Register: rigorous arithmetic on transcribed inputs; the Gaussian treatment is an approximation (below).
+
+Data: `data/nufit6/` copied from the paper crew's `files/nufit6` (sha256 verified by the script; transcribed from the PDF page images by the paper literature members, not nu-fit.org downloads).
+Run: `run-2026-10-23-d7-line-a-nufit.txt`, exit 0, all checks PASS (G1 rule formulas max dev 3.5e-16; G2 Valencia p reproduced to 6e-5; G3 QLC ranges; G4 area; G5 data).
+Method: pull = (rule − d)/σ₁₂ on the side toward the rule; total pull adds the θ₁₃-propagated rule half-width in quadrature (independent Gaussians; the NuFIT s₁₂–s₁₃ correlation is not in hand).
+p₁₂ is the registered 1D form (fraction of flat sin²θ₁₂ at least as close as the rule), evaluated at the rule value over θ₁₃ ± 1σ. All numbers below are read from the capture.
+
+| rule | variants | rule sin²θ₁₂ (θ₁₃ ±1σ half-width) | pull σ₁₂-only / total | p₁₂ | ×10 | ×27 | ×54 |
+|---|---|---|---|---|---|---|---|
+| TM1 | four | 0.3181–0.3184 (0.0004) | +0.84 … +0.95 / same | 0.0202–0.0227 | 0.20–0.23 | 0.55–0.61 | 1.000 (min uncapped 1.093) |
+| TM2 | four | 0.3408–0.3409 (0.0002) | +2.74 … +2.82 / same | 0.0658–0.0676 | 0.66–0.68 | 1.00 | 1.00 |
+
+NuFIT: sin²θ₁₂ = 0.307/0.308 (+0.012/−0.011), 3σ [0.275, 0.345]. Both rules sit inside the θ₁₂ 3σ range over the whole θ₁₃ 3σ band; θ₁₃ propagation leaves the pull unchanged at two decimals (σ₁₂ dominates).
+**Refutation tests: T1 PASS (TM1 not special: min p₁₂ × 54 = 1.093), T2 PASS (TM2 total pulls +2.82/+2.74/+2.74/+2.74).**
+
+QLC (scored as a 2D point (sin²θ₁₂, sin²θ₁₃), independent NuFIT 1σ Gaussians, min over g — **not** the Valencia 2D χ²): order 1: min χ² = 12.69 / 9.40 / 10.09 / 8.90 (IC19 NO / IC19 IO / IC24 NO / IC24 IO),
+pulls +2.28…+2.36 on θ₁₂ and +1.93…+2.67 on θ₁₃, Haar-plane area p = 0.00035–0.00050, ×54 = 0.019–0.027 (below 0.05). Order 2: χ² = 1366–1515 (sin²θ₁₃ = 0.00056, pull −36.9…−38.8 on θ₁₃); the area
+p (0.050–0.055) is a clipped-box value and meaningless there (the rule is excluded).
+
+**Shows.** On NuFIT 6.0 σ the item-#52 reading stands: TM1 sits +0.84…+0.95σ from the measured sin²θ₁₂ (consistent; p₁₂ is large enough that nothing survives ×54); TM2 is +2.74…+2.82σ
+high with the rule still inside the 3σ range; θ₁₃ propagation is negligible. **QLC order 1** passes the registered p × 54 < 0.05 cut in all four variants, but only as a Haar-area flag: its pulls are about
++2σ on both observables with the phase g fitted free, and the Haar area rewards any small-θ₁₃ ansatz (as in item #52 item 4): flagged, not 'special', not shown consistent.
+**Does not show.** Anything on line (b) θ₂₃(δ): NuFIT 2D grids not obtained, so the Valencia 2020 verdicts above are unchanged. Not shown: the NuFIT s₁₂–s₁₃ correlation (treated as zero), non-Gaussian
+tails (3σ ranges are used only for the inside/outside test), and whether N = 27 × 2 is the right multiplicity (the lead's stated value). Item #52 item 2's 'NuFIT σ awaited' is closed here: p₁₂ does not depend on σ (unchanged),
+the pulls are now +0.84…+0.95 (TM1) and +2.74…+2.82 (TM2) against the earlier Valencia-σ +0.65 and +2.0.
+
+Reproduce: `python3 calculations/theta23-sum-rules/d7_line_a_nufit.py` (needs `data/nufit6/` and `run-2026-10-23-d7-scored.txt`).
 
 ## Canon disposition
 

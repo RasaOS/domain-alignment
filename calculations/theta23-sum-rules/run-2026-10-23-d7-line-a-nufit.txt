@@ -1,0 +1,65 @@
+# calculations run capture - topic: theta23-sum-rules
+# date: 2026-10-23 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-sum-rules/d7_line_a_nufit.py   (python3 = crew venv)
+
+  [PASS] sha256 nufit6_central.csv: 
+  [PASS] sha256 nufit6_ranges.csv: 
+# GROUND TRUTH
+  [PASS] G1 TM1/TM2 closed forms = s12^2 from U_TBM*rotation (400 random (theta,psi)) to 1e-12: max dev 3.5e-16
+  [PASS] G2 parsed 4 captured Valencia line (a) p values: {'TM1': {'NO': 0.0007, 'IO': 0.0003}, 'TM2': {'NO': 0.0457, 'IO': 0.0458}}
+  [PASS] G2 registered p12 reproduces captured Valencia TM1 NO: 0.00067 vs 0.0007
+  [PASS] G2 registered p12 reproduces captured Valencia TM1 IO: 0.00032 vs 0.0003
+  [PASS] G2 registered p12 reproduces captured Valencia TM2 NO: 0.04566 vs 0.0457
+  [PASS] G2 registered p12 reproduces captured Valencia TM2 IO: 0.04584 vs 0.0458
+  [PASS] G3 QLC order 1 range over g reproduces captured s13^2 [0.02339, 0.02725], s12^2 [0.3353, 0.3468]: s13^2 [0.02339, 0.02725] s12^2 [0.3353, 0.3468]
+  [PASS] G3 QLC order 2 reproduces captured s13^2 0.00056, s12^2 0.2804: 0.00056, 0.2804
+  [PASS] G4 area routine: unit-sigma circle (flat weight) = pi r^2: 0.007849 vs 0.007854
+  [PASS] G5 printed sin^2 columns agree with sin^2 of the central angles (6e-4/2e-4, rounding) and ranges=central angles: all 4 variants
+
+# SCORE  line (a), NuFIT 6.0 sigma as printed (Table 1, arXiv:2410.05380v2; transcribed, not nu-fit.org downloads); theta13 propagated
+# pull_s12 = (rule - d)/sigma12 on the side toward the rule; pull_tot adds the theta13-propagated rule half-width in quadrature (independent Gaussians; NuFIT s12-s13 correlation not in hand)
+
+--- IC19 w/o SK-atm NO: sin^2 th12 = 0.307 (+0.012/-0.011; 3s [0.275, 0.345]), sin^2 th13 = 0.02195 (+0.00054/-0.00058; 3s [0.02023, 0.02376])
+   TM1: rule at bfp th13 = 0.3184 (th13 +-1s: [0.3180, 0.3188], half-width 0.0004; th13 3s: [0.3171, 0.3196]); pull (s12 only) +0.95; pull (th13 propagated) +0.95; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0227 (th13 +-1s: [0.0220, 0.0236]); x10 = 0.227; x27 = 0.614; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+   TM2: rule at bfp th13 = 0.3408 (th13 +-1s: [0.3406, 0.3410], half-width 0.0002; th13 3s: [0.3402, 0.3414]); pull (s12 only) +2.82; pull (th13 propagated) +2.82; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0676 (th13 +-1s: [0.0672, 0.0680]); x10 = 0.676; x27 = 1.000; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+
+--- IC19 w/o SK-atm IO: sin^2 th12 = 0.308 (+0.012/-0.011; 3s [0.275, 0.345]), sin^2 th13 = 0.02224 (+0.00056/-0.00057; 3s [0.02053, 0.02397])
+   TM1: rule at bfp th13 = 0.3182 (th13 +-1s: [0.3178, 0.3186], half-width 0.0004; th13 3s: [0.3170, 0.3194]); pull (s12 only) +0.85; pull (th13 propagated) +0.85; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0203 (th13 +-1s: [0.0196, 0.0211]); x10 = 0.203; x27 = 0.549; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+   TM2: rule at bfp th13 = 0.3409 (th13 +-1s: [0.3407, 0.3411], half-width 0.0002; th13 3s: [0.3403, 0.3415]); pull (s12 only) +2.74; pull (th13 propagated) +2.74; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0658 (th13 +-1s: [0.0654, 0.0662]); x10 = 0.658; x27 = 1.000; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+
+--- IC24 with SK-atm NO: sin^2 th12 = 0.308 (+0.012/-0.011; 3s [0.275, 0.345]), sin^2 th13 = 0.02215 (+0.00056/-0.00058; 3s [0.0203, 0.02388])
+   TM1: rule at bfp th13 = 0.3182 (th13 +-1s: [0.3178, 0.3186], half-width 0.0004; th13 3s: [0.3170, 0.3195]); pull (s12 only) +0.85; pull (th13 propagated) +0.85; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0205 (th13 +-1s: [0.0197, 0.0213]); x10 = 0.205; x27 = 0.553; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+   TM2: rule at bfp th13 = 0.3409 (th13 +-1s: [0.3407, 0.3411], half-width 0.0002; th13 3s: [0.3402, 0.3415]); pull (s12 only) +2.74; pull (th13 propagated) +2.74; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0658 (th13 +-1s: [0.0654, 0.0662]); x10 = 0.658; x27 = 1.000; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+
+--- IC24 with SK-atm IO: sin^2 th12 = 0.308 (+0.012/-0.011; 3s [0.275, 0.345]), sin^2 th13 = 0.02231 (+0.00056/-0.00056; 3s [0.0206, 0.02409])
+   TM1: rule at bfp th13 = 0.3181 (th13 +-1s: [0.3177, 0.3185], half-width 0.0004; th13 3s: [0.3169, 0.3193]); pull (s12 only) +0.84; pull (th13 propagated) +0.84; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0202 (th13 +-1s: [0.0195, 0.0210]); x10 = 0.202; x27 = 0.547; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+   TM2: rule at bfp th13 = 0.3409 (th13 +-1s: [0.3407, 0.3411], half-width 0.0002; th13 3s: [0.3403, 0.3416]); pull (s12 only) +2.74; pull (th13 propagated) +2.74; inside s12 3s at bfp True, whole th13-3s band inside s12 3s True
+        registered p12 = 0.0659 (th13 +-1s: [0.0655, 0.0663]); x10 = 0.659; x27 = 1.000; x54 (27x2) = 1.000; x54 over th13 +-1s: [1.000, 1.000]
+
+# QLC (no theta13 input: scored as a 2D point (s12^2, s13^2) with independent NuFIT 1-sigma Gaussians, minimum over the phase g; this is NOT the Valencia 2D chi^2)
+  order 1: over g, s12^2 in [0.3353, 0.3468], s13^2 in [0.02339, 0.02725]
+    IC19 w/o SK-atm NO: min chi2_G = 12.69 (2 dof) at g = 5.890 (s12^2 0.3353, s13^2 0.02339); pulls +2.36 / +2.67; Haar-plane area p = 0.00050; x27 = 0.014; x54 = 0.027
+    IC19 w/o SK-atm IO: min chi2_G = 9.40 (2 dof) at g = 5.890 (s12^2 0.3353, s13^2 0.02339); pulls +2.28 / +2.06; Haar-plane area p = 0.00038; x27 = 0.010; x54 = 0.020
+    IC24 with SK-atm NO: min chi2_G = 10.09 (2 dof) at g = 5.890 (s12^2 0.3353, s13^2 0.02339); pulls +2.28 / +2.22; Haar-plane area p = 0.00041; x27 = 0.011; x54 = 0.022
+    IC24 with SK-atm IO: min chi2_G = 8.90 (2 dof) at g = 5.890 (s12^2 0.3353, s13^2 0.02339); pulls +2.28 / +1.93; Haar-plane area p = 0.00035; x27 = 0.010; x54 = 0.019
+  order 2: over g, s12^2 in [0.2804, 0.2804], s13^2 in [0.00056, 0.00056]
+    IC19 w/o SK-atm NO: min chi2_G = 1366.08 (2 dof) at g = 0.000 (s12^2 0.2804, s13^2 0.00056); pulls -2.42 / -36.88; Haar-plane area p = 0.05045; x27 = 1.000; x54 = 1.000
+    IC19 w/o SK-atm IO: min chi2_G = 1453.12 (2 dof) at g = 0.000 (s12^2 0.2804, s13^2 0.00056); pulls -2.51 / -38.04; Haar-plane area p = 0.05362; x27 = 1.000; x54 = 1.000
+    IC24 with SK-atm NO: min chi2_G = 1392.09 (2 dof) at g = 0.000 (s12^2 0.2804, s13^2 0.00056); pulls -2.51 / -37.23; Haar-plane area p = 0.05220; x27 = 1.000; x54 = 1.000
+    IC24 with SK-atm IO: min chi2_G = 1514.95 (2 dof) at g = 0.000 (s12^2 0.2804, s13^2 0.00056); pulls -2.51 / -38.84; Haar-plane area p = 0.05501; x27 = 1.000; x54 = 1.000
+
+# VERDICT TESTS (pre-registered)
+  [PASS] T1 TM1: no variant has p12 x 54 < 0.05 (item-#52 'not special' stands): p12 0.0227, 0.0203, 0.0205, 0.0202; x54 min 1.093
+  [PASS] T2 TM2: total pull >= 2 sigma in every variant: pulls +2.82, +2.74, +2.74, +2.74
+  INFO QLC p x 54 < 0.05: order1 IC19 w/o SK-atm NO 0.027; order1 IC19 w/o SK-atm IO 0.020; order1 IC24 with SK-atm NO 0.022; order1 IC24 with SK-atm IO 0.019; order2 IC19 w/o SK-atm NO 1.000; order2 IC19 w/o SK-atm IO 1.000; order2 IC24 with SK-atm NO 1.000; order2 IC24 with SK-atm IO 1.000
+======================================================================
+ALL CHECKS PASS
+# exit 0

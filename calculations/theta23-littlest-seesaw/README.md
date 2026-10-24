@@ -12,7 +12,7 @@ scripts: [ls_gate.py, ls_scored.py, validate-ls.py]
 runs: [run-2026-10-23.txt, run-2026-10-23-scored.txt, run-2026-10-23-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [arXiv:2307.13895 Sec. "Littlest Seesaw" (source read from the arXiv TeX): the mass matrix (eq:neutrino-mass), x, y, z, A, B, t, the angle formulas (eq:angles), m₂², m₃² from T and D, the TM1 cosine sum rule, J = ∓24 m_a³m_b³(n−1) sin η/(m₃²m₂²Δm₃₂²), and Tables littlestn3, littlestn1s6, littlest2p5 (printed r, η, θ₁₂, θ₂₃, δ at 3σ); numerical diagonalisation of the same matrix]
-verdict: "Gate passed: closed forms match diagonalisation (≤ 4.4e-13 rad, masses 3.4e-13 relative, J 2.5e-15); the published normal-ordering fits for n = 3, 1+√6, 2.5 reproduce inside their printed bands from θ₁₃ and m₂²/m₃² at NuFIT 6.0 NO IC19 and IC24 centres. D12 scored (item #53, NuFIT 6.0 refits with θ₂₃ removed): predicted θ₂₃ = 45.2 / 44.4° (n = 3 normal / flipped), 48.0° (n = 1+√6 flipped), 41.4° (n = 1+√6 normal), 37–38° (n = 4 normal), 50.6° (n = 2.5 normal), 39.1° (n = 2.5 flipped); the six fits per variant that land inside the 3σ window fit δ poorly (χ² = 18.8–32.5 at NO IC19, 5.5–11.9 at NO IC24 for 2 dof) and beat random vectors with p_fit ≥ 0.005, so p_min × 16 = 0.144 (IC19) / 0.080 (IC24), not below 0.05. IO variants cannot be fitted."
+verdict: "Gate passed (known LS predictions reproduced on NuFIT 6.0). RERUN (item #59, δ χ² rebuilt from NuFIT 1σ and 3σ edges; supersedes the scored run of #53, whose 'published fits are not good fits to NuFIT δ' was an artifact of a Gaussian δ extrapolation): n = 3 now fits well and lands θ₂₃ inside both NO windows — normal η⁺ χ² 3.63 (IC19) / 3.18 (IC24), θ₂₃ 45.4°, δ 271.7°; flipped η⁻ χ² 3.53 / 3.00, θ₂₃ 44.6°; n = 1+√6 flipped η⁻ 4.03 / 3.84, θ₂₃ 48.3°. 3 of 8 (n, orientation) predictions have the whole Δχ²≤9 band inside the window; n = 2.5 and 4 do not. Against random vectors the window-landing fits have p_min × 8 = 0.029 (IC19) / 0.035 (IC24) (× 16 = 0.059 / 0.069; × 54 = 0.198 / 0.234) — a fit-quality statement, not a θ₂₃ one. The θ₂₃ test is the conditional null: among null models of matched fit quality, random vectors land θ₂₃ in the window in 0–10% (3–20 matched models) but vectors in the CSD plane (atm (0,1,1), solar (1,a,b)) land in 36–47% (58–121 matched) — so landing near 45° is generic once the TM1-like structure fits and is not specific to the CSD line. n is chosen with θ₁₃ in view; known LS predictions reproduced, no novelty claimed beyond that control. IO cells dropped (normal-ordering prediction by construction)."
 canon: [files/R2-plan.md 'D12' and 'Plan-check answers' item 11; drew from calculations/theta23-harmonic-label (NUFIT table), theta23-sum-rules (TM1 sum rule); no content/ change]
 register: rigorous for the gate (closed forms, exact diagonalisation); the pre-registered question is the manager's operationalization, not canon
 ---
@@ -180,6 +180,35 @@ all checks PASS) imports no calculator code.
 
 **The verdict stands:** CSD(n) is not special on θ₂₃.
 
+## D12 rerun (item #59, calculator-5, 2026-10-24): adversary-4's challenge, all eight adopted
+
+`ls_scored2.py` (loads the model/fit/band functions of `ls_scored.py` by AST; that script and `run-2026-10-23-scored.txt` are untouched), capture
+`run-2026-10-24-scored2.txt` (exit 0, 871 s, `files/R2-D12-challenge.md`). **This supersedes Results 1 and 3 and the verdict of the scored run above.**
+
+1. **δ χ² rebuilt (challenge 1).** sqrt(Δχ²) is linear in the signed distance d from the best fit through (0, 0), (1σ edge, 1), (3σ edge, 3) on each side, with the 3σ edges as printed
+   (IC19 NO [96, 422], IC24 NO [124, 364], unwrapped), extended with the last slope; on the circle the minimum over d, d ± 360. It is an approximation to the NuFIT profile, not the profile.
+   Validation: Δχ² = 1, 1, 9, 9, 0 at the four edges and the best fit (1e-12). At δ = 270.7° the piecewise Δχ² is 2.76 (IC19) and 2.31 (IC24) against the earlier split-normal 24.32 and 5.10 (the challenge's hand
+   numbers 2.8 and 2.3 reproduce). The other four observables keep the split-normal from the 1σ edges.
+2. **Rerun (challenge 2).** NO IC19 / IC24, nominal 2 dof (θ₂₃ not in the χ²): n = 3 normal η⁺ χ² 3.63 / 3.18, θ₂₃ 45.38 / 45.41°, δ 271.7 / 271.8°, band Δχ²≤9 [44.05, 46.72] / [44.05, 46.75], inside;
+   n = 3 flipped η⁻ 3.53 / 3.00, θ₂₃ 44.59 / 44.55°, inside; n = 1+√6 flipped η⁻ 4.03 / 3.84, θ₂₃ 48.32 / 48.26°, inside; n = 1+√6 normal η⁺ 3.16 / 2.44, θ₂₃ 41.6–41.7°, overlaps the lower edge;
+   n = 2.5 normal 4.4 / 4.6, θ₂₃ 50.8°, overlaps (above) and flipped 2.85 / 1.99, 39.2°, outside; n = 4 normal 2.65 / 1.63, 37.7°, outside; n = 4 flipped 4.69 / 5.01, 52.2°, overlap / outside.
+   So **n = 3 now fits well and lands θ₂₃ in every NO window**, with the η-branch pairs (η⁺/η⁻) being the same θ₂₃ within 0.2°. χ² ranges over the 16 fits: 2.65–11.3 (IC19 η-branch minima ≤ 5 for the good branch of each model), 1.63–19.8 (IC24; the bad branch of each model carries δ on the wrong side).
+   Octant is reported (n = 3 normal upper, flipped lower; 1+√6 normal lower, flipped upper; 2.5 normal upper, flipped lower; 4 normal lower, flipped upper), no pass/fail.
+3. **Trial counts (challenge 3).** The η branches are one θ₂₃ prediction (same θ₂₃ within 0.2°; they differ in δ and χ²), so θ₂₃ trials = n × orientation = **8**; fit-quality trials = **16**; R2-wide = **54** (the lead's value). Window-landing fits (whole Δχ²≤9 band inside; 6 at IC19, 5 at IC24):
+   null A (random vectors, 3000): p_min 0.0037 → × 8 = 0.029, × 16 = 0.059, × 54 = 0.198 (IC19); 0.0043 → 0.035, 0.069, 0.234 (IC24). Null B (below): p_min 0.0120 / 0.0118 → × 8 = 0.096 / 0.095, × 16 = 0.19. The sign of the verdict depends on the count and on the null; the result is not called special or not special on the factor-2 choice.
+4. **Conditional θ₂₃ null (challenge 4) — the θ₂₃ test.** Among null models with χ² ≤ the CSD fit, the fraction landing θ₂₃ in the 3σ window. Null A (random vectors): n = 3 normal 0.083 [12 matched] (IC19), 0.077 [13] (IC24); n = 3 flipped 0.091 [11], 0.077 [13];
+   n = 1+√6 flipped 0.062 [16], 0.062 [16]. These counts (7–22) are small, and the earlier capture's "0 of ≤ 15" differs from the validator's 12–22% because the earlier χ² (Gaussian δ) and the earlier draw were different; with the rebuilt δ term 0.05–0.10 are found at 10–22 matched models, still too few to resolve against 0.12–0.22.
+   Null B (atmospheric (0,1,1) fixed, solar (1, a, b), a, b ~ U[−1, 6]; 6000 draws; CSD is the line b = a − 2): matched counts 23–121, window fraction n = 3 normal 0.447 [76] (IC19) / 0.416 [77] (IC24), flipped 0.431 [72] / 0.366 [71], n = 1+√6 flipped 0.471 [85] / 0.459 [85], n = 4 flipped 0.472 [108] / 0.455 [121], n = 2.5 normal 0.460 [100] / 0.467 [107],
+   while the models that land outside (n = 2.5 flipped, n = 4 normal) have 0.00–0.14. The CSD set lands 3 of 8 predictions fully inside the window (0.375). **Landing θ₂₃ near 45° at matched fit quality is as common among vectors off the CSD line (36–47%) as among CSD(n) itself; no θ₂₃ specialness of the CSD constraint is shown.**
+   The earlier exploratory continuous-n control (θ₂₃ monotone in n, n chosen from θ₁₃) stays the D12 lead line.
+5. **δ carries θ₂₃ information (challenge 5).** The model is TM1, so cos δ is a function of θ₁₃ and θ₂₃ (tan 2θ₂₃ = −K/cos δ); a δ pull therefore moves (r, η) and θ₂₃. That is legitimate for (b) (δ is other data), but NuFIT's 1D δ profile is marginalised over θ₂₃, and the global fit correlates them, so the θ₂₃-removed refit still sees θ₂₃ through δ. The clean version is the 2D (θ₂₃, δ) score, pending NuFIT grids (same open item as D7).
+6. **Bands are descriptive (challenge 6).** Δχ² ≤ 1 and ≤ 9 bands assume a quadratic-ish χ² and 2 nominal dof; for poor fits (χ² of the wrong-δ branch up to 19.8) or discrete-n minima chosen with θ₁₃ in view they describe the model, not the data. They are reported for all fits as descriptions only; χ² values are "nominal 2 dof".
+7. **IO dropped (challenge 7).** IO excluded by construction (m₁ = 0 with these vectors gives normal ordering); no IO cells in the rerun. The earlier IO χ² (1.2e4, 1.7e4) is not a result.
+8. **Prior art (challenge 8; unverified, not fetched).** King arXiv:1304.6264 (CSD(3) minimal predictive seesaw), King arXiv:1512.07531 (Littlest Seesaw), Björkeroth–King arXiv:1412.6996 (testing CSD(n)), King–Molina Sedgwick–Rowley arXiv:1808.01005 (LS from S₄ × U(1)); arXiv:2307.13895 in hand. The LS predictions θ₂₃ ≈ 45°, δ ≈ ±90° for n = 3
+   are their headline; the gate and Result 2 are "known predictions reproduced on NuFIT 6.0". New here only: the conditional null with the CSD-plane family (item 4) and the n-selection control.
+
+**Shows.** With the δ term built from NuFIT's own 1σ and 3σ edges, n = 3 (and 1+√6 flipped) fit NuFIT 6.0 NO acceptably (χ² 3–4 at nominal 2 dof) and predict θ₂₃ inside every NO window without θ₂₃ in the fit. **Does not show.** That θ₂₃ is explained by the CSD constraint: vectors of matched fit quality off the CSD line land in the window as often (item 4); the null A counts are too small to compare; n is selected with θ₁₃ in view; δ carries θ₂₃ (item 5); the piecewise δ term is an approximation. The scored-run Result 1 above ("the window-landing fits fit δ poorly, χ² 18.8–32.5") is withdrawn.
+
 ## Canon disposition
 
 None. No `content/` change.
@@ -189,5 +218,6 @@ None. No `content/` change.
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/theta23-littlest-seesaw/ls_gate.py
-python3 calculations/theta23-littlest-seesaw/ls_scored.py   # ~6 min; needs data/nufit6/
+python3 calculations/theta23-littlest-seesaw/ls_scored.py   # ~6 min; needs data/nufit6/ (superseded by the rerun)
+python3 calculations/theta23-littlest-seesaw/ls_scored2.py  # ~15 min; loads functions from ls_scored.py
 ```

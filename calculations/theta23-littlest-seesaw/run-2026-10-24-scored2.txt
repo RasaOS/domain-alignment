@@ -1,0 +1,117 @@
+# calculations run capture - topic: theta23-littlest-seesaw
+# date: 2026-10-24 | corpus: v0.27.1 | session branch: crew/flavor-obstruction-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/theta23-littlest-seesaw/ls_scored2.py   (python3 = crew venv)
+
+# D12 rerun: delta chi^2 from NuFIT 1sigma + 3sigma (piecewise), IO dropped, conditional theta23 null
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+#   NO IC19: delta bfp (177.0, 19.0, 20.0) 3sigma (96.0, 422.0); theta23 3s window (41.0, 50.5)
+#   NO IC24: delta bfp (212.0, 26.0, 41.0) 3sigma (124.0, 364.0); theta23 3s window (41.3, 49.9)
+
+PART 0  validation
+  [PASS] NO IC19: piecewise profile = 1 at the 1sigma edges, 9 at the 3sigma edges, 0 at the best fit: [1.0, 1.0, 9.0, 9.0, 0.0]
+   NO IC19: delta = 270.7: Dchi2 piecewise 2.76 vs split-normal 1sigma 24.32; delta = 88: 10.43 vs 19.80
+  [PASS] NO IC24: piecewise profile = 1 at the 1sigma edges, 9 at the 3sigma edges, 0 at the best fit: [1.0, 1.0, 9.0, 9.0, 0.0]
+   NO IC24: delta = 270.7: Dchi2 piecewise 2.31 vs split-normal 1sigma 5.10; delta = 88: 18.78 vs 9.15
+  [PASS] analytic observables = numerical diagonalisation (re-check): 1974 configurations, max 2.0e-13 deg
+
+PART 1  16 fits x NO IC19, NO IC24 (nominal 2 dof; bands are DESCRIPTIVE: not meaningful for poor or non-Gaussian fits)
+   n=2.5      norm eta+ NO IC19 : chi2   4.419 | r 0.1450 eta 1.561 delta  296.7 | th23  50.78 | [50.37,51.19] | [49.57,51.99] | upper | overlap
+   n=2.5      norm eta+ NO IC24 : chi2   4.551 | r 0.1456 eta 1.565 delta  296.7 | th23  50.80 | [50.39,51.19] | [49.56,52.00] | upper | overlap
+   n=2.5      norm eta- NO IC19 : chi2   9.903 | r 0.1451 eta 4.725 delta   63.1 | th23  50.82 | [50.41,51.22] | [49.58,52.02] | upper | overlap
+   n=2.5      norm eta- NO IC24 : chi2  16.333 | r 0.1460 eta 4.724 delta   63.0 | th23  50.87 | [50.46,51.27] | [49.64,52.07] | upper | overlap
+   n=2.5      flip eta+ NO IC19 : chi2   6.197 | r 0.1453 eta 1.555 delta  117.0 | th23  39.15 | [38.74,39.56] | [37.94,40.37] | lower | outside
+   n=2.5      flip eta+ NO IC24 : chi2  11.701 | r 0.1463 eta 1.554 delta  117.2 | th23  39.08 | [38.68,39.48] | [37.88,40.29] | lower | outside
+   n=2.5      flip eta- NO IC19 : chi2   2.851 | r 0.1451 eta 4.724 delta  243.2 | th23  39.19 | [38.79,39.60] | [37.99,40.43] | lower | outside
+   n=2.5      flip eta- NO IC24 : chi2   1.992 | r 0.1458 eta 4.721 delta  243.2 | th23  39.17 | [38.77,39.56] | [37.96,40.38] | lower | outside
+   n=3        norm eta+ NO IC19 : chi2   3.630 | r 0.0988 eta 2.113 delta  271.7 | th23  45.38 | [44.92,45.84] | [44.05,46.72] | upper | inside
+   n=3        norm eta+ NO IC24 : chi2   3.182 | r 0.0993 eta 2.114 delta  271.8 | th23  45.41 | [44.96,45.86] | [44.05,46.75] | upper | inside
+   n=3        norm eta- NO IC19 : chi2  11.285 | r 0.0990 eta 4.173 delta   88.1 | th23  45.43 | [44.86,45.88] | [43.93,46.78] | upper | inside
+   n=3        norm eta- NO IC24 : chi2  19.594 | r 0.0996 eta 4.175 delta   87.8 | th23  45.49 | [45.04,45.94] | [44.02,46.81] | upper | inside
+   n=3        flip eta+ NO IC19 : chi2  10.654 | r 0.0992 eta 2.106 delta   92.2 | th23  44.51 | [44.06,44.95] | [43.17,45.94] | lower | inside
+   n=3        flip eta+ NO IC24 : chi2  19.753 | r 0.1000 eta 2.102 delta   92.6 | th23  44.40 | [43.97,44.99] | [43.11,45.99] | lower | inside
+   n=3        flip eta- NO IC19 : chi2   3.528 | r 0.0989 eta 4.172 delta  268.2 | th23  44.59 | [44.15,45.05] | [43.24,45.98] | lower | inside
+   n=3        flip eta- NO IC24 : chi2   3.001 | r 0.0994 eta 4.172 delta  268.0 | th23  44.55 | [44.10,45.00] | [43.21,45.93] | lower | inside
+   n=1+sqrt6  norm eta+ NO IC19 : chi2   3.159 | r 0.0725 eta 2.406 delta  255.0 | th23  41.64 | [41.12,42.16] | [40.04,43.17] | lower | overlap
+   n=1+sqrt6  norm eta+ NO IC24 : chi2   2.444 | r 0.0728 eta 2.405 delta  255.2 | th23  41.68 | [41.16,42.18] | [40.12,43.19] | lower | overlap
+   n=1+sqrt6  norm eta- NO IC19 : chi2   8.120 | r 0.0722 eta 3.872 delta  105.5 | th23  41.54 | [41.01,42.05] | [39.93,43.09] | lower | overlap
+   n=1+sqrt6  norm eta- NO IC24 : chi2  15.268 | r 0.0723 eta 3.868 delta  105.7 | th23  41.48 | [40.96,41.99] | [39.89,42.99] | lower | overlap
+   n=1+sqrt6  flip eta+ NO IC19 : chi2  10.544 | r 0.0724 eta 2.407 delta   74.9 | th23  48.38 | [47.86,48.90] | [46.84,49.97] | upper | inside
+   n=1+sqrt6  flip eta+ NO IC24 : chi2  17.871 | r 0.0726 eta 2.408 delta   74.9 | th23  48.39 | [47.87,48.90] | [46.90,49.97] | upper | overlap
+   n=1+sqrt6  flip eta- NO IC19 : chi2   4.032 | r 0.0726 eta 3.880 delta  284.8 | th23  48.32 | [47.81,48.83] | [46.80,49.91] | upper | inside
+   n=1+sqrt6  flip eta- NO IC24 : chi2   3.842 | r 0.0729 eta 3.882 delta  284.5 | th23  48.26 | [47.74,48.77] | [46.76,49.83] | upper | inside
+   n=4        norm eta+ NO IC19 : chi2   2.653 | r 0.0518 eta 2.672 delta  235.0 | th23  37.69 | [37.07,38.30] | [35.77,39.50] | lower | outside
+   n=4        norm eta+ NO IC24 : chi2   1.633 | r 0.0519 eta 2.671 delta  235.2 | th23  37.69 | [37.08,38.31] | [35.83,39.52] | lower | outside
+   n=4        norm eta- NO IC19 : chi2   4.994 | r 0.0515 eta 3.603 delta  125.9 | th23  37.55 | [36.92,38.17] | [35.64,39.39] | lower | outside
+   n=4        norm eta- NO IC24 : chi2   9.493 | r 0.0516 eta 3.598 delta  126.4 | th23  37.46 | [36.83,38.07] | [35.52,39.27] | lower | outside
+   n=4        flip eta+ NO IC19 : chi2   9.473 | r 0.0517 eta 2.674 delta   54.8 | th23  52.34 | [51.73,52.96] | [50.52,54.26] | upper | outside
+   n=4        flip eta+ NO IC24 : chi2  15.362 | r 0.0518 eta 2.675 delta   54.8 | th23  52.38 | [51.76,52.99] | [50.55,54.28] | upper | outside
+   n=4        flip eta- NO IC19 : chi2   4.688 | r 0.0519 eta 3.616 delta  304.5 | th23  52.23 | [51.64,52.86] | [50.45,54.13] | upper | overlap
+   n=4        flip eta- NO IC24 : chi2   5.012 | r 0.0522 eta 3.621 delta  303.8 | th23  52.15 | [51.54,52.75] | [50.36,54.00] | upper | outside
+   [37 s]
+
+PART 2  nulls (same chi^2, same 3 free parameters)
+   null draws 1000/6000 [222 s]
+   null draws 2000/6000 [410 s]
+   null draws 3000/6000 [600 s]
+   null draws 4000/6000 [691 s]
+   null draws 5000/6000 [782 s]
+   null draws 6000/6000 [871 s]
+   null A (random vectors) NO IC19: chi2_min quantiles (0/5/25/50%) = [2.20000e-01 1.01030e+02 1.23412e+03 3.25032e+03]
+   null A (random vectors) NO IC24: chi2_min quantiles (0/5/25/50%) = [8.00000e-02 1.00680e+02 1.25498e+03 3.42844e+03]
+   null B (atm (0,1,1) fixed, solar (1,a,b), a,b ~ U[-1,6]) NO IC19: chi2_min quantiles (0/5/25/50%) = [1.0000e-01 1.3950e+01 2.4963e+02 8.5056e+02]
+   null B (atm (0,1,1) fixed, solar (1,a,b), a,b ~ U[-1,6]) NO IC24: chi2_min quantiles (0/5/25/50%) = [6.0000e-02 1.4280e+01 2.4953e+02 8.5435e+02]
+
+PART 3  scoring
+   NO IC19 (window (41.0, 50.5)):
+     null A: best 3 p_fit over all 16 fits: n=4 norm eta+ chi2 2.65 p 0.0027; n=2.5 flip eta- chi2 2.85 p 0.0030; n=1+sqrt6 norm eta+ chi2 3.16 p 0.0033
+     null A: window-landing fits (6): p_fit 0.0037, 0.0040, 0.0053, 0.0137, 0.0137, 0.0140; p_min 0.0037 x8 = 0.0293, x16 = 0.0587, x54 = 0.1980
+     null A: conditional window fraction among null models at least as good (matched count in brackets):
+        n=1+sqrt6  norm (chi2 3.16, theta23 41.64, overlap): [10] -> 0.100
+        n=1+sqrt6  flip (chi2 4.03, theta23 48.32, inside): [16] -> 0.062
+        n=2.5      norm (chi2 4.42, theta23 50.78, overlap): [17] -> 0.059
+        n=2.5      flip (chi2 2.85, theta23 39.19, outside): [9] -> 0.000
+        n=3        norm (chi2 3.63, theta23 45.38, inside): [12] -> 0.083
+        n=3        flip (chi2 3.53, theta23 44.59, inside): [11] -> 0.091
+        n=4        norm (chi2 2.65, theta23 37.69, outside): [8] -> 0.000
+        n=4        flip (chi2 4.69, theta23 52.23, overlap): [19] -> 0.053
+     null B: best 3 p_fit over all 16 fits: n=4 norm eta+ chi2 2.65 p 0.0055; n=2.5 flip eta- chi2 2.85 p 0.0060; n=1+sqrt6 norm eta+ chi2 3.16 p 0.0097
+     null B: window-landing fits (6): p_fit 0.0120, 0.0127, 0.0142, 0.0410, 0.0412, 0.0433; p_min 0.0120 x8 = 0.0960, x16 = 0.1920, x54 = 0.6480
+     null B: conditional window fraction among null models at least as good (matched count in brackets):
+        n=1+sqrt6  norm (chi2 3.16, theta23 41.64, overlap): [58] -> 0.362
+        n=1+sqrt6  flip (chi2 4.03, theta23 48.32, inside): [85] -> 0.471
+        n=2.5      norm (chi2 4.42, theta23 50.78, overlap): [100] -> 0.460
+        n=2.5      flip (chi2 2.85, theta23 39.19, outside): [36] -> 0.139
+        n=3        norm (chi2 3.63, theta23 45.38, inside): [76] -> 0.447
+        n=3        flip (chi2 3.53, theta23 44.59, inside): [72] -> 0.431
+        n=4        norm (chi2 2.65, theta23 37.69, outside): [33] -> 0.121
+        n=4        flip (chi2 4.69, theta23 52.23, overlap): [108] -> 0.472
+     CSD set: 3 of 8 (n, orientation) predictions have the whole Dchi2<=9 band inside the window (0.375)
+   NO IC24 (window (41.3, 49.9)):
+     null A: best 3 p_fit over all 16 fits: n=4 norm eta+ chi2 1.63 p 0.0023; n=2.5 flip eta- chi2 1.99 p 0.0027; n=1+sqrt6 norm eta+ chi2 2.44 p 0.0033
+     null A: window-landing fits (5): p_fit 0.0043, 0.0043, 0.0053, 0.0217, 0.0220; p_min 0.0043 x8 = 0.0347, x16 = 0.0693, x54 = 0.2340
+     null A: conditional window fraction among null models at least as good (matched count in brackets):
+        n=1+sqrt6  norm (chi2 2.44, theta23 41.68, overlap): [10] -> 0.100
+        n=1+sqrt6  flip (chi2 3.84, theta23 48.26, inside): [16] -> 0.062
+        n=2.5      norm (chi2 4.55, theta23 50.80, overlap): [20] -> 0.050
+        n=2.5      flip (chi2 1.99, theta23 39.17, outside): [8] -> 0.125
+        n=3        norm (chi2 3.18, theta23 45.41, inside): [13] -> 0.077
+        n=3        flip (chi2 3.00, theta23 44.55, inside): [13] -> 0.077
+        n=4        norm (chi2 1.63, theta23 37.69, outside): [7] -> 0.000
+        n=4        flip (chi2 5.01, theta23 52.15, outside): [22] -> 0.045
+     null B: best 3 p_fit over all 16 fits: n=4 norm eta+ chi2 1.63 p 0.0038; n=2.5 flip eta- chi2 1.99 p 0.0052; n=1+sqrt6 norm eta+ chi2 2.44 p 0.0083
+     null B: window-landing fits (5): p_fit 0.0118, 0.0128, 0.0142, 0.0598, 0.0600; p_min 0.0118 x8 = 0.0947, x16 = 0.1893, x54 = 0.6390
+     null B: conditional window fraction among null models at least as good (matched count in brackets):
+        n=1+sqrt6  norm (chi2 2.44, theta23 41.68, overlap): [50] -> 0.200
+        n=1+sqrt6  flip (chi2 3.84, theta23 48.26, inside): [85] -> 0.459
+        n=2.5      norm (chi2 4.55, theta23 50.80, overlap): [107] -> 0.467
+        n=2.5      flip (chi2 1.99, theta23 39.17, outside): [31] -> 0.000
+        n=3        norm (chi2 3.18, theta23 45.41, inside): [77] -> 0.416
+        n=3        flip (chi2 3.00, theta23 44.55, inside): [71] -> 0.366
+        n=4        norm (chi2 1.63, theta23 37.69, outside): [23] -> 0.000
+        n=4        flip (chi2 5.01, theta23 52.15, outside): [121] -> 0.455
+     CSD set: 3 of 8 (n, orientation) predictions have the whole Dchi2<=9 band inside the window (0.375)
+
+==============================================================================
+RUN COMPLETE (validation passed). [871 s]
+# exit status: 0

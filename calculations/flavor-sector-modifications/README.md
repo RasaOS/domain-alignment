@@ -535,8 +535,8 @@ can re-score it directly. That is the decisive check. If it reproduces, these li
 - "indefinite under E2" as a reason the survivor is fragile.
 
 P4c-e1 would then survive in **both** readings, at different (r, y). The E2 solution has a larger island (2669 vs
-914 cells) and a lower IC19 chi2_4 (14.09 vs 49.16). It has nearly degenerate masses: m1/m3 = 0.6708 (0.8023/1.1960)
-compared with 0.18849. A different reading of E2 in the calculator's code would also explain the gap; I cannot rule
+914 cells) and a lower IC19 chi2_4 (14.09 vs 49.16). Its masses are nearly degenerate: m1 : m2 : m3 = 0.8023 : 0.8168 : 1.1960
+against 0.1004 : 0.1353 : 0.5327 for T1. A different reading of E2 in the calculator's code would also explain the gap; I cannot rule
 that out from the record alone. Not my call which reading is canon. Both stay modifications.
 
 **What this does not show.**

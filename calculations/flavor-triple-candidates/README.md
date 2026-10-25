@@ -8,8 +8,8 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator-4, item #12, R1)
 authors: [CKR (direction), calculator-4 (Claude Opus 5.5)]
 status: complete
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
-scripts: [triple_candidates.py]
-runs: [run-2026-10-24.txt]
+scripts: [triple_candidates.py, validate_candidates.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [C1 idempotence/rank N/m/Fourier image m Z_N + dense commutator + clock positive control; C8 Q(1,1,1)=1/3, Q(1,0,0)=1, closed form (3+2(k^2+k^6+k^8))/9; C6 D_F(0)=I, 2x2 45 deg, PDG angle round trip, kappa->0+ eigenvector limits; C7 det H = 2 D12 D13 D23 k^8 = Tr(H^3)/3, kappa=1 S3-invariant critical set with max at equal spacing C=4/12^1.5, two optimisers agree]
 verdict: "None of C1, C6, C7, C8 gives a fit-free flavor prediction that survives data. C1 commutes (1.3e-15, 34794 projector pairs). C8 Q(0.24) = 0.3462 (confirmed), but Q = 2/3 at kappa = 0.8676, not ~1.2 (pre-registered value refuted; masses there still wrong). C6 0 joint-3sigma hits for any kappa in (0,1) under all 36 assignments; pair-first at 0.24 gives (44.98, 3.30, 0.79) deg. C7 (symmetric reading) fixes the VEV direction D12:D23:D13 = 1 : 23.18 : 24.18 (|a1-a2| small, as canon sec 5 states) but its masses miss both lepton ratios at every r: best relative deviations 5.09 / 5.29 (M_Z)."
@@ -203,6 +203,59 @@ No `content/` edit (calculator scope). For the lead and Chazz:
   masses.
 - `files/R1-derivation.md` Part 2 C8 hand value "kappa ~ 1.2" should read 0.8676 (this run).
 - No Koide relation is in canon, so C8 changes nothing there.
+
+## Independent reproduction (validator-2, item #17)
+
+`validate_candidates.py` -> `run-2026-10-24-validate.txt` (all validator gates pass, exit 0). Written from
+this record only. `triple_candidates.py` is neither imported nor copied. Each candidate uses a different route:
+
+- **C1.** One projector of each pair is an FFT mask (keep modes j with j*q = 0 mod L). The other is a
+  position-side average over the residue class i mod q. Gate: the two agree, are idempotent and have
+  rank q (L <= 48, 4.4e-16). Positive control: a clock does not commute (0.28-0.63). The script also
+  checks the closed-form reason, P_q P_q' = P_gcd(q,q').
+- **C8.** Closed form (3 + 2(k^2+k^6+k^8))/9 with eigenvalues from the characteristic polynomial.
+  kappa* is the only positive real root of k^8 + k^6 + k^2 - 3/2 (numpy.roots).
+- **C6.** An own trigonometric 3x3 eigensolver (gated against eigvalsh at 1.4e-14) on a different
+  kappa grid: 2e5 midpoints, all 36 permutations x 4 NuFIT rows.
+- **C7.** C/Q^{3/2} depends only on t = D23/D12, so the critical directions are the roots of a cubic
+  in t. That needs no grid and no SLSQP. Gate: at kappa = 1 the roots are {-2, -1/2, 1} and the
+  max is 4/12^1.5. Masses come from the own eigensolver over the whole real r line (map
+  r = s/(1-|s|), 2e6 points), refined by bounded minimisation of max(rel dev).
+
+| Number | Record | Validator | Agreement |
+|---|---|---|---|
+| C1 max commutator, 1830 / 34794 pairs | 1.259e-15 | 1.848e-15 (same counts) | both round-off, below 1e-12 |
+| C8 Q(0.24) | 0.346178 | 0.346178 | 6 digits |
+| C8 kappa* | 0.867565 | 0.867565 (unique positive root) | 6 digits |
+| C8 eig D_F(kappa*); m1/m3, m2/m3 | (0.124114, 0.476373, 2.399513); 2.6754e-3, 3.9414e-2 | same | as printed |
+| C8 data Koide Q (M_Z / 1e12) | 0.667824 / 0.667852 | same | 6 digits |
+| C6 angles at 0.24 (asc / desc / pair-first) | 4.6529/44.8829/85.9262; 4.6566/44.9278/87.4946; 44.9775/3.2950/0.7868 | same | 4 decimals |
+| C6 joint 3-sigma hits, kappa in (0,1) x 36 perms x 4 rows | 0 | 0 | exact |
+| C7 critical directions (6) and C values | as listed | same to 7 digits; t roots -24.62462, -0.499415, 23.17850 | 7 digits |
+| C7 u* D12 : D23 : D13 | 1 : 23.1785 : 24.1785 | 1 : 23.17850 : 24.17850 | 6 digits |
+| C7 any r with both ratios within 10% | False | False (whole real line) | exact |
+| C7 best r, dir 0 (M_Z) | +1.3315, rel dev (5.092, 5.293) | +1.33170, rel dev (5.292, 5.292) | minimax 5.293 vs 5.292; first component differs |
+
+Tolerance: agreement to the digits the record prints. Both sides are double-precision linear algebra
+on the same closed-form inputs, so any difference beyond print rounding would mean a defect.
+
+**One reporting difference (not a verdict change).** For C7 the record's "best r" is the grid point
+(step 5e-4) that minimises max(rel dev). There the m1/m3 deviation is 5.092 and the m2/m3 deviation
+is 5.293. The validator refines r continuously. The minimax lands where the two deviations are equal,
+5.292 / 5.292 at r = 1.33170. So the minimax value agrees (5.293 grid vs 5.292 refined). The record's
+"5.09" is a grid artefact: m1/m3 changes fast near this r, from 1.7025e-3 at 1.3315 to 1.7584e-3 at
+1.3317. The same happens for every direction and both scales. The defensible statement is "best
+minimax relative deviation 5.29 (M_Z)". Suggest the record's Key results and verdict quote 5.29 for
+both, or say which component is minimised.
+
+**Not in the record, from the validator's scan.** The C6 look-elsewhere scan has zero joint-3-sigma hits.
+Its closest approach comes within 0.370 deg of a box: kappa = 0.95274, rows (2,1,0), columns (1,2,0),
+IC19 NO, angles (34.49, 7.81, 49.92) deg, with th13 below the range. So "excluded by data" holds, but
+by a thin margin on the permuted, kappa-free route. At canon kappa = 0.24 the route is far off.
+
+What this does not show: the validator uses the same readings as the record. These are the symmetric H
+(Q7), sqrt(m) = eig D_F (Q8), and one sector point-diagonal (Q5). The C1 lift into Z_lcm is also the
+same. No other reading is tested.
 
 ## Reproduce
 

@@ -1,0 +1,64 @@
+# calculations run capture - topic: flavor-triple-candidates (validator-2, item #17)
+# 2026-10-24 | corpus: v0.27.1 | crew/flavor-fit-emergence-of-b5a3 (validator-2, item #17)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/flavor-triple-candidates/validate_candidates.py   (crew venv, run from repo root)
+# seeds: numpy default_rng(1717) C1, (1718) C6 gates, (1719) C7 gate
+validate flavor-triple-candidates (validator-2, item #17): own code, record-only
+canon: points (1, 2, 5), kappa = 0.24
+
+=== C1 (validator): sub-cycle projectors, FFT-mask vs translation-sum ===
+  GATE V1-g1 FFT-mask == translation-sum projector, idempotent, rank q (L<=48): PASS max dev 4.4e-16
+  GATE V1-g2 positive control [P, clock] != 0: PASS norms 0.331, 0.284, 0.404, 0.633
+  scanned 1830 context pairs (N1<=N2<=60), 34794 projector pairs, 3 random vectors each
+  RESULT V-C1: max ||[P_m(N1), P_m'(N2)] x|| / ||x|| = 1.848e-15
+  RESULT V-C1: max ||P_q P_q' x - P_gcd(q,q') x|| / ||x|| = 2.947e-16  (exact identity, closed form)
+
+=== C8 (validator): Koide Q, closed form + polynomial root ===
+  GATE V8-g1 closed form == charpoly-eigenvalue Q at 0.24: PASS 0.346178246779426 vs 0.346178246779426
+  RESULT V-C8: Q(0.24) = 0.346178; charpoly eig D_F(0.24) = [0.75977  0.999619 1.240611]
+  positive real roots of k^8 + k^6 + k^2 - 3/2: [np.float64(0.8675652093464057)]
+  GATE V8-g2 Q at the root == 2/3 (charpoly eigs): PASS 0.666666666666667
+  RESULT V-C8: kappa* = 0.867565; eig D_F(kappa*) = [0.124114 0.476373 2.399513], all positive True
+  RESULT V-C8: m1/m3 = 2.6754e-03, m2/m3 = 3.9414e-02
+  data MZ: m_e/m_tau = 2.7946e-04, m_mu/m_tau = 5.8873e-02, Koide Q = 0.667824
+  data 1e12: m_e/m_tau = 2.7939e-04, m_mu/m_tau = 5.8857e-02, Koide Q = 0.667852
+
+=== C6 (validator): eigvecs(D_F) as PMNS, own 3x3 eigensolver ===
+  GATE V6-g1 own eig3 vs numpy eigvalsh (500 random symmetric) + residual: PASS eig dev 1.4e-14, residual 1.7e-14
+  GATE V6-g2 PDG angle round trip: PASS 5.7e-14 deg
+  RESULT V-C6 kappa=0.24 ascending [0.75977  0.999619 1.240611]: th12 = 4.6529, th13 = 44.8829, th23 = 85.9262 deg
+  RESULT V-C6 kappa=0.24 descending [1.240611 0.999619 0.75977 ]: th12 = 4.6566, th13 = 44.9278, th23 = 87.4946 deg
+  RESULT V-C6 kappa=0.24 pair-first [0.75977  1.240611 0.999619]: th12 = 44.9775, th13 = 3.2950, th23 = 0.7868 deg
+  RESULT V-C6: kappa grid 2e5 midpoints on (0,1) x 36 perms x 4 NuFIT rows: joint 3-sigma hits = 0
+  closest approach: max per-angle distance outside the box = 0.370 deg at kappa=0.95274, rows (2, 1, 0), cols (1, 2, 0), IC19 w/o SK-atm NO, angles (np.float64(34.493), np.float64(7.81), np.float64(49.921))
+
+=== C7 (validator, symmetric reading Q7): critical directions from a cubic in t = D23/D12 ===
+  GATE V7-g1 kappa=1: roots {-2, -1/2, 1}, max C = 4/12^1.5: PASS t = [-2.  -0.5  1. ], Cmax 0.0962250449
+  GATE V7-g2 Tr H^2 = 1 at roots; random 4e5 directions never exceed root max: PASS root max 6.4087261614e-02, random max 6.4087261613e-02
+  cubic roots t = D23/D12 at kappa=0.24: ['-2.462462e+01', '-4.994150e-01', '2.317850e+01']
+    D12 = +1.731858e+00, D23 = +4.014188e+01, D13 = +4.187374e+01, C = +6.408726e-02
+    D12 = +1.668414e+00, D23 = -4.108408e+01, D13 = -3.941566e+01, C = +5.947936e-02
+    D12 = -2.944990e+00, D23 = +1.470772e+00, D13 = -1.474217e+00, C = +1.405758e-04
+    D12 = +2.944990e+00, D23 = -1.470772e+00, D13 = +1.474217e+00, C = -1.405758e-04
+    D12 = -1.668414e+00, D23 = +4.108408e+01, D13 = +3.941566e+01, C = -5.947936e-02
+    D12 = -1.731858e+00, D23 = -4.014188e+01, D13 = -4.187374e+01, C = -6.408726e-02
+  RESULT V-C7: u* D12 : D23 : D13 = 1 : 2.317850e+01 : 2.417850e+01
+  masses: |eig(D_F + r H(u))| via own eig3, r over the whole real line (2e6-point s-map + bounded refine)
+   MZ: targets m_e/m_tau = 2.794638e-04, m_mu/m_tau = 5.887328e-02
+   dir 0 (C = +6.409e-02) MZ: best r = +1.33170: m1/m3 = 1.7584e-03, m2/m3 = 3.7043e-01, rel dev (5.292, 5.292); any r within 10%: False
+   dir 1 (C = +5.948e-02) MZ: best r = +1.35404: m1/m3 = 1.8014e-03, m2/m3 = 3.7949e-01, rel dev (5.446, 5.446); any r within 10%: False
+   dir 2 (C = +1.406e-04) MZ: best r = +1.75972: m1/m3 = 2.3660e-03, m2/m3 = 4.9843e-01, rel dev (7.466, 7.466); any r within 10%: False
+   dir 3 (C = -1.406e-04) MZ: best r = -1.75972: m1/m3 = 2.3660e-03, m2/m3 = 4.9843e-01, rel dev (7.466, 7.466); any r within 10%: False
+   dir 4 (C = -5.948e-02) MZ: best r = -1.35404: m1/m3 = 1.8014e-03, m2/m3 = 3.7949e-01, rel dev (5.446, 5.446); any r within 10%: False
+   dir 5 (C = -6.409e-02) MZ: best r = -1.33170: m1/m3 = 1.7584e-03, m2/m3 = 3.7043e-01, rel dev (5.292, 5.292); any r within 10%: False
+   1e12: targets m_e/m_tau = 2.793861e-04, m_mu/m_tau = 5.885654e-02
+   dir 0 (C = +6.409e-02) 1e12: best r = +1.33170: m1/m3 = 1.7584e-03, m2/m3 = 3.7043e-01, rel dev (5.294, 5.294); any r within 10%: False
+   dir 1 (C = +5.948e-02) 1e12: best r = +1.35404: m1/m3 = 1.8014e-03, m2/m3 = 3.7949e-01, rel dev (5.448, 5.448); any r within 10%: False
+   dir 2 (C = +1.406e-04) 1e12: best r = +1.75972: m1/m3 = 2.3660e-03, m2/m3 = 4.9843e-01, rel dev (7.468, 7.469); any r within 10%: False
+   dir 3 (C = -1.406e-04) 1e12: best r = -1.75972: m1/m3 = 2.3660e-03, m2/m3 = 4.9843e-01, rel dev (7.468, 7.469); any r within 10%: False
+   dir 4 (C = -5.948e-02) 1e12: best r = -1.35404: m1/m3 = 1.8014e-03, m2/m3 = 3.7949e-01, rel dev (5.448, 5.448); any r within 10%: False
+   dir 5 (C = -6.409e-02) 1e12: best r = -1.33170: m1/m3 = 1.7584e-03, m2/m3 = 3.7043e-01, rel dev (5.294, 5.294); any r within 10%: False
+  RESULT V-C7: any direction/scale/r with both ratios within 10%: False
+
+VALIDATOR GATE SUMMARY: ALL PASS
+# exit code: 0

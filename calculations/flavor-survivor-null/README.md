@@ -84,6 +84,44 @@ numbers and time the search. They computed no null-model number.
   - Otherwise (the interval straddles 0.05): inconclusive at this N.
   - Null B against null A reads off whether keeping D_F alone accounts for any difference.
 
+## Addendum E2: the same test for the E2 survivor (pre-registered 2026-10-25, before any E2 null number)
+
+Requested by the lead on the item (#25): "Extend to the E2 survivor (chi2_4 2.42) too." Written by calculator-8.
+Before this addendum was written, only E2 gates were run. The base-search gates are in
+`run-2026-10-25-e2-gates-base.txt`; a strong-search gate trial went to `files/` and was not committed. No E2 null
+model was scored.
+
+- **E2 survivor.** P4c-e1-E2 from `flavor-sector-modifications` Addendum B. It is the same family (A = D_F(0.24),
+  B = Hr, u = e₃) read as a mass² matrix: H_ν = N(y), masses √eig, and points with an eigenvalue below −1e-12·max|eig|
+  are disqualified. τ_E2 = 2.42008 at (r, t) = (−0.1282618571, 0.3296647464)
+  (`run-2026-10-24-e2-survivor.txt` :17).
+- **Same null models.** Null A and null B use the type-I seeds (20263525, 20263526), so null model i here is the same
+  (A, B, u) as type-I model i, read under E2. This is a paired design.
+- **Why the search changes.** Under E2, the type-I search (`survivor_null.search`) rediscovers the E2 survivor in only
+  **1 of 8** seeds (gate E3, `run-2026-10-25-e2-gates-base.txt`). The island is smaller than one grid cell
+  (Addendum B). A null fraction found by that search would be biased low, and that bias would favour the survivor.
+- **Primary E2 search ("strong").**
+  - Domain: the PSD domain t ≤ asinh 1, that is y ≤ 1. By Sylvester's law, with gate E4, every point outside it is
+    disqualified under E2, so this is the same freedom.
+  - Grid: 501 (r ∈ [−5, 5]) × 301 (t ∈ [−asinh 1000, asinh 1]).
+  - Nelder–Mead from the 64 lowest 8-neighbour grid local minima, plus 64 uniform random starts in the domain, with
+    the same tolerances as the type-I search.
+  - Calibration gate E3 (strong) must rediscover the E2 survivor in ≥ 6 of 8 seeds, or no null number is read.
+- **N = 200 per null.** Fixed, with no early stop. It was chosen from timing: about 180 CPU-s per model on a shared
+  machine.
+- **Gates.**
+  - E0: a scrambled NuFIT-bfp mass² matrix gives χ²₄ ≈ 0 and D₄ = 0.
+  - E1: the E2 scorer equals `fixforward_check.score4` on the E2 output dict, including finiteness.
+  - E2: the E2 survivor point gives 2.42008 and D₄ = 0.
+  - E3: rediscovery, as above.
+  - E4: PSD ⇔ y ≤ 1 on random points.
+- **Observables, family-wise p, T values.** As in the type-I pre-registration, with τ → τ_E2.
+- **Clauses.**
+  - The type-I clauses apply, with τ_E2.
+  - Search incompleteness can only lower f. So p_fw(14) ≥ 0.05 is conclusive ("what this freedom generically buys").
+  - p_fw(14) < 0.05 also needs E3 (strong) = 8/8 to be read as "D_F + C7 fits better than random textures".
+    Otherwise it is inconclusive.
+
 ## Question
 
 ## Method

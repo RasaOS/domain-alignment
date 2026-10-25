@@ -8,8 +8,8 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator-2, item #6, R1)
 authors: [CKR (direction), calculator-2 (crew flavor-fit-emergence-of-b5a3)]
 status: complete
 version-context: "v0.27.1 -> none (calculation only; canon implications handed to the lead)"
-scripts: [frustration_spectra.py (imports calculations/triadic-simplex/triadic_simplex.py), validate_frustration.py]
-runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
+scripts: [frustration_spectra.py (imports calculations/triadic-simplex/triadic_simplex.py), validate_frustration.py, labellings.py (item #15)]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-labellings.txt (labellings.py @ f03ab1d), run-2026-10-24-labellings2.txt (labellings.py @ 914d490)]
 requires: [python3, numpy, scipy]
 ground-truth: ["Hoffman-Wielandt: one-rotation E_direct min = sum (lam_up - lam_up)^2 (analytic minimizer 2.1e-15 rel)", "von Neumann trace inequality: two-rotation edge min = B_ij on singular values (descent 5.5e-12 of scale; = HW on PSD pairs, 9.2e-16); E_ij >= B_ij in 10^4 random draws (min margin +4.2e-2 of scale)", "commuting inputs (diagonal, one common order): min E_tri = sum B_ij, canon cycle / i<j / K4 (<= 3.1e-16 of scale)", "shared-eigenbasis isospectral inputs: min = 0 (<= 2.1e-29 absolute)", "triadic-simplex capture line 28, min E_tri = 4.3908, reproduced from its own seed sequence (4.390791)"]
 verdict: "Prediction holds in all 12 spectra-only cases. Diagonal H_i from measured masses (u, d, e at M_Z from Huang-Zhou; nu from NuFIT 6.0 NO with m1 = 0), as m^2 or as m, give min E_tri = sum B_ij to <= 8.6e-16 of scale under the canon cycle, the i<j orientation, K4 and the 4-cycle. The minimizer is one diagonal sign matrix per sector, and every readout angle is 0 (largest raw residue 3.7e-9 deg, at an energy cost below resolution). So E_tri with spectra-only input predicts no mixing. Separately, the committed 4.3908 'isospectral frustration' was computed on non-symmetric Q^T H0 Q' inputs. Genuine Hermitian isospectral inputs with independent eigenbases are also frustrated (descent min 5.06 cyclic / 5.85 i<j at d = 4), and with a shared eigenbasis the min is 0."
@@ -223,3 +223,55 @@ python3 calculations/triangle-frustration-spectra/frustration_spectra.py
     no resolved PMNS lies inside NuFIT 3-sigma.
 - **Refutation.** Any resolved PMNS inside the NuFIT 6.0 3-sigma box. Such a hit is reported with
   trial factor T and is not a prediction until a labelling rule fixes it in advance.
+
+### Results (runs `run-2026-10-24-labellings.txt` and `-labellings2.txt`)
+
+**Gates.** Both pass in both runs.
+- L1 (generation labelling, 12 cases): |min - sum B|/scale <= 8.65e-16, largest resolved angle
+  4.60e-13 deg (run 2).
+- L2 (simultaneous relabel): 1.70e-14 of scale.
+- Observation: a single-sector relabel moves min E_tri by up to 6.658e-02 of scale, confirming the
+  non-covariance (`operator-system.md:85`).
+- Convergence spot-check: the 10 most frustrated labellings rerun at 40 x 2000 lower their excess
+  by at most 7.711e-16 of scale.
+
+| | Result (run 2; run 1 identical on these lines) |
+|---|---|
+| Labellings scanned (NO + IO, m^2 and m) | 2160 |
+| Frustrated (min - sum B > 1e-9 of scale) | 1480 |
+| Frustrated, u/d/e cycle and i<j, m^2 / m | 24 and 32 / 33 and 35 of 36; max excess 8.664e-05 / 7.561e-03 |
+| Frustrated, e/nu/d (NO and IO), any power | 0 of 36 (max excess 2.069e-11) |
+| Frustrated, K4 i<j m^2 / m | 192 / 210 of 216 |
+| Frustrated, K4 4-cycle m^2 / m | 96 / 180 of 216 |
+| PMNS-bearing configurations (trial factor T) | 2016 |
+| PMNS with the nu frame resolved (pi/4 rotation of R_nu >= 1e-12 of scale) | 108; max 6.229e-12 |
+| NuFIT 6.0 3-sigma hits (ordering-matched rows) | **0 / 2016 (0 resolved)** |
+
+Example frustrated quark minimizer (m^2, canon cycle, labels 012/012/021): excess 8.663e-05 and a
+generation-basis u-d angle th23 = 20.325 deg. Resolution of both frames is 7.8e-05.
+
+**Readout defect, disclosed.**
+- Run 1 counted an edge angle as resolved if the j-frame alone was pinned. On nu edges that is
+  wrong (the nu frame is flat), so run 1 reports 1290 "labellings with a resolved mixing angle".
+- Run 2 requires both frames pinned and reports 1171. This still certifies the frame, not the plane
+  of the reported angle. Run 2 still reports, for example, a 35.4093 deg d-e angle in an
+  unfrustrated e/nuNO/d labelling. That angle has to sit in a flat plane spanned by light masses.
+- So **1171 is an upper bound** on labellings with a genuinely fixed nonzero angle.
+- A plane-level test (snap the edge to its nearest signed permutation and require the energy rise
+  >= 1e-12 of scale) has not been run.
+- Frustration counts and the NuFIT result do not depend on this test.
+
+**Interpretation.**
+- What it shows:
+  - Objection 7 is right on frustration. Labellings that do not put every sector in a common
+    order frustrate E_tri on spectra-only inputs (1480 of 2160). Some frustrated quark minimizers
+    carry resolved-frame, generation-basis angles far from a permutation (about 20 deg in u-d).
+  - Every labelling with e and nu, under NO and IO, either leaves the nu frame flat (1908 of 2016)
+    or is pinned at <= 6.229e-12 of scale (108).
+  - None lands in NuFIT 6.0 3-sigma, so with T = 2016 there is nothing to correct for.
+  - The generation-order IO case is unfrustrated, like NO.
+- What it does not show:
+  - That any labelling is canon. Canon gives no rule assigning generations to diagonal positions,
+    so a nonzero angle here is a labelling choice, not a prediction.
+  - That the quark angles match CKM (not scored).
+  - The exact count of genuinely fixed angles (upper bound only, above).

@@ -3,16 +3,16 @@ topic: flavor-survivor-null
 title: "How often does a random texture with the survivor's freedom fit as well as P4c-e1-T1?"
 question: "Among random-texture analogues of the survivor P4c-e1-T1, with the same 2 continuous parameters, the same rank-1 type-I seesaw form, the same 72 labellings and the same spectrum-consistency + R rule and search, what fraction reaches chi2_4 <= 2.04288, and what family-wise p does that give?"
 date: 2026-10-24
-logged: 2026-10-24
-session: crew/flavor-fit-emergence-of-b5a3 (calculator-7, item #25, R1)
-authors: [CKR (direction), calculator-7 (Claude)]
-status: ongoing
+logged: 2026-10-25
+session: crew/flavor-fit-emergence-of-b5a3 (calculator-7 pre-registration + run; calculator-8 record + E2 addendum; item #25, R1)
+authors: [CKR (direction), calculator-7 (Claude), calculator-8 (Claude)]
+status: complete
 version-context: "v0.27.1 -> none (calculation only)"
-scripts: [survivor_null.py]
-runs: [run-2026-10-24.txt]
+scripts: [survivor_null.py, survivor_null_e2.py]
+runs: [run-2026-10-24.txt (interrupted after the gates), run-2026-10-24-full.txt (the pre-registered run), run-2026-10-25-e2-gates-base.txt, run-2026-10-25-e2.txt (E2, stopped after gates E0-E2/E4; not rerun)]
 requires: [python3, numpy, scipy]
-ground-truth: [pending run]
-verdict: "pending run"
+ground-truth: [G0/E0 scrambled NuFIT-bfp m_nu (and mass^2) matrix -> chi2_4 ~ 0, D4 = 0; G1/E1 vectorised scorer == fixforward_check.score4 (0.0 / 2.4e-14 rel); G2/E2 survivor points re-score 2.042881 / 2.4200824; G3 search rediscovers the type-I survivor 8/8; E4 Sylvester PSD <=> y <= 1, 0 of 2200 mismatches]
+verdict: "Type-I: random textures with the survivor's freedom reach chi2_4 <= 2.04288 in 5/400 (null A) and 11/400 (null B, D_F kept); family-wise p over 14 configs 0.16 [0.07, 0.34] and 0.32 [0.20, 0.50], so by the pre-registered clause the survivor's fit is what this freedom generically buys, not evidence for the D_F + C7 structure. E2: no null number exists (run stopped after gates; not rerun by lead decision, the E2 survivor is cosmology-excluded)."
 canon: [none touched; draws on calculations/flavor-sector-modifications (FIXFORWARD.md Addendum A, run-2026-10-24-fixforward-check.txt)]
 register: exploratory
 ---
@@ -122,19 +122,93 @@ model was scored.
   - p_fw(14) < 0.05 also needs E3 (strong) = 8/8 to be read as "D_F + C7 fits better than random textures".
     Otherwise it is inconclusive.
 
+## E2 run status (lead decision, 2026-10-25)
+
+E2 null pre-registered (338cd70), run stopped after gates (capture kept unedited), not rerun by lead decision because
+the E2 survivor is cosmology-excluded; no E2 null number exists. The capture `run-2026-10-25-e2.txt` ends after gates
+E0, E1, E2 and E4 (all PASS); the strong-search calibration E3 and both null ensembles never ran. The cosmology
+exclusion is the parent's: Σm 0.159 eV, excluded by DESI ΛCDM and Planck (`flavor-sector-modifications`,
+`run-2026-10-24-e2-survivor.txt`). What survives of the extension is one committed fact: the type-I search rediscovers
+the E2 survivor in 1 of 8 seeds (`run-2026-10-25-e2-gates-base.txt`), so any future E2 null needs a stronger search.
+
 ## Question
+
+Item #25 (R1): the survivor P4c-e1-T1 (χ²₄ 2.04 at 2 dof) came out of a scan of many configurations, each with two
+continuous parameters and a free choice of labelling. Is a fit that good special to the D_F + C7 + |5⟩-pin structure, or
+does any random texture with the same freedom reach it about as often? The answer gives the honest family-wise p.
 
 ## Method
 
+As pre-registered above. For each null model (A, B, u) the χ²₄ search of Addendum A (501 × 301 grid on (r, t), then
+Nelder–Mead from the grid best plus 64 random starts) is run under the type-I reading, and the minimum χ²₄ is
+recorded. Null A randomises A, B and u; null B keeps A = D_F(0.24) and randomises B and u. N = 400 each, seeds as
+stated. `survivor_null.py` imports the parent scorer and model code (`fixforward_check`, `fixforward_modifications`);
+it copies nothing.
+
 ## Ground truth & validation
+
+All gates pass in both captures (`run-2026-10-24-full.txt` :9–13).
+
+- **G0.** The scrambled NuFIT-bfp m_ν gives χ²₄ ≈ 0 and D₄ = 0 (NO and IO).
+- **G1.** The vectorised scorer equals `score4`, with max rel dev 0.00e+00 over 440 points.
+- **G2.** The survivor re-scores χ²₄ 2.042881 with D₄ = 0.
+- **G3.** The search rediscovers the survivor in 8/8 seeds, so for the survivor itself the search is complete.
 
 ## Key results
 
+From `run-2026-10-24-full.txt`. The threshold is τ = 2.04288.
+
+| | null A (random A, B, u) | null B (A = D_F kept) |
+|---|---|---|
+| hits χ²₄ ≤ τ (primary) | 5/400 = 0.0125, Wilson [0.0054, 0.0289] | 11/400 = 0.0275, Wilson [0.0154, 0.0486] |
+| of them with D₄ = 0 | 5/400 | 11/400 |
+| χ²₄ ≤ τ + 4 | 18/400 = 0.045 | 31/400 = 0.0775 |
+| min χ²₄ quantiles 0/1/5/25/50% | 0.473 / 1.95 / 7.42 / 36.3 / 90.4 | 0.177 / 0.638 / 3.46 / 25.4 / 68.0 |
+| p_fw, T = 11 | 0.129 [0.057, 0.276] | 0.264 [0.157, 0.422] |
+| p_fw, T = 14 | 0.162 [0.072, 0.337] | 0.323 [0.196, 0.502] |
+| p_fw, T = 39 | 0.388 [0.189, 0.682] | 0.663 [0.455, 0.857] |
+
+- No null model had a grid point at or below τ; every hit was found by Nelder–Mead.
+- KS test, null A vs null B min χ²₄: statistic 0.11, p 0.0158.
+
 ## Interpretation
+
+**What the numbers show.**
+
+- p_fw(14) is 0.162 for null A, with a Wilson interval of [0.072, 0.337]. That is at or above 0.05 across the whole
+  interval, and the same holds for null B. The pre-registered clause fires: **the survivor's χ²₄ ≤ 2.04 is what two
+  continuous parameters plus a free labelling and ordering choice generically buy.** It is not evidence for the D_F +
+  C7 + |5⟩ structure.
+- Keeping D_F (null B) gives 11 hits against null A's 5. The KS p is 0.016, so the distributions
+  differ. But the C7 direction and the |5⟩ pin are not special given D_F: random B and u reach the survivor's fit in
+  2.75% of draws.
+- The search finds the survivor 8/8 (G3). If it misses islands in null models, the true f is higher, and so is p_fw. The
+  "generic" verdict is therefore robust to search incompleteness.
+
+**What they do not show.**
+
+- Nothing here is about canon. Every configuration is a modification.
+- χ²₄ is a Gaussian-σ construction from NuFIT's asymmetric 1σ (parent obj 17), not the NuFIT Δχ² profile.
+- The T values count configurations, not every analyst choice made upstream, so p_fw is if anything an underestimate.
+- Nothing about the E2 reading: no E2 null number exists (see "E2 run status").
 
 ## Canon disposition
 
+None touched. The result bears on the crew's survivor claim in `flavor-sector-modifications` (SURVIVOR.md): the
+survivor's fit quality is not evidence for the structure. Whether that record gets a pointer is for the lead.
+Calculations alone do not change the version.
+
 ## Equations, read aloud
+
+- f = k/N: f (the hit fraction) equals k (the number of null models with χ²₄ ≤ τ) divided by N (the number of null
+  models, 400). Here χ²₄ (chi-squared four) is the score on the three angles plus the R pull, and τ (tau) is the
+  survivor's value, 2.04288.
+- p_fw = 1 − (1 − f)^T: p sub f-w (the family-wise p) equals one minus the quantity one minus f, raised to the power
+  T (the number of configurations tried: 11, 14 or 39).
+- m_ν = m_D (𝟙 − y u uᵀ) m_Dᵀ: m sub nu (the light-neutrino mass matrix) equals m sub D (the Dirac matrix) times the
+  quantity 𝟙 (the identity) minus y (the inverse heavy scale, y = sinh t, sinh of t) times u (the pinned unit vector)
+  times u transposed, all times m sub D transposed.
+- m_D = A + r·B: m sub D equals A (the base texture) plus r (the first continuous parameter) times B (the direction).
 
 ## Reproduce
 
@@ -142,4 +216,6 @@ model was scored.
 pip install -r calculations/requirements.txt
 python3 -u calculations/flavor-survivor-null/survivor_null.py --n 400 --procs 9
 python3 -u calculations/flavor-survivor-null/survivor_null.py --gates-only   # gates only
+python3 -u calculations/flavor-survivor-null/survivor_null_e2.py --gates-only --procs 9 --search base   # E2 base-search gates
+python3 -u calculations/flavor-survivor-null/survivor_null_e2.py --n 200 --procs 9 --search strong   # E2 null (pre-registered, not run)
 ```

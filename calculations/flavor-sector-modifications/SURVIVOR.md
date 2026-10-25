@@ -3,6 +3,11 @@
 **Modification, not canon.** P4c-e1-T1 is M5 × C7 with the heavy state pinned on |5⟩, U_e = 𝟙, under the type-I
 reading (`FIXFORWARD.md`; `README.md` "Fix-forward (#21)"). Its reading and its e-row labelling are unruled.
 
+**Later note (#21 Addendum B, `run-2026-10-24-e2-survivor.txt`).** P4c-e1 also survives under the E2 reading, at a
+different PSD point found by validator-2 (#26): χ²₄ 2.42 at (r, t) = (−0.12826, 0.32966). Its Σm_ν = 0.158-0.160 eV is
+excluded by DESI DR2 ΛCDM and by Planck 2018 + BAO. This file covers the type-I point only. The record is in
+`README.md` under "Addendum B results".
+
 Script `survivor_island.py`, which imports `fixforward_modifications.py` and `fixforward_check.py` (no copies).
 Capture `run-2026-10-24-survivor.txt`. Data: `data/cosmology_bounds.csv` (DESI DR2, Planck 2018; data, not canon).
 

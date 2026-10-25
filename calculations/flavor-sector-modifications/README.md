@@ -8,11 +8,11 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator-5, item #14, R1; validato
 authors: [CKR (direction), calculator-5 (Claude Opus 5.5)]
 status: complete; fix-forward #21 appended (1-/2-param verdict REOPENED, see 'Fix-forward (#21)')
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
-scripts: [sector_modifications.py, validate_modifications.py, fixforward_modifications.py, fixforward_check.py, validate_survivor.py]
-runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-fixforward.txt, run-2026-10-24-fixforward-check.txt, run-2026-10-24-validate-survivor.txt, run-2026-10-24-validate-survivor-2.txt]
+scripts: [sector_modifications.py, validate_modifications.py, fixforward_modifications.py, fixforward_check.py, survivor_island.py, e2_survivor_check.py, validate_survivor.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-fixforward.txt, run-2026-10-24-fixforward-check.txt, run-2026-10-24-survivor.txt, run-2026-10-24-e2-survivor.txt, run-2026-10-24-validate-survivor.txt, run-2026-10-24-validate-survivor-2.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [G1 TM2/KNS closed form tan2t23 = (c12^2 - s12^2 s13^2)/(2 c12 s12 s13), 39.1662/38.9192 deg at t13 8.18/8.52, outside all four NuFIT 6.0 t23 3sigma; G2 PDG round trip 1e-13 deg; G3 det H = 0 on the single commutator (6e-18), = 2Re(c12c23c31)k^8 = TrH^3/3 on the general fluctuation (2e-19); G4 two optimisers agree, kappa=1 S3-symmetric; G5 S1 zero mixing (signed permutation, 1.6e-15) for all r; G6 S3 beta-independence 1e-16; G7 assignment rule NO/IO; G8 asymptotic log sf vs scipy 6e-6]
-verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon. FIX-FORWARD #21 (supersedes the 1-/2-param part of this verdict; zero-param part stands): under labelling-free scoring (36 labellings x IC24 NO/IO), r in [-5,5], signed 1/M, both M5 e-sectors, 11 two-parameter configurations reach the IC24 3sigma angle box (best P4a-e1-T1 chi2_ang 1.3e-5, 1 dof); with spectrum-consistent labellings and R = dm21/|dm3l| added (post-hoc, Addendum A) exactly one survives: P4c-e1-T1 (M5xC7, pin |5>, U_e = 1, type-I reading), chi2_4 2.04 at 2 dof, angles 33.94/8.60/42.25 deg, R 0.03004, NO, at (r, 1/M) = (2.7217, sinh 1.9409); it exists only in the type-I reading (indefinite under E2), on a narrow island (0 of 150801 grid points), with an unruled e-row labelling; all modifications, not canon, under rulings A-F + the IO definition + the stated M5 readings."
+verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon. FIX-FORWARD #21 (supersedes the 1-/2-param part of this verdict; zero-param part stands): under labelling-free scoring (36 labellings x IC24 NO/IO), r in [-5,5], signed 1/M, both M5 e-sectors, 11 two-parameter configurations reach the IC24 3sigma angle box (best P4a-e1-T1 chi2_ang 1.3e-5, 1 dof); with spectrum-consistent labellings and R = dm21/|dm3l| added (post-hoc, Addendum A) the #21 search found one survivor: P4c-e1-T1 (M5xC7, pin |5>, U_e = 1, type-I reading), chi2_4 2.04 at 2 dof, angles 33.94/8.60/42.25 deg, R 0.03004, NO, at (r, 1/M) = (2.7217, sinh 1.9409); CORRECTED by Addendum B (#21 reopened by validator-2 #26): P4c-e1 also survives under E2 at a PSD point, chi2_4 2.42 at (r, t) = (-0.12826, 0.32966), so 'type-I only' is withdrawn; both islands are smaller than the #21 grid cell (search under-covers, other minima are upper bounds); #24 (SURVIVOR.md): T1 survivor Sigma m 0.073-0.074 eV excluded by DESI DR2 LCDM, allowed by Planck; E2 survivor Sigma m 0.158-0.160 eV excluded by DESI LCDM and Planck; e-row labelling unruled; delta and octant flip under the mu-tau labelling; all modifications, not canon, under rulings A-F + the IO definition + the stated M5 readings."
 canon: [content/framework/spectral-triple.md sec 1 (D_F, flavor points {1,2,5}), :87 general fluctuation, sec 5 (det H), :229-234 J blocks; content/framework/flavor-alignment.md sec 1-3 (H_f, Theorem 1, A = aH_e + bH_nu); files/R1-derivation.md Part 3]
 register: "exploratory (every configuration is a MODIFICATION, NOT CANON; gates are rigorous)"
 ---
@@ -412,8 +412,8 @@ importing this topic's script (no copies). Captures: `run-2026-10-24-fixforward.
 - e rows forced to ascending mass where the e spectrum is predicted.
 R is scored as a 4th observable (3σ box).
 
-- **One survivor: P4c-e1-T1.** This is M5 × C7, with the heavy state pinned on |5⟩, U_e = 𝟙, under the type-I
-  reading.
+- **One survivor found by this search: P4c-e1-T1.** This is M5 × C7, with the heavy state pinned on |5⟩,
+  U_e = 𝟙, under the type-I reading. **Correction (Addendum B, below):** the search missed a second one, P4c-e1-E2.
   - Min χ²₄ = 2.04 at dof 2, exact log10 p_loc −0.444, family-wise bound (72 × 14) trivial.
   - At that point:
     - (r, t) = (2.7217475, 1.9408967), with t = asinh(1/M), so 1/M > 1;
@@ -423,12 +423,14 @@ R is scored as a 4th observable (3σ box).
   - Outputs not fit:
     - m1 : m2 : m3 = 0.1004 : 0.1353 : 0.5327 (m_lightest/m_heaviest 0.18849);
     - J = 0, so δ = 0 or π.
-- **The other 13 are out**, with D₄ from 9.90 (P4c-e1-E2) to 32.3 (P7).
+- **The other 13 were reported out**, with D₄ from 9.90 (P4c-e1-E2) to 32.3 (P7). **Correction (Addendum B):**
+  P4c-e1-E2's 9.90 is a search miss. Its island is smaller than one cell of this grid, and D₄ = 0 there. The other
+  12 numbers are this search's minima and are not certified.
 - **P4c-e1-T1 is fragile:**
   - 0 grid points are in the D₄ box. It is a narrow island, found by the optimiser, not a basin.
-  - It needs y > 1, so the same point is **indefinite under E2**. The heavy matrix M_R⁻¹ = 𝟙 − yP₅ then has a
-    negative entry.
-  - It needs the type-I reading, which is not ruled.
+  - It needs y > 1, so this point is indefinite under E2: M_R⁻¹ = 𝟙 − yP₅ has a negative entry. **Correction
+    (Addendum B):** P4c-e1 also survives under E2, at a different PSD point. So the "needs the type-I reading"
+    clause is withdrawn.
   - It needs an e-row labelling no rule fixes (6 choices, inside the ×72).
 - **(a) Re-scoring validator-2's minima (ruling C).**
   - P7-ang (−0.2746, 2.7843): 117.261, which matches validator 117.26.
@@ -440,7 +442,8 @@ R is scored as a 4th observable (3σ box).
 
 - The parent's "no 1-/2-parameter configuration comes near" was a product of its choices: ruling C, e = m_D, M > 0
   and the coarse grid. Remove those, and two parameters reach the three-angle box in 11 configurations.
-- Requiring the labelling to respect the predicted spectrum, and scoring R, kills all of them but one.
+- Requiring the labelling to respect the predicted spectrum, and scoring R, kills all of them except P4c-e1
+  (pin |5⟩, U_e = 𝟙). That one survives in both readings, at different points (Addendum B).
 - The survivor P4c-e1-T1 fits 4 observables with 2 parameters plus discrete choices: the pin |5⟩, U_e = 𝟙, the
   type-I reading, the e-row labelling and the ordering.
 
@@ -475,6 +478,62 @@ R is scored as a 4th observable (3σ box).
   (sigma-R, its 1σ error).
 - **J = Im(U_e1 U_μ2 U*_e2 U*_μ1):** J (the Jarlskog invariant) is the imaginary part of U-e-one times U-mu-two times
   the complex conjugates of U-e-two and U-mu-one. J = 0 means δ (delta, the CP phase) is 0 or π (pi).
+
+### Addendum B results: the E2 survivor (#21 reopened by validator-2 #26)
+
+Pre-registered in `FIXFORWARD.md` Addendum B (commit 289a736). Script `e2_survivor_check.py`, capture
+`run-2026-10-24-e2-survivor.txt`. **Modification, not canon.** The first attempt stopped at gate B2 because I
+compared against a 7-digit rounded literal, and the closed form sits exactly on the range's lower edge. No number was
+produced. It is kept at `files/R1-calculator6-21-e2-trial1.txt`. Gates B1 (T1 survivor re-scores at 2.04288) and B2
+(closed form 1.491929021e-3 inside the m_ββ range) pass.
+
+- **validator-2's point is confirmed.** At (r, t) = (−0.12825337, 0.32967258):
+  - E2 is physical, with eig N = (0.643754, 0.66716, 1.430302), and D₄ = 0.
+  - χ²₄ is 2.42014 under rows (2, 1, 0), which puts e, μ, τ on |5⟩, |2⟩, |1⟩, with θ23 44.85°.
+  - It is 3.40988 under the validator's rows (2, 0, 1), with θ23 45.15°. The two labellings are μ↔τ images.
+  - Under the type-I reading the same point is out: D₄ 10.88.
+- **Refined best point (E2).**
+  - χ²₄ = 2.42008 at 2 dof (exact log10 p_loc −0.526), at (r, t) = (−0.1282618571, 0.3296647464), 1/M 0.33566854,
+    NO.
+  - Angles 33.6656/8.5609/44.8544°, R 0.0297593.
+- **Predictions.** The scale is fixed by IC24 NO Δm²31. E2 is mass², so m_ββ is a range, with no Majorana phases.
+
+| quantity | value |
+|---|---|
+| m1, m2, m3 | 0.045352, 0.046169, 0.0676 eV (quasi-degenerate) |
+| Σm_ν | 0.159122 eV |
+| m_β | 0.046206 eV |
+| m_ββ | 0.015348-0.046091 eV |
+| δ | 180° at the χ²-best labelling (inside the IC24 NO 1σ range of Table 1); the μ↔τ partner gives 0 |
+| θ23 | 44.85° (lower) at the χ²-best labelling; 45.14-45.15° (upper) under the partner |
+
+- **Island B (D₄ = 0).** Area 2.66625e-5 in (r, t), one component, 1.7539e-7 of the #21 domain.
+  - r ∈ [−0.131862, −0.124212], t ∈ [0.325065, 0.334615].
+  - Over B, Σm_ν = 0.158391-0.159773 eV.
+  - Region A (χ²₄ ≤ min + 4) has area 8.1575e-6.
+- **Cosmology** (data, not canon). Every cell of A and of B is **excluded by DESI DR2 ΛCDM (< 0.0642 eV) and by Planck
+  2018 + BAO (< 0.12 eV)**. Only DESI w0waCDM (< 0.163 eV) allows it.
+- **Why #21 missed it.**
+  - The #21 grid (r step 0.02, t step 0.0507) puts 1 × 0 nodes inside the island-map box.
+  - The nearest node, (−0.12, 0.3547), has D₄ 18.03.
+  - The island is smaller than one grid cell, and none of the 64 Nelder–Mead starts landed in it.
+
+**What this changes.**
+
+- P4c-e1 (pin |5⟩, U_e = 𝟙) survives under **both** M5 readings, at different points:
+  - type-I: Σm_ν 0.073-0.074 eV, excluded by DESI ΛCDM, allowed by Planck;
+  - E2: Σm_ν 0.158-0.160 eV, excluded by DESI ΛCDM and by Planck.
+- The #21 "exactly one survivor" and "type-I only" clauses are withdrawn.
+- **The #21 search under-covers islands narrower than its grid.** Its other "out" verdicts (D₄ minima) are upper bounds
+  on the true minima, not certified. A global search (validator-2 used differential evolution + bounded NM) across all
+  14 two-parameter configurations is the open check.
+
+**What this does not show.**
+
+- **The octant and δ are not predictions.** Both flip under the μ↔τ labelling swap, and no rule fixes the e-row
+  labelling.
+- **No δ verdict.** The NuFIT Δχ² profile is still not used.
+- **No canon tested.** No ruling on the readings or the labelling.
 
 ## Independent reproduction of the survivor (validator-2, item #26)
 
@@ -558,4 +617,6 @@ Fix-forward #21 (deterministic, seeds 20261045 / 20263125; about 11 and 21 minut
 ```
 python3 calculations/flavor-sector-modifications/fixforward_modifications.py
 python3 calculations/flavor-sector-modifications/fixforward_check.py
+python3 calculations/flavor-sector-modifications/survivor_island.py      # #24, about 15 min; record in SURVIVOR.md
+python3 calculations/flavor-sector-modifications/e2_survivor_check.py    # #21 Addendum B, about 3 min
 ```

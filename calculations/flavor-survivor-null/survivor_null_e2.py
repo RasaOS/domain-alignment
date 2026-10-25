@@ -195,6 +195,8 @@ def main():
     print(f"search: {a.search}" + (f" (PSD domain t <= asinh 1, grid {sn.RG.size} x {TG_PSD.size}, NM from {KLOC} lowest "
           f"grid local minima + {sn.NSTART} random starts)" if a.search == "strong" else " (survivor_null.search as is)"))
     g3 = gates(a.procs, a.search)
+    if a.search == "strong":
+        gate("E3-strong calibration: rediscovery in >= 6 of 8 seeds (Addendum E2)", g3 >= 6 / 8, f"{g3 * 8:.0f}/8")
     if FAILS:
         print(f"GATE FAILURES {FAILS}: stop")
         return 1

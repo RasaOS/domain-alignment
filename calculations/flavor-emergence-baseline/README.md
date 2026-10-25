@@ -8,11 +8,11 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator, item #4, R1)
 authors: [CKR (direction), calculator (crew flavor-fit-emergence-of-b5a3)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [emergence_baseline.py, vendored/main_emergance_2.py, validate_baseline.py]
-runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
+scripts: [emergence_baseline.py, vendored/main_emergance_2.py, validate_baseline.py, fixforward.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-fixforward.txt]
 requires: [python3, numpy, scipy]
-ground-truth: ["the pipeline's own two captures: paper version (alpha = 3) chi^2 11.90 and current file (emergent alpha) chi^2 4654.37, with the printed triad eigenvalues, six mass ratios, CKM theta23 = theta13 = 0 and PMNS |U| to 8 digits (reproduced only after fixing eigh's arbitrary sign and degenerate-eigenspace choice, G8)", "V_ckm = rot12(2 pi / 28) as an algebraic identity of the code (G7, 3e-16)", "the angle extractor on PDG-parametrized NuFIT matrices (1e-16)", "the new scorer equals em.chi2 when given the code's targets and sigma (1e-9)", "asymptotic chi^2 log-tail against scipy at chi^2 300/600/1200 (<= 0.015 in log10)"]
-verdict: "The pipeline fails every block under measured uncertainties: honest chi^2 = 4.32e5 for the paper version (alpha = 3) and 4.08e9 for the current file, at 12 dof (log10 p = -93810 and -8.9e8). The angles alone fail too: CKM chi^2 5612 (theta23 = theta13 = 0 by construction, theta12 = 2pi/28 is an input) and PMNS chi^2 44577 (13.9 / 69.0 / 31.4 deg). Counting the choices tuned against data gives 13 (9 charges, 3 rotation denominators, 1 permutation pair) for 12 scored observables, from about 10^15.5 to 10^16.9 trial configurations. The PMNS output is also not well-defined, because the third triad eigenvalue is 5-fold degenerate and the code takes whatever eigenvector eigh returns."
+ground-truth: ["the pipeline's own two captures: paper version (alpha = 3) chi^2 11.90 and current file (emergent alpha) chi^2 4654.37, with the printed triad eigenvalues, six mass ratios, CKM theta23 = theta13 = 0 and PMNS |U| to 8 digits (reproduced only after fixing eigh's arbitrary sign and degenerate-eigenspace choice, G8)", "V_ckm = rot12(2 pi / 28) as an algebraic identity of the code (G7, 3e-16)", "the angle extractor on PDG-parametrized NuFIT matrices (1e-16)", "the new scorer equals em.chi2 when given the code's targets and sigma (1e-9)", "asymptotic chi^2 log-tail against scipy at chi^2 300/600/1200 (<= 0.015 in log10)", "fix-forward (item #9): mass ratios shift-invariant (5.6e-16); vectorized angle extractor = em.mixing_angles_from_U (1.3e-15); vectorized scan reproduces baseline L3 (3834.32 / 0.5587 / (18,8) 1883.89); code-score parts re-add to the captured 11.8969"]
+verdict: "Fails structurally, independent of the error model. CKM is rot12(2pi/28) identically (G7): theta23_q = theta13_q = 0 exactly and Cabibbo is the input denominator. PMNS: minimized jointly over everything the code leaves open (the 5-dim degenerate eigenspace, 4 sign classes, 36 region permutations, (N_SOLAR, N_REACTOR) in [2..60]^2), the best honest PMNS chi^2 found is 1872 at 3 dof (14.9 / 77.2 / 8.7 deg against 33.7 / 43.3 / 8.6; pulls -27, +34, +1.1). With the code's own permutation rule at its (36,45), theta13_l stays >= 16.4 deg (16.7 in the 4-sign-class rerun); with a free permutation it is not bounded (0.56 deg at (36,45), 0 elsewhere). Under the author's own em.chi2 the paper-version charges are each the unique best of 217 shift classes and cab_denom = 28 is the best of 59, so they are fitted; (36,45) is not tuned (71% of cells do at least as well). Fair tally: 6 charge differences + cab_denom + 1 permutation pair = 8 data-selected choices against 12 observables, so the record's own clause trips: 'more inputs than observables' is withdrawn (ledger maximum 10). Only 6.6e-7 of the 2.1e12-point discrete space reaches the code's chi^2 <= 11.90, and with N fixed only the code's own configuration does. The summed honest chi^2 (4.32e5 paper / 4.08e9 current, 87% from mmu/mtau at 1e-4 dex) is a footnote. The PMNS output is build-dependent (lambda = 2 is 5-fold degenerate). Nothing here tests the spectral triple or alignment operator; this lead is closed."
 canon: ["none touched; draws on files/R1-survey-internal.md section (c) (crew file) and calculations/theta23-littlest-seesaw/data/nufit6/ (NuFIT 6.0 transcription, reused)"]
 register: rigorous (numerical validation of the code's own outputs; scoring of an external code, not a claim of the theory)
 ---
@@ -129,7 +129,8 @@ Further results:
   n = 27 at +8.25.
 - **L3.** Under the honest PMNS score, (N_SOLAR, N_REACTOR) = (36,45) sits mid-grid: 56% of the 3481 cells do at
   least as well, and the best is (18,8) at 1884. No cell reaches χ² ≤ 11.34 (p = 0.01 at 3 dof).
-- **L4.** Thirteen choices are selected against data: 9 charges + 3 denominators + 1 permutation pair, against 12
+- **L4 (corrected by the fix-forward below: the fair tally is 8, not 13; trial factors 10^9.6–10^13.9).** As
+  first logged: thirteen choices selected against data, 9 charges + 3 denominators + 1 permutation pair, against 12
   scored observables. The trial factor is N = 10^15.457 (q ∈ 0..8, denominators 2..60) to 10^16.916 (q ∈ 0..10,
   denominators 2..100). Bonferroni cannot rescue p: log10(N·p) = −93794 at best.
 
@@ -138,9 +139,9 @@ Further results:
 **What the numbers show.**
 
 - Under measured uncertainties, the pipeline fails all three blocks (masses, CKM and PMNS), each on its own, at both
-  scales and in all four NuFIT variants. Both pre-registered refutation conditions are met, in the direction that
-  *confirms* the survey: no block has O(1) pulls, and the data-selected choices (13) outnumber the scored observables
-  (12).
+  scales and in all four NuFIT variants. The first pre-registered refutation condition is met in the direction that confirms the survey: no block
+  has O(1) pulls. **The second is not (corrected in the fix-forward below):** counted as charge differences, the
+  data-selected choices are 8, fewer than the 12 observables, so "more inputs than observables" is withdrawn.
 - The code's χ² of 11.90 comes from its σ. An angle σ of 0.2 rad lets a zero CKM θ₂₃ score 0.04, while the
   measured σ is 0.0008 rad.
 - The code's own TARGETS are also off the data. For example, mc/mt = 7.5e-3 is +25.6σ from the M_Z value 3.68e-3, and
@@ -255,6 +256,62 @@ trial factor, the headline χ², and the scope of the PMNS claim. The script `fi
 - **Objection 4** needs no run: the verdict is reordered to lead with the error-model-free failures (G7, stage B
   bound), and the summed χ² is demoted.
 
+**Ground truth.** All checks pass in `run-2026-10-24-fixforward.txt`: V1 (the baseline's 20 checks, 0 fail), V2
+(shift invariance, max relative deviation 5.6e-16), V3 (extractor 1.3e-15 on random unitaries, 0 on the captured U),
+V4 (3834.32 / 0.5587 / (18,8) 1883.89 reproduced), V5 (11.896897 = u 0.2642 + d 0.2603 + e 0.0647 + CKM 0.0425 +
+PMNS 11.2652), V6 (fast builder = `eb.build`, 0).
+
+**Results.**
+
+- **T (tally).** 217 shift classes per sector, and the 729 triples give exactly 217 distinct ratio pairs (both α).
+  So each sector carries 2 independent charges, 6 in all. Honest L1 on a common footing: e 5/729 triples = 1/217
+  classes, d 4/729 = 1/217, u 23/729 = 5/217. This resolves the validator's 1/729 vs 5/729 wording point: the record's
+  "1/729" for e was a float-tie artifact; the class count is 1/217 for both e and d.
+- **C (author's objective, `em.chi2`).**
+  - Paper α = 3: the chosen u, d and e charges are each rank **1/217** (code χ² 0.264 / 0.260 / 0.065 against class
+    medians 51 / 59 / 55). Selected.
+  - Current α: ranks 110, 61, 67 of 217. Not selected, which fits the charges having been picked for α = 3.
+  - cab_denom: n = 28 is rank 1/59 (code CKM χ² 0.0425; n = 27 gives 0.0432). Selected.
+  - (N_SOLAR, N_REACTOR): (36,45) is rank 2479/3481, with 71% of cells at least as good; the best is (13,13) at 9.69
+    against 11.27 chosen, median 10.80. **Not selected.**
+- **Tally and the refutation clause.** Paper α = 3: 6 charge differences + cab_denom + 1 permutation pair =
+  **8 data-selected choices against 12 observables. The record's own clause trips: "more inputs than observables"
+  is withdrawn.** It would have tripped at any outcome of C (ledger maximum 10). The current-α count (2) is not a fair
+  reading, since its charges were not chosen for it.
+- **F (look-elsewhere).** Corrected trial factors: 10^10.337 (217³ × 59 × 36, N not counted), 10^9.625 (7 distinct
+  perm outcomes), 10^13.878 (N counted), against the record's 10^15.457. The more useful number: of the
+  2.0986e12 configurations (217³ × 59 × 3481, perm by the code's argmin, paper α, captured basis), 1388011 (6.6e-7)
+  reach code χ² ≤ 11.8969. With N fixed at (36,45), exactly **1 of 6.03e8** does: the code's own configuration.
+  The 11.90 is a selected value, not a prediction.
+- **J (joint scan).**
+  - 1200 random eigenspace vectors (300 per sign class) × 36 perms × 3481 N cells, then least_squares refinement of
+    the 20 best: the joint minimum honest PMNS χ² is **1872.33 at 3 dof**, at 14.90 / 77.23 / 8.68° (pulls −26.8,
+    +33.9, +1.1). NuFIT IC24 NO is 33.68 / 43.30 / 8.56°. Every sign class reaches the same 1872.33, and refinement
+    did not lower it. Against the other NuFIT variants, the same point scores 2394–2476. No point reaches 11.34.
+  - θ₁₃_l is **not** bounded over the joint family. It reaches 0 (at N = (4,4), honest χ² 8738 there). At (36,45)
+    with a free perm it reaches 0.56°. With the code's own perm rule at (36,45), the minimum over 1200 vectors is
+    16.73°, consistent with stage B's 16.4° (800 vectors, 2 sign classes).
+
+**What these show.**
+
+- The structural failures stand without any σ choice: CKM θ₂₃ = θ₁₃ = 0 identically (G7), and in PMNS no
+  configuration of the discrete family gets θ₁₂ and θ₂₃ near data together (best pulls −27 and +34 at 3 dof).
+- The adversary's objection 1 is right. The fair count is 8, fewer than 12 observables, so the record's "13 > 12"
+  is withdrawn. The charges and cab_denom are fitted under the author's own objective; the N's are not.
+- The stage-B bound θ₁₃_l ≥ 16.4° holds only under the code's own perm selection at (36,45). It is not a property
+  of the family, so it is not a lead line.
+
+**What they do not show.**
+
+- The joint minimum 1872 is a descent result over 1200 samples plus local refinement. It is an upper bound on the
+  family's true minimum, not a proof. The minimum is flat across sign classes and refinement, which suggests it is
+  set by θ₁₂/θ₂₃ structure, but that is not proven here.
+- θ₂₃ pulls are Gaussian. NuFIT's θ₂₃ Δχ² is non-Gaussian with two octants; a +34σ pull at 77° is not a NuFIT Δχ².
+  77° is far from both octants, so the sign of the verdict does not depend on this.
+- The 5% rule is a declared threshold. The ranks (1/217, 1/59, 2479/3481) do not sit near it.
+- Nothing here tests the spectral triple or the alignment operator (adversary objection 6). The lead says this
+  topic closes the "honest likelihood" lead; no further items on this pipeline.
+
 ## Canon disposition
 
 None. No `content/` file is touched. The result bears on the crew's R1 baseline (any "zero-parameter emergence" claim
@@ -265,7 +322,9 @@ for this code is refuted as stated) and is for the lead to carry. No version cha
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/flavor-emergence-baseline/emergence_baseline.py
+python3 calculations/flavor-emergence-baseline/fixforward.py   # item #9; about 5 min
 ```
 
-The run takes about 7 s. The G8 fit is seeded (`default_rng(1)`, 20 starts per sign class), and stage B uses
+The baseline run takes about 7 s. `fixforward.py` re-runs it on import, then stage J is seeded `default_rng(2026)`
+(V2/V3 use `default_rng(11)`). The G8 fit is seeded (`default_rng(1)`, 20 starts per sign class), and stage B uses
 `default_rng(7)`.

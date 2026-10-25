@@ -6,13 +6,13 @@ date: 2026-10-25
 logged: 2026-10-25
 session: crew/flavor-fit-emergence-of-b5a3 (calculator-9, item #30, R2)
 authors: [CKR (direction), calculator-9 (implemented)]
-status: ongoing (pre-registration committed before the run)
+status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
 scripts: [ls_ratio.py]
-runs: []
+runs: [run-2026-10-25.txt]
 requires: [python3, numpy, scipy]
-ground-truth: [pending run]
-verdict: "pending run"
+ground-truth: [King arXiv:1512.07531 Table 1 benchmark (n = 3, η = 2π/3, m_a 26.57, m_b 2.684 meV → 34.3°, 8.67°, 45.8°, m₂ 8.59, m₃ 49.8 meV, |δ| 86.7°); analytic LS closed forms = numerical diagonalisation; the #59 capture theta23-littlest-seesaw/run-2026-10-24-scored2.txt (8 χ²_min values); survivor eig N from flavor-sector-modifications/run-2026-10-24-validate-survivor-2.txt:19 (T1) and run-2026-10-24-e2-survivor.txt:18 (E2); the null hit probability against its closed form 1 − (1 − w/L)^|C|]
+verdict: "No. No member of the 16-number pre-registered set lies in any 1σ r interval (r_best 0.0988–0.0999; every 1σ interval inside [0.0968, 0.1018]); the nearest member, det H* = 2/6^{3/2} = 0.13608, is 36–38% above r_best; and a random set of the same size would have hit with P_null ≈ 0.050–0.057, so even a hit would not have cleared chance. Refuted under the pre-registered rule. The survivors written in LS form are rank-3 (det N ≠ 0), three-column, no TM1 column (closest |U| column 0.10 from (2,1,1)/√6)."
 canon: [content/framework/spectral-triple.md §1 internal sector ((D_F)_ij = κ^{|n_i − n_j|}, n_i ∈ {1, 2, 5}, κ ≈ 0.24) and §5 (Tr(H²), det H = ⅓Tr(H³)); drew from calculations/theta23-littlest-seesaw (model, χ², NuFIT 6.0 data), flavor-triple-candidates (D_F, points), flavor-sector-modifications (survivors, cosmology_bounds.csv); no content/ change]
 register: "exploratory (the use of κ and D_F as an LS ratio is a MODIFICATION, not canon; κ itself is canon). The LS gate reproductions are rigorous (closed forms + published benchmark)."
 ---
@@ -85,25 +85,101 @@ eigenvectors and each column's distance from the TM1 magnitudes (2, 1, 1)/√6 (
   `flavor-sector-modifications/run-2026-10-24-validate-survivor-2.txt`.
 - G5: the profile at the free minimum is 0 and the profiled χ² is ≥ the minimum everywhere.
 
+
+**Deviations from the pre-registration (stated, not hidden).** (i) G4 for E2 is checked against
+`flavor-sector-modifications/run-2026-10-24-e2-survivor.txt:18`, the capture at the refined E2 point this run uses;
+the validate-survivor-2 eigenvalues are at validator-2's slightly different point (−0.12825, 0.32967) and differ by
+6e-6. (ii) Gate G6 was added: the Monte Carlo null against its closed form. Nothing else changed.
+
 ## Method
 
-Pending run.
+`ls_ratio.py` loads `ls_obs`, `numeric_obs`, `sn`, `obj`, `fit_branch`, `mnu`, `BR` from
+`theta23-littlest-seesaw/ls_scored.py` and `dchi_delta`, `chi2_new` from `ls_scored2.py` by AST (no copy), and
+installs the #59 piecewise-δ χ² into `obj`. For each (orientation, η branch, NuFIT NO variant) it takes the #59 free
+fit, then profiles χ² over (log m_a, η) at fixed log r (Nelder–Mead, warm start + 5 η starts per point) and finds the
+two Δχ² = 1 crossings by bracketing and `brentq`. The candidate set is built by the pre-registered rule, folded and
+de-duplicated; the null draws 200000 sets of |C| = 16 log-uniform numbers on [log₁₀ min C, 0] = [−4.9203, 0]. Part 5
+rebuilds m_D = D_F + r H* at κ = 0.24 and N(y) for both survivors. Runtime 20 s.
+
+## Ground truth & validation
+
+All 31 gates PASS, exit 0 (`run-2026-10-25.txt`).
+
+| Gate | Result |
+|---|---|
+| G1 analytic = numerical diagonalisation | 2966 configurations, max dev 1.4e-11 |
+| G2 King Table 1 benchmark | θ₁₂ 34.318, θ₁₃ 8.666, θ₂₃ 45.773°, δ 273.33° (the conjugate convention of the printed −86.7°), m₂ 8.591, m₃ 49.807 meV; all within the printed digits |
+| G3 #59 χ²_min, 8 fits | all equal to 0.001 (e.g. normal η⁺ 3.6303 / 3.1819) |
+| G5 profile ≥ 0, = 1 at the edges | all 8 (edges 1.000000) |
+| G6 null MC = 1 − (1 − w/L)^16 | all 8 within 5 binomial se (e.g. 0.05100 vs 0.05067) |
+| G4 survivor eig N | T1 dev 4.0e-7, E2 dev 1.7e-7; N = Σ w_k c_k c_kᵀ to 1e-12; (N^{1/2})² = N |
+
+G6 reads: P (the null hit probability) equals one minus (one minus w over L) to the power 16, where w (the interval
+width) is log₁₀ r_hi minus log₁₀ r_lo and L (the null range) is 4.9203 decades.
 
 ## Key results
 
-Pending run.
+**Step 1, the fitted ratio (θ₂₃ removed, 2 nominal dof).**
+
+| Fit | χ²_min | r_best | 1σ interval of r |
+|---|---|---|---|
+| normal η⁺ NO IC19 (primary) | 3.630 | 0.09884 | [0.09705, 0.10068] |
+| normal η⁺ NO IC24 (primary) | 3.182 | 0.09927 | [0.09748, 0.10111] |
+| normal η⁻ NO IC19 | 11.285 | 0.09899 | [0.09683, 0.10082] |
+| normal η⁻ NO IC24 | 19.594 | 0.09958 | [0.09778, 0.10141] |
+| flipped η⁺ NO IC19 | 10.654 | 0.09923 | [0.09744, 0.10107] |
+| flipped η⁺ NO IC24 | 19.753 | 0.09995 | [0.09769, 0.10179] |
+| flipped η⁻ NO IC19 | 3.528 | 0.09894 | [0.09714, 0.10078] |
+| flipped η⁻ NO IC24 | 3.001 | 0.09943 | [0.09763, 0.10126] |
+
+r = m_b/m_a: r (the LS ratio) equals m-b (the solar mass parameter) over m-a (the atmospheric one).
+
+**Step 2, the set C (|C| = 16, κ_def = √(m_μ/m_τ) = 0.24263817 at M_Z).** κ_def^k, k = 1…8: 0.24264, 0.058873,
+0.014285, 0.0034661, 8.41e-4, 2.04e-4, 4.95e-5, 1.20e-5; D_F(κ_def) eigenvalues 0.75712, 0.99959, 1.24329, ratios
+0.60897, 0.75743, 0.80399; constants 0.13608 (det H* = 2/6^{3/2}), 1/3, 1/√6 = 0.40825, 1/2, 2/√6 = 0.81650.
+Read aloud: κ_def (kappa-def) equals the square root of m-mu (the muon mass) over m-tau (the tau mass); det H*
+(the determinant of H-star, the democratic direction) equals two over six to the three-halves.
+
+**Step 3, hits and null.** **No hits** in any of the 8 intervals, at κ_def or at κ = 0.24. Nearest member to r_best
+in every fit: det H* = 0.13608, +36.2% to +37.7% of r_best, while each interval spans only [0.0968, 0.1018] at most
+(table above). P_null(≥ 1 hit) = 0.0504–0.0566 (primary: 0.05100 IC19, 0.05060 IC24).
+
+**Step 4.** No hit, so no fixed-r refit and no Σm score.
+
+**Step 5, survivors in LS form** (κ = 0.24; N in (e, μ, τ) row order; columns weighted).
+
+| | T1 (r 2.721747, y 3.410709) | E2 (r −0.128262, y 0.335669) |
+|---|---|---|
+| columns (e, μ, τ), weight | c₁ (1.114467, 1, 1.351149) ×1; c₂ (1.124973, 1.351149, 1) ×1; c₅ (1, 1.114467, 1.124973) ×(−2.410709) | c₁ (−0.049045, 0.187637, 1) ×1; c₂ (−0.038539, 1, 0.187637) ×1; c₅ (1, −0.038539, −0.049045) ×0.664331 |
+| eig N | −0.532696, 0.10041, 0.13529 | 0.643759, 0.667166, 1.430297 |
+| det N (LS: 0) | −7.236e-3 (rank 3) | 0.6143 (rank 3) |
+| closest |U| column to TM1 (2,1,1)/√6, max entry diff | 0.125 | 0.103 |
+
+The full matrices (m_D, N, E2's m_ν = N^{1/2}, |U|) are in the capture. The hand numbers of `files/R2-survey.md` §2.1
+(m_D entries, columns, weights) are reproduced to their printed digits.
 
 ## Interpretation
 
-Pending run.
+**Shows (exploratory register).** The LS CSD(3) ratio is pinned (1σ) inside [0.0968, 0.1018] at r_best 0.0988–0.0999, the same in all
+four (orientation, branch) fits and both NuFIT NO variants. None of the 16 triple-fixed numbers built by the
+pre-registered rule comes within 36% of it. Under the refutation rule the claim "the triple supplies the LS ratio"
+is refuted on every fit (no hit). The null also shows that this test had little power: a random 16-member set on the
+same 4.9-decade range hits one of these intervals with probability 0.050–0.057, so a single hit would have sat at the chance
+threshold. The survivors are not LS-shaped: three weighted columns, full rank (m₁ ≠ 0), no (0, 1, 1) column, and no
+eigenvector with the TM1 magnitudes (nearest 0.10–0.12 off).
+
+**Does not show.** Nothing about larger candidate sets (sums, κ at other scales, other point sets, η = 2π/3 or other
+fixed phases); that LS is or is not compatible with the canon in another way; anything about n (fixed at 3 here).
+The ratio's interval uses the #59 approximate δ profile (an approximation, not the NuFIT profile) and nominal dof.
+The disclosure stands: r ≈ 0.099 was known before the set was written, so the set is not blind, only rule-built.
 
 ## Canon disposition
 
-None. No `content/` change.
+None. No `content/` change. κ and D_F are canon; their use as an LS ratio was a modification, and it failed.
 
 ## Reproduce
 
 ```
 pip install -r calculations/requirements.txt
-python3 calculations/ls-ratio-from-triple/ls_ratio.py
+python3 calculations/ls-ratio-from-triple/ls_ratio.py   # ~20 s; reads theta23-littlest-seesaw/, flavor-emergence-baseline/, flavor-sector-modifications/ data
 ```

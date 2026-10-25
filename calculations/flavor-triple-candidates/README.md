@@ -211,16 +211,25 @@ this record only. `triple_candidates.py` is neither imported nor copied. Each ca
 
 - **C1.** One projector of each pair is an FFT mask (keep modes j with j*q = 0 mod L). The other is a
   position-side average over the residue class i mod q. Gate: the two agree, are idempotent and have
-  rank q (L <= 48, 4.4e-16). Positive control: a clock does not commute (0.28-0.63). The script also
-  checks the closed-form reason, P_q P_q' = P_gcd(q,q').
-- **C8.** Closed form (3 + 2(k^2+k^6+k^8))/9 with eigenvalues from the characteristic polynomial.
-  kappa* is the only positive real root of k^8 + k^6 + k^2 - 3/2 (numpy.roots).
+  rank q (L <= 48, 4.4e-16). Here q is the period N/m and L is lcm(N1, N2), the least common multiple
+  of the two cycle lengths. Positive control: a clock does not commute (0.28-0.63). The script also
+  checks the closed-form reason, P_q P_q' = P_gcd(q,q'): the projector onto period-q functions times
+  the projector onto period-q' functions equals the projector onto period gcd(q, q'), their greatest
+  common divisor.
+- **C8.** Closed form Q = (3 + 2(k^2+k^6+k^8))/9: Q (the Koide ratio) equals three plus twice the sum of
+  k (kappa) squared, k to the sixth and k to the eighth, all over nine. Eigenvalues come from the
+  characteristic polynomial. kappa* (kappa-star, the kappa where Q = 2/3) is the only positive real root
+  of k^8 + k^6 + k^2 - 3/2, read as k to the eighth plus k to the sixth plus k squared minus three halves
+  (numpy.roots).
 - **C6.** An own trigonometric 3x3 eigensolver (gated against eigvalsh at 1.4e-14) on a different
   kappa grid: 2e5 midpoints, all 36 permutations x 4 NuFIT rows.
-- **C7.** C/Q^{3/2} depends only on t = D23/D12, so the critical directions are the roots of a cubic
+- **C7.** C/Q^{3/2} depends only on t = D23/D12. Read aloud: C (det H, the determinant of H) divided by
+  Q (Tr H^2, the trace of H squared) to the power three halves depends only on t, which is D-two-three
+  (a2 - a3) over D-one-two (a1 - a2). So the critical directions are the roots of a cubic
   in t. That needs no grid and no SLSQP. Gate: at kappa = 1 the roots are {-2, -1/2, 1} and the
-  max is 4/12^1.5. Masses come from the own eigensolver over the whole real r line (map
-  r = s/(1-|s|), 2e6 points), refined by bounded minimisation of max(rel dev).
+  max is 4/12^1.5, four over twelve to the power one and a half. Masses come from the own eigensolver
+  over the whole real r line (map r = s/(1-|s|): r, the coupling, equals s over one minus the absolute
+  value of s, with s in (-1, 1); 2e6 points), refined by bounded minimisation of max(rel dev).
 
 | Number | Record | Validator | Agreement |
 |---|---|---|---|

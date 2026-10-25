@@ -8,8 +8,8 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator-5, item #14, R1; validato
 authors: [CKR (direction), calculator-5 (Claude Opus 5.5)]
 status: complete; fix-forward #21 appended (1-/2-param verdict REOPENED, see 'Fix-forward (#21)')
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
-scripts: [sector_modifications.py, validate_modifications.py, fixforward_modifications.py, fixforward_check.py]
-runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-fixforward.txt, run-2026-10-24-fixforward-check.txt]
+scripts: [sector_modifications.py, validate_modifications.py, fixforward_modifications.py, fixforward_check.py, validate_survivor.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-fixforward.txt, run-2026-10-24-fixforward-check.txt, run-2026-10-24-validate-survivor.txt, run-2026-10-24-validate-survivor-2.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [G1 TM2/KNS closed form tan2t23 = (c12^2 - s12^2 s13^2)/(2 c12 s12 s13), 39.1662/38.9192 deg at t13 8.18/8.52, outside all four NuFIT 6.0 t23 3sigma; G2 PDG round trip 1e-13 deg; G3 det H = 0 on the single commutator (6e-18), = 2Re(c12c23c31)k^8 = TrH^3/3 on the general fluctuation (2e-19); G4 two optimisers agree, kappa=1 S3-symmetric; G5 S1 zero mixing (signed permutation, 1.6e-15) for all r; G6 S3 beta-independence 1e-16; G7 assignment rule NO/IO; G8 asymptotic log sf vs scipy 6e-6]
 verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon. FIX-FORWARD #21 (supersedes the 1-/2-param part of this verdict; zero-param part stands): under labelling-free scoring (36 labellings x IC24 NO/IO), r in [-5,5], signed 1/M, both M5 e-sectors, 11 two-parameter configurations reach the IC24 3sigma angle box (best P4a-e1-T1 chi2_ang 1.3e-5, 1 dof); with spectrum-consistent labellings and R = dm21/|dm3l| added (post-hoc, Addendum A) exactly one survives: P4c-e1-T1 (M5xC7, pin |5>, U_e = 1, type-I reading), chi2_4 2.04 at 2 dof, angles 33.94/8.60/42.25 deg, R 0.03004, NO, at (r, 1/M) = (2.7217, sinh 1.9409); it exists only in the type-I reading (indefinite under E2), on a narrow island (0 of 150801 grid points), with an unruled e-row labelling; all modifications, not canon, under rulings A-F + the IO definition + the stated M5 readings."
@@ -475,6 +475,76 @@ R is scored as a 4th observable (3σ box).
   (sigma-R, its 1σ error).
 - **J = Im(U_e1 U_μ2 U*_e2 U*_μ1):** J (the Jarlskog invariant) is the imaginary part of U-e-one times U-mu-two times
   the complex conjugates of U-e-two and U-mu-one. J = 0 means δ (delta, the CP phase) is 0 or π (pi).
+
+## Independent reproduction of the survivor (validator-2, item #26)
+
+`validate_survivor.py` -> `run-2026-10-24-validate-survivor-2.txt` (gates S1-S4 pass, exit 0). Run 1,
+`run-2026-10-24-validate-survivor.txt`, was cut off by a session end during section [3]. It was committed by the
+router as WIP 1467a99. It is kept unedited and superseded by run 2; every number it printed is identical in run 2.
+**Every configuration is a modification, not canon.**
+
+The script was written from the 'Fix-forward (#21)' text only. No calculator script is imported. Scoring and the
+closed-form C7 direction come from `validate_modifications.py`, the validator's own code from item #18.
+
+Reading of the record:
+
+- m_D = D_F + r H*, with H* = (J - 1)/sqrt6.
+- N(y) = m_D (1 - y P_5) m_D^T, with y = 1/M = sinh t: y (one over M, the heavy scale) is the hyperbolic sine of t.
+- T1 (type-I) takes the masses as |eig N|. E2 takes them as sqrt(eig N), and is admissible only where N is positive
+  semi-definite.
+- U_e = 1, with a free e-row labelling.
+- Columns are spectrum-consistent.
+- chi2_4 = chi2_ang + ((R - b_R)/sigma_R)^2.
+
+Routes:
+
+- **[1]** Direct evaluation at the record point.
+- **[2]** A 401 x 401 local grid (step 1e-4) to measure the island.
+- **[3]** A fresh global search: differential evolution plus 25 bounded Nelder-Mead starts, over r in [-5, 5], every
+  e-row labelling and NO/IO, for T1 (t in [-6, 6]) and for E2 on its admissible side y <= 1. Gate S3 checks by
+  Sylvester's law that N is PSD if and only if y <= 1.
+- **[4]** The best E2 point, evaluated and its island measured.
+
+| Number | Record | Validator | Verdict |
+|---|---|---|---|
+| chi2_4 at (r, t) = (2.7217475, 1.9408967) | 2.04 (2 dof), log10 p_loc -0.444 | 2.0429, -0.4436 | agree |
+| theta12 / theta13 / theta23 | 33.94 / 8.60 / 42.25 | 33.9394 / 8.5977 / 42.2533 | agree |
+| R | 0.03004 | 0.03004 | agree |
+| m1 : m2 : m3; m_lightest / m_heaviest | 0.1004 : 0.1353 : 0.5327; 0.18849 | 0.1004 : 0.1353 : 0.5327; 0.18849 | agree |
+| J | 0 | 0.0 | agree |
+| E2 at the same point | indefinite (y > 1) | eig N = (-0.5327, 0.1004, 0.1353), M_R^-1 = diag(1, 1, -2.4107): indefinite | agree |
+| T1 global best over all labellings and orderings | P4c-e1-T1 the one survivor | 2.0429 at the record point, rows on (5, 1, 2) NO; the mu-tau partner (rows 5, 2, 1) is also in the box, chi2_4 20.10, theta23 47.75 | agree; the partner is the theta23 -> 90 - theta23 image |
+| Island (D4 = 0) | 0 of 150801 #21 grid points; #24 area 9e-6 in (r, t) | 914 of 160801 cells at step 1e-4 = 9.1e-6 in (r, t) | agree with #24 |
+| IC19 NO at the record point | not measured in #21 | chi2_4 49.16 | new |
+| **P4c-e1-E2 (PSD side)** | **D4 9.90; the survivor "exists only in the type-I reading"** | **chi2_4 3.4099 (2 dof), log10 p_loc -0.7404, D4 0 at (r, t) = (-0.12825, 0.32967), y = 0.3357 <= 1, eig N = (0.6438, 0.6672, 1.4303) PSD; rows (5, 1, 2) NO; angles 33.67 / 8.56 / 45.15; R 0.02976; m1:m2:m3 0.8023 : 0.8168 : 1.1960; island 2669 of 160801 cells; IC19 chi2_4 14.09** | **mismatch** |
+
+Here eig N means the eigenvalues of N. D4 (D-four, the box distance) is the largest number of sigmas by which any
+of the four observables lies outside its 3-sigma range, and zero when all are inside. chi2_4 (chi-squared-four) is
+the three-angle chi-squared plus the square of (R minus its NuFIT value b_R) over sigma_R.
+
+Tolerance: agreement to the record's printed digits. Both sides do double-precision diagonalisation of the same
+3x3 matrix at the same point, so the record point must match to print rounding, and it does.
+
+**Mismatch, and my reading of which side is wrong.** At the E2 point, under the record's own definitions, N is
+positive definite and all four observables sit inside the IC24 NO 3-sigma box. I found it by a global search; the
+#21 main run used a 0.02-step grid plus 64 Nelder-Mead starts. The point is explicit above, so the calculator's code
+can re-score it directly. That is the decisive check. If it reproduces, these lines are wrong:
+
+- the "type-I reading only" clause of the verdict;
+- "P4c-e1-E2 D4 9.90";
+- "indefinite under E2" as a reason the survivor is fragile.
+
+P4c-e1 would then survive in **both** readings, at different (r, y). The E2 solution has a larger island (2669 vs
+914 cells) and a lower IC19 chi2_4 (14.09 vs 49.16). It has nearly degenerate masses: m1/m3 = 0.6708 (0.8023/1.1960)
+compared with 0.18849. A different reading of E2 in the calculator's code would also explain the gap; I cannot rule
+that out from the record alone. Not my call which reading is canon. Both stay modifications.
+
+**What this does not show.**
+
+- No absolute masses, Sigma m_nu (the sum of neutrino masses) or delta beyond J = 0 for the E2 point. #24's
+  cosmology test was run on the T1 point only.
+- The E2 point's own fine-tuning is not assessed beyond the island count.
+- Same rulings as #21: the pin on |5>, U_e = 1, a free e-row labelling, and scoring against IC24.
 
 ## Reproduce
 

@@ -115,3 +115,101 @@ its canon definition?
   and parameters p of the absolute value of the partial derivative of the log of O with respect to the log of p.
 - **Area of {χ² ≤ 4} = 4π/√det A:** the area of the region where chi-squared is at most four equals four pi over the
   square root of the determinant of A (the matrix of the quadratic form).
+
+## Results (run-2026-10-24-survivor.txt, commit 67f2fba; 15.4 min)
+
+**Modification, not canon.** Every number below is from the capture. The cosmology and NuFIT values are data, not
+canon.
+
+**Gates** (capture :14-18): all pass.
+
+| gate | check | result |
+|---|---|---|
+| S1 | captured survivor | χ²₄ 2.04288, angles 33.9394/8.5977/42.2533, R 0.0300392 |
+| S2 | m_ββ, m_β, scale on the hand-built NO case | m_ββ 1.491929e-3 = closed form; m_β 8.843009e-3 = closed form; s = 1.0 |
+| S3 | ellipse area | 0.0855014 against 4π/√det A = 0.0855033 |
+| S4 | δ reader | 0, 180 |
+| S5 | m_ββ two routes | 9.284347541162e-3 both |
+
+**Best point (κ = 0.24)** (capture :20-33).
+
+- **Location.** (r, t) = (2.721747463, 1.940896701), so 1/M = 3.4107093 (M = 0.29319415).
+- **Fit.** χ²₄ = 2.04288 at 2 dof (exact log10 p_loc −0.444). NO, labelling rows (2, 0, 1), cols (1, 2, 0).
+- **Predictions (outputs not fit), with the scale fixed by NuFIT 6.0 IC24 NO Δm²31:**
+
+| quantity | value |
+|---|---|
+| m1, m2, m3 | 0.009622, 0.012964, 0.051045 eV |
+| eigenvalue signs (Majorana phases 0, 0, π) | +, +, − |
+| Σm_ν | 0.073630 eV |
+| m_β | 0.013105 eV |
+| m_ββ | 0.009284 eV |
+| Δm²21 (implied, not set) | 7.54885e-5 eV² |
+| δ | 0° (J = 0) |
+| θ23 | 42.2533°, lower octant (NuFIT IC24 NO bfp 43.3°, also lower) |
+
+- **Cosmology** (data, not canon; `data/cosmology_bounds.csv`):
+  - **Excluded** by DESI DR2 + CMB, ΛCDM (arXiv:2503.14744): Σm_ν < 0.0642 eV (95%).
+  - Allowed by Planck 2018 + BAO (arXiv:1807.06209): < 0.12 eV.
+  - Allowed by DESI w0waCDM: < 0.163 eV.
+- **δ against NuFIT 6.0 IC24 NO Table 1** (bfp 212, +26, −41, 3σ 124-364):
+  - δ = 0 sits inside 3σ, because 360 lies inside 124-364, and outside 1σ.
+  - The asymmetric-Gaussian pull is 5.69. That is **not** the Δχ² profile. The profile is not committed, and
+    nu-fit.org refused connection. Under the pre-registered clause, this is "reported, not decided".
+- **Fine-tuning.** Δ_BG = 79.84, the maximum |∂ln O/∂ln p|. It comes from θ12 against r. Per-entry values are in
+  the capture at :31-33.
+
+**Island** (capture :35-48). The grid was 401 × 401 at half-widths (0.05, 0.05), and neither region touches the
+edge.
+
+| region | cells | comps | area (r, t) | area (r, 1/M) | r range | 1/M range | fraction of #21 domain |
+|---|---|---|---|---|---|---|---|
+| A: χ²₄ ≤ min + 4 | 41 | 1 | 2.5625e-6 | 9.10785e-6 | 2.72-2.7235 | 3.40893-3.41249 | 1.6857e-8 |
+| B: D₄ = 0 | 144 | 1 | 9e-6 | 3.19895e-5 | 2.7185-2.72575 | 3.40627-3.41604 | 5.9203e-8 |
+
+Across island B:
+
+| quantity | range over B |
+|---|---|
+| Σm_ν | 0.072880-0.074435 eV |
+| m_β | 0.013003-0.013257 eV |
+| m_ββ | 0.008908-0.009793 eV |
+| θ23 | 42.1897-42.3359° |
+| δ | 0 |
+| ordering | NO |
+
+Under the DESI DR2 ΛCDM bound, **0 of B's cells (and 0 of A's) are allowed**. All cells pass Planck and DESI
+w0waCDM.
+
+**κ stability** (capture :50-61).
+
+- κ_def = √(m_μ/m_τ) at M_Z = 0.24263817, with σ_κ = 3.373e-5. The survivor's κ = 0.24 sits 78.2σ_κ below κ_def.
+- **At the fixed best (r, t),** the point leaves the box at κ_def − σ, κ_def and κ_def + σ (D₄ 1.24, 1.294, 1.348).
+- **Re-optimised,** D₄ = 0 is recovered at all three, with χ²₄ 2.32526, 2.32919 and 2.33316. The island moves by
+  about 0.0035 in r.
+- The sensitivity sweep κ = 0.23-0.25 stays at D₄ = 0 after re-optimisation, with χ²₄ 1.45-3.38.
+- So **the survivor is not κ-fragile** by the pre-registered clause. But (r, 1/M) must be re-tuned whenever κ moves
+  by about 1e-3: the fixed point fails at κ ± 0.005.
+- **Disclosure.** At κ = 0.24, the rebuilt configuration gives χ²₄ 2.04298 at the best point, against 2.04288 from
+  the first build. Rebuilding recomputes the C7 direction numerically, and that is the difference. It is not
+  investigated further.
+
+**What the numbers show.**
+
+- The one 2-parameter survivor of #21 lives on a single island of area 9e-6 in (r, t). That is 5.9e-8 of the
+  searched domain, with Δ_BG ≈ 80.
+- Its unfit outputs are Σm_ν ≈ 0.073-0.074 eV, m_β ≈ 0.013 eV, m_ββ ≈ 0.009 eV, δ = 0 and a lower octant.
+- **Σm_ν is excluded by DESI DR2 + CMB under ΛCDM (95%) across the whole island.** It is allowed by Planck 2018 + BAO
+  and by DESI under w0waCDM.
+
+**What they do not show.**
+
+- **No δ verdict.** The NuFIT Δχ² profile was not used. NuFIT 6.0 NO δ = 0 is inside 3σ in Table 1.
+- **The DESI exclusion is cosmology-model-dependent.** The ΛCDM bound excludes; w0waCDM does not. The
+  Feldman–Cousins figure in the same abstract was not entered.
+- **No calibration of the fit.** The island's smallness says nothing about how often a random texture with the same
+  freedom gets this close. That is #25's null test.
+- **Nothing tested in canon.** The type-I reading and the e-row labelling are unruled. κ = 0.24 is the canon's
+  rounded value, not its definition, and the fit re-tunes when κ moves.
+
+**Equations, read aloud** are in the pre-registration above.

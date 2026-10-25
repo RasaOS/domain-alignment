@@ -189,3 +189,37 @@ No `content/` file edited. Handed to the lead for Chazz:
 pip install -r calculations/requirements.txt
 python3 calculations/triangle-frustration-spectra/frustration_spectra.py
 ```
+
+## Labellings (item #15, adversary objection 7)
+
+### Pre-registration (written before the run, 2026-10-24, calculator-4)
+
+- **Question.** E_ij = ||H_i R_j - R_i H_j||_F^2 (`operator-system.md:85`) is not covariant under
+  relabelling one sector's basis alone. With spectra-only diagonal inputs, does any assignment of
+  generations to diagonal positions (a labelling) give frustration (min E_tri > sum B_ij) or a
+  resolved nonzero mixing angle in the generation basis? This includes the inverted neutrino
+  ordering (IO, m3 = 0) in generation order. Does any resolved PMNS land inside NuFIT 6.0 3-sigma?
+- **Setup.** Same functional, descent, inputs and six cases as `frustration_spectra.py`, plus the
+  IO spectrum (NuFIT 6.0 IC24 IO bfp, m3 = 0, generation order (m1, m2, 0)).
+  - Sector 0 stays in generation order, because the simultaneous relabel of all sectors is an
+    exact symmetry (gate L2). Every other sector runs over all 3! orders: 36 labellings per
+    3-sector case, 216 per K4 case.
+  - Both NO and IO for every nu case, and H = m^2 and m.
+  - Descent: 20 restarts x 1000 sweeps. The 10 most frustrated labellings are rerun at 40 x 2000
+    as a convergence spot-check.
+- **Readout.** Mixing is read in the generation basis, U[g, h] = (R_i^T R_j)[pos_i(g), pos_j(h)].
+  - An angle counts as resolved if rotating R_j by pi/4 in some plane costs >= 1e-12 of scale.
+  - PMNS = U(e, nu), with PDG angles. NuFIT 6.0 3-sigma uses the 1-D range per angle and the rows
+    of the matching ordering.
+  - Trial factor T = the number of PMNS-bearing configurations scanned (labellings x NO/IO x
+    power x nu cases).
+- **Gates.** (L1) The generation labelling (NO) reproduces this topic's capture in all 12 cases:
+  min = sum B within 1e-9 of scale and no resolved angle. (L2) A simultaneous relabel of all
+  sectors leaves min E_tri unchanged (5 random diagonal triples, 1e-9 of scale). The size of the
+  single-sector relabel change is printed as an observation.
+- **Prediction.**
+  - (i) Some non-generation labellings are frustrated (objection 7 saw it on random inputs).
+  - (ii) The PMNS angles are unresolved, or a frustrated minimizer lands on a signed permutation;
+    no resolved PMNS lies inside NuFIT 3-sigma.
+- **Refutation.** Any resolved PMNS inside the NuFIT 6.0 3-sigma box. Such a hit is reported with
+  trial factor T and is not a prediction until a labelling rule fixes it in advance.

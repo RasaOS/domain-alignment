@@ -6,9 +6,9 @@ date: 2026-10-25
 logged: 2026-10-25
 session: crew/flavor-fit-emergence-of-b5a3 (calculator-9, item #30, R2)
 authors: [CKR (direction), calculator-9 (implemented)]
-status: complete
+status: ongoing (post-hoc follow-up #32 pre-stated, not yet run)
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
-scripts: [ls_ratio.py]
+scripts: [ls_ratio.py, ls_ratio_posthoc.py]
 runs: [run-2026-10-25.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [King arXiv:1512.07531 Table 1 benchmark (n = 3, η = 2π/3, m_a 26.57, m_b 2.684 meV → 34.3°, 8.67°, 45.8°, m₂ 8.59, m₃ 49.8 meV, |δ| 86.7°); analytic LS closed forms = numerical diagonalisation; the #59 capture theta23-littlest-seesaw/run-2026-10-24-scored2.txt (8 χ²_min values); survivor eig N from flavor-sector-modifications/run-2026-10-24-validate-survivor-2.txt:19 (T1) and run-2026-10-24-e2-survivor.txt:18 (E2); the null hit probability against its closed form 1 − (1 − w/L)^|C|]
@@ -172,6 +172,42 @@ eigenvector with the TM1 magnitudes (nearest 0.10–0.12 off).
 fixed phases); that LS is or is not compatible with the canon in another way; anything about n (fixed at 3 here).
 The ratio's interval uses the #59 approximate δ profile (an approximation, not the NuFIT profile) and nominal dof.
 The disclosure stands: r ≈ 0.099 was known before the set was written, so the set is not blind, only rule-built.
+
+## Post-hoc follow-up (item #32): κ_def/√6, declared POST-HOC
+
+**Stated plainly: this candidate was found after the fit was visible.** κ_def/√6 is a product of two members of the
+pre-registered set C (κ_def and 1/√6). It is not in C (C had no closure rule for products of different families),
+and it was picked out by looking at r_best (the lead, and adversary-3 in `files/R2-adversary.md` obj 2, both by hand).
+Only the grammar-matched null in (1) says whether a hit of this kind is chance. Everything in this section is
+**exploratory**, and the κ-relation is a **modification, not canon**; n = 3 and η = 2π/3 are borrowed from King's
+S₄ × Z₃ × Z₃′ (adversary obj 6), not from the triple. Convention: unnormalised King eq. (23) (adversary obj 5: the
+normalised-coupling ratio is 11/2 times r, and a hit in one convention is not a hit in the other). Low-scale, SM
+running (adversary obj 5: ε_τ negligible, not run here).
+
+Rules, written before `ls_ratio_posthoc.py` was run (committed with this text):
+
+**(1) Grammar-matched null.** G(S) = S ∪ {x·y : x, y ∈ S, squares allowed} ∪ {x/y : x ≠ y ∈ S}, each folded to
+min(z, 1/z), de-duplicated at relative 1e-9; |G(C)| is printed. Targets: the 1σ r intervals of Part 1, with
+**normal η⁺ NO IC19 the single primary target** (adversary obj 4: the King benchmark branch); the other 7 intervals
+are look-elsewhere. Reported: (1a) which members of G(C) lie in each interval; (1b) the probability that a random
+r_best, log-uniform on [log₁₀ min C, 0] (the pre-registered range) with the primary interval's log-shape moved with
+it, has ≥ 1 member of G(C) inside (10⁶ positions); the same on [log₁₀ min G(C), 0]; (1c) the probability that a
+random 16-set, log-uniform on [log₁₀ min C, 0], closed under the same grammar, hits the primary interval (20000
+sets). Sensitivity, not counted: G(C ∪ C at κ = 0.24) (adversary obj 2b: both κ as candidates).
+
+**(2) Refit.** LS CSD(3), normal orientation, r fixed at κ_def/√6, against NuFIT 6.0 NO IC19 and IC24 with all six
+observables (θ₂₃ added split-normal from its 1σ edges): (2a) η = 2π/3 fixed, 1 parameter (m_a), 5 dof; (2b) η free,
+2 parameters, 4 dof; baseline (2c) r and m_a free, η = 2π/3, 4 dof. Reported: χ², exact χ² tail p, angles, δ, m₂, m₃
+(m₁ = 0), Σm = m₂ + m₃ against `cosmology_bounds.csv`, m_ββ = |(m_ν)_ee|. Gate: m_ββ = m_b exactly in this form.
+
+**(3) Survivors.** (3a) PMNS angles from the eigenvectors of N with columns ordered by |eigenvalue| (the record's
+ν₁, ν₂, ν₃ rule gives that order at both points); gate: the recorded angles (T1 33.9394 / 8.5977 / 42.2533°,
+`SURVIVOR.md:133`; E2 33.6656 / 8.5609 / 44.8544°, `run-2026-10-24-e2-survivor.txt:17`) to 1e-3°. TM1 test: θ₁₂
+against θ₁₂^TM1 = arccos(√(2/3)/cos θ₁₃), and |U_e1|, |U_μ1|, |U_τ1| against √(2/3), 1/√6, 1/√6. (3b) CSD-projection
+residual: min over complex m_a, m_b and real n of ‖m − m_a (0,1,1)(0,1,1)ᵀ − m_b (1,n,n−2)(1,n,n−2)ᵀ‖_F / ‖m‖_F
+(and the flipped vector), m = N for T1 and m = N^{1/2} for E2, record row labelling; also the minimum over all 6
+row labellings (look-elsewhere). Gates: an exact CSD(3) matrix projects to residual < 1e-8 with n = 3 recovered;
+every residual ≥ the rank-2 bound σ₃/‖m‖_F (Eckart–Young: σ₃ the smallest singular value).
 
 ## Canon disposition
 

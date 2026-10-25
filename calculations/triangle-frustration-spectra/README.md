@@ -8,8 +8,8 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator-2, item #6, R1)
 authors: [CKR (direction), calculator-2 (crew flavor-fit-emergence-of-b5a3)]
 status: complete
 version-context: "v0.27.1 -> none (calculation only; canon implications handed to the lead)"
-scripts: [frustration_spectra.py (imports calculations/triadic-simplex/triadic_simplex.py)]
-runs: [run-2026-10-24.txt]
+scripts: [frustration_spectra.py (imports calculations/triadic-simplex/triadic_simplex.py), validate_frustration.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["Hoffman-Wielandt: one-rotation E_direct min = sum (lam_up - lam_up)^2 (analytic minimizer 2.1e-15 rel)", "von Neumann trace inequality: two-rotation edge min = B_ij on singular values (descent 5.5e-12 of scale; = HW on PSD pairs, 9.2e-16); E_ij >= B_ij in 10^4 random draws (min margin +4.2e-2 of scale)", "commuting inputs (diagonal, one common order): min E_tri = sum B_ij, canon cycle / i<j / K4 (<= 3.1e-16 of scale)", "shared-eigenbasis isospectral inputs: min = 0 (<= 2.1e-29 absolute)", "triadic-simplex capture line 28, min E_tri = 4.3908, reproduced from its own seed sequence (4.390791)"]
 verdict: "Prediction holds in all 12 spectra-only cases. Diagonal H_i from measured masses (u, d, e at M_Z from Huang-Zhou; nu from NuFIT 6.0 NO with m1 = 0), as m^2 or as m, give min E_tri = sum B_ij to <= 8.6e-16 of scale under the canon cycle, the i<j orientation, K4 and the 4-cycle. The minimizer is one diagonal sign matrix per sector, and every readout angle is 0 (largest raw residue 3.7e-9 deg, at an energy cost below resolution). So E_tri with spectra-only input predicts no mixing. Separately, the committed 4.3908 'isospectral frustration' was computed on non-symmetric Q^T H0 Q' inputs. Genuine Hermitian isospectral inputs with independent eigenbases are also frustrated (descent min 5.06 cyclic / 5.85 i<j at d = 4), and with a shared eigenbasis the min is 0."
@@ -112,6 +112,66 @@ eigenvalues off H0's by up to 1.66, though singular values matched to 1.1e-15):
   is a statement about conditioning, not about the functional. Zero mixing there follows from the algebra (Step 6),
   not from this run.
 - m1 = 0 and the M_Z scale are choices. The prediction does not depend on them, but neither was scanned.
+
+## Independent reproduction
+
+The validator (crew item #10) wrote `validate_frustration.py`, captured in `run-2026-10-24-validate.txt` (29 checks,
+0 failures, about 5 min). It never runs the block-Procrustes descent. Instead it uses L-BFGS-B over so(d), with
+R_i = R0_i expm(A_i), the exact gradient through `expm_frechet`, Haar starts from `scipy.stats.ortho_group` (both det
+components), own seed 1010, and re-centred polish. ΣB_ij is computed in closed form on singular values. Flavor
+inputs are rebuilt from the data CSVs.
+
+The calculator's random inputs (4b, 4a) were recovered by replaying `frustration_spectra.py` with
+`ts.procrustes_coordinate_descent` replaced by a stub. The stub draws the same rng numbers (restarts × n `rand_orth`
+calls, independent of sweeps) and records the matrices. The recovered 4b inputs match the capture's asymmetry, 3.0018.
+
+**Tolerances, and why.**
+
+- Gate numbers: 1e-5, because the capture prints 6 decimals.
+- ΣB against the capture: 1e-12 relative, because the capture prints 13 digits.
+- Spectra-only min against ΣB: 1e-10 of scale. That is L-BFGS's precision floor (about 1e-11), well inside the
+  record's REL_TOL of 1e-9.
+
+**Agreement.**
+
+| Quantity | Record | Validator |
+|---|---|---|
+| Minimizer gate (ground truth) | — | edge min = B on singular values to 1.5e-15; PSD pairs = HW to 4.8e-15 |
+| 4b, committed non-symmetric inputs | 4.390791 | 4.390791 |
+| 4a d = 4, cyclic | 5.062419 | 5.062419 (diff 4.5e-7) |
+| 4a d = 4, i<j | 5.850716 | 5.850716 (diff −1.1e-7) |
+| 4a d = 3, cyclic | 3.824611 | 3.824611 (diff 4.2e-7) |
+| 4a d = 3, i<j | 12.189677 | 12.189677 (diff −8.6e-8) |
+| 4a shared Q | 0 | ≤ 8e-18 |
+
+The 4a differences are all within the capture's rounding. A different algorithm landing on the same values also makes
+it more likely that the 4a descent minima are global, though that is still not a proof. On fresh Hermitian
+isospectral draws with independent eigenbases (own seed, 5 per case), every case is frustrated, with min/scale from
+8.3e-3 to 2.2e-1.
+
+**Spectra-only flavor cases (all 12).**
+
+- ΣB_ij equals the capture to all 13 printed digits.
+- E_tri(R = I) = ΣB, which is the proven lower bound.
+- L-BFGS never went below it: (min − ΣB)/scale ranges from −2.6e-15 to +1.0e-11.
+
+So zero mixing is a certified global minimum in every case, which agrees with the record.
+
+**What this route does not reproduce.** The record's "every readout angle 0 (raw residue ≤ 3.7e-9°)" is a property of
+its descent's endpoint. It is not something the functional determines in every plane. At L-BFGS's precision floor,
+the endpoints carry raw angles of up to about 55°, at energies no lower than zero mixing. The diagnostics show why:
+
+- The ν frame carries almost no energy. A random R_ν with all other frames = I changes E by at most 4.1e-11 of
+  scale (m) and at most 1e-16 (m²).
+- In the two K4 m² cases, rotations among light-sector directions are also flat at this resolution.
+- In one K4 m² case, a "resolved" 13.4° point lies 1.1e-12 of scale *above* zero mixing. It is an unconverged point,
+  not a minimum.
+
+This matches the record's own caveat that sub-resolution angles follow from the algebra, not from the run. It is a
+difference in tool precision, not a disagreement.
+
+Dev runs of this script, with a per-edge resolution criterion that misattributed the free ν frame, were overwritten
+before commit and are not kept.
 
 ## Canon disposition
 

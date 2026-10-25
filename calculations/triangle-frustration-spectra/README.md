@@ -266,7 +266,7 @@ generation-basis u-d angle th23 = 20.325 deg. Resolution of both frames is 7.8e-
   - Objection 7 is right on frustration. Labellings that do not put every sector in a common
     order frustrate E_tri on spectra-only inputs (1480 of 2160). Some frustrated quark minimizers
     carry resolved-frame, generation-basis angles far from a permutation (about 20 deg in u-d).
-  - Every labelling with e and nu, under NO and IO, either leaves the nu frame flat (1908 of 2016)
+  - Every labelling with e and nu, under NO and IO, either leaves the nu frame flat (all but 108)
     or is pinned at <= 6.229e-12 of scale (108).
   - None lands in NuFIT 6.0 3-sigma, so with T = 2016 there is nothing to correct for.
   - The generation-order IO case is unfrustrated, like NO.

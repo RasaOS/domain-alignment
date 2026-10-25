@@ -6,13 +6,13 @@ date: 2026-10-24
 logged: 2026-10-24
 session: crew/flavor-fit-emergence-of-b5a3 (calculator-5, item #14, R1)
 authors: [CKR (direction), calculator-5 (Claude Opus 5.5)]
-status: ongoing (pre-registration; results not yet run)
+status: complete
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
 scripts: [sector_modifications.py]
-runs: []
+runs: [run-2026-10-24.txt]
 requires: [python3, numpy, scipy]
-ground-truth: [TO FILL after run]
-verdict: "TO FILL after run"
+ground-truth: [G1 TM2/KNS closed form tan2t23 = (c12^2 - s12^2 s13^2)/(2 c12 s12 s13), 39.1662/38.9192 deg at t13 8.18/8.52, outside all four NuFIT 6.0 t23 3sigma; G2 PDG round trip 1e-13 deg; G3 det H = 0 on the single commutator (6e-18), = 2Re(c12c23c31)k^8 = TrH^3/3 on the general fluctuation (2e-19); G4 two optimisers agree, kappa=1 S3-symmetric; G5 S1 zero mixing (signed permutation, 1.6e-15) for all r; G6 S3 beta-independence 1e-16; G7 assignment rule NO/IO; G8 asymptotic log sf vs scipy 6e-6]
+verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon."
 canon: [content/framework/spectral-triple.md sec 1 (D_F, flavor points {1,2,5}), :87 general fluctuation, sec 5 (det H), :229-234 J blocks; content/framework/flavor-alignment.md sec 1-3 (H_f, Theorem 1, A = aH_e + bH_nu); files/R1-derivation.md Part 3]
 register: "exploratory (every configuration is a MODIFICATION, NOT CANON; gates are rigorous)"
 ---
@@ -119,29 +119,134 @@ So T₀ = 5 zero-parameter configurations (Z1–Z5). M4 excluded (no rule, Q11).
   most a partial comparison is possible; stated as such.
 - A gate failure stops interpretation of every number downstream of it.
 
+Pre-registration commit: `8f61793` (before any flavor number was computed).
+
 ## Question
 
-TO FILL after run.
+Canon gives one D_F and one H_vev for every sector, which by R1-derivation Part 2 §0 means zero mixing.
+Part 3 enumerated the ways sectors *could* differ, every one a modification. This topic scores all of them that
+have a rule (M4 has none, S7 is dead by algebra): do any give a lepton fit with zero continuous parameters, and
+how do the one- and two-parameter ones do?
 
 ## Method
 
-TO FILL after run.
+`sector_modifications.py` imports D_F, the angle extraction and the data readers from
+`flavor-triple-candidates/triple_candidates.py` (no copy). For each configuration it builds the two sector
+matrices, diagonalises them, applies the assignment rule fixed in advance (ruling C), forms U = U_e†U_ν, and
+scores θ12, θ13, θ23 (+ Δm²21/|Δm²3l| and log10 m_e/m_τ, m_μ/m_τ at M_Z where predicted) against NuFIT 6.0
+IC24 (primary) and IC19, for the ordering the spectrum gives. The C7 direction is the numerical maximiser of
+det H / (Tr H²)^{3/2} over all 6 reals of the general fluctuation c (40 random starts, Nelder–Mead and BFGS).
+One-parameter configurations: dense grid (r: 20001 points on [−100, 100]; log10 M: 6001 on [−3, 3]; θ: 3601 on
+[0, π)) then a bounded refinement. Two-parameter: 401 × 241 (r, log10 M) or 401 × 181 (r, φ) grid, then
+Nelder–Mead. Each grid also reports the fraction of points inside 3σ on every scored observable.
+
+**Deviations from the pre-registration (disclosed):**
+
+1. G5 was pre-registered as "all three angles = 0". Ruling C orders e and ν by different rules, so the same
+   matrix can come out as a column permutation. The gate checks that U_e†U_ν is a signed permutation
+   (zero mixing up to labelling).
+2. Added angles-only minima (`-ang` rows) for every configuration that also scores masses. The e-ratio σ is
+   about 1e-4 dex, so the full χ² minimiser goes to the mass-best r and ignores the angles. The pre-registered
+   full-χ² rows are kept and reported first.
+3. M5's charged-lepton sector was not specified. Used e = m_D (the common mass matrix, as in Part 3 S4's
+   "e sector = M"): D_F in P3, D_F + rH in P4. M > 0 only.
+4. S3's degenerate pair is ordered by ascending eigenvalue of A|_E (α > 0, a stated choice). The other order is
+   printed, not scored.
+5. Added gate G8 (asymptotic log10 χ² survival, needed because scipy underflows) and printed log10 p.
+6. Ruling D's sensitivity line: no Σm_ν bound is committed in the repo, so the m1 scan (0 to 0.1 eV) is printed
+   with Σm and no bound is marked.
 
 ## Ground truth & validation
 
-TO FILL after run.
+All 10 gates pass (capture lines 19–36):
+
+| gate | check | result |
+|---|---|---|
+| G1 | TM2/KNS: θ23 closed form = numerical root = extracted; inside 38.9–39.2°; outside all four NuFIT θ23 3σ | 39.1662° (θ13 8.18°), 38.9192° (8.52°); KNS approx 39.2159 / 38.9755; outside: True |
+| G2 | PDG angle round trip | 9.95e-14° |
+| G3a | single commutator i[D_F, A_F]: det H = 0 | 6.2e-18 (of \|H\|³) |
+| G3b | general fluctuation: det H = 2Re(c12c23c31)κ⁸ = Tr H³/3 | 1.6e-19 |
+| G4a | Nelder–Mead and BFGS extrema agree | C/Q^{3/2} = 0.136082763488 both |
+| G4b | κ = 1 extremum S₃-symmetric | \|H_ij\| = 0.40824829 all three |
+| G5 | S1 at the C7 extremum: zero mixing for every r ∈ [−100, 100] | signed permutation to 1.6e-15 |
+| G6 | S3: P_E(αH_e + βH_ν)P_E eigenvectors independent of β | 1.1e-16 |
+| G7 | assignment rule on hand-built NO and IO spectra | NO, IO recovered |
+| G8 | asymptotic log10 χ² sf vs scipy (χ² 1000, 1400; dof 1–5) | rel. dev 6.1e-6 |
 
 ## Key results
 
-TO FILL after run.
+**C7 direction (general fluctuation, κ = 0.24):** |H12| = |H23| = |H13| = 0.40824829 (= 1/√6 to the printed
+digits), invariant phase −2.2e-8 rad (i.e. 0). So c_ij = 1.701, 29.53, 123.0 (H_ij/κ^{d_ij}); the κ weights are
+absorbed and H ∝ J − 𝟙 (democratic). The same at κ_e and κ_ν (P2 line). Adversary obj 10 confirmed.
+
+**Zero-parameter configurations (IC24; T₀ = 5):**
+
+| id | configuration (modification, not canon) | ordering | θ12 / θ13 / θ23 (deg) | other | χ² (dof) | log10 p_loc |
+|---|---|---|---|---|---|---|
+| Z1 | M2: U_e = 𝟙, M_ν = D_F(0.24) | NO | 4.65 / 44.88 / 85.93 | R = 0.4387 | 378872 (4) | −82265.7 |
+| Z2 | M3×C6: κ_e = 0.242638, κ_ν = 0.415501 (m1 = 0) | NO | 2.33 / 0.08 / 6.61 | — | 10051.4 (3) | −2180.74 |
+| Z3 | S3 on \|1⟩ | NO | 0.77 / 76.50 / 89.21 | — | 385827 (3) | −83778.5 |
+| Z4 | S3 on \|2⟩ | NO | 0.18 / 13.49 / 89.21 | — | 6409.6 (3) | −1390.02 |
+| Z5 | S3 on \|5⟩ | NO | 0.72 / 0.19 / 0.79 | — | 10830.4 (3) | −2349.87 |
+
+Best: Z4. Family-wise log10 p ≤ −1389.32 (IC24), ≤ −1673.12 (IC19). No Z config is inside 3σ.
+Z2 sensitivity (m1 = 0 → 0.1 eV, Σm 0.059 → 0.312 eV): θ23 grows 6.6° → 31.0°, θ12 2.3° → 7.7°, θ13 ≤ 0.6°;
+never near the data.
+
+**One/two-parameter configurations (IC24; T_P = 14), best point per configuration:**
+
+| id | configuration | params | full χ² (dof) | angles-only best θ12/θ13/θ23 | angles-only χ² (dof) |
+|---|---|---|---|---|---|
+| P1a/b | M1(C7) ±H swap | r | 2.81e6 (5) | 5.76 / 8.96 / 55.11 | 1743.68 (2) |
+| P2 | M3×C7 | r | 1466.64 (2) | 24.50 / 9.08 / 14.77 | (same) |
+| P3a/b/c | M5×C6, n = \|1⟩/\|2⟩/\|5⟩ | M | 2871.7 / 3601.7 / 8451.7 (3) | 46.2/13.0/72.0; 44.4/4.3/84.5; 0.04/1.5/86.9 | 2768.3 / 3401.1 / 8291.1 (2) |
+| P4a/b/c | M5×C7 | r, M | 2.66e6 (4) each | 29.55/8.56/31.55; 26.82/8.47/30.07; 33.64/8.63/0.35 | 250.7 / 370.3 / 2882.8 (1) |
+| P5a/b/c | S5 (θ) | θ | 383616 / 4119.9 / 8613.1 (2) | θ12 fitted to 33.68; θ13/θ23 fixed at 76.50/89.21, 13.49/89.21, 0.19/0.79 | (same) |
+| P6 | S2×S1 | r, φ | 2.60e6 (4) | 26.91 / 9.04 / 36.58 (δ 0.63°) | **183.39 (1)** |
+| P7 | S2×M1 | r, φ | 2.75e6 (4) | 30.94 / 6.94 / 8.99 | 2109.5 (1) |
+
+- Every grid: 0 points inside 3σ on all scored observables.
+- Pre-registered observables: best P2, χ² 1466.64 at 2 dof, log10 p_loc −318.48, family-wise ≤ −317.33.
+- Angles only: best P6, χ² 183.39 at 1 dof, log10 p_loc −41.06, family-wise ≤ −39.91 (IC19: 291.57, ≤ −63.50).
+- Wherever the e ratios are scored, the mass-best point has log10(m_μ/m_τ) = −1.0335 (C7) or −1.0357 (S2) against
+  −1.2301 ± 0.0001; log10(m_e/m_τ) −3.5592 / −3.5480 against −3.5537. That miss alone sets the 2.6–2.8e6 χ².
 
 ## Interpretation
 
-TO FILL after run.
+**What the numbers show.**
+
+- No configuration in Part 3 with a rule gives a lepton fit, at zero parameters or with one or two. The
+  zero-parameter claim is refuted for this configuration set by the pre-registered clause: no Z config is inside
+  3σ, and the best family-wise p is ~10^−1389.
+- Predictions: Z1 and Z2 outside 3σ held. Z1 gives θ13 ≈ 45° rather than the pre-registered θ12 ≈ 45° because
+  ruling C puts the 1 ± κ pair on (ν1, ν3). The pre-registration expected the (ν1, ν2) assignment.
+- The C7 direction is democratic. Extremising det H on the general fluctuation gives |H_ij| equal at every κ.
+  The κ^{d_ij} weights are absorbed into c_ij, so the cubic term carries no κ information. This is the Lagrange
+  result adversary obj 10 derived by hand, and it differs from calc-4's symmetric-Δ reading (1 : 23.18 : 24.18),
+  which had the Δ13 = Δ12 + Δ23 constraint.
+- With the angles alone, the closest any configuration gets is P6 (S2×S1: complex phase φ plus scale r, J-conjugate
+  sectors) at χ² 183 for 1 dof. It reaches θ13 ≈ 9° and θ12 ≈ 27° but not θ23 (36.6°). P4a gets 29.5 / 8.6 / 31.5.
+  None of these is near the lepton tier, which needs every measured observable inside 3σ.
+
+**What they do not show.**
+
+- Nothing here tests canon. Every configuration is a labelled modification, and each needs Chazz's ruling to mean
+  anything (Q5, Q7′, Q9, Q10).
+- The 1- and 2-parameter scans are bounded (r ∈ [−100, 100], M ∈ [10⁻³, 10³], M > 0) and use grids plus a local
+  refinement. That gives a best point, not a certified global minimum outside those ranges.
+- The E2 seesaw form is the lead's ruling, not a derived 6×6 seesaw. A physical seesaw could behave differently.
+- S3/S5 used the exact rank-one limit (two massless ν, Δm²21 = 0), so they fail the solar splitting by
+  construction. Only their angles were scored.
+- M4 (per-sector flavor points) and S6 (per-context fibers) were not scanned, because canon gives no rule (Q11).
+  A rule could open configurations this topic did not see.
 
 ## Canon disposition
 
-None. `content/` untouched.
+None. `content/` untouched. For the lead/Chazz:
+
+- If Q7′ is answered "general fluctuation", the det-H direction is democratic (H ∝ J − 𝟙) and κ-independent. Any
+  `spectral-triple.md` §5 text implying det H selects a κ-dependent VEV direction would need that qualifier.
+- The zero-parameter set of Part 3 is exhausted with no survivor.
 
 ## Reproduce
 
@@ -149,3 +254,4 @@ None. `content/` untouched.
 pip install -r calculations/requirements.txt
 python3 calculations/flavor-sector-modifications/sector_modifications.py
 ```
+(about 2 minutes; deterministic, seed 20261024.)

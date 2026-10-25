@@ -4,15 +4,15 @@ title: "Do the labelled sector-difference modifications of R1-derivation Part 3 
 question: "Score every configuration of files/R1-derivation.md Part 3 (S1 gate, M1, M2, M3, M5, and the 1-param S2/S3/S5 variants) against NuFIT 6.0 3sigma and chi2 (+ lepton mass ratios where predicted): does any zero-parameter configuration survive with its family-wise p, and how do the 1-parameter ones compare with the lepton tier?"
 date: 2026-10-24
 logged: 2026-10-24
-session: crew/flavor-fit-emergence-of-b5a3 (calculator-5, item #14, R1)
+session: crew/flavor-fit-emergence-of-b5a3 (calculator-5, item #14, R1; validator-2 #18; calculator-6 fix-forward #21)
 authors: [CKR (direction), calculator-5 (Claude Opus 5.5)]
-status: complete
+status: complete; fix-forward #21 appended (1-/2-param verdict REOPENED, see 'Fix-forward (#21)')
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
-scripts: [sector_modifications.py, validate_modifications.py]
-runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
+scripts: [sector_modifications.py, validate_modifications.py, fixforward_modifications.py, fixforward_check.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt, run-2026-10-24-fixforward.txt, run-2026-10-24-fixforward-check.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [G1 TM2/KNS closed form tan2t23 = (c12^2 - s12^2 s13^2)/(2 c12 s12 s13), 39.1662/38.9192 deg at t13 8.18/8.52, outside all four NuFIT 6.0 t23 3sigma; G2 PDG round trip 1e-13 deg; G3 det H = 0 on the single commutator (6e-18), = 2Re(c12c23c31)k^8 = TrH^3/3 on the general fluctuation (2e-19); G4 two optimisers agree, kappa=1 S3-symmetric; G5 S1 zero mixing (signed permutation, 1.6e-15) for all r; G6 S3 beta-independence 1e-16; G7 assignment rule NO/IO; G8 asymptotic log sf vs scipy 6e-6]
-verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon."
+verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon. FIX-FORWARD #21 (supersedes the 1-/2-param part of this verdict; zero-param part stands): under labelling-free scoring (36 labellings x IC24 NO/IO), r in [-5,5], signed 1/M, both M5 e-sectors, 11 two-parameter configurations reach the IC24 3sigma angle box (best P4a-e1-T1 chi2_ang 1.3e-5, 1 dof); with spectrum-consistent labellings and R = dm21/|dm3l| added (post-hoc, Addendum A) exactly one survives: P4c-e1-T1 (M5xC7, pin |5>, U_e = 1, type-I reading), chi2_4 2.04 at 2 dof, angles 33.94/8.60/42.25 deg, R 0.03004, NO, at (r, 1/M) = (2.7217, sinh 1.9409); it exists only in the type-I reading (indefinite under E2), on a narrow island (0 of 150801 grid points), with an unruled e-row labelling; all modifications, not canon, under rulings A-F + the IO definition + the stated M5 readings."
 canon: [content/framework/spectral-triple.md sec 1 (D_F, flavor points {1,2,5}), :87 general fluctuation, sec 5 (det H), :229-234 J blocks; content/framework/flavor-alignment.md sec 1-3 (H_f, Theorem 1, A = aH_e + bH_nu); files/R1-derivation.md Part 3]
 register: "exploratory (every configuration is a MODIFICATION, NOT CANON; gates are rigorous)"
 ---
@@ -246,7 +246,8 @@ None. `content/` untouched. For the lead/Chazz:
 
 - If Q7′ is answered "general fluctuation", the det-H direction is democratic (H ∝ J − 𝟙) and κ-independent. Any
   `spectral-triple.md` §5 text implying det H selects a κ-dependent VEV direction would need that qualifier.
-- The zero-parameter set of Part 3 is exhausted with no survivor.
+- The zero-parameter set of Part 3 is exhausted with no survivor **under rulings A–F** (M5 as E2, not type-I; M4 and S6 unrun, Q11 open). Fix-forward #21 confirms it under all 36 labellings and adds Z2-IO (also dead).
+- The one-/two-parameter set is **not** exhausted: see 'Fix-forward (#21)'. P4c-e1-T1 is a 2-parameter, 4-observable fit of a modification under an unruled type-I reading. It needs Chazz's ruling before it means anything.
 
 ## Equations, read aloud
 
@@ -355,6 +356,126 @@ log10 -25.45 (IC24). Equally, the validator's numbers are best-found, not certif
 - A failed first validator run (unbounded Nelder-Mead left the M range: LinAlgError, no numbers used) is kept at
   `files/R1-validator2-18-trial1.txt`.
 
+## Fix-forward (#21, calculator-6): adversary obj 13-19
+
+Pre-registration: `FIXFORWARD.md`, committed bbb21e7 before any flavor number. Addendum A was committed c8e664e
+after the main run and before the check ran. Scripts: `fixforward_modifications.py` and `fixforward_check.py`, both
+importing this topic's script (no copies). Captures: `run-2026-10-24-fixforward.txt` (10.8 min) and
+`run-2026-10-24-fixforward-check.txt` (21.3 min). **Every configuration is a modification, not canon.**
+
+**What changed, by objection:**
+
+- 13: r ∈ [−5, 5], at step 0.001 (1-D) or 0.02 (2-D). φ is stepped by 1°. Then 64 seeded Nelder–Mead starts plus the
+  grid best, for each objective.
+- 14: every point is scored under all 36 labellings × {IC24 NO, IO} (trial factor 72).
+- 15: M5 is run with e = m_D (`eD`) and with U_e = 𝟙 (`e1`).
+- 16: Z2-IO and P2-IO, with κ_ν = √(m1/m2) = 0.992375 (gate F7).
+- 17: the headline is the box distance D, and p is the exact χ² tail. The χ² statistic is still Gaussian-σ, because
+  no NuFIT Δχ² profile is committed.
+- 18: signed y = 1/M ∈ [−10³, 10³]. The E2 mass² reading has its indefinite points disqualified (gate F6: PSD ⇔
+  y ≤ 1, 0 mismatches). There is also a type-I reading, `T1`: m_ν = N(y), masses |eig|. This is my reading of the
+  item and was flagged to the lead; it has not been ruled.
+- 19: verdicts are scoped below.
+
+**Gates** (capture :12-18, :208): all pass.
+
+| gate | check | result |
+|---|---|---|
+| F1 | exact tail vs scipy; k = 2 closed form | rel dev 1.0e-14; 0 |
+| F2 | b = cos(lo12)cos(lo13) is the box's max \|U\| | b 0.842769 (NO) / 0.842641 (IO); sampled 0.842749 / 0.842621 |
+| F3 | scrambled NuFIT-bfp U recovered by the 36-labelling scan | pass (20 scrambles) |
+| F4 | no point with max\|U\| > b is in the box under any labelling | 0 violations in 5,598,571 evals |
+| F5 | parent Z1-Z5 angles and P6-ang point reproduced | 4.4e-5°; P6-ang χ² 183.391 |
+| F6 | E2 and type-I share angles; PSD ⇔ y ≤ 1 | dev 0; 0 / 12006 mismatches |
+| F7 | IO κ_ν | m1 0.0490826 eV, m2 0.0498397 eV, κ_ν 0.992375 |
+| A1 | spectrum-consistent scorer on scrambled bfp U + bfp spectrum | pass (NO, IO) |
+
+**Main run: labelling-free, angles only** (capture SUMMARY, :208-250).
+
+- **Zero-parameter.** All six (Z1-Z5 + Z2-IO) stay far out, under every labelling. The best is Z2-IO: D = 33.8,
+  χ²_ang 2172.58 at 3 dof, exact log10 p_loc −470.2, family-wise (72 × 6) ≤ −467.6. Z1-Z5 all have max|U| > b, as
+  the adversary predicted. **The zero-parameter verdict stands.**
+- **One-parameter.** P1, P2-NO/IO, P3 (×12) and P5 (×3) all stay out, with best D = 16.05 (P2-IO).
+- **Two-parameter: the reopen clause is met.** 11 configurations reach D = 0:
+  - P4a/b/c in both readings with U_e = 𝟙;
+  - P4a/b/c-eD in the type-I reading;
+  - P4b-eD-E2;
+  - P7.
+  Best: P4a-e1-T1, χ²_ang 1.27e-5 at 1 dof. Grid in-box counts run from 2 to 322 of 150801 (P4) and 22 of 180360
+  (P7). P6 stays out (D 4.39).
+- **The labellings carry the 2-parameter fits.** Most of these best points use labellings the predicted neutrino
+  spectrum does not allow: R < 0 (m2 < m1), or R ≫ 1. The angle box alone overstates them.
+
+**Addendum A: post-hoc, exploratory** (check capture SUMMARY). Here labellings must be spectrum-consistent:
+- m1 < m2;
+- m3 above both for NO, or below both for IO;
+- e rows forced to ascending mass where the e spectrum is predicted.
+R is scored as a 4th observable (3σ box).
+
+- **One survivor: P4c-e1-T1.** This is M5 × C7, with the heavy state pinned on |5⟩, U_e = 𝟙, under the type-I
+  reading.
+  - Min χ²₄ = 2.04 at dof 2, exact log10 p_loc −0.444, family-wise bound (72 × 14) trivial.
+  - At that point:
+    - (r, t) = (2.7217475, 1.9408967), with t = asinh(1/M), so 1/M > 1;
+    - θ12/θ13/θ23 = 33.94/8.60/42.25°;
+    - R = 0.03004 against 0.02980, under NO.
+  - The labelling puts e, μ, τ on points |5⟩, |1⟩, |2⟩.
+  - Outputs not fit:
+    - m1 : m2 : m3 = 0.1004 : 0.1353 : 0.5327 (m_lightest/m_heaviest 0.18849);
+    - J = 0, so δ = 0 or π.
+- **The other 13 are out**, with D₄ from 9.90 (P4c-e1-E2) to 32.3 (P7).
+- **P4c-e1-T1 is fragile:**
+  - 0 grid points are in the D₄ box. It is a narrow island, found by the optimiser, not a basin.
+  - It needs y > 1, so the same point is **indefinite under E2**. The heavy matrix M_R⁻¹ = 𝟙 − yP₅ then has a
+    negative entry.
+  - It needs the type-I reading, which is not ruled.
+  - It needs an e-row labelling no rule fixes (6 choices, inside the ×72).
+- **(a) Re-scoring validator-2's minima (ruling C).**
+  - P7-ang (−0.2746, 2.7843): 117.261, which matches validator 117.26.
+  - P4a-ang (−5.775, log10 M −0.273): 234.19, which matches 234.20. This point is outside this fix-forward's |r| ≤ 5.
+  - P4c-ang (2.593, log10 M −0.517): **347.246, not 269.65**. The validator's point is printed to 4 digits on a steep
+    surface. Rounding is my guess and is not checked.
+
+**What the numbers show.**
+
+- The parent's "no 1-/2-parameter configuration comes near" was a product of its choices: ruling C, e = m_D, M > 0
+  and the coarse grid. Remove those, and two parameters reach the three-angle box in 11 configurations.
+- Requiring the labelling to respect the predicted spectrum, and scoring R, kills all of them but one.
+- The survivor P4c-e1-T1 fits 4 observables with 2 parameters plus discrete choices: the pin |5⟩, U_e = 𝟙, the
+  type-I reading, the e-row labelling and the ordering.
+
+**What they do not show.**
+
+- **No zero-parameter fit.** Nothing here touches the R1 goal of zero parameters.
+- **Not a prediction.** P4c-e1-T1 is a fit of a modification, at 2 dof, inside a 72 × 14 look-elsewhere family. Its
+  only unfit outputs are the neutrino mass ratios and δ ∈ {0, π}. The absolute mass scale and Σm_ν are not computed
+  here.
+- **The island's size is not measured.** That is the fine-tuning of (r, 1/M). Neither is its persistence under IC19.
+- **No masses for e.** Charged-lepton masses are not predicted, since e is point-diagonal.
+- **Unruled readings.** The type-I reading of M5 and the free e-row labelling need the lead's or Chazz's ruling.
+  Q5, Q7′, Q9, Q10 and Q11 stay open.
+- **No canon tested.**
+- **A first invocation crashed.** It hit a TypeError in the summary helper after the gates and Z rows, with
+  identical Z numbers. No number from it is used. It is kept at `files/R1-calculator6-21-trial1.txt`.
+
+**Equations, read aloud** (the parent list above covers D_F, H, M, U, χ²):
+
+- **N(y) = m_D (𝟙 − y P_n) m_D^T:** N of y equals m_D (the Dirac mass matrix) times the bracket (the identity minus
+  y, one over the heavy scale M, times P_n, the projector on flavor point n), times m_D transpose. Read as H_ν, this is
+  the E2 mass-squared form. Read as m_ν, it is the type-I form with M_R⁻¹ = 𝟙 − yP_n: M-R-inverse (the inverse heavy
+  Majorana matrix) equals the identity minus y times P_n.
+- **κ_ν = √(m1/m2):** kappa-nu (the neutrino-sector coupling) is the square root of m1 over m2 (the two heavy masses
+  under inverted ordering, with m3 = 0).
+- **b = cos(lo12)·cos(lo13):** b (the largest |U| entry allowed in the box) is the cosine of lo12 (the 3σ lower edge
+  of theta one-two) times the cosine of lo13 (that of theta one-three).
+- **D = max_k e_k/σ_k:** D (the box distance) is the maximum over observables k of e_k (how far k lies outside its 3σ
+  range, zero if inside) over σ_k (sigma k, its 1σ error on that side).
+- **χ²₄ = χ²_ang + ((R − b_R)/σ_R)²:** chi-squared-four is chi-squared over the three angles plus the square of R
+  (delta-m-squared two-one over the absolute value of delta-m-squared three-l) minus b_R (its NuFIT value), over σ_R
+  (sigma-R, its 1σ error).
+- **J = Im(U_e1 U_μ2 U*_e2 U*_μ1):** J (the Jarlskog invariant) is the imaginary part of U-e-one times U-mu-two times
+  the complex conjugates of U-e-two and U-mu-one. J = 0 means δ (delta, the CP phase) is 0 or π (pi).
+
 ## Reproduce
 
 ```
@@ -362,3 +483,9 @@ pip install -r calculations/requirements.txt
 python3 calculations/flavor-sector-modifications/sector_modifications.py
 ```
 (about 2 minutes; deterministic, seed 20261024.)
+
+Fix-forward #21 (deterministic, seeds 20261045 / 20263125; about 11 and 21 minutes):
+```
+python3 calculations/flavor-sector-modifications/fixforward_modifications.py
+python3 calculations/flavor-sector-modifications/fixforward_check.py
+```

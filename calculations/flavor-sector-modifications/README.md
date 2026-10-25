@@ -8,8 +8,8 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator-5, item #14, R1)
 authors: [CKR (direction), calculator-5 (Claude Opus 5.5)]
 status: complete
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
-scripts: [sector_modifications.py]
-runs: [run-2026-10-24.txt]
+scripts: [sector_modifications.py, validate_modifications.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [G1 TM2/KNS closed form tan2t23 = (c12^2 - s12^2 s13^2)/(2 c12 s12 s13), 39.1662/38.9192 deg at t13 8.18/8.52, outside all four NuFIT 6.0 t23 3sigma; G2 PDG round trip 1e-13 deg; G3 det H = 0 on the single commutator (6e-18), = 2Re(c12c23c31)k^8 = TrH^3/3 on the general fluctuation (2e-19); G4 two optimisers agree, kappa=1 S3-symmetric; G5 S1 zero mixing (signed permutation, 1.6e-15) for all r; G6 S3 beta-independence 1e-16; G7 assignment rule NO/IO; G8 asymptotic log sf vs scipy 6e-6]
 verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon."
@@ -285,6 +285,75 @@ None. `content/` untouched. For the lead/Chazz:
   divided by sigma (the one-standard-deviation error on the model's side), all squared.
 - **p_fw = 1 − (1 − p_loc)^T ≤ T·p_loc:** the family-wise p equals one minus (one minus the local p) to the power
   T (the number of configurations tried), which is at most T times the local p.
+
+## Independent reproduction (validator-2, item #18)
+
+`validate_modifications.py` -> `run-2026-10-24-validate.txt` (validator gates V1-V6 all pass, exit 0). Written from
+this record's rulings A-F and disclosed deviations. Neither `sector_modifications.py` nor `triple_candidates.py` is
+imported. **Every configuration is a modification, not canon**, as above.
+
+Routes that differ from the calculator's:
+
+- **C7 direction in closed form.** Write a, b, c for the moduli of H12, H23, H13 and psi for the invariant phase.
+  Then det H = 2abc cos psi: the determinant of H is twice a times b times c times the cosine of psi. And
+  Tr H^2 = 2(a^2 + b^2 + c^2): the trace of H squared is twice the sum of the squared moduli. So the ratio
+  det H / (Tr H^2)^{3/2} is largest at a = b = c and psi = 0, giving H* = (J - 1)/sqrt6: J (the all-ones
+  3x3 matrix) minus the identity, over root six. The maximum is 2/6^1.5 (two over six to the one and a half),
+  0.136082763488, at every kappa. Gate V4 checks this with an own differential-evolution search over the 6
+  reals of c at kappa = 0.24, 0.5 and 1. Every C7-based configuration then uses (J - 1)/sqrt6 directly.
+- **TM2 gate.** TM2 is built as U_TBM R13 (tri-bimaximal times a 1-3 rotation, which keeps the trimaximal
+  middle column), not from the closed form.
+- **Scoring** is re-implemented from ruling F, reading the CSVs directly.
+- **p-values** are the exact log10 of Q(dof/2, chi2/2), the upper regularised incomplete gamma, via its
+  continued fraction. The record uses the leading asymptotic.
+- **Minimisers.**
+  - 1-parameter: a 2e5-point grid (arcsinh-mapped in r) plus bounded refinement around the 10 best local minima.
+  - 2-parameter: differential evolution plus a 401 x 241 grid, then bounded Nelder-Mead from the DE point and
+    from the 30 best grid local minima.
+  - The record's best points are re-scored with this code as a cross-check (13 lines in the capture).
+
+Tolerance: deterministic numbers (gates, Z1-Z5, scoring at a given point) must agree to the printed digits. Both
+sides do double-precision linear algebra on the same CSV inputs. A minimum agrees if neither side finds a lower one.
+
+| Number | Record | Validator | Verdict |
+|---|---|---|---|
+| G1 TM2 theta_23 (theta two-three) at theta_13 = 8.18 / 8.52 deg | 39.1662 / 38.9192, outside all 3sigma | 39.1662 / 38.9192, outside | agree |
+| C7 \|H_ij\|, C/Q^1.5 | 0.40824829, 0.136082763488 | 1/sqrt6 = 0.40824829, 2/6^1.5 = 0.136082763488 (closed form; DE same at 3 kappas) | agree |
+| G3 det H (single commutator; general) | 6.2e-18; 1.6e-19 | 6.3e-18; rel 1.0e-12 | agree |
+| G5 S1 zero mixing | signed permutation 1.6e-15 | 1.6e-15 (r over [-100, 100] and +-1e4) | agree |
+| Z1-Z5 angles, chi2 (IC24 and IC19), log10 p_loc | as tabled | identical to every printed digit | agree |
+| T0 = 5 family-wise log10 p (IC24 / IC19) | <= -1389.32 / -1673.12 | -1389.32 / -1673.12 (exact sf) | agree |
+| P1a-ang/P1b-ang, P2, P3a-c (+ang), P5a-c, P4b-ang, P6, P6-ang | as captured | same chi2 to printed digits | agree |
+| Record best points re-scored by validator code | - | all 13 reproduce the captured chi2 exactly | scoring agrees |
+| P1a/P1b full chi2 | 2.80934e6 (r = 2.6112) | **2.75143e6** (r = 2.6066) | validator lower |
+| P4a / P4b / P4c full chi2 | 2.65953e6 / 2.65954e6 / 2.66056e6 | **2.60167e6 / 2.60168e6 / 2.60289e6** | validator lower |
+| P4a-ang | 250.717 | **234.203** (r = -5.775, log10 M = -0.273; 44.82/8.61/44.30 deg) | validator lower |
+| P4c-ang | 2882.75 | **269.649** (r = 2.593, log10 M = -0.517; 28.31/8.82/57.63 deg) | validator lower |
+| P7-ang | 2109.51 (IO) | **117.260** (NO; r = -0.2746, phi = 2.7843; 32.76/8.57/54.05 deg, delta 167.9) | validator lower |
+| Best angles-only, T_P = 14 | P6-ang 183.39 (1 dof), family-wise log10 <= -39.91 | **P7-ang 117.26 (1 dof), log10 p_loc -26.60, family-wise -25.45**; IC19 64.78, -13.93 | **mismatch** |
+| Best on pre-registered observables | P2 1466.64 (2 dof), family-wise -317.33 | same | agree |
+| Any configuration inside 3sigma at its best point | none | none (and 0 grid points inside 3sigma) | agree |
+
+**Mismatch, and which side is wrong.** The scoring agrees exactly. Every best point the record reports
+re-scores to its captured chi2 in the validator's code. The difference is the minimiser. The record takes the grid
+best (r step 0.01 for 1-param; 401 x 181 or 241 for 2-param) and refines locally once from it. That misses deeper
+minima in narrow valleys. The validator's points are explicit (above) and can be re-scored by the calculator's code.
+My reading: the record's minima for P1, P4a-c, P4a-ang, P4c-ang and P7-ang are upper bounds, not minima. The
+record's "best angles-only P6 chi2 183.4, family-wise <= -39.9" is superseded by P7-ang chi2 117.26, family-wise
+log10 -25.45 (IC24). Equally, the validator's numbers are best-found, not certified global minima.
+
+**What does not change.**
+
+- No configuration is inside 3sigma. P7-ang misses on theta_23 = 54.05 deg against the IC24 NO range 41.3-49.9.
+- The zero-parameter verdict (Z4, family-wise <= -1389) stands.
+- The pre-registered-observable best (P2 1466.64) stands.
+
+**What this does not show.**
+
+- The validator uses the same rulings and the same disclosed choices: ruling C ordering, e = m_D in M5, the S3
+  pair order, angles-only rows. No other reading is tested.
+- A failed first validator run (unbounded Nelder-Mead left the M range: LinAlgError, no numbers used) is kept at
+  `files/R1-validator2-18-trial1.txt`.
 
 ## Reproduce
 

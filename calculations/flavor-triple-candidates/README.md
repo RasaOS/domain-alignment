@@ -12,7 +12,7 @@ scripts: [triple_candidates.py, validate_candidates.py]
 runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [C1 idempotence/rank N/m/Fourier image m Z_N + dense commutator + clock positive control; C8 Q(1,1,1)=1/3, Q(1,0,0)=1, closed form (3+2(k^2+k^6+k^8))/9; C6 D_F(0)=I, 2x2 45 deg, PDG angle round trip, kappa->0+ eigenvector limits; C7 det H = 2 D12 D13 D23 k^8 = Tr(H^3)/3, kappa=1 S3-invariant critical set with max at equal spacing C=4/12^1.5, two optimisers agree]
-verdict: "None of C1, C6, C7, C8 gives a fit-free flavor prediction that survives data. C1 commutes (1.3e-15, 34794 projector pairs). C8 Q(0.24) = 0.3462 (confirmed), but Q = 2/3 at kappa = 0.8676, not ~1.2 (pre-registered value refuted; masses there still wrong). C6 0 joint-3sigma hits for any kappa in (0,1) under all 36 assignments; pair-first at 0.24 gives (44.98, 3.30, 0.79) deg. C7 (symmetric reading) fixes the VEV direction D12:D23:D13 = 1 : 23.18 : 24.18 (|a1-a2| small, as canon sec 5 states) but its masses miss both lepton ratios at every r: best relative deviations 5.09 / 5.29 (M_Z)."
+verdict: "None of C1, C6, C7, C8 gives a fit-free flavor prediction that survives data. C1 commutes (1.3e-15, 34794 projector pairs). C8 Q(0.24) = 0.3462 (confirmed), but Q = 2/3 at kappa = 0.8676, not ~1.2 (pre-registered value refuted; masses there still wrong). C6 0 joint-3sigma hits for any kappa in (0,1) under all 36 assignments; pair-first at 0.24 gives (44.98, 3.30, 0.79) deg. C7 (symmetric reading) fixes the VEV direction D12:D23:D13 = 1 : 23.18 : 24.18 (|a1-a2| small, as canon sec 5 states) but its masses miss both lepton ratios at every r: best minimax relative deviation 5.292 at r = 1.33170 (M_Z; fix-forward item #18, was '5.09 / 5.29' from the r grid; validator run-2026-10-24-validate.txt). C6 look-elsewhere closest approach is 0.370 deg outside the 3-sigma box (kappa 0.9527, permuted assignment, IC19 NO)."
 canon: [content/framework/spectral-triple.md sec 1 (flavor triple, D_F) and sec 5 (Higgs traces, det H), content/framework/selection-rule.md sec V_m = m Z_N, files/R1-derivation.md Part 2]
 register: "C1, C6, C8 rigorous once gates pass; C7 conditional on the symmetric reading of H (Q7, not ruled by Chazz)"
 ---
@@ -147,7 +147,7 @@ Trial 1 output: `files/R1-calc4-c6g4-trial1.txt` (crew folder).
 | C6 kappa = 0.24 (th12, th13, th23) | th12 ~45, others small | ascending (4.65, 44.88, 85.93); descending (4.66, 44.93, 87.49); pair-first (44.98, 3.30, 0.79) | holds (pair-first) |
 | C6 joint 3-sigma, kappa in (0,1) | none | 0 hits canonical; 0 hits over all 36 assignments x 4 NuFIT rows | holds |
 | C7 u* (global max of det H on Tr H^2 = 1) | not predicted | D12 : D23 : D13 = 1 : 23.1785 : 24.1785; 6 critical points (+-3 pairs) | - |
-| C7 masses within 10% of both m_e/m_tau, m_mu/m_tau | none | none, any direction, any r in [-100,100], M_Z and 1e12; best r = +-1.3315 gives 1.7025e-3, 0.37047 vs 2.7946e-4, 5.8873e-2 (relative deviation 5.092, 5.293) | holds |
+| C7 masses within 10% of both m_e/m_tau, m_mu/m_tau | none | none, any direction, any r in [-100,100], M_Z and 1e12; best r = +-1.3315 gives 1.7025e-3, 0.37047 vs 2.7946e-4, 5.8873e-2 (relative deviation 5.092, 5.293); **fix-forward (#18):** refined minimax 5.292 / 5.292 at r = +-1.33170 (validator capture), so the defensible figure is 5.29 for both | holds |
 
 Data reference: Koide Q of the Huang-Zhou charged leptons is 0.667824 (M_Z) and 0.667852 (1e12).
 
@@ -170,13 +170,19 @@ What the numbers show:
     matrix.
   - No kappa in (0, 1) and no assignment of rows and columns puts all three angles in NuFIT 6.0
     3-sigma at once. The route is excluded by data, not only by its kappa value.
+  - Fix-forward (item #18): the margin is thin on the permuted, kappa-free route. The validator's
+    closest approach is 0.370 deg outside the box (kappa 0.9527, rows (2,1,0), columns (1,2,0),
+    IC19 NO, theta_13 (theta one-three) 7.81 deg below its range), from `run-2026-10-24-validate.txt`.
 - **C7 (conditional on the symmetric reading).**
   - The cubic invariant fixes a VEV direction with zero continuous parameters:
     |a1-a2| : |a2-a3| : |a1-a3| = 1 : 23.18 : 24.18. That is the hierarchy
     |a1-a2| << |a1-a3|, |a2-a3| that `spectral-triple.md` sec 5 states as its VEV analysis, here
     from det H alone.
   - The masses that direction gives miss both lepton ratios at every r. At the best r the
-    relative deviations are 5.092 and 5.293 (M_Z).
+    relative deviations are 5.092 and 5.293 (M_Z) on the r grid. Fix-forward (item #18): refined
+    continuously, the minimax of max(rel dev) is 5.292 with both deviations equal, at r = 1.33170.
+    Here rel dev = |model ratio / measured ratio - 1|, the absolute value of the model mass ratio over
+    the measured one, minus one. The 5.092 was a grid artefact (`run-2026-10-24-validate.txt`).
   - The |r| -> inf limits (H-dominated) are also far off: 0.174/0.826 for u*, and
     3.98e-4/0.9996 for the near-degenerate pair of critical points.
 

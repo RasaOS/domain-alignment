@@ -219,6 +219,42 @@ in the record are on different footings. The charges are still the grid optimum,
 What this does not check: the record's own seeds and samples (stage B, G8 fit) are not re-run here. It also does not
 check whether 36/45 were tuned, which is a ledger classification inferred from names.
 
+## Fix-forward (item #9): adversary objections 1–5
+
+The adversary (crew item #8, `files/R1-adversary.md`) accepted "fails every block" but challenged the tally, the
+trial factor, the headline χ², and the scope of the PMNS claim. The script `fixforward.py` imports
+`emergence_baseline.py` (its stages and checks re-run unchanged) and adds the stages below. The capture is
+`run-2026-10-24-fixforward.txt`. Past captures are not edited.
+
+**Pre-registration** (written and committed before the run, standard 3):
+
+- **Ground truth.** V1: the imported baseline's checks all pass again. V2: mass ratios are invariant under
+  q → q + (k,k,k) (to float rounding). V3: a vectorized angle extractor equals `em.mixing_angles_from_U` on random
+  unitaries and on the pipeline's own U. V4: the vectorized (N_SOLAR, N_REACTOR) × perm scan reproduces the baseline
+  L3 line (chosen 3834.32, fraction 0.5587, best (18,8) 1883.89). V5: the code-score decomposition
+  (masses + CKM + PMNS terms) re-adds to the captured χ² 11.8969 at the code's choices.
+- **T (tally, objection 1).** Count shift classes in {0..8}³ per sector and distinct ratio pairs. The fair tally
+  counts charge *differences* (2 per sector).
+- **C (tuning under the author's objective, objection 2).** Re-run L1 (charges, by shift class), L2 (cab_denom) and
+  L3 ((N_SOLAR, N_REACTOR), perm-minimized) under `em.chi2` with the code's TARGETS and σ. Declared rule: a choice
+  counts as data-selected if it ranks in the best 5% of its grid under that score; the fractions are printed so any
+  other threshold can be applied.
+- **Refutation clause (objection 1).** The record's own clause: if the data-selected choices number fewer than the
+  12 scored observables, "more inputs than observables" is wrong. Declared beforehand: with charges counted as
+  differences, the most the ledger can reach is 6 + 1 + 2 + 1 = 10 < 12, so the clause trips whatever C shows.
+  C decides only where in 4–10 the count lands.
+- **F (look-elsewhere, objection 3).** Corrected trial factors from the record's ranges (217 classes, 59
+  denominators, with/without the N's, 36 or 7 perm outcomes). Plus the fraction of the discrete space
+  (217³ charge classes × 59 denominators × 59² N cells, perm chosen by the code's argmin, paper α = 3, captured basis)
+  whose code χ² is ≤ the captured 11.8969.
+- **J (joint scan, objection 5).** Minimize the honest PMNS χ² (NuFIT 6.0 IC24 NO) jointly over the degenerate
+  eigenspace vector (5-dim), the 4 sign classes of triad vectors 1–2, the 36 perms and (N_SOLAR, N_REACTOR) in
+  [2..60]²: 300 random vectors per sign class, then local refinement of the best candidates. Refutation of
+  "PMNS fails": a joint minimum ≤ 11.34 (p = 0.01, 3 dof). Also report the smallest θ₁₃_l reached anywhere in the
+  joint family (the stage-B 16.4° bound was at fixed N and code-selected perm).
+- **Objection 4** needs no run: the verdict is reordered to lead with the error-model-free failures (G7, stage B
+  bound), and the summed χ² is demoted.
+
 ## Canon disposition
 
 None. No `content/` file is touched. The result bears on the crew's R1 baseline (any "zero-parameter emergence" claim

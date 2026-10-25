@@ -11,3 +11,47 @@ tau = 2.04288; grid 501 x 301; Nelder-Mead starts 64 + grid best; seeds {'A': 20
   GATE G2 survivor (2.7217475, 1.9408967): chi2_4 = 2.04288 (6 sig. printed), D4 = 0: PASS chi2_4 2.042881, D4 0
   G3 runs (8 seeds): min chi2_4 [2.042881, 2.042881, 2.042881, 2.042881, 2.042881, 2.042881, 2.042881, 2.042881]; grid best 413.726; grid points <= tau 0; wall 96.8 s
   GATE G3 search rediscovers the survivor (chi2_4 <= 2.04288 + 5e-5) in >= 1 of 8 seeds: PASS 8/8
+
+=== NULL A: N = 400, wall 5973.8 s ===
+  min chi2_4 quantiles (0/1/5/25/50%): [ 0.473   1.9498  7.4236 36.2679 90.3534]
+  chi2_4 <= tau (primary): 5/400 = 0.0125  Wilson 95% [0.005351, 0.02892]
+  chi2_4 <= tau and D4 = 0: 5/400 = 0.0125  Wilson 95% [0.005351, 0.02892]
+  chi2_4 <= tau + 4: 18/400 = 0.045  Wilson 95% [0.02865, 0.07]
+  models with any grid point chi2_4 <= tau: 0
+    hit idx 350: chi2_4 0.473041 D4 0 at (-0.756743, -2.40729); grid best 20.142
+    hit idx 348: chi2_4 0.608882 D4 0 at (3.31419, 1.31047); grid best 20.897
+    hit idx 14: chi2_4 0.804141 D4 0 at (2.61592, 2.08481); grid best 10.728
+    hit idx 20: chi2_4 1.28952 D4 0 at (-1.19552, -3.05801); grid best 30.421
+    hit idx 34: chi2_4 1.95648 D4 0 at (3.86901, -3.49188); grid best 18.973
+  family-wise p = 1 - (1 - f)^11: 0.1292  [0.05731, 0.2759]
+  family-wise p = 1 - (1 - f)^14: 0.1615  [0.07236, 0.3369]
+  family-wise p = 1 - (1 - f)^39: 0.3877  [0.1888, 0.6817]
+  (G3 rediscovery rate of this search on the survivor: 1)
+
+=== NULL B: N = 400, wall 5853.0 s ===
+  min chi2_4 quantiles (0/1/5/25/50%): [ 0.1767  0.6384  3.4591 25.3816 67.964 ]
+  chi2_4 <= tau (primary): 11/400 = 0.0275  Wilson 95% [0.01542, 0.04857]
+  chi2_4 <= tau and D4 = 0: 11/400 = 0.0275  Wilson 95% [0.01542, 0.04857]
+  chi2_4 <= tau + 4: 31/400 = 0.0775  Wilson 95% [0.05513, 0.1079]
+  models with any grid point chi2_4 <= tau: 0
+    hit idx 173: chi2_4 0.176652 D4 0 at (1.23444, 5.86056); grid best 17.287
+    hit idx 314: chi2_4 0.200436 D4 0 at (3.07471, 1.11679); grid best 110.3
+    hit idx 191: chi2_4 0.585056 D4 0 at (3.43082, 1.69618); grid best 7.8854
+    hit idx 274: chi2_4 0.608158 D4 0 at (-4.60302, 2.29015); grid best 3.4103
+    hit idx 318: chi2_4 0.638725 D4 0 at (-1.11286, 2.0724); grid best 16.797
+    hit idx 371: chi2_4 0.658729 D4 0 at (-3.48317, 5.41437); grid best 34.734
+    hit idx 159: chi2_4 0.878582 D4 0 at (0.18912, 0.346126); grid best 130.17
+    hit idx 34: chi2_4 0.94662 D4 0 at (0.561174, 1.89035); grid best 184.76
+    hit idx 360: chi2_4 1.3566 D4 0 at (0.888522, 0.958207); grid best 5.3875
+    hit idx 340: chi2_4 1.51051 D4 0 at (1.32902, 2.88779); grid best 9.3094
+    hit idx 349: chi2_4 1.97642 D4 0 at (-3.57566, -0.27967); grid best 6.581
+  family-wise p = 1 - (1 - f)^11: 0.2642  [0.1572, 0.4217]
+  family-wise p = 1 - (1 - f)^14: 0.3232  [0.1956, 0.5019]
+  family-wise p = 1 - (1 - f)^39: 0.6629  [0.4546, 0.8565]
+  (G3 rediscovery rate of this search on the survivor: 1)
+
+KS null A vs null B min chi2_4: stat 0.11, p 0.01576
+
+real	198m46.900s
+user	1024m25.301s
+sys	5m22.001s

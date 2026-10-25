@@ -12,7 +12,7 @@ scripts: [sector_modifications.py]
 runs: [run-2026-10-24.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [G1 TM2/KNS closed form tan2t23 = (c12^2 - s12^2 s13^2)/(2 c12 s12 s13), 39.1662/38.9192 deg at t13 8.18/8.52, outside all four NuFIT 6.0 t23 3sigma; G2 PDG round trip 1e-13 deg; G3 det H = 0 on the single commutator (6e-18), = 2Re(c12c23c31)k^8 = TrH^3/3 on the general fluctuation (2e-19); G4 two optimisers agree, kappa=1 S3-symmetric; G5 S1 zero mixing (signed permutation, 1.6e-15) for all r; G6 S3 beta-independence 1e-16; G7 assignment rule NO/IO; G8 asymptotic log sf vs scipy 6e-6]
-verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon."
+verdict: "No. None of the 5 zero-parameter configurations (M2, M3xC6, S3 on |1>,|2>,|5>) comes near NuFIT 6.0: best chi2 6409.6 at 3 dof (Z4), log10 p_loc -1390, family-wise (T0 = 5) log10 p <= -1389. None of the 14 one/two-parameter configurations is inside 3sigma at its best point; best on pre-registered observables P2 chi2 1466.6 (2 dof), best angles-only P6 chi2 183.4 (1 dof, family-wise T_P = 14 log10 p <= -39.9). The C7 general-fluctuation direction is democratic |H12| = |H23| = |H13| = 1/sqrt6 at every kappa (read aloud: the sizes of the three off-diagonal Higgs entries H one-two, H two-three, H one-three all equal one over the square root of six for every kappa, the flavor-triple coupling; kappa drops out, adversary obj 10 confirmed). Every configuration is a modification, not canon."
 canon: [content/framework/spectral-triple.md sec 1 (D_F, flavor points {1,2,5}), :87 general fluctuation, sec 5 (det H), :229-234 J blocks; content/framework/flavor-alignment.md sec 1-3 (H_f, Theorem 1, A = aH_e + bH_nu); files/R1-derivation.md Part 3]
 register: "exploratory (every configuration is a MODIFICATION, NOT CANON; gates are rigorous)"
 ---
@@ -247,6 +247,44 @@ None. `content/` untouched. For the lead/Chazz:
 - If Q7′ is answered "general fluctuation", the det-H direction is democratic (H ∝ J − 𝟙) and κ-independent. Any
   `spectral-triple.md` §5 text implying det H selects a κ-dependent VEV direction would need that qualifier.
 - The zero-parameter set of Part 3 is exhausted with no survivor.
+
+## Equations, read aloud
+
+(Standing rule from Chazz: every equation in symbol form and read aloud, each symbol named on first use.)
+
+- **(D_F)_ij = κ^{|n_i − n_j|}:** the (i, j) entry of D_F (the finite Dirac operator of the flavor triple) equals
+  κ (kappa, the flavor coupling, 0.24) to the power of the absolute difference of n_i and n_j (the flavor points
+  1, 2, 5).
+- **H_ij = c_ij (D_F)_ij:** each entry of H (the Higgs fluctuation) is c_ij (a complex coefficient, zero on the
+  diagonal, c_ji the complex conjugate of c_ij) times the matching D_F entry.
+- **det H = 2 Re(c12 c23 c31) κ⁸ = ⅓ Tr H³:** the determinant of H equals twice the real part of c one-two times
+  c two-three times c three-one, times kappa to the eighth; this equals one third of the trace of H cubed.
+- **Q = Tr H² = 1:** Q (the quadratic invariant), the trace of H squared, is held at one while det H is extremised.
+- **M = D_F + r H:** M (a sector's mass matrix) is D_F plus r (a real scale canon does not fix) times H.
+  **M̄** (M-bar) is the complex conjugate of M.
+- **U = U_e† U_ν:** U (the lepton mixing matrix, PMNS) is the conjugate transpose of U_e (charged-lepton
+  eigenvectors) times U_ν (U-nu, neutrino eigenvectors).
+- **θ12, θ13, θ23, δ:** theta one-two, theta one-three, theta two-three (the three mixing angles read off U) and
+  delta (the CP phase).
+- **tan 2θ23 = (c12² − s12² s13²)/(2 c12 s12 s13):** the tangent of twice theta two-three equals c one-two squared
+  minus s one-two squared times s one-three squared, over twice c one-two times s one-two times s one-three
+  (c = cosine, s = sine of the angle with that index). This is the TM2 relation.
+- **sin² θ12 = 1/(3 cos² θ13):** sine squared of theta one-two equals one over three times cosine squared of theta
+  one-three (the TM2 condition).
+- **κ_e = √(m_μ/m_τ), κ_ν = (Δm²21/Δm²31)^{1/4}:** kappa-e is the square root of m-mu (muon mass) over m-tau
+  (tau mass). Kappa-nu is the fourth root of delta-m-squared two-one over delta-m-squared three-one (the neutrino
+  mass-squared splittings), with the lightest neutrino massless.
+- **H_ν = m_D m_D† − (1/M) m_D P_n m_D^T:** H-nu (the neutrino mass-squared matrix) equals m_D (the Dirac mass
+  matrix) times its conjugate transpose, minus one over M (the heavy scale) times m_D times P_n (the projector
+  onto flavor point n) times the transpose of m_D.
+- **A = αH_e + βH_ν:** A (the alignment operator) is alpha times H_e (the charged-lepton Hermitian) plus beta
+  times H-nu.
+- **R = Δm²21/|Δm²3l|:** R is delta-m-squared two-one over the absolute value of delta-m-squared three-l (three-one
+  for normal ordering NO, three-two for inverted ordering IO).
+- **χ² = Σ ((x − b)/σ)²:** chi-squared is the sum over observables of the model value x minus the best fit b,
+  divided by sigma (the one-standard-deviation error on the model's side), all squared.
+- **p_fw = 1 − (1 − p_loc)^T ≤ T·p_loc:** the family-wise p equals one minus (one minus the local p) to the power
+  T (the number of configurations tried), which is at most T times the local p.
 
 ## Reproduce
 

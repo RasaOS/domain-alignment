@@ -167,3 +167,71 @@ lepton angles inside the NuFIT 6.0 IC24 3σ box, under some labelling and at a p
   edge of theta one-two) times the cosine of lo13 (the 3σ lower edge of theta one-three).
 - **log10 p_fw ≤ log10 p_loc + log10(72·T_F):** the base-10 log of the family-wise p is at most the base-10 log of the
   local p plus the base-10 log of 72 times T_F (the number of F configurations).
+
+## Addendum A: post-hoc check (written after run-2026-10-24-fixforward.txt, before fixforward_check.py ran)
+
+**Why.** The main run met the reopen clause. 11 two-parameter configurations reach D = 0 on the angles under
+labelling-free scoring. Most of their best points use labellings that the predicted neutrino spectrum does not allow:
+R < 0 means m2 < m1, and R > 1 means (ν1, ν2) is not the close pair. The angle box alone therefore overstates them.
+This check is **post-hoc**, because the question was chosen after seeing the main run. It is exploratory and labelled
+as such.
+
+**Question A.** For the 14 two-parameter configurations (P4 × 12, P6, P7), is there a physical point where all of the
+following hold?
+
+- The three angles and R = Δm²21/|Δm²3l| are all inside IC24 3σ.
+- The point uses a **spectrum-consistent** labelling.
+
+**Spectrum-consistent labelling (fixed here).**
+
+- **Neutrino columns.** The labelled masses must satisfy m1 < m2, and then:
+  - NO row: m3 > m2;
+  - IO row: m3 < m1.
+  - Masses come from the reading:
+    - E2: √eig;
+    - type-I: |eig|;
+    - Dirac (P6/P7): |eig|.
+- **Charged-lepton rows.**
+  - Where the e spectrum is predicted (e = m_D, P6, P7), the rows are forced to ascending e mass (1 row
+    permutation).
+  - Where e is point-diagonal (U_e = 𝟙), all 6 row permutations are allowed, since no e masses are predicted.
+- **Trial factor.** (6 or 1 rows) × (consistent column assignments, at most 6) × 2 orderings. The bound used is
+  72 × 14.
+
+**Method.**
+
+- Each configuration is rescanned on the main run's grids: (r, t) 501 × 301 and (r, φ) 501 × 360.
+- The joint objectives are:
+  - D₄ = max over the 3 angles + R of e_k/σ_k, where R is "inside" iff |R − b_R| ≤ 3σ_R, with symmetric σ_R as in
+    the parent;
+  - χ²₄ = χ²_ang + ((R − b_R)/σ_R)².
+- The minimum is taken over spectrum-consistent labellings only, followed by 64 seeded Nelder–Mead starts plus the
+  grid best, for each objective.
+- Dof = 4 − 2 = 2. The exact tail is reported.
+- The grid in-box count for D₄ is reported.
+
+**Also.**
+
+- (a) validator-2's minima are re-scored with this code, under ruling C (angles only):
+  - P7-ang at (r, φ) = (−0.2746, 2.7843), validator χ² 117.26;
+  - P4a-ang at (r, log10 M) = (−5.775, −0.273), 234.20;
+  - P4c-ang at (2.593, −0.517), 269.65.
+  log10 M maps to t = asinh(10^−log10 M).
+- (b) For any survivor, its outputs not fit are printed:
+  - m_lightest/m_heaviest;
+  - δ (0 or π for real matrices);
+  - the e mass ratios, where they are predicted.
+
+**Clause.**
+
+- **A survivor** is D₄ = 0 under a spectrum-consistent labelling at a physical point. A survivor is reported as a
+  2-parameter, 4-observable fit of a modification. It is not a prediction, and it is not canon.
+- **No survivor:** the 1-/2-parameter tier is "angle box reachable at 2 parameters only with
+  spectrum-inconsistent labellings or a missed R", scoped as in the main clause.
+
+**Equations, read aloud.**
+
+- **D₄ = max_k e_k/σ_k over k ∈ {θ12, θ13, θ23, R}:** D-four (the four-observable box distance) is the maximum,
+  over the three angles and R, of e_k (how far that observable lies outside its 3σ range) over σ_k (its 1σ error).
+- **χ²₄ = χ²_ang + ((R − b_R)/σ_R)²:** chi-squared-four is chi-squared-angles plus the square of R minus b_R (the
+  NuFIT value of R) over σ_R (sigma-R, its 1σ error).

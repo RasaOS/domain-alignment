@@ -154,7 +154,7 @@ for power in (2, 1):
         sc = scale(Hs, ed)
         worst_ex = max(worst_ex, abs(v - sum_B(Hs, ed)) / sc)
         for (i, j) in ed:
-            if resolution(Rs, Hs, ed, j, sc) >= UNRES:
+            if min(resolution(Rs, Hs, ed, i, sc), resolution(Rs, Hs, ed, j, sc)) >= UNRES:
                 worst_ang = max(worst_ang, perm_distance(Rs[i].T @ Rs[j]))
 check("L1 generation labelling (NO) reproduces capture: min = sum B, no resolved angle (12 cases)",
       worst_ex <= REL_TOL and worst_ang < 1e-6, f"max |min-sumB|/scale {worst_ex:.2e}, max resolved angle {worst_ang:.2e} deg")
@@ -198,7 +198,8 @@ for power in (2, 1):
                 # resolved mixing in the generation basis, every edge
                 edge_mix = 0.0
                 for (i, j) in ed:
-                    if resolution(Rs, Hs, ed, j, sc) >= UNRES:
+                    # an edge angle is resolved only if BOTH frames are (run 1 tested R_j only)
+                    if min(resolution(Rs, Hs, ed, i, sc), resolution(Rs, Hs, ed, j, sc)) >= UNRES:
                         edge_mix = max(edge_mix, perm_distance(std(Rs[i].T @ Rs[j], labels[i], labels[j])))
                 if edge_mix > 1e-6:
                     nres_mix += 1
@@ -209,13 +210,13 @@ for power in (2, 1):
                     ie, inu = nm.index("e"), nm.index(nuo)
                     U = std(Rs[ie].T @ Rs[inu], labels[ie], labels[inu])
                     ang = pdg_angles(U)
-                    res = resolution(Rs, Hs, ed, inu, sc)
+                    res = min(resolution(Rs, Hs, ed, inu, sc), resolution(Rs, Hs, ed, ie, sc))
                     hit = [b[0] for b in boxes[nuo[2:]] if all(lo <= a <= hi for a, (lo, hi) in zip(ang, b[1]))]
                     rec.update(pmns=ang, pmns_res=res, hit=hit)
                 if "u" in nm and "d" in nm:
                     iu, idd = nm.index("u"), nm.index("d")
                     rec["ckm"] = pdg_angles(std(Rs[iu].T @ Rs[idd], labels[iu], labels[idd]))
-                    rec["ckm_res"] = resolution(Rs, Hs, ed, idd, sc)
+                    rec["ckm_res"] = min(resolution(Rs, Hs, ed, idd, sc), resolution(Rs, Hs, ed, iu, sc))
                 results.append(rec)
                 rows.append(rec)
             nlab = len(rows)

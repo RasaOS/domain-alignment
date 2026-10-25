@@ -6,13 +6,13 @@ date: 2026-10-25
 logged: 2026-10-25
 session: crew/flavor-fit-emergence-of-b5a3 (calculator-9, item #30, R2)
 authors: [CKR (direction), calculator-9 (implemented)]
-status: ongoing (post-hoc follow-up #32 pre-stated, not yet run)
+status: complete
 version-context: "v0.27.1 → none (calculation alone; no version bump)"
 scripts: [ls_ratio.py, ls_ratio_posthoc.py]
-runs: [run-2026-10-25.txt]
+runs: [run-2026-10-25.txt, run-2026-10-25-posthoc.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [King arXiv:1512.07531 Table 1 benchmark (n = 3, η = 2π/3, m_a 26.57, m_b 2.684 meV → 34.3°, 8.67°, 45.8°, m₂ 8.59, m₃ 49.8 meV, |δ| 86.7°); analytic LS closed forms = numerical diagonalisation; the #59 capture theta23-littlest-seesaw/run-2026-10-24-scored2.txt (8 χ²_min values); survivor eig N from flavor-sector-modifications/run-2026-10-24-validate-survivor-2.txt:19 (T1) and run-2026-10-24-e2-survivor.txt:18 (E2); the null hit probability against its closed form 1 − (1 − w/L)^|C|]
-verdict: "No. No member of the 16-number pre-registered set lies in any 1σ r interval (r_best 0.0988–0.0999; every 1σ interval inside [0.0968, 0.1018]); the nearest member, det H* = 2/6^{3/2} = 0.13608, is 36–38% above r_best; and a random set of the same size would have hit with P_null ≈ 0.050–0.057, so even a hit would not have cleared chance. Refuted under the pre-registered rule. The survivors written in LS form are rank-3 (det N ≠ 0), three-column, no TM1 column (closest |U| column 0.10 from (2,1,1)/√6)."
+verdict: "No. No member of the 16-number pre-registered set lies in any 1σ r interval (r_best 0.0988–0.0999; every 1σ interval inside [0.0968, 0.1018]); the nearest member, det H* = 2/6^{3/2} = 0.13608, is 36–38% above r_best; and a random set of the same size would have hit with P_null ≈ 0.050–0.057, so even a hit would not have cleared chance. Refuted under the pre-registered rule. The survivors written in LS form are rank-3 (det N ≠ 0), three-column, no TM1 column (closest |U| column 0.10 from (2,1,1)/√6). POST-HOC (#32, found after the fit was visible): κ_def/√6 = 0.09906 lies inside all 8 intervals, but a products/quotients grammar on C hits by chance with P 0.25–0.54, so it is chance-level; LS CSD(3) with that r and η = 2π/3 (1 param) fits NuFIT 6.0 at p 0.011 (IC19) / 0.063 (IC24), Σm 0.059 eV allowed; survivors not TM1 (θ₁₂ off by −0.39° / −0.68°), CSD residual 0.28 / 0.49."
 canon: [content/framework/spectral-triple.md §1 internal sector ((D_F)_ij = κ^{|n_i − n_j|}, n_i ∈ {1, 2, 5}, κ ≈ 0.24) and §5 (Tr(H²), det H = ⅓Tr(H³)); drew from calculations/theta23-littlest-seesaw (model, χ², NuFIT 6.0 data), flavor-triple-candidates (D_F, points), flavor-sector-modifications (survivors, cosmology_bounds.csv); no content/ change]
 register: "exploratory (the use of κ and D_F as an LS ratio is a MODIFICATION, not canon; κ itself is canon). The LS gate reproductions are rigorous (closed forms + published benchmark)."
 ---
@@ -89,7 +89,9 @@ eigenvectors and each column's distance from the TM1 magnitudes (2, 1, 1)/√6 (
 **Deviations from the pre-registration (stated, not hidden).** (i) G4 for E2 is checked against
 `flavor-sector-modifications/run-2026-10-24-e2-survivor.txt:18`, the capture at the refined E2 point this run uses;
 the validate-survivor-2 eigenvalues are at validator-2's slightly different point (−0.12825, 0.32967) and differ by
-6e-6. (ii) Gate G6 was added: the Monte Carlo null against its closed form. Nothing else changed.
+6e-6. (ii) Gate G6 was added: the Monte Carlo null against its closed form. Nothing else changed. (iii) The lead had asked for the adversary plan check (#31) before the run; I missed that note and ran first. The
+adversary (`files/R2-adversary.md`) saw the plan only after the run. The lead ruled the run valid as committed
+(pre-registration 32e156c precedes it); #31's objections are taken up in the post-hoc section below, not by a rerun.
 
 ## Method
 
@@ -209,6 +211,66 @@ residual: min over complex m_a, m_b and real n of ‖m − m_a (0,1,1)(0,1,1)ᵀ
 row labellings (look-elsewhere). Gates: an exact CSD(3) matrix projects to residual < 1e-8 with n = 3 recovered;
 every residual ≥ the rank-2 bound σ₃/‖m‖_F (Eckart–Young: σ₃ the smallest singular value).
 
+### Post-hoc results (`ls_ratio_posthoc.py`, `run-2026-10-25-posthoc.txt`, exit 0, 24 gates PASS, 6 s)
+
+**Gates.** The 8 intervals reproduce `run-2026-10-25.txt` Part 1 to 6e-6. MC = exact cover measure for the random-r
+null (0.45794 vs 0.45757; 0.25471 vs 0.25542). m_ββ = m_b exactly in all six refits. An exact CSD(3) matrix projects
+to residual 5.1e-10 with n = 2.99999999. Both survivors' angles reproduce the record to 1e-4° (T1 33.9394 / 8.5977 /
+42.2533; E2 33.6656 / 8.5609 / 44.8544). Every projection residual is at or above its rank-2 bound.
+
+**(1) The candidate and the grammar null.** κ_def/√6 = 0.09905662 is in G(C) and lies inside **all 8** 1σ intervals.
+Read aloud: kappa-def over root six equals 0.09905662. It is the only member of G(C) in any interval (2 to 3 members
+with κ = 0.24 added). |G(C)| = 199 distinct values (raw 392 = 16 seeds + 136 products + 240 quotients).
+
+| Null (primary target: normal η⁺ NO IC19) | P(≥ 1 member inside) |
+|---|---|
+| (1b) random r_best, log-uniform on [log₁₀ min C, 0] = [−4.92, 0] | 0.458 |
+| (1b) random r_best, log-uniform on [log₁₀ min G(C), 0] = [−9.84, 0] | 0.255 |
+| (1c) random 16-sets closed under the same grammar | 0.544 (se 0.004); any of the 8 intervals 0.653 |
+
+**So the hit is what the grammar gives by chance, about half the time.** It is not evidence of a relation.
+
+**(2) Refits, LS CSD(3) normal, r = κ_def/√6, all six NuFIT observables.**
+
+| Model | IC19: χ² / dof, p | IC24: χ² / dof, p |
+|---|---|---|
+| (2a) η = 2π/3 fixed, 1 parameter (m_a) | 14.868 / 5, 0.0109 | 10.461 / 5, 0.0632 |
+| (2b) η free, 2 parameters | 14.779 / 4, 0.0052 | 7.306 / 4, 0.1206 |
+| (2c) baseline: η = 2π/3, r free, 2 parameters | 13.818 / 4, 0.0079 | 9.422 / 4, 0.0514 |
+
+The largest χ² term in every row is θ₂₃ (10.30 in (2a) IC19; 5.34 in (2a) IC24): the model gives θ₂₃ ≈ 45.6°
+against NuFIT's 48.5° (IC19) and 43.3° (IC24). The cost of fixing r at κ_def/√6 is row (2a) minus row (2c), with one dof gained.
+
+(2a) predictions: θ₁₂ 34.354°, θ₁₃ 8.501°, θ₂₃ 45.612°, δ 272.70°; m₁ = 0, m₂ 8.558 / 8.523 meV, m₃ 50.421 / 50.209 meV
+(IC19 / IC24); Σm 0.05898 / 0.05873 eV, **allowed** by DESI DR2 ΛCDM (< 0.0642), DESI w₀w_aCDM (< 0.163) and Planck
+2018 (< 0.12); m_ββ 2.669 / 2.658 meV. Read aloud: Σm (sigma m, the sum of the three neutrino masses) equals m₂ plus
+m₃ (m-two plus m-three), because m₁ (m-one) is zero; m_ββ (m-beta-beta, the effective neutrinoless double-beta mass)
+equals the absolute value of the e-e entry of m_ν, which in this form equals m_b. These are the LS benchmark's
+predictions with one more number pinned. The physics inputs n = 3 and η = 2π/3 are King's S₄ × Z₃ × Z₃′.
+
+**(3) Survivors.** Neither is TM1. The TM1 line is θ₁₂^TM1 = arccos(√(2/3)/cos θ₁₃). Read aloud: theta one-two TM1
+equals the arc-cosine of root two-thirds over the cosine of theta one-three.
+
+| | θ₁₂ − θ₁₂^TM1 | \|U_e1\|, \|U_μ1\|, \|U_τ1\| (TM1: 0.8165, 0.4082, 0.4082) | CSD residual (rank-2 bound) | best n |
+|---|---|---|---|---|
+| T1 | −0.393° | 0.8203, 0.4967, 0.2836 | 0.2756 (0.1797) | 0.0002 (flipped) |
+| E2 | −0.675° | 0.8230, 0.3056, 0.4788 | 0.4897 (0.4846) | 0.951 |
+
+The residual is ‖m − m_CSD‖_F / ‖m‖_F, minimised over complex m_a, m_b and real n. Read aloud: the norm of m minus the
+best CSD matrix, over the norm of m, where ‖·‖_F (the Frobenius norm) is the root of the sum of squared entries. The
+minimum over all 6 row labellings is the same as with the record labelling (0.2756, 0.4897). The best CSD fit to E2 is
+almost exactly the best rank-2 fit: E2 is far from LS because its spectrum is quasi-degenerate and full rank, not
+because of the vector directions. T1's best n ≈ 0 is not CSD(3) either.
+
+**Post-hoc interpretation.** *Shows:* κ_def/√6 sits inside the 1σ LS ratio interval. A grammar of products and
+quotients of two members of C gives such a hit with probability 0.25–0.54, so it is chance-level. LS with that r
+and η = 2π/3 is a 1-parameter model (plus King's discrete inputs). It fits NuFIT 6.0 at p 0.011 (IC19) and 0.063
+(IC24), and pinning r adds little χ² over the r-free baseline (rows 2a vs 2c). Its Σm ≈ 0.059 eV passes every bound here. The survivors are neither TM1
+nor CSD-shaped (residual 0.28 / 0.49). *Does not show:* any mechanism linking √(m_μ/m_τ) to m_b/m_a. It is
+Koide-class numerology (adversary obj 6): κ is itself a charged-lepton mass-ratio fit relocated, not removed. It also
+does not show that the relation survives in the normalised convention (11/2 times r) or at high scale, and the
+prior-art question (adversary obj 7) stays open.
+
 ## Canon disposition
 
 None. No `content/` change. κ and D_F are canon; their use as an LS ratio was a modification, and it failed.
@@ -217,5 +279,7 @@ None. No `content/` change. κ and D_F are canon; their use as an LS ratio was a
 
 ```
 pip install -r calculations/requirements.txt
-python3 calculations/ls-ratio-from-triple/ls_ratio.py   # ~20 s; reads theta23-littlest-seesaw/, flavor-emergence-baseline/, flavor-sector-modifications/ data
+python3 calculations/ls-ratio-from-triple/ls_ratio.py           # ~20 s
+python3 calculations/ls-ratio-from-triple/ls_ratio_posthoc.py   # ~6 s (post-hoc #32)
+# both read theta23-littlest-seesaw/, flavor-emergence-baseline/, flavor-sector-modifications/ data
 ```

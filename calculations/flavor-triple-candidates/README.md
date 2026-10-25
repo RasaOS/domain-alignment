@@ -6,18 +6,26 @@ date: 2026-10-24
 logged: 2026-10-24
 session: crew/flavor-fit-emergence-of-b5a3 (calculator-4, item #12, R1)
 authors: [CKR (direction), calculator-4 (Claude Opus 5.5)]
-status: ongoing (pre-registration; results not yet run)
+status: complete
 version-context: "corpus v0.27.1 -> none (lab provenance only)"
 scripts: [triple_candidates.py]
-runs: []
+runs: [run-2026-10-24.txt]
 requires: [python3, numpy, scipy]
-ground-truth: [see Pre-registration]
-verdict: "pending"
+ground-truth: [C1 idempotence/rank N/m/Fourier image m Z_N + dense commutator + clock positive control; C8 Q(1,1,1)=1/3, Q(1,0,0)=1, closed form (3+2(k^2+k^6+k^8))/9; C6 D_F(0)=I, 2x2 45 deg, PDG angle round trip, kappa->0+ eigenvector limits; C7 det H = 2 D12 D13 D23 k^8 = Tr(H^3)/3, kappa=1 S3-invariant critical set with max at equal spacing C=4/12^1.5, two optimisers agree]
+verdict: "None of C1, C6, C7, C8 gives a fit-free flavor prediction that survives data. C1 commutes (1.3e-15, 34794 projector pairs). C8 Q(0.24) = 0.3462 (confirmed), but Q = 2/3 at kappa = 0.8676, not ~1.2 (pre-registered value refuted; masses there still wrong). C6 0 joint-3sigma hits for any kappa in (0,1) under all 36 assignments; pair-first at 0.24 gives (44.98, 3.30, 0.79) deg. C7 (symmetric reading) fixes the VEV direction D12:D23:D13 = 1 : 23.18 : 24.18 (|a1-a2| small, as canon sec 5 states) but its masses miss both lepton ratios by ~6x at the best r."
 canon: [content/framework/spectral-triple.md sec 1 (flavor triple, D_F) and sec 5 (Higgs traces, det H), content/framework/selection-rule.md sec V_m = m Z_N, files/R1-derivation.md Part 2]
 register: "C1, C6, C8 rigorous once gates pass; C7 conditional on the symmetric reading of H (Q7, not ruled by Chazz)"
 ---
 
 # Do the wave-2 canon sources (C1, C6, C7, C8) give fit-free masses or mixing?
+
+## Question
+
+`files/R1-derivation.md` Part 2 (theorist, item #7) found that mixing needs two non-commuting
+operators the setup fixes without a fit, listed eight canon candidates, and posed calculator
+questions for four of them: C1 (sub-cycle projectors), C8 (Koide from eig D_F), C6 (eigvecs D_F as
+PMNS) and C7 (det H fixing the VEV direction). This topic runs those four as pre-registered below.
+Item #12 (R1).
 
 ## Pre-registration (written before any run, 2026-10-24)
 
@@ -80,3 +88,126 @@ variant/ordering rows). Both read in place, not copied.
   gives both ratios within 10%.
 - u* itself is not predicted. Mixing from C7 is not asked (needs Q5).
 
+
+## Method
+
+One script, `triple_candidates.py`, four sections. Data are read in place from sibling topics.
+
+- **C1.** P_m(Z_N) is the projector onto period-(N/m) functions: the average over translations by
+  N/m, i.e. the fixed-point definition of V_m = m*Z_N. It is lifted to Z_L, L = lcm(N1, N2), as
+  the period-(N/m) projector there and applied to vectors by reshape-and-average. The commutator is
+  estimated with 3 Gaussian vectors per projector pair. Pairs: N1 <= N2 <= 60, every m | N1,
+  m' | N2.
+- **C8.** Q = sum lambda^2 / (sum lambda)^2 with lambda = eigvalsh(D_F(kappa)). Q = 2/3 is solved
+  with brentq on [0.5, 3].
+- **C6.** U = eigh(D_F(kappa)) eigenvectors, rows (e, mu, tau) = points (1, 2, 5). Angles come
+  from |U| in the PDG convention. Three column orders are reported: ascending, descending, and
+  pair-first (1-k, 1+k, ~1). The kappa scan uses 1e5 points on (1e-5, 1-1e-5). The look-elsewhere
+  scan covers all 36 row x column permutations against the 1-D 3-sigma ranges of all four NuFIT
+  6.0 rows.
+- **C7.** H is real symmetric with zero diagonal and H_ij = D_ij kappa^{|n_i-n_j|}, D13 = D12 + D23.
+  This is the symmetric reading (Q7); signed D is used.
+  - The ellipse Q = 1 is parametrised as v = M(cos t, sin t). Critical points of C come from a
+    2e5-point grid sign scan of dC/dt, refined with brentq.
+  - Independent check: SLSQP multistart (200 starts).
+  - Masses are |eigvalsh(D_F + r H(u))| sorted, r in [-100, 100] (400001 points), for every
+    critical direction, plus the |r| -> inf limit |eig H(u)|.
+
+## Ground truth & validation
+
+All gates pass in `run-2026-10-24.txt` (GATE SUMMARY: ALL PASS, exit 0).
+
+| Gate | Result |
+|---|---|
+| C1-g1 idempotent, rank N/m, Fourier image m*Z_N (N <= 24) | max\|P^2-P\| 2.8e-17 |
+| C1-g2 dense \|\|[P,Q]\|\|_2 vs vector estimator (L <= 120) | 0.0 / 2.5e-16 |
+| C1-g3 positive control [P, clock] | 1.000 (detects non-commutation) |
+| C8-g1/g2 Q limits; closed form on k in [0.01, 1.5] | exact; 1.6e-14 |
+| C6-g1/g2/g3 D_F(0)=I; 2x2 angle 45; PDG round trip | exact; 0.0; 8.5e-14 deg |
+| C6-g4a/b kappa = 1e-6 limits: ascending (0, 45, 90); pair-first (45, 0, 0) | to 1e-6 |
+| C7-g0 antisymmetric reading det H | max 2.6e-15 (identically 0) |
+| C7-g1 det H = 2 D12 D13 D23 k^8 = Tr(H^3)/3, Tr H^2 formula | 7.1e-15 |
+| C7-g2 kappa = 1: 6 critical points, S3-invariant; max at D12 = D23 = 1/sqrt12, C = 4/12^1.5 | 0.0962250449 both |
+| C7-g3 grid+brentq vs SLSQP global max at kappa = 0.24 | C 6.4087261614e-02 both |
+
+**Disclosed comparator error (trial 1, not committed as a run).** The pre-registration put the
+C6-g4 kappa -> 0+ limit at (45, 0, 0) for the *ascending* order. Ascending places the pure |5>
+state in column 2, so its limit is (0, 45, 90). The (45, 0, 0) limit belongs to the pair-first
+order. Trial 1 failed that gate. I then split it into g4a (ascending) and g4b (pair-first) and
+added pair-first as a reported order. No flavor number changed between the trial and the run.
+Trial 1 output: `files/R1-calc4-c6g4-trial1.txt` (crew folder).
+
+## Key results
+
+| Candidate | Pre-registered prediction | Result | Status |
+|---|---|---|---|
+| C1 max commutator, N1, N2 <= 60 | 0 (<= 1e-12) | 1.259e-15 over 1830 context pairs, 34794 projector pairs | holds |
+| C8 Q(kappa = 0.24) | 0.346 +- 0.005 | 0.346178; eig D_F = (0.75977, 0.999619, 1.240611) | holds |
+| C8 kappa for Q = 2/3 | ~1.2 +- 0.05 | **0.867565** (k^2+k^6+k^8 = 1.5 exactly); eig all positive; implied m1/m3 = 2.675e-3, m2/m3 = 3.941e-2 vs data 2.795e-4, 5.887e-2 | **refuted** |
+| C6 kappa = 0.24 (th12, th13, th23) | th12 ~45, others small | ascending (4.65, 44.88, 85.93); descending (4.66, 44.93, 87.49); pair-first (44.98, 3.30, 0.79) | holds (pair-first) |
+| C6 joint 3-sigma, kappa in (0,1) | none | 0 hits canonical; 0 hits over all 36 assignments x 4 NuFIT rows | holds |
+| C7 u* (global max of det H on Tr H^2 = 1) | not predicted | D12 : D23 : D13 = 1 : 23.1785 : 24.1785; 6 critical points (+-3 pairs) | - |
+| C7 masses within 10% of both m_e/m_tau, m_mu/m_tau | none | none, any direction, any r in [-100,100], M_Z and 1e12; best r = +-1.33 gives 1.70e-3, 0.370 (6.1x, 6.3x data) | holds |
+
+Data reference: Koide Q of the Huang-Zhou charged leptons is 0.667824 (M_Z) and 0.667852 (1e12).
+
+## Interpretation
+
+What the numbers show:
+
+- **C1 is closed on the record.** Sub-cycle sector projectors of any two contexts up to N = 60
+  commute to round-off, and the same estimator does detect a non-commuting clock. They give zero
+  mixing, as the Part 2 algebra said.
+- **C8.**
+  - Under sqrt(m) = eig(D_F), canon's kappa = 0.24 gives Q = 0.346, not 2/3.
+  - Q = 2/3 is reachable at kappa = 0.8676, not ~1.2. The theorist's hand estimate kept only the
+    k^2 term; the k^6 and k^8 terms move it.
+  - Even at that kappa, the implied mass ratios miss the data: m_e/m_tau is 9.6x too large and
+    m_mu/m_tau 0.67x. So Koide at kappa = 0.8676 is a single relation, not a mass fit.
+- **C6.**
+  - Read as a mixing matrix, eigvecs(D_F) gives one near-maximal angle (the 1-2 pair) and two
+    small ones (pair-first at 0.24: 44.98 / 3.30 / 0.79 deg). Other orders relabel the same
+    matrix.
+  - No kappa in (0, 1) and no assignment of rows and columns puts all three angles in NuFIT 6.0
+    3-sigma at once. The route is excluded by data, not only by its kappa value.
+- **C7 (conditional on the symmetric reading).**
+  - The cubic invariant fixes a VEV direction with zero continuous parameters:
+    |a1-a2| : |a2-a3| : |a1-a3| = 1 : 23.18 : 24.18. That is the hierarchy
+    |a1-a2| << |a1-a3|, |a2-a3| that `spectral-triple.md` sec 5 states as its VEV analysis, here
+    from det H alone.
+  - The masses that direction gives miss both lepton ratios by ~6x at the best scale r.
+  - The |r| -> inf limits (H-dominated) are also far off: 0.174/0.826 for u*, and
+    3.98e-4/0.9996 for the near-degenerate pair of critical points.
+
+What the numbers do **not** show:
+
+- Nothing here tests C2-C5 (closed in Part 2 by algebra or literature), mixing from C7 (needs Q5:
+  how sectors differ), or any other reading of H, sqrt(m) or the flavor points.
+- C7 depends on the symmetric reading of H (Q7, not ruled by Chazz). Under the literal
+  antisymmetric reading det H = 0 identically and C7 does not exist.
+- The C7 mass scan covers r in [-100, 100] plus the r -> inf limit. Ratios are scale-free, so
+  this covers the line except for interpolation between grid points (step 5e-4).
+- C6 uses the 1-D 3-sigma ranges per angle, not the joint NuFIT chi^2. With zero hits under the
+  looser 1-D box, the joint test would also give zero.
+- The C7 agreement with canon's |a1-a2| << ... statement is qualitative. Canon gives no ratio to
+  compare to.
+
+## Canon disposition
+
+No `content/` edit (calculator scope). For the lead and Chazz:
+
+- `spectral-triple.md` sec 5 could gain "det H (symmetric reading) fixes the VEV direction,
+  coupling-independently: D12 : D23 : D13 = 1 : 23.18 : 24.18 at kappa = 0.24", which reproduces
+  the stated |a1-a2| << |a1-a3|, |a2-a3|. This waits on Q7, and the direction does not fix the
+  masses.
+- `files/R1-derivation.md` Part 2 C8 hand value "kappa ~ 1.2" should read 0.8676 (this run).
+- No Koide relation is in canon, so C8 changes nothing there.
+
+## Reproduce
+
+```
+pip install -r calculations/requirements.txt
+python3 calculations/flavor-triple-candidates/triple_candidates.py
+```
+
+Runtime ~3 min (the C6 permutation scan dominates). Exit code 0 iff all gates pass.

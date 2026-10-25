@@ -8,8 +8,8 @@ session: crew/flavor-fit-emergence-of-b5a3 (calculator, item #4, R1)
 authors: [CKR (direction), calculator (crew flavor-fit-emergence-of-b5a3)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [emergence_baseline.py, vendored/main_emergance_2.py]
-runs: [run-2026-10-24.txt]
+scripts: [emergence_baseline.py, vendored/main_emergance_2.py, validate_baseline.py]
+runs: [run-2026-10-24.txt, run-2026-10-24-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["the pipeline's own two captures: paper version (alpha = 3) chi^2 11.90 and current file (emergent alpha) chi^2 4654.37, with the printed triad eigenvalues, six mass ratios, CKM theta23 = theta13 = 0 and PMNS |U| to 8 digits (reproduced only after fixing eigh's arbitrary sign and degenerate-eigenspace choice, G8)", "V_ckm = rot12(2 pi / 28) as an algebraic identity of the code (G7, 3e-16)", "the angle extractor on PDG-parametrized NuFIT matrices (1e-16)", "the new scorer equals em.chi2 when given the code's targets and sigma (1e-9)", "asymptotic chi^2 log-tail against scipy at chi^2 300/600/1200 (<= 0.015 in log10)"]
 verdict: "The pipeline fails every block under measured uncertainties: honest chi^2 = 4.32e5 for the paper version (alpha = 3) and 4.08e9 for the current file, at 12 dof (log10 p = -93810 and -8.9e8). The angles alone fail too: CKM chi^2 5612 (theta23 = theta13 = 0 by construction, theta12 = 2pi/28 is an input) and PMNS chi^2 44577 (13.9 / 69.0 / 31.4 deg). Counting the choices tuned against data gives 13 (9 charges, 3 rotation denominators, 1 permutation pair) for 12 scored observables, from about 10^15.5 to 10^16.9 trial configurations. The PMNS output is also not well-defined, because the third triad eigenvalue is 5-fold degenerate and the code takes whatever eigenvector eigh returns."
@@ -165,6 +165,59 @@ Further results:
   N_REACTOR and cab_denom is inferred from naming and from the output equalling the input.
 - Nothing here tests the Alignment framework's spectral triple or alignment operator. This is one external toy
   pipeline, scored honestly.
+
+## Independent reproduction
+
+The validator (crew item #5) wrote `validate_baseline.py` from this record only, without reading
+`emergence_baseline.py`. The capture is `run-2026-10-24-validate.txt`, with 25 checks and 0 failures. It used
+different routes to the same numbers:
+
+- **Model outputs in closed form.** Mass ratios come from F_g = exp(−αλ_g² − q_g), with λ from scipy `eigvalsh`.
+  CKM uses V = C₁₂ exactly, because U_u = U_d, giving angles (2π/28, 0, 0) instead of floating-point zeros. PMNS
+  angles are read with atan2 from the \|U\| printed in the code's own trailer capture: 13.905 / 68.991 / 31.402°.
+- **Data parsed independently.** Angle σ comes from the sines through exact asin(s ± δs) − asin(s), not by
+  linearization.
+- **Degeneracy by exact integer arithmetic.** L_int is an integer matrix. Rational elimination gives
+  nullity(L_int − 2I) = **5** and nullity(L_int) = 1.
+- **The captured \|U\| re-reached by a different fit.** scipy `least_squares` over the 5-dim eigenspace, 30
+  starts per sign class (seed 20261024): the flipped-sign class reaches 1.1e-8, the same-sign class bottoms out at
+  0.363. On the fitted basis, the code's own selection returns χ² 11.8969 (paper) and 4654.3711 (current), with
+  the captured permutations.
+- **Tally counted from the code.** 12 literal charges, of which q_ν is inert (20 random triples leave all 12
+  outputs bit-identical), so 9 count. Add `cab_denom`, `N_SOLAR` and `N_REACTOR` literals in `main()`, plus 1
+  permutation pair, for **13**.
+
+**Tolerances, and why.**
+
+- Totals and block χ²: 0.5% relative. The record prints 4–6 significant figures.
+- Pulls: the record's printed digits, or 1%.
+- Mass ratios: 4 significant figures, as captured.
+- \|U\|: 1e-7, set by the capture's 8 printed digits.
+
+**Agreement.**
+
+| Quantity | Record | Validator | Relative difference |
+|---|---|---|---|
+| χ², paper α = 3, M_Z | 432124 | 432124 | 3.9e-7 |
+| χ², paper α = 3, 10¹² GeV | 52836 | 52836.2 | 4.6e-6 |
+| χ², current file | 4.08e9 | 4.0813e9 | 3.2e-4 |
+| CKM block | 5612 | 5612.09 | 1.6e-5 |
+| PMNS block | 44577 | 44577.3 | 7.3e-6 |
+
+- All 12 pulls agree to the record's printed digits. log10 p agrees (−93809.9, −8.862e8, −1216.9, −9677.6).
+- The other three NuFIT variants move the paper-M_Z total by less than 0.1%.
+- The stage B spread over 300 random eigenspace vectors is θ₁₂ 8.1–14.2°, θ₂₃ 68.8–71.4°, θ₁₃ 16.6–32.1°, with
+  code χ² 11.32–11.99. That is consistent with the record's 400-per-class sample.
+- L2 (n = 28 best, pulls −3.660 / +8.249) and the L4 trial factors (10^15.457 / 10^16.916) agree.
+- L1 down (4/729) and up (23/729, 209.5 against 334.8) agree.
+
+**One wording discrepancy, no change to the result.** For charged leptons the record says the chosen (4,0,3) is the
+grid best, "1 of 729". The validator finds **5/729** tied at the minimum. All 5 are uniform shifts q + (k,k,k), which
+leave every mass ratio exactly unchanged. The down sector's "4/729" counts its shifts the same way, so the two counts
+in the record are on different footings. The charges are still the grid optimum, and the verdict stands.
+
+What this does not check: the record's own seeds and samples (stage B, G8 fit) are not re-run here. It also does not
+check whether 36/45 were tuned, which is a ledger classification inferred from names.
 
 ## Canon disposition
 

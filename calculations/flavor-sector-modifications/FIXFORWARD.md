@@ -235,3 +235,57 @@ following hold?
   over the three angles and R, of e_k (how far that observable lies outside its 3σ range) over σ_k (its 1σ error).
 - **χ²₄ = χ²_ang + ((R − b_R)/σ_R)²:** chi-squared-four is chi-squared-angles plus the square of R minus b_R (the
   NuFIT value of R) over σ_R (sigma-R, its 1σ error).
+
+## Addendum B: validator-2's E2 survivor (#21 reopened; written before e2_survivor_check.py ran)
+
+**Why.** validator-2 (#26, `run-2026-10-24-validate-survivor-2.txt`) reports a P4c-e1-E2 point inside the D₄ box
+on the PSD side:
+- (r, t) = (−0.12825337, 0.32967258), with y = 0.335677;
+- eig N = (0.6438, 0.6672, 1.4303);
+- χ²₄ 3.41, under a labelling with rows (e, μ, τ) on |5⟩, |1⟩, |2⟩, NO.
+
+The #21 check reported P4c-e1-E2 as min D₄ 9.90. A pre-check before this addendum confirmed that the point scores
+D₄ = 0 in `fixforward_check.score4`. Its best labelling there has μ and τ swapped. The same pre-check found 0 of the
+3621 cells of a local 71 × 51 map in the box, which points to a thin island. This addendum makes the check formal.
+
+**Question B.** Is the validator's point inside the box in this topic's code? What are its refined best point,
+island, and predictions? Which #21/#24 clauses does it falsify?
+
+**Method.** Script `e2_survivor_check.py`, which imports `survivor_island.py`, `fixforward_check.py` and
+`fixforward_modifications.py`.
+
+1. Score the point exactly as given, under both readings (E2, type-I), with `score4`.
+2. Run a local Nelder–Mead refinement of χ²₄ and of D₄ from the point (E2).
+3. Map the island with `survivor_island.island_map`.
+   - Start at half-widths (0.01, 0.01), 401 × 401, with doubling as in #24.
+   - Report regions A (χ²₄ ≤ min + 4) and B (D₄ = 0): area, components, extents, and fraction of the #21 domain.
+4. Compute predictions at the refined point and over B. The scale is fixed by IC24 Δm²31 of the ordering, with masses
+   √eig N.
+   - Σm_ν and m_β.
+   - **m_ββ is not determined.** E2 is a mass-squared matrix, so it carries no Majorana phases. The report gives the
+     allowed range [max(0, 2 max_i |U_ei|² m_i − Σ_i |U_ei|² m_i), Σ_i |U_ei|² m_i].
+   - δ from J (real matrices, so 0 or π) against the NuFIT 6.0 Table 1 ranges (not the profile).
+   - The θ23 octant.
+   - Cosmology against `data/cosmology_bounds.csv`.
+5. **Search-coverage check.** The fraction of the B cells that fall on the #21 grid nodes is reported, and whether
+   the #21 grid's nearest node lies inside B. This is the "why was it missed" number.
+
+**Gate.**
+- **B1.** The #24 survivor point (P4c-e1-T1, (2.721747463, 1.940896701)) re-scores at χ²₄ 2.04288 in the same run.
+- The #24 gates S2-S4 are reused by import, not rerun. The E2 m_ββ range is checked on the S2 hand case, and it must
+  contain the closed-form value 1.491929e-3.
+
+**Clauses.**
+- **D₄ = 0 confirmed:**
+  - #21's "survivors: ['F-P4c-e1-T1']" becomes "at least two".
+  - The record's "exists only in the type-I reading (indefinite under E2)" is withdrawn.
+  - "Narrow island (0 of 150801 grid points)" stays as a statement about the #21 grid, and the record says the #21
+    search under-covers thin islands.
+- **D₄ > 0 in this code:** the scoring difference against validator-2 is reported and left to the lead.
+- Either way, this is a modification, not canon.
+
+**Equations, read aloud.**
+- **m_ββ ∈ [max(0, 2 max_i a_i − Σ_i a_i), Σ_i a_i], with a_i = |U_ei|² m_i:** m-beta-beta (the double-beta effective
+  mass) lies between the larger of zero and twice the largest a_i minus the sum of the a_i, and the sum of the a_i. Here
+  a_i is the squared size of U-e-i (the electron row of the mixing matrix) times m_i (the i-th neutrino mass). The
+  range comes from the unknown Majorana phases.

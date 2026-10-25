@@ -262,6 +262,15 @@ minimum over all 6 row labellings is the same as with the record labelling (0.27
 almost exactly the best rank-2 fit: E2 is far from LS because its spectrum is quasi-degenerate and full rank, not
 because of the vector directions. T1's best n ≈ 0 is not CSD(3) either.
 
+**Normalisation caveat (adversary obj 9, added after the run, no rerun).** The 1/√6 in κ_def/√6 is the
+normalisation of the democratic direction H* = (J − 𝟙)/√6, chosen so that Tr(H*²) = 1
+(`flavor-sector-modifications/validate_modifications.py:10,133`). Read aloud: H-star equals J (the all-ones matrix)
+minus 𝟙 (the identity), over root six, so that the trace of H-star squared is one. In the survivors the strength
+r multiplies H*, so any rescaling of H* is absorbed into r. The 1/√6 is therefore a convention, not a fixed number of
+the triple. The same holds for the C-dem members 1/√6, 2/√6 and det H* = 2/6^{3/2}: each depends on that normalisation.
+Only 1/2 and 1/3 (ratios and invariant identities) do not. A hit that uses a C-dem factor, as κ_def/√6 does, carries
+that dependence on top of the chance-level null above.
+
 **Post-hoc interpretation.** *Shows:* κ_def/√6 sits inside the 1σ LS ratio interval. A grammar of products and
 quotients of two members of C gives such a hit with probability 0.25–0.54, so it is chance-level. LS with that r
 and η = 2π/3 is a 1-parameter model (plus King's discrete inputs). It fits NuFIT 6.0 at p 0.011 (IC19) and 0.063

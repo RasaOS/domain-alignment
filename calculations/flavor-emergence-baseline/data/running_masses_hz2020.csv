@@ -1,0 +1,25 @@
+# Running MS-bar masses, full SM, at mu = M_Z = 91.1876 GeV (row "MZ Full SM") and mu = 1e12 GeV (row "10^12 Full SM"), best fit and total uncertainty
+# (sqrt(d_exp^2 + d_trunc^2)) as printed. Source: Huang & Zhou, "Precise Values of Running Quark and Lepton Masses in
+# the Standard Model", arXiv:2009.04851 (Phys. Rev. D 103 (2021) 035012), Table 2 (quarks) and Table 3 (charged leptons),
+# p.10 of the arXiv PDF (sha256 baeddc972002d60140ec54a8a2d378c51bc5e94ca8af9ac97c1164ff1621ceb6), read from the
+# pdftotext text layer 2026-10-24 by calculator (crew flavor-fit-emergence-of-b5a3). Inputs are PDG 2020 values.
+# Label: DERIVED-FROM-PDG-2020 (not a PDG table). Correlations (paper Table 8) are not used here.
+scale,name,unit,value,sigma
+MZ,mt,GeV,168.26,0.75
+MZ,mb,GeV,2.839,0.026
+MZ,mc,GeV,0.620,0.017
+MZ,ms,MeV,53.16,4.61
+MZ,md,MeV,2.67,0.19
+MZ,mu,MeV,1.23,0.21
+MZ,mtau,GeV,1.72856,0.00028
+MZ,mmu,GeV,0.101766,0.000023
+MZ,me,MeV,0.48307,0.00045
+1e12,mt,GeV,85.07,0.89
+1e12,mb,GeV,1.194,0.015
+1e12,mc,GeV,0.283,0.009
+1e12,ms,MeV,24.76,2.17
+1e12,md,MeV,1.24,0.09
+1e12,mu,MeV,0.56,0.10
+1e12,mtau,GeV,1.73194,0.00466
+1e12,mmu,GeV,0.101936,0.000277
+1e12,me,MeV,0.48388,0.00139

@@ -155,10 +155,10 @@ external constraint. D₃₆₀ is the founding instance, not the universal.
 | **Six operators** | 𝒪_univ = {Ĝ,M̂,Â,L̂,D̂,B̂} | Any system reduces to six operators: Geometry, Material, Alignment, Loss, Drive, and Boundary. | [operator-system.md](framework/operator-system.md) §1 | rigorous · axiom |
 | **Admissibility relation** | Alignment − Loss − Boundary Coherence = Stable Manifestation | A state persists only when its alignment outweighs its losses and boundary incoherence — the operator system's stability condition. | [operator-system.md](framework/operator-system.md) §1 | rigorous · axiom |
 | **Alignment functional** | E_direct(R) = ‖H₁R − RH₂‖²_F | Misalignment between two systems is how far the best rotation R still fails to line their operators up; the true state minimizes it. | [operator-system.md](framework/operator-system.md) §2 | rigorous · derived |
-| **Triadic alignment functional** | E_△(R₁,R₂,R₃)=E₁₂+E₂₃+E₃₁, E_ij=‖H_iR_j − R_iH_j‖²_F | Three systems' mutual misalignment summed pairwise. The pairwise terms form K_n = the 1-skeleton of an (n−1)-simplex (3 sectors → a triangle, not a tetrahedron — corrected v0.20.4); its real content is **cyclic frustration** (min E_△ > 0 even at equal spectra), not simplicial geometry. | [operator-system.md](framework/operator-system.md) §3 | rigorous · derived (pairwise E_direct + frustration); the "n-simplex" reading **corrected** to K_n/(n−1)-simplex (v0.20.4) |
+| **Triadic alignment functional** | E_△(R₁,R₂,R₃)=E₁₂+E₂₃+E₃₁, E_ij=‖H_iR_j − R_iH_j‖²_F | Three systems' mutual misalignment summed pairwise. The pairwise terms form K_n = the 1-skeleton of an (n−1)-simplex (3 sectors → a triangle, not a tetrahedron — corrected v0.20.4); its real content is **cyclic frustration** (min E_△ > 0 at equal spectra *with differing eigenbases*; zero for commuting/diagonal inputs; orientation-dependent), not simplicial geometry. | [operator-system.md](framework/operator-system.md) §3 | rigorous · derived (pairwise E_direct + frustration); the "n-simplex" reading **corrected** to K_n/(n−1)-simplex (v0.20.4) |
 | **Reality functional / Master Law** | 𝓕(R)=𝓔+λ_A L̂; **Truth = argmin_R 𝓕(R)** | Reality is the configuration that minimizes total misalignment plus loss — truth is the best-aligned state. | [operator-system.md](framework/operator-system.md) §7 | rigorous · axiom |
 | **Spectral selection** | Ψ = Σ_{n∈σ(H)} aₙe^{iλₙx} (D₃₆₀ → σ(H)) | The allowed modes are an operator's own eigenvalues (its spectrum) — the general form of the divisor rule. | [operator-system.md](framework/operator-system.md) §5 | rigorous · **generalizes A₃₆₀** |
-| **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ_A^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ_A setting all the Yukawa mass hierarchies. | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
+| **Alignment Spectral Triple** | (A_geom⊗ℂ³, H, Φ̂⊗1+γ⊗D_F); (D_F)_ij=κ_A^{\|nᵢ−nⱼ\|} | A Connes spectral triple built from the divisor-filtered circle times three flavor points, with one geometric coupling κ_A setting the Yukawa mass *ordering* (magnitudes fit — v0.20.3). | [spectral-triple.md](framework/spectral-triple.md) | rigorous · **derived** (10 Connes axioms) |
 | **A-SM Lagrangian** | 𝓛_geom+𝓛_gauge+𝓛_H+𝓛_f+𝓛_Y | The Standard-Model Lagrangian *structure* from the triple — geometry, gauge, Higgs, fermion, Yukawa terms; the SM-specific magnitudes are fit, not derived (see status). | [spectral-triple.md](framework/spectral-triple.md) §4–5 | rigorous **structure**, but the **SM-specific content is a fit/consistency construction, not a parameter-free derivation** (v0.20.3): 𝓛_gauge partial (U(1)_A+SU(2)_A derived, SU(3)_A not — v0.20.2); 𝓛_f/𝓛_Y masses + δ_CP fit by α VEV terms (κ = ordering only — v0.20.3); 𝓛_H **Tr(H⁴)=½Tr(H²)²** corrected (v0.20.3). See Reconciliations. |
 | **Flavor alignment** | Â=αH_e+βH_ν; 𝓔(θ)=‖[H_e,R(θ)H_νR(θ)†]‖² | Aligning the charged-lepton and neutrino mass operators supplies the one μ–τ degree of freedom (θ₂₃) that spectral geometry leaves undetermined; the angle's *value* is fixed as a consistency construction against the measured mixing, not derived (𝓔's own minimum is θ₂₃→0). | [flavor-alignment.md](framework/flavor-alignment.md) | rigorous · Thm 1–2 (obstruction + unique operator) intact; **Thm 3 corrected v0.20.1** — 𝓔 min = aligned (θ₂₃→0), value is a fit (`calculations/flavor-transport/`) |
 
@@ -307,7 +307,7 @@ silently duplicated:
   (c) **operator-system §3** — minimizing E_△ gives K_n = the 1-skeleton of an
   **(n−1)-simplex** (3 sectors → a triangle, not a tetrahedron: the "n-simplex"
   reading was off by one and is trivial pairwise bookkeeping); the genuine
-  content is **cyclic frustration** (min E_△ > 0 at equal spectra). Net: the
+  content is **cyclic frustration** (min E_△ > 0 at equal spectra *with differing eigenbases*; zero for commuting/diagonal inputs; orientation-dependent). The original 4.39 was computed on non-Hermitian QᵀH₀Q′ inputs (`calculations/triangle-frustration-spectra/`). Net: the
   pairwise E_direct, the Noether tensor, and the BI field-strength cap are
   genuinely derived — only the geometric overreach layered on top was trimmed.
 - **K = 8π — "fixes" vs "matches" — CORRECTED (v0.20.3).** Law 5 read
@@ -331,7 +331,11 @@ silently duplicated:
   corrected: for a traceless 3×3, Tr(H⁴) = ½Tr(H²)² (Cayley–Hamilton), so
   the claimed quartic "triadic term 4|Δ₁₂Δ₂₃Δ₁₃|κ⁸" is spurious (odd under
   H→−H); the genuine triadic invariant is **cubic** —
-  det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ = ⅓Tr(H³). §5 is a fit/consistency construction;
+  det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ = ⅓Tr(H³). This invariant is reading-dependent: on the
+  single-commutator H it vanishes identically (det H ≡ 0, flat VEV direction);
+  it is non-zero only on the general fluctuation, where its extremum is the
+  democratic direction (κ-independent). Which H is meant is an **open author
+  question** (`calculations/flavor-sector-modifications/`). §5 is a fit/consistency construction;
   the §2 ten-axiom pass is unaffected.
 - **SU(3)_A — "emergent" vs not-derived — CORRECTED (v0.20.2).**
   `spectral-triple.md` §4 seeded the color factor from "[T₂,T₃] ≠ 0" on

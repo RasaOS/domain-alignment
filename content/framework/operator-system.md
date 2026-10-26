@@ -85,6 +85,11 @@ angles, SO(3) relations, 3-way closure). For three Hermitians:
 E_△(R₁,R₂,R₃) = E₁₂ + E₂₃ + E₃₁,    E_ij = ‖H_iR_j − R_iH_j‖²
 ```
 
+E_ij ≠ E_ji, so the cyclic order is part of the definition; and E_△ is not
+invariant under relabelling one sector's eigenvectors alone (a single-sector
+relabelling moves the minimum by up to 6.66e-2 of scale;
+`calculations/triangle-frustration-spectra/`).
+
 The n sectors' pairwise misalignment terms form the **complete graph
 K_n** (n rotations = n vertices; one E_ij per pair = the edges) — the
 1-skeleton of an **(n−1)-simplex** (corrected v0.20.4 —
@@ -101,8 +106,11 @@ with pairwise relations form K_n, and the frame cocycle
 (RᵢᵀRⱼ)(RⱼᵀR_k) = RᵢᵀR_k holds *by definition*, not as emergent flat-
 connection content. What the triadic sum genuinely adds over the pairwise
 case is **cyclic frustration**: min E_△ > 0 even when all three sectors
-are isospectral, because their three pairwise co-diagonalizations are
-mutually incompatible. This — a real, nonzero relational obstruction, not
+are isospectral **with differing eigenbases**, because their three pairwise
+co-diagonalizations are mutually incompatible. With a shared eigenbasis (or
+spectra-only input, diagonal in one common order) min E_△ equals the sum of
+the pairwise Hoffman–Wielandt bounds (E_△ = ΣB_ij) and the minimiser is a
+common sign matrix (`calculations/triangle-frustration-spectra/`). This — a real, nonzero relational obstruction, not
 a simplex — is the **Triadic Closure Law's** actual mathematical content.
 
 ## 4. The embedding orientation search algorithm

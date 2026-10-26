@@ -69,10 +69,18 @@ def ds_flow(ev, sig=SIG):
     return np.concatenate(out)
 
 
-def summarize(ds, tol=0.05):
-    i = int(np.argmax(ds)); pk = ds[i]
-    near = np.where(ds >= (1 - tol) * pk)[0]
-    return pk, SIG[i], SIG[near[0]], SIG[near[-1]]
+def plateaus(ds, gmax=0.05, floor=0.2):
+    """amended metric (after run a): local minima of |d d_s/d ln σ| past the UV peak,
+    with d_s > floor and |slope| < gmax. Returns [(σ, d_s, |slope|), ...]."""
+    g = np.abs(np.gradient(ds, LNS)); i0 = int(np.argmax(ds)); out = []
+    for j in range(i0 + 1, len(ds) - 1):
+        if ds[j] > floor and g[j] < gmax and g[j] <= g[j - 1] and g[j] < g[j + 1]:
+            out.append((float(SIG[j]), float(ds[j]), float(g[j])))
+    return out
+
+
+def pstr(pl):
+    return "; ".join(f"{d:.4f} @σ={s:.3g}" for s, d, _ in pl) if pl else "none"
 
 
 def fall_through(ds, level):
@@ -174,9 +182,9 @@ g4 = []
 for name, specs, d in [("ring 20000", [ring_spec(20000)], 1),
                        ("2-torus 2000²", [ring_spec(2000)] * 2, 2),
                        ("3-torus 2000³", [ring_spec(2000)] * 3, 3)]:
-    pk, _, a, b = summarize(ds_product(specs), tol=0.02)
-    g4.append(abs(pk - d) < 0.05)
-    print(f" G4 {name:14s}: peak d_s = {pk:.4f} (expect {d}); within 2% of peak for σ in [{a:.3g}, {b:.3g}]")
+    ds = ds_product(specs); pk = float(ds.max()); pl = plateaus(ds)
+    g4.append(len(pl) == 1 and abs(pl[0][1] - d) < 0.01)
+    print(f" G4 {name:14s}: UV bump peak {pk:.4f}; plateau(s): {pstr(pl)} (expect one, = {d})")
 gates["G4"] = all(g4); print(f"    -> {'PASS' if gates['G4'] else 'FAIL'}")
 
 # G5 hypercube closed form (30030 = 2·3·5·7·11·13)
@@ -186,18 +194,18 @@ e5 = float(np.max(np.abs(lpH - lpc)))
 gates["G5"] = e5 < 1e-10
 print(f" G5 Hasse(30030) = Q6: max|lnP - 6 ln((1+e^(-2σ))/2)| = {e5:.1e}  -> {'PASS' if gates['G5'] else 'FAIL'}")
 
-# G6 Sierpinski gasket: slope over exactly four log-periods (period ln 5 in σ)
-Ag = sierpinski(7); evG = laplacian_eigs(Ag)
+# G6 Sierpinski gasket: slope over exactly four log-periods (period ln 5 in σ).
+# Amended after run a: zero mode subtracted (P~ = P - 1/V), σ0 = 5, levels 7 and 8, gate on 8.
 dsg_exact = 2 * log(3) / log(5)
-res6 = []
-for s0 in (2.0, 5.0, 10.0):
-    s = np.array([s0, s0 * 5**4])
-    lp = logP(evG, s)
-    res6.append(-2 * (lp[1] - lp[0]) / (4 * log(5)))
-gates["G6"] = abs(res6[1] - dsg_exact) < 0.05
-print(f" G6 Sierpinski level 7 (V={Ag.shape[0]}): 4-period slope d_s from σ0=2,5,10: "
-      + ", ".join(f"{v:.4f}" for v in res6) + f"; exact 2ln3/ln5 = {dsg_exact:.4f}"
-      f"  -> {'PASS' if gates['G6'] else 'FAIL'} (gate on σ0=5)")
+res6 = {}
+for lev in (7, 8):
+    Ag = sierpinski(lev); evG = laplacian_eigs(Ag); V = len(evG)
+    s = np.array([5.0, 5.0 * 5**4])
+    Pt = np.exp(logP(evG, s)) - 1.0 / V
+    res6[lev] = -2 * (log(Pt[1]) - log(Pt[0])) / (4 * log(5))
+    print(f" G6 Sierpinski level {lev} (V={V}): 4-period slope of P~ from σ0=5: d_s = {res6[lev]:.4f}")
+gates["G6"] = abs(res6[8] - dsg_exact) < 0.05
+print(f"    exact 2ln3/ln5 = {dsg_exact:.4f}  -> {'PASS' if gates['G6'] else 'FAIL'} (gate on level 8)")
 
 # G7 divisor Hasse graph == grid ∏ P_{a+1} spectrum
 g7 = []
@@ -216,10 +224,10 @@ if not allpass:
 
 # ---------------------------------------------------------------- P1
 print(); print("=" * 76); print(" P1  ℤ_N cycle graphs (each N its own cycle context)"); print("=" * 76)
-print(f" {'N':>6} {'factorization':>16} {'peak d_s':>9} {'σ_peak':>11} {'σ_peak/N²':>10} {'2%-plateau σ range':>24}")
+print(f" {'N':>6} {'factorization':>16} {'UV bump':>8} {'σ(d_s=0.5)':>11} {'/N²':>8}  plateau(s)")
 for n in (12, 60, 359, 360, 361, 2520, 30030):
-    pk, sp, a, b = summarize(ds_flow(ring_spec(n)), tol=0.02)
-    print(f" {n:>6} {fstr(n):>16} {pk:9.4f} {sp:11.4g} {sp / n**2:10.4g}   [{a:.3g}, {b:.3g}]")
+    ds = ds_flow(ring_spec(n)); s05 = fall_through(ds, 0.5)
+    print(f" {n:>6} {fstr(n):>16} {ds.max():8.4f} {s05:11.4g} {s05 / n**2:8.4f}  {pstr(plateaus(ds))}")
 d359, d360, d361 = (ds_flow(ring_spec(n)) for n in (359, 360, 361))
 print(f" arithmetic test: max|d_360 - (d_359+d_361)/2| = {np.max(np.abs(d360 - (d359 + d361) / 2)):.2e}"
       f"   vs   max|d_359 - d_361| = {np.max(np.abs(d359 - d361)):.2e}")
@@ -237,16 +245,15 @@ cases = [("64", {2: 6}), ("360", {2: 3, 3: 2, 5: 1}), ("2520", {2: 3, 3: 2, 5: 1
          ("2^200·3", {2: 200, 3: 1}), ("2^20·3^20·5^20", {2: 20, 3: 20, 5: 20}),
          ("2^200·3^200·5^200", {2: 200, 3: 200, 5: 200}), ("2^200·3^200·5^2", {2: 200, 3: 200, 5: 2}),
          ("2^6·3^6·5^6·7^6", {2: 6, 3: 6, 5: 6, 7: 6})]
-print(f" {'N':>18} {'ω':>2} {'extents a_i+1':>18} {'peak d_s':>9} {'σ_peak':>10} {'5%-plateau σ range':>22}")
-p2 = {}
+print(f" {'N':>18} {'ω':>2} {'extents a_i+1':>18} {'UV bump':>8}  plateau(s)")
 for name, f in cases:
     exps = list(f.values())
     ds = ds_product([path_spec(a + 1) for a in exps])
-    pk, sp, a, b = summarize(ds); p2[name] = (len(exps), pk)
-    print(f" {name:>18} {len(exps):>2} {str(tuple(a + 1 for a in exps)):>18} {pk:9.4f} {sp:10.4g}   [{a:.3g}, {b:.3g}]")
-x = np.linspace(1e-3, 5, 200001); c = float(np.max(2 * x / (1 + np.exp(2 * x))))
-print(f" closed form for Q_n (all exponents 1): peak d_s = n · max_x 2x/(1+e^(2x)) = n · {c:.4f}")
-print(f"   n = 6 (30030): {6 * c:.4f}  (compare row above)")
+    print(f" {name:>18} {len(exps):>2} {str(tuple(a + 1 for a in exps)):>18} {ds.max():8.4f}  {pstr(plateaus(ds))}")
+# fixed after run b: d_s = 2σ·d(-lnP)/dσ = n·4σ/(1+e^(2σ)) (run b printed 2x, a factor 2 low)
+x = np.linspace(1e-3, 5, 200001); c = float(np.max(4 * x / (1 + np.exp(2 * x))))
+print(f" closed form for Q_n (all exponents 1): peak d_s = n · max_x 4x/(1+e^(2x)) = n · {c:.4f}")
+print(f"   n = 6 (30030): {6 * c:.4f}  (compare the UV bump in the 30030 row)")
 
 # flow profile for two ω=2 cases and one ω=3 case
 print("\n flow d_s(σ) at selected σ (shows plateaus/crossovers):")
@@ -263,16 +270,16 @@ print(); print("=" * 76); print(" P3  products ℤ_a × ℤ_b, a ≫ b (2D -> 1D
 a = 20000
 bs = [20, 40, 80, 160, 320]
 print(f" a = {a}")
-print(f" {'b':>5} {'peak d_s':>9} {'σ_x (d_s=1.5)':>14} {'σ_x/b²':>8} {'d_s at √(b²·a²)':>16} {'σ (d_s=0.5)':>12} {'/a²':>8}")
+print(f" {'b':>5} {'UV bump':>8} {'σ_x (d_s=1.5)':>14} {'σ_x/b²':>8} {'d_s at σ=ab':>12} {'σ (d_s=0.5)':>12} {'/a²':>8}  plateau(s)")
 sx = []
 for b in bs:
     ds = ds_product([ring_spec(a), ring_spec(b)])
     pk = float(ds.max()); s15 = fall_through(ds, 1.5); s05 = fall_through(ds, 0.5); sx.append(s15)
     mid = float(np.interp(np.log(a * b), LNS, ds))
-    print(f" {b:>5} {pk:9.4f} {s15:14.5g} {s15 / b**2:8.4f} {mid:16.4f} {s05:12.5g} {s05 / a**2:8.4f}")
+    print(f" {b:>5} {pk:8.4f} {s15:14.5g} {s15 / b**2:8.4f} {mid:12.4f} {s05:12.5g} {s05 / a**2:8.4f}  {pstr(plateaus(ds))}")
 slope = float(np.polyfit(np.log(bs), np.log(sx), 1)[0])
 print(f" fitted slope d ln σ_x / d ln b = {slope:.4f}  (predicted 2; refuted outside [1.9, 2.1])")
 ds = ds_product([ring_spec(360), ring_spec(12)])
-print(f" named instance ℤ_360 × ℤ_12: peak d_s = {ds.max():.4f}, σ_x(1.5) = {fall_through(ds, 1.5):.4g}, "
-      f"σ(0.5) = {fall_through(ds, 0.5):.4g}")
+print(f" named instance ℤ_360 × ℤ_12: UV bump = {ds.max():.4f}, σ_x(1.5) = {fall_through(ds, 1.5):.4g}, "
+      f"σ(0.5) = {fall_through(ds, 0.5):.4g}, plateau(s): {pstr(plateaus(ds))}")
 print("done.")

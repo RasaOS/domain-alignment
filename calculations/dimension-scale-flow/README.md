@@ -6,15 +6,15 @@ date: 2026-10-25
 logged: 2026-10-25
 session: crew/scale-and-universality-bridge-d25f (calculator-2, item #4, request R1)
 authors: [CKR (direction), Claude (implementation)]
-status: pre-registered (record filled after the run)
+status: complete
 version-context: "v0.27.1 (run) → no canon change"
 scripts: [dimension_scale_flow.py]
-runs: []
+runs: [run-2026-10-25-a.txt, run-2026-10-25-b.txt, run-2026-10-25-c.txt]
 requires: [python3, numpy]
-ground-truth: [TBD after run]
-verdict: "TBD after run"
+ground-truth: ["G1 reused spectral-dimension estimator: ring360 1.0772, 4-torus 4.0155 (capture 1.08, 4.02)", "G2 ring4000 vs closed form e^(-2σ)I0(2σ): max rel err 4.27e-13", "G3 product theorem P_GxH = P_G P_H on torus 20x18: 1.2e-14", "G4 (amended) plateaus ring/2-torus/3-torus = 1.0000/2.0000/3.0000", "G5 Hasse(30030) = Q6 closed form: 1.8e-15", "G6 (amended) Sierpinski level 8: 1.4049 vs 2ln3/ln5 = 1.3652 (pass, marginal; level 7 1.4932)", "G7 divisor Hasse graph spectrum = grid ∏P_(a_i+1) for N=64,360,2520,30030: <=1.2e-14"]
+verdict: "The flow follows the graph's shape, not the arithmetic of N. ℤ_N cycles: one plateau d_s = 1 for every N, ending at σ ≈ 0.0796·N², with no dependence on the factorization (360 is no outlier against 359 and 361). Divisor lattices: the plateaus count the LONG exponent axes (a_i+1 ≫ 1), not ω(N); every actual canon modulus (360, 2520, 30030) is too small to have any plateau, only a UV bump below ω, and d_s ≈ 0 by σ = 10. ℤ_a × ℤ_b: plateau 2 then plateau 1, with the crossover at σ_x ∝ b² (fitted slope 1.9960)."
 canon: ["calculations/spectral-dimension/ (estimator reused, not copied)", "content/framework/selection-rule.md (sub-cycle sectors; ℤ_N context)", "content/PHILOSOPHY.md (scale is forever relative)"]
-register: TBD after run
+register: rigorous (all seven gates pass in runs b/c; G4 and G6 amended after run a, with reasons recorded before run b)
 ---
 
 # Does the dimension read off a canon structure flow with scale?
@@ -126,3 +126,122 @@ G3, G5, G7 and failed two gates. It stopped before any novel number.
   σ₀ = 5, and run level 7 and level 8. The gate is on level 8, within
   0.05 of 2 ln 3 / ln 5. If it still fails, the gasket control is
   reported as unusable at this size and nothing rests on it.
+
+## Method
+
+The script `dimension_scale_flow.py` loads the builders and the window
+estimator from `spectral-dimension/spectral_dimension.py`, taking only
+their def/import statements via `ast` (reuse, not a copy). It computes
+d_s(σ) = 2σ⟨λ⟩_σ exactly from Laplacian spectra on a grid of 3000 σ
+values from 10⁻³ to 10¹⁰. Large graphs use analytic spectra. A ring has
+λ_k = 2 − 2cos(2πk/n) ("lambda sub k equals two minus two cosine of two
+pi k over n"). A path has λ_k = 2 − 2cos(πk/n). Products use
+d_s(G × H) = d_s(G) + d_s(H), validated by G3. Divisor lattices use the
+grid ∏ P_{aᵢ+1} ("the product over i of the path with aᵢ + 1 vertices"),
+validated against a Hasse graph built directly from the divisors (G7).
+The crossover σ_× is where d_s falls through 1.5, log-interpolated. A
+plateau uses the amended metric above.
+
+## Ground truth & validation
+
+Run b and run c: all seven gates pass (numbers in the frontmatter and
+the capture). Run a failed G4 and G6. G4 was a pre-registration error,
+since the infinite lattice's exact curve overshoots to 1.2178 per
+dimension near σ ≈ 1. G6 failed on finite size. Both amendments were
+committed (67e507c) before run b. G6 passes on level 8 by 0.040 out of
+the 0.05 allowed, approaching the target from above (level 7: 1.4932,
+level 8: 1.4049). That is a marginal pass, and no result rests on the
+gasket. Run c fixes one printed line from run b: the hand-derived Q_n
+peak formula used 2x where it should be 4x. The fixed closed form gives
+6 × 0.5569 = 3.3416, which equals the measured 30030 bump. Nothing else
+changed (diff b → c is those two lines). Quote run c.
+
+## Key results (run-2026-10-25-c.txt)
+
+**P1: ℤ_N cycles.** For N = 12, 60, 359, 360, 361, 2520, 30030:
+
+| N | σ(d_s = 0.5)/N² | plateau |
+|---|---|---|
+| 12 | 0.0814 | none (too small) |
+| 60 | 0.0797 | 1.0022 |
+| 359 / 360 / 361 | 0.0796 | 1.0001 |
+| 2520 | 0.0796 | 1.0000 |
+| 30030 | 0.0796 | 1.0000 |
+
+The UV bump is 1.2178 for every N. Arithmetic test:
+max|d₃₆₀ − (d₃₅₉ + d₃₆₁)/2| = 2.56e-5 against max|d₃₅₉ − d₃₆₁| = 1.05e-2
+("the largest gap between the 360 curve and the average of the 359 and
+361 curves, against the largest gap between the 359 and 361 curves").
+360 is not an outlier. **P1 holds.**
+
+**P2: divisor lattices.**
+
+| N | ω | extents aᵢ+1 | UV bump | plateau |
+|---|---|---|---|---|
+| 64 | 1 | 7 | 0.9746 | none |
+| 360 | 3 | 4,3,2 | 2.1374 | none |
+| 2520 | 4 | 4,3,2,2 | 2.6904 | none |
+| 30030 | 6 | 2⁶ | 3.3416 | none |
+| 2·3 | 2 | 2,2 | 1.1139 | none |
+| 2³·3² | 2 | 4,3 | 1.5892 | none |
+| 2²⁰⁰·3²⁰⁰ | 2 | 201,201 | 2.4152 | 1.9432 |
+| 2²⁰⁰·3 | 2 | 201,2 | 1.7494 | 0.9716 |
+| 2²⁰⁰·3²⁰⁰·5² | 3 | 201,201,3 | 3.1633 | 1.9427 |
+| 2²⁰⁰·3²⁰⁰·5²⁰⁰ | 3 | 201,201,201 | 3.6228 | none (d_s 2.958 at σ = 10, still falling) |
+
+360 has d_s = 0.034 at σ = 10, and 30030 has 0.000. **P2 holds:** at
+fixed ω = 3, 2²⁰⁰·3²⁰⁰·5² gives the same ≈ 1.94 plateau as the ω = 2
+case 2²⁰⁰·3²⁰⁰, and 2²⁰⁰·3 (ω = 2) gives ≈ 0.97.
+
+**P3: ℤ₂₀₀₀₀ × ℤ_b, b = 20…320.** There are two plateaus, 2.03 → 2.0002
+(sharpening as b grows) and then 1.0000. σ_×/b² goes 0.0806 → 0.0796.
+The fitted slope d ln σ_× / d ln b ("the derivative of the log of sigma-cross with respect to the log of b") is **1.9960** (window [1.9, 2.1]). So σ_× ∝ b² ("sigma-cross is proportional to b squared").
+The 1 → 0 fall sits at σ/a² = 0.0796. **P3 holds.** Named instance
+ℤ₃₆₀ × ℤ₁₂: σ_× = 11.86, then a 1D plateau 1.0001, then 0 at
+σ = 1.031e4.
+
+## Interpretation
+
+**What the numbers show.** A spectral dimension read from these
+structures depends on the scale you probe at. It is a property of the
+graph's *shape* (how many directions are long, and how long), read
+through the diffusion length √σ ("root sigma"). The only arithmetic
+input that survives is the per-axis lengths. For ℤ_N that is N itself,
+entering only as N². For a divisor lattice it is the exponents aᵢ + 1.
+The number ω(N) is only a ceiling: it equals the count of axes, long or
+short. Every crossover sits at σ ≈ 0.0796 × (axis length)², the same
+constant for rings of all sizes and for the short side of a product.
+That is diffusion: you see one dimension fewer once √σ exceeds the
+short side. On the actual canon moduli (360, 2520, 30030) the divisor
+lattice never shows a plateau. "Its dimension is ω(N)" holds only as
+the embedding count of `spectral-dimension/`, not as a measured
+spectral dimension at any scale.
+
+**What they do not show.** They do not show any canon-specific scale
+structure. The behaviour is generic to lattices and product graphs.
+This is the textbook dimensional-reduction-by-compactification picture
+(a Kaluza-Klein-like small axis). It is not evidence for or against the
+scale-relativity tenet, which has no equation to test. They do not test
+the sub-cycle sectors V_m or any selection rule, since no projector was
+applied. They do not show where 0.0796 comes from analytically: the
+script does not derive that constant, so no closed form is claimed for
+it. The gasket gate is marginal, and nothing here uses it.
+
+## Canon disposition
+
+None. No `content/` change, no version bump. One point for the lead
+(not applied): `spectral-dimension/` gives "divisor lattice 360 →
+d_s 2.95" from its middle window with the zero mode dropped. This
+topic's flow, with the zero mode kept, shows no plateau for 360. The
+two agree on the embedding theorem and differ on what "spectral
+dimension" means at that size. The record is not superseded, but any
+canon text quoting d_s ≈ 3 for 360 as a measured dimension should cite
+both.
+
+## Reproduce
+
+```
+pip install -r calculations/requirements.txt
+python3 calculations/dimension-scale-flow/dimension_scale_flow.py
+```
+(about 3 minutes; the level-8 gasket eigensolve dominates)

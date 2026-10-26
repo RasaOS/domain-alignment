@@ -94,3 +94,35 @@ imported and re-run unchanged as the reuse check.
 **What would count as a canon-relevant surprise:** any structure whose
 d_s plateau depends on the arithmetic of N (ω, the exponents as numbers
 rather than lengths, divisibility) beyond what the graph's shape gives.
+
+## Gate amendment after run a (written before run b)
+
+Run a (`run-2026-10-25-a.txt`, script at commit 4da715f) passed G1, G2,
+G3, G5, G7 and failed two gates. It stopped before any novel number.
+
+- **G4 failed because the pre-registration was wrong, not the solver.**
+  On the infinite chain the flow is exactly
+  d_s(σ) = 4σ (1 − I₁(2σ)/I₀(2σ)) ("d sub s of sigma equals four sigma
+  times one minus the ratio of I-one of two sigma to I-zero of two
+  sigma", I₁ being the modified Bessel function of order one). That
+  curve rises above 1 near σ ≈ 1 and settles onto 1 from above. G2
+  already matched P to the closed form to 4e-13, so the run-a peak of
+  1.2178 belongs to the exact curve. Because d_s adds over product
+  factors, the 2- and 3-torus peaks (2.4356, 3.6533) are 2× and 3× that
+  bump. So the **peak is a lattice UV bump, not the plateau.**
+  Amended metric (used for G4 and P1–P3): a **plateau** is a local
+  minimum of |d d_s / d ln σ| ("the size of the derivative of d_s with
+  respect to ln sigma") after the peak, with d_s > 0.2 and
+  |d d_s / d ln σ| < 0.05. Its value is d_s at that point. Amended G4:
+  the plateau value is within 0.01 of 1, 2, 3 for the ring 20000, the
+  2-torus 2000² and the 3-torus 2000³. P2's "peak tracks…" becomes
+  "plateau(s) track…". Peaks are still printed, labelled as the UV bump.
+- **G6 failed on finite size.** The level-7 slope drifts with the window
+  start (σ₀ = 2, 5, 10 → 1.329, 1.289, 1.245), the signature of the
+  kept zero mode 1/V flattening P inside the window. Amended G6, fixed
+  before seeing any new number: subtract the zero mode
+  (P̃ = P − 1/V, "P-tilde equals P minus one over V", the
+  `spectral-dimension/` convention), keep the 4-period slope from
+  σ₀ = 5, and run level 7 and level 8. The gate is on level 8, within
+  0.05 of 2 ln 3 / ln 5. If it still fails, the gasket control is
+  reported as unusable at this size and nothing rests on it.

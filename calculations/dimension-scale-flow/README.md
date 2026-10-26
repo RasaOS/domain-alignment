@@ -8,8 +8,8 @@ session: crew/scale-and-universality-bridge-d25f (calculator-2, item #4, request
 authors: [CKR (direction), Claude (implementation)]
 status: complete
 version-context: "v0.27.1 (run) → no canon change"
-scripts: [dimension_scale_flow.py]
-runs: [run-2026-10-25-a.txt, run-2026-10-25-b.txt, run-2026-10-25-c.txt]
+scripts: [dimension_scale_flow.py, validate_flow_images.py]
+runs: [run-2026-10-25-a.txt, run-2026-10-25-b.txt, run-2026-10-25-c.txt, run-2026-10-25-validate.txt]
 requires: [python3, numpy]
 ground-truth: ["G1 reused spectral-dimension estimator: ring360 1.0772, 4-torus 4.0155 (capture 1.08, 4.02)", "G2 ring4000 vs closed form e^(-2σ)I0(2σ): max rel err 4.27e-13", "G3 product theorem P_GxH = P_G P_H on torus 20x18: 1.2e-14", "G4 (amended) plateaus ring/2-torus/3-torus = 1.0000/2.0000/3.0000", "G5 Hasse(30030) = Q6 closed form: 1.8e-15", "G6 (amended) Sierpinski level 8: 1.4049 vs 2ln3/ln5 = 1.3652 (pass, marginal; level 7 1.4932)", "G7 divisor Hasse graph spectrum = grid ∏P_(a_i+1) for N=64,360,2520,30030: <=1.2e-14"]
 verdict: "The flow follows the graph's shape, not the arithmetic of N. ℤ_N cycles: one plateau d_s = 1 for every N, ending at σ ≈ 0.0796·N², with no dependence on the factorization (360 is no outlier against 359 and 361). Divisor lattices: the plateaus count the LONG exponent axes (a_i+1 ≫ 1), not ω(N); every actual canon modulus (360, 2520, 30030) is too small to have any plateau, only a UV bump below ω, and d_s ≈ 0 by σ = 10. ℤ_a × ℤ_b: plateau 2 then plateau 1, with the crossover at σ_x ∝ b² (fitted slope 1.9960)."
@@ -226,6 +226,45 @@ the sub-cycle sectors V_m or any selection rule, since no projector was
 applied. They do not show where 0.0796 comes from analytically: the
 script does not derive that constant, so no closed form is claimed for
 it. The gasket gate is marginal, and nothing here uses it.
+
+## Independent reproduction
+
+Validator (crew item #6), `validate_flow_images.py`, capture
+`run-2026-10-25-validate.txt`. Different route: no Laplacian eigenvalues in
+the results. P(σ) is built from the infinite-chain heat kernel
+K(z, σ) = e^{−2σ} I_z(2σ) ("K of z and sigma equals e to the minus two sigma
+times I-sub-z of two sigma") by the method of images: ring
+P = Σ_j K(jn) ("the sum over j of K at j times n"); path
+P = Σ_j K(2nj) + (1 − e^{−4σ})/(2n) ("plus one minus e to the minus four
+sigma, over two n", the reflected images summed in closed form); d_s from
+the analytic derivative of K, products by additivity. Gates against dense
+eigensolves of adjacency-built graphs (rings 12–2000, paths 2–201, Hasse
+graphs of 360, 2520, 30030 built from their divisors) and the Q₆ closed
+form all pass. Two things were found and fixed before the captured
+execution, both recorded in the script header: (1) the image route's
+derivative loses digits by cancellation, residue ≈ 1.1e-12·σ, so the gate
+tolerance is 1e-4 (the record quotes d_s to 4 decimals) and the capture
+prints the roundoff bound at each read point (worst 7.5e-5, ring 30030 at
+σ(0.5)); (2) scipy's `ive` returns nan at very large argument (seen near 2σ ≈ 1e9 in a diagnostic, not captured), so the grid
+stops at σ = 5e8. That is above every number read here.
+
+Tolerance: agreement to every printed digit of the run-c capture.
+**Match** for all compared values: P1 UV bump 1.2178, σ(0.5)/N² 0.0814 /
+0.0797 / 0.0796, plateaus 1.0022 / 1.0001 / 1.0000, arithmetic test
+2.56e-05 against 1.05e-2; P2 bumps 2.1374, 2.6904, 3.3416, 2.4152,
+1.7494, 3.1633, 3.6228, plateaus 1.9432, 0.9716, 1.9427 and "none" for
+360, 2520, 30030 and 2²⁰⁰·3²⁰⁰·5²⁰⁰, d_s at σ = 10 of 0.034 (360) and
+0.000 (30030); P3 σ_× = 32.23 … 8149.1, slope 1.9960, ℤ₃₆₀ × ℤ₁₂
+11.86 / 1.031e4 / 1.0001. One difference, in the metric and not in the
+physics: on the long d_s = 1 plateaus (rings 30030 and 20000), the
+roundoff jitter of the image route (~1e-6) makes the local-minimum rule
+fire many times. Every hit reads 1.0000, but the first hit's σ differs
+from run c (e.g. 1.53e5 against 7.72e6 for ℤ₃₀₀₃₀). The plateau
+*location* printed by that rule is therefore not robust at the 1e-6 level.
+The plateau *value* is. Not reproduced: the P2 rows 64, 6, 72, 2¹⁰·3¹⁰,
+2⁴⁰·3⁴⁰, 2⁴⁰·3, 2²⁰·3²⁰·5²⁰, 2⁶·3⁶·5⁶·7⁶ and the gasket gate. The
+calculator's own script was not re-run. The 0.0796 constant is matched,
+not derived.
 
 ## Canon disposition
 

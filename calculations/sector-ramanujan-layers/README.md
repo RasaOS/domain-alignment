@@ -8,8 +8,8 @@ session: crew/scale-and-universality-bridge-d25f (calculator, item #3, request R
 authors: [CKR (direction), Claude (implementation, crew calculator)]
 status: complete
 version-context: "v0.27.1 (run) — no canon version fed"
-scripts: [sector_ramanujan_layers.py]
-runs: [run-2026-10-25.txt]
+scripts: [sector_ramanujan_layers.py, validate_ramanujan_exact.py]
+runs: [run-2026-10-25.txt, run-2026-10-25-validate.txt]
 requires: [python3, numpy, scipy (version stamp only)]
 ground-truth: ["G1: von Sterneck closed form c_q(n) = mu(q/g) phi(q)/phi(q/g), max residue 2.1e-12 over all five N, all q | N, all n", "G2: DFT shift theorem at N = 12, m = 3: support {0,3,6,9} <=> period 4, residues <= 5.7e-15", "Vaidyanathan 2014 (IEEE TSP): dim S_q = phi(q), orthogonality, completeness (published theorems the run reproduces)"]
 verdict: "YES at all five moduli (12, 30, 60, 360, 64). Each Ramanujan layer S_q has dimension phi(q) and is the exact-period-q Fourier span; layers are mutually orthogonal (<= 1.3e-15), sum to N, satisfy Parseval (<= 1.4e-15); and every canon sector V_m = m.Z_N equals both the sum of S_q over q | N/m and the period-N/m fields (projector residues <= 2.4e-13). The canon sector ladder is the Ramanujan exact-period decomposition; the pre-v0.27.0 divisor mask D_N is not a sum of layers (it cuts 4-22 layers partially)."
@@ -190,6 +190,28 @@ and drops the rest), except the q = 1 and q = 2 layers, where φ(q) = 1.
   theorem's objects, not an independent proof.
 - The Vaidyanathan citation was given from memory; the paper was not opened
   in this item and volume/pages are unchecked.
+
+## Independent reproduction
+
+Validator (crew item #6), `validate_ramanujan_exact.py`, capture
+`run-2026-10-25-validate.txt`. Different route: no SVD, no DFT, no floating
+point in the claims. c_q(n) is computed as the integer
+Σ_{d | gcd(q,n)} μ(q/d)·d ("the sum, over d dividing the gcd of q and n, of
+mu of q over d, times d"), gated against the defining exponential sum
+(2.085e-12). The projector onto S_q is taken as the circulant
+P_q[i,j] = c_q(i−j)/N ("P sub q, entry i j, equals c sub q of i minus j,
+over N"), so every claim becomes an exact integer identity on circulant
+kernels. Result at N = 12, 30, 60, 360, 64: P_q idempotent with trace φ(q),
+P_q P_r = 0 for q ≠ r, Σ_q P_q = I, Parseval on random integer fields,
+N·P_{V_m} = Σ_{q|N/m} N·P_q and P_{V_m} = the period-(N/m) averaging
+projector, all hold **exactly** (integer equality, every m | N). The
+wrong-ladder control differs at 6/6, 8/8, 12/12, 24/24 and 6/7 m, the same
+counts as the record. Gate N = 12, m = 3 passes exactly (DFT-built
+projector residue 3.4e-16). Tolerance: exact equality for the integer
+claims (an exact identity has no float tolerance to choose); the record's
+float residues (≤ 2.4e-13) are consistent with zero. **Match.** Not
+re-checked here: the D_N partial-cut control and the S_q = exact-period
+Fourier-span residue column. The calculator's own script was not re-run.
 
 ## Canon disposition
 

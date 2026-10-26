@@ -11,10 +11,10 @@ version-context: "v0.27.1 (run) — no canon version fed"
 scripts: [sector_ramanujan_layers.py, validate_ramanujan_exact.py]
 runs: [run-2026-10-25.txt, run-2026-10-25-validate.txt]
 requires: [python3, numpy, scipy (version stamp only)]
-ground-truth: ["G1: von Sterneck closed form c_q(n) = mu(q/g) phi(q)/phi(q/g), max residue 2.1e-12 over all five N, all q | N, all n", "G2: DFT shift theorem at N = 12, m = 3: support {0,3,6,9} <=> period 4, residues <= 5.7e-15", "Vaidyanathan 2014 (IEEE TSP): dim S_q = phi(q), orthogonality, completeness (published theorems the run reproduces)"]
+ground-truth: ["G1: von Sterneck closed form c_q(n) = mu(q/g) phi(q)/phi(q/g), max residue 2.1e-12 over all five N, all q | N, all n", "G2: DFT shift theorem at N = 12, m = 3: support {0,3,6,9} <=> period 4, residues <= 5.7e-15", "elementary proof (item #9): ord(k) = N/gcd(k,N), so m | k <=> ord(k) | N/m, giving V_m = (+)_{q|N/m} S_q and dim S_q = phi(q) for every N; the run is a numerical code check of this identity"]
 verdict: "YES at all five moduli (12, 30, 60, 360, 64). Each Ramanujan layer S_q has dimension phi(q) and is the exact-period-q Fourier span; layers are mutually orthogonal (<= 1.3e-15), sum to N, satisfy Parseval (<= 1.4e-15); and every canon sector V_m = m.Z_N equals both the sum of S_q over q | N/m and the period-N/m fields (projector residues <= 2.4e-13). The canon sector ladder is the Ramanujan exact-period decomposition; the pre-v0.27.0 divisor mask D_N is not a sum of layers (it cuts 4-22 layers partially)."
-canon: ["mainstream counterpart: P. P. Vaidyanathan, Ramanujan sums in the context of signal processing, Part I: Fundamentals, IEEE Trans. Signal Processing, 2014 (cited from memory, not opened in this item)", "content/framework/selection-rule.md §3 (V_m = m·ℤ_N, lines 96-135) — drew from", "content/framework/harmonic-law.md (sub-cycle correction v0.27.0) — drew from"]
-register: rigorous (numerical verification of known theorems applied to the canon sector definition; gates passed)
+canon: ["mainstream counterpart (UNVERIFIED, content not opened): P. P. Vaidyanathan, Ramanujan sums in the context of signal processing, Part I: Fundamentals, IEEE Trans. Signal Processing 62(16), 2014, from p. 4113 (IEEE Xplore doc 6839014; bibliographic record found by web search in item #9, full text and theorem numbers not opened). Removed from ground-truth.", "content/framework/selection-rule.md §3 (V_m = m·ℤ_N, lines 96-135) — drew from", "content/framework/harmonic-law.md (sub-cycle correction v0.27.0) — drew from"]
+register: rigorous · standard (elementary), numerically confirmed (the identity has a two-line proof for every N; the run checks code against it; not a structural discovery)
 ---
 
 # Is the canon V_m sector ladder the Ramanujan exact-period decomposition of ℤ_N?
@@ -155,6 +155,23 @@ fails the wrong ladder at every other m.
 
 ## Interpretation
 
+**The identity is elementary (added in item #9, per `files/R1-adversary.md`
+obj 3).** S_q is the span of the Fourier modes k whose order in ℤ_N is q,
+where
+
+    ord(k) = N / gcd(k, N)
+
+"ord of k (the order of k in ℤ_N) equals N over the gcd (greatest common
+divisor) of k and N." Then m | k ⇔ (N/m)·k ≡ 0 (mod N) ⇔ ord(k) | N/m ("m
+divides k, if and only if N over m times k is congruent to zero modulo N,
+if and only if the order of k divides N over m"). So V_m = ⊕_{q | N/m} S_q
+holds for every N. ℤ_N has exactly φ(q) elements of order q, so dim S_q =
+φ(q). Orthogonality is the orthogonality of the DFT exponentials. The
+five-modulus run therefore checks a tautology of the definitions: it is a
+numerical code check, not evidence. Nobody should quote it as "canon V_m =
+Ramanujan layers verified" as if that were news. The controls only show
+that a wrong formula fails.
+
 **What the numbers show.** At all five moduli, to machine precision:
 
 V_m = ⊕_{q | N/m} S_q,  dim S_q = φ(q),  ℂ^N = ⊕_{q | N} S_q.
@@ -185,11 +202,14 @@ and drops the rest), except the q = 1 and q = 2 layers, where φ(q) = 1.
   symmetry ([P,H] = 0), as canon says.
 - It does not test the Ramanujan *filter-bank* or period-estimation claims
   in the signal-processing literature, only the subspace decomposition.
-- Five moduli are a sample, not a proof. The general statement is a
-  published theorem; the run is a check that the canon objects are the
-  theorem's objects, not an independent proof.
-- The Vaidyanathan citation was given from memory; the paper was not opened
-  in this item and volume/pages are unchecked.
+- Five moduli are a sample, not a proof. The proof is the two lines
+  above, for every N. The run confirms that the code implements them.
+- The Vaidyanathan citation is **UNVERIFIED**. A web search in item #9
+  found the bibliographic record: IEEE Trans. Signal Processing 62(16),
+  2014, starting p. 4113, IEEE Xplore 6839014. The full text was not
+  opened, so its theorem numbers and its exact statements of dim = φ(q),
+  orthogonality and completeness are unchecked. The citation is out of
+  `ground-truth:`, and the elementary proof replaces it there.
 
 ## Independent reproduction
 
@@ -217,8 +237,12 @@ Fourier-span residue column. The calculator's own script was not re-run.
 
 No canon change. Candidate for the lead, not applied: selection-rule.md §3
 (or vocabulary.md's translation table) could name "Ramanujan subspace /
-exact-period decomposition (Vaidyanathan 2014)" as the standard counterpart
-of the sector ladder. That is a canon edit and needs Chazz's ruling.
+exact-period decomposition" as the standard counterpart of the sector
+ladder. That is a canon edit and needs Chazz's ruling. It must not carry
+the Vaidyanathan citation until someone opens the paper and records the
+exact theorem. The elementary proof above stands without it. Canon
+already concedes that the ladder is standard commensurability physics
+(harmonic-law.md:53-58), so this would be a naming, not a finding.
 
 ## Reproduce
 

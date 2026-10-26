@@ -12,7 +12,7 @@ scripts: [kepler_coulomb_so4.py]
 runs: [run-2026-10-25.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["LRL conservation at eps = 0 (drift shrinks 1e3x with rtol 1e-9 -> 1e-12; tight max |dA|/|A| <= 1.3e-8)", "independent apsidal-angle quadrature vs ODE periapsis events: <= 2e-11 rad", "near-circular Bertrand rate 2pi(1/sqrt(1-eps)-1): quadrature at e = 0.01 differs by O(e^2) only", "Bertrand theorem: psi independent of e only for nu = -2 (pi) and nu = 1 (pi/2)", "Kepler Fourier ratio beta = (1-sqrt(1-e^2))/e to <= 1.4e-8; spring odd harmonics <= 1.3e-14", "near-circular Omega/kappa = 1/sqrt(4-d) to <= 1.5e-5", "so(4) brackets, L.A' = 0, Casimir n^2-1, dim n^2 (j = 0..3) to <= 7e-15", "hydrogen E_n = -1/(2n^2) and n^2 degeneracy, n = 1..4, finite differences to <= 6.3e-6"]
-verdict: "ALL EIGHT GATES PASS. LRL is conserved at eps = 0 (drift is integrator error, shrinking with tolerance); the periapsis advances per radial period exactly as the apsidal quadrature gives, reducing to 2pi(1/sqrt(1-eps)-1) at small e; only nu = -2 and nu = +1 have an e-independent apsidal angle (Bertrand); the two closed families put r(phi) in the q.Z sector with Omega/kappa = 1/q (Kepler q = 1, every harmonic, ratio beta; spring q = 2, odd harmonics <= 1.3e-14); a Gauss-law force 1/r^(d-1) has Omega/kappa = 1/sqrt(4-d) and loses stable circular orbits at d >= 4 (d = 4 marginal, linear drift; d = 4.5 escapes); SO(4) gives dim n^2 and E_n = -1/(2n^2), confirmed by the finite-difference spectrum. No proposal-1.8 or gap-6.2 refutation found within the scan."
+verdict: "ALL EIGHT GATES PASS. LRL is conserved at eps = 0 (drift is integrator error, shrinking with tolerance); the periapsis advances per radial period exactly as the apsidal quadrature gives, reducing to 2pi(1/sqrt(1-eps)-1) at small e; only nu = -2 and nu = +1 have an e-independent apsidal angle (Bertrand); the two closed families put r(phi) in the q.Z sector with Omega/kappa = 1/q (Kepler q = 1, every harmonic, ratio beta; spring q = 2, odd harmonics <= 1.3e-14); a Gauss-law force 1/r^(d-1) has Omega/kappa = 1/sqrt(4-d) and loses stable circular orbits at d >= 4 (d = 4 marginal, linear drift; d = 4.5 escapes); SO(4) gives dim n^2 and E_n = -1/(2n^2), confirmed by the finite-difference spectrum. No proposal-1.8 or gap-6.2 refutation found within the scan. Fix-forward (item #9): in the sector reading Kepler is q = 1, i.e. V_1, the whole space, so the inverse-square law selects nothing; only the spring (q = 2) is non-trivial, and no Z_N context exists. The criterion [P,H] = 0 is vacuous here (every spectral projector satisfies it); the discriminating Kepler object is [A,H] = 0, which is mainstream."
 canon: ["files/R1-derivation.md §7 (the spec) and proposal 1.8 / gap 6.2 — drew from", "calculations/sector-ramanujan-layers/ — the Z_N period/support check of §7 is already logged there (cited, not repeated)", "no canon claim about orbits exists (R1-derivation §6 Q4)"]
 register: rigorous for the gates (classical mechanics with closed forms); exploratory for the sector reading of r(φ) (proposal 1.8 is not canon)
 ---
@@ -138,12 +138,42 @@ What they do not show:
   proof; Bertrand's theorem supplies the proof.
 - The GR Mercury anchor was not run.
 
+## Fix-forward (item #9, per `files/R1-adversary.md` obj 4–5)
+
+No new run. These are readings of the existing capture and of the
+definitions.
+
+- **[P,H] = 0 is vacuous for the Kepler shells.** The shell projector P_n is
+  a spectral projector of H. Every spectral projector of every Hamiltonian
+  satisfies [P_n, H] = 0 ("the commutator of P sub n and H is zero"). The
+  relation uses nothing about SO(4), the LRL vector or the accidental n²
+  degeneracy. `calculations/dirac-selection/` already found that this
+  criterion does not discriminate: on the free ring every Fourier-diagonal
+  mask satisfies it. So "shell projectors are selection rules by the canon
+  criterion" (R1-derivation 1.4) holds trivially and has no content. The
+  object that does discriminate is [A, H] = 0 ("the commutator of the LRL
+  vector A and H is zero"), which holds only for the 1/r potential. G1 and G7
+  confirm it, and it is mainstream, not canon.
+- **Proposal 1.8 selects nothing for gravity.** Kepler sits at q = 1. The
+  q·ℤ sector at q = 1 is 1·ℤ = V₁ ("V sub one"), every harmonic, the whole
+  space. Run G4 shows this directly: all harmonics are present, in the
+  geometric ratio β (beta). In the sector reading, then, the inverse-square
+  law is the trivial sector, and gravity's closed orbits carry no harmonic
+  selection. Bertrand allows only one non-trivial exact case, the spring at
+  q = 2. The reading lives on ℤ (a Fourier series in the orbit angle), not on
+  ℤ_N, so no context cycle exists for the projector-context rule to name.
+  Record 1.8 as a **negative result**. The bullet in Key results marked
+  "consistent, no refuting case" is correct as arithmetic, but "consistent"
+  there means "trivially, at q = 1".
+
 ## Canon disposition
 
 None. Calculations alone do not change canon. Inputs for the lead / Chazz, not
 applied: proposal 1.8 (orbit sectors) and gap 6.2 (d = 3 from closure) remain
 author questions (`files/R1-derivation.md` §6); this record gives them their
-numerical content.
+numerical content. Per the fix-forward above, 1.8 is a negative result
+(Kepler = V₁), and any EQUATIONS candidate row resting on [P_n, H] = 0 for
+Kepler shells would put a vacuous instance into canon.
 
 ## Reproduce
 

@@ -8,13 +8,13 @@ session: crew/scale-and-universality-bridge-d25f (calculator-2, item #4, request
 authors: [CKR (direction), Claude (implementation)]
 status: complete
 version-context: "v0.27.1 (run) → no canon change"
-scripts: [dimension_scale_flow.py, validate_flow_images.py]
-runs: [run-2026-10-25-a.txt, run-2026-10-25-b.txt, run-2026-10-25-c.txt, run-2026-10-25-validate.txt]
-requires: [python3, numpy]
-ground-truth: ["G1 reused spectral-dimension estimator: ring360 1.0772, 4-torus 4.0155 (capture 1.08, 4.02)", "G2 ring4000 vs closed form e^(-2σ)I0(2σ): max rel err 4.27e-13", "G3 product theorem P_GxH = P_G P_H on torus 20x18: 1.2e-14", "G4 (amended) plateaus ring/2-torus/3-torus = 1.0000/2.0000/3.0000", "G5 Hasse(30030) = Q6 closed form: 1.8e-15", "G6 (amended) Sierpinski level 8: 1.4049 vs 2ln3/ln5 = 1.3652 (pass, marginal; level 7 1.4932)", "G7 divisor Hasse graph spectrum = grid ∏P_(a_i+1) for N=64,360,2520,30030: <=1.2e-14"]
-verdict: "The flow follows the graph's shape, not the arithmetic of N. ℤ_N cycles: one plateau d_s = 1 for every N, ending at σ ≈ 0.0796·N², with no dependence on the factorization (360 is no outlier against 359 and 361). Divisor lattices: the plateaus count the LONG exponent axes (a_i+1 ≫ 1), not ω(N); every actual canon modulus (360, 2520, 30030) is too small to have any plateau, only a UV bump below ω, and d_s ≈ 0 by σ = 10. ℤ_a × ℤ_b: plateau 2 then plateau 1, with the crossover at σ_x ∝ b² (fitted slope 1.9960)."
+scripts: [dimension_scale_flow.py, validate_flow_images.py, crossover_constant.py]
+runs: [run-2026-10-25-a.txt, run-2026-10-25-b.txt, run-2026-10-25-c.txt, run-2026-10-25-validate.txt, run-2026-10-25-d.txt]
+requires: [python3, numpy, scipy (run d only)]
+ground-truth: ["G1 reused spectral-dimension estimator: ring360 1.0772, 4-torus 4.0155 (capture 1.08, 4.02)", "G2 ring4000 vs closed form e^(-2σ)I0(2σ): max rel err 4.27e-13", "G3 product theorem P_GxH = P_G P_H on torus 20x18: 1.2e-14", "G4 (amended) plateaus ring/2-torus/3-torus = 1.0000/2.0000/3.0000", "G5 Hasse(30030) = Q6 closed form: 1.8e-15", "G6 (amended) Sierpinski level 8: 1.4049 vs 2ln3/ln5 = 1.3652 (pass, marginal; level 7 1.4932)", "G7 divisor Hasse graph spectrum = grid ∏P_(a_i+1) for N=64,360,2520,30030: <=1.2e-14", "run d: exact ring crossings reproduce run c 0.0814/0.0797/0.0796 (N=12/60/360); Jacobi theta duality d_s(y)+d_s(π²/y)=1 to 3.3e-16"]
+verdict: "No arithmetic dependence found: the flow follows the graph's shape, which is generic to product graphs (product theorem), not the arithmetic of N. ℤ_N cycles: one plateau d_s = 1 for every N, with no dependence on the factorization (360 is no outlier against 359 and 361); the d_s = 1/2 crossing sits at σ/N² → 1/(4π) exactly in the large-N limit, a criterion constant fixed by the 1/2 threshold via theta self-duality (run d), not a physical constant. No actual canon modulus (360, 2520, 30030) shows any divisor-lattice plateau, only a UV bump below ω, and d_s ≈ 0 by σ = 10; plateaus appear only at 2^200-scale exponents, where they count the long exponent axes as the product theorem predicts (P2, confirmed under the metric amended after run a). ℤ_a × ℤ_b: plateau 2 then plateau 1, crossover σ_x ∝ b² (fitted slope 1.9960)."
 canon: ["calculations/spectral-dimension/ (estimator reused, not copied)", "content/framework/selection-rule.md (sub-cycle sectors; ℤ_N context)", "content/PHILOSOPHY.md (scale is forever relative)"]
-register: rigorous (all seven gates pass in runs b/c; G4 and G6 amended after run a, with reasons recorded before run b)
+register: rigorous (all seven gates pass in runs b/c; G4 and G6 amended after run a, with reasons recorded before run b; run d gate passes) · results are standard graph/heat-kernel mathematics, no canon content
 ---
 
 # Does the dimension read off a canon structure flow with scale?
@@ -156,6 +156,14 @@ peak formula used 2x where it should be 4x. The fixed closed form gives
 6 × 0.5569 = 3.3416, which equals the measured 30030 bump. Nothing else
 changed (diff b → c is those two lines). Quote run c.
 
+Run d (`crossover_constant.py`, item #9) is gated on run c: the exact
+discrete-ring crossing σ(d_s = 0.5)/N² computed by root-finding (not
+read off the grid) reproduces run c's 0.0814, 0.0797, 0.0796 at
+N = 12, 60, 360 to all four printed digits. One uncaptured trial run
+preceded it; it found the continuum root equal to π (pi) to 10 digits,
+and the duality check below was added to the script before the capture
+to test why. No threshold or gate was changed.
+
 ## Key results (run-2026-10-25-c.txt)
 
 **P1: ℤ_N cycles.** For N = 12, 60, 359, 360, 361, 2520, 30030:
@@ -189,7 +197,10 @@ max|d₃₆₀ − (d₃₅₉ + d₃₆₁)/2| = 2.56e-5 against max|d₃₅₉
 | 2²⁰⁰·3²⁰⁰·5² | 3 | 201,201,3 | 3.1633 | 1.9427 |
 | 2²⁰⁰·3²⁰⁰·5²⁰⁰ | 3 | 201,201,201 | 3.6228 | none (d_s 2.958 at σ = 10, still falling) |
 
-360 has d_s = 0.034 at σ = 10, and 30030 has 0.000. **P2 holds:** at
+360 has d_s = 0.034 at σ = 10, and 30030 has 0.000. **P2 holds, under the metric amended after run a** (the plateau
+rule replaced the pre-registered peak after run a had failed G4; the
+amendment was committed before run b, but the confirmation rests on a
+metric chosen after that failure was seen). At
 fixed ω = 3, 2²⁰⁰·3²⁰⁰·5² gives the same ≈ 1.94 plateau as the ω = 2
 case 2²⁰⁰·3²⁰⁰, and 2²⁰⁰·3 (ω = 2) gives ≈ 0.97.
 
@@ -199,6 +210,47 @@ The fitted slope d ln σ_× / d ln b ("the derivative of the log of sigma-cross 
 The 1 → 0 fall sits at σ/a² = 0.0796. **P3 holds.** Named instance
 ℤ₃₆₀ × ℤ₁₂: σ_× = 11.86, then a 1D plateau 1.0001, then 0 at
 σ = 1.031e4.
+
+**Run d: where 0.0796 comes from (run-2026-10-25-d.txt).** On a ring
+of N sites at large N, write y = 4π²σ/N² ("y equals four pi squared
+sigma over N squared"). Then
+
+    d_s(y) = 2y Σ_k k² e^{−k²y} / Σ_k e^{−k²y}
+
+"d sub s of y equals two y times the sum over k of k squared e to the
+minus k squared y, over the sum over k of e to the minus k squared y"
+(k over all integers). The theta function θ(y) = Σ_k e^{−k²y} ("theta
+of y equals the sum over k of e to the minus k squared y") obeys the
+Jacobi identity θ(y) = √(π/y) · θ(π²/y) ("theta of y equals the square
+root of pi over y times theta of pi squared over y"), which is Poisson
+summation. Taking −2y times the log-derivative of both sides gives
+
+    d_s(y) + d_s(π²/y) = 1
+
+"d sub s of y plus d sub s of pi squared over y equals one." Run d
+checks it to 3.3e-16 over y from 0.05 to 200. At the self-dual point
+y = π the two terms are equal, so d_s = 1/2 there. The root-finder
+gives y* − π = 0 ("y-star minus pi") to double precision. Hence
+
+    σ(d_s = 1/2) / N² → π / (4π²) = 1/(4π) = 0.07957747
+
+"sigma at d sub s equals one half, over N squared, tends to pi over
+four pi squared, which is one over four pi." The finite-N excess is
++1.9e-3 (N = 12), +7.3e-5 (N = 60), +2.0e-6 (N = 360). The two-mode
+approximation (only k = ±1, as in `files/R1-adversary.md` obj 6) gives
+x* = 3.1410672749, with x* − π = −5.3e-4. So the gap between x* and π
+comes from dropping the k = ±2 modes. It is not an accident, and the
+large-N constant equals 1/(4π) exactly, not just to four digits. The
+2 → 1 crossover of ℤ₂₀₀₀₀ × ℤ_b at d_s = 1.5 reduces to the ring-b
+crossing at 0.5 (b = 320: 0.079581 against 0.079580). It is the same
+constant.
+
+The constant is still a **criterion constant**. It is set by the
+threshold the record chose. The threshold scan gives σ/N² = 0.135723,
+0.105630, 0.079577, 0.059950, 0.046658 for θ = 0.10, 0.25, 0.50, 0.75,
+0.90 (θ here is the threshold value, not the theta function). The
+threshold ½ happens to be the duality-symmetric one: halfway between
+the plateau 1 and the far value 0. That is why it lands on 1/(4π).
 
 ## Interpretation
 
@@ -212,8 +264,17 @@ The number ω(N) is only a ceiling: it equals the count of axes, long or
 short. Every crossover sits at σ ≈ 0.0796 × (axis length)², the same
 constant for rings of all sizes and for the short side of a product.
 That is diffusion: you see one dimension fewer once √σ exceeds the
-short side. On the actual canon moduli (360, 2520, 30030) the divisor
-lattice never shows a plateau. "Its dimension is ω(N)" holds only as
+short side. Run d shows that "the same constant" is
+1/(4π), the theta-function self-dual point that the ½ threshold
+selects. The constant is a property of the criterion and of Poisson
+summation on a circle. It is not a property of the structure. On the actual canon moduli (360, 2520, 30030) the divisor
+lattice never shows a plateau. The "long exponent axes" plateaus are
+the product theorem applied to grids with 2²⁰⁰-scale exponents. They
+were predicted before the run, and they describe moduli the theory
+never uses. They are graph theory, not a fact about the canon. Since
+v0.27.0 the divisors index sectors, and no canon process diffuses
+between them. The usable output is the null: d_s does not see the
+arithmetic of N, and 360 is no outlier. "Its dimension is ω(N)" holds only as
 the embedding count of `spectral-dimension/`, not as a measured
 spectral dimension at any scale.
 
@@ -223,9 +284,15 @@ This is the textbook dimensional-reduction-by-compactification picture
 (a Kaluza-Klein-like small axis). It is not evidence for or against the
 scale-relativity tenet, which has no equation to test. They do not test
 the sub-cycle sectors V_m or any selection rule, since no projector was
-applied. They do not show where 0.0796 comes from analytically: the
-script does not derive that constant, so no closed form is claimed for
-it. The gasket gate is marginal, and nothing here uses it.
+applied. The constant 1/(4π) does not reach physics: it may not be
+quoted outside this topic as a scale constant of the substrate, since
+any other threshold moves it (θ = 0.25 gives 0.1056). The plateau
+*location* σ printed by the local-minimum rule is not robust. The
+validator's image route, with ~1e-6 roundoff jitter, fires the rule
+first at a different σ on long plateaus (ℤ₃₀₀₃₀: 1.53e5 against
+7.72e6). Only plateau *values* are quotable. The crossover values are
+root crossings, so this does not touch them. The gasket gate is
+marginal, and nothing here uses it.
 
 ## Independent reproduction
 
@@ -264,7 +331,7 @@ from run c (e.g. 1.53e5 against 7.72e6 for ℤ₃₀₀₃₀). The plateau
 The plateau *value* is. Not reproduced: the P2 rows 64, 6, 72, 2¹⁰·3¹⁰,
 2⁴⁰·3⁴⁰, 2⁴⁰·3, 2²⁰·3²⁰·5²⁰, 2⁶·3⁶·5⁶·7⁶ and the gasket gate. The
 calculator's own script was not re-run. The 0.0796 constant is matched,
-not derived.
+not derived there (run d derives it, see Key results).
 
 ## Canon disposition
 
@@ -282,5 +349,6 @@ both.
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/dimension-scale-flow/dimension_scale_flow.py
+python3 calculations/dimension-scale-flow/crossover_constant.py   # run d, seconds
 ```
 (about 3 minutes; the level-8 gasket eigensolve dominates)

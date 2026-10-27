@@ -6,13 +6,13 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-3, item #10, R1)
 authors: [CKR (direction), Claude (calculator-3)]
-status: complete (G3, G4; G5 decoupling is outside item #10 and not run)
+status: ongoing (G3, G4 complete; Hořava λ scan pre-registered #17; G5 decoupling not run)
 version-context: "v0.27.1 (lab provenance; no version bump)"
-scripts: [tensor_substrate_modes.py, validate_tensor_modes.py]
+scripts: [tensor_substrate_modes.py, validate_tensor_modes.py, horava_lambda_scan.py]
 runs: [run-2026-10-27.txt, run-2026-10-27-validate.txt]
 requires: [python3, sympy, numpy, scipy]
 ground-truth: [Landau–Lifshitz §22 isotropic vector dispersion (V0a); Schur commutant dimensions 1 (l=2) and 2 (l=0⊕2) (V0b); Maxwell 2 modes at ω = ck (V0c); linearized GR / massless Fierz–Pauli 2 modes at ω = ck (V0d); mode count = deg det P(ω) / 2 for linear constant-coefficient systems]
-verdict: "No local stable isotropic tensor theory gaps h = 0, ±1 while leaving h = ±2 massless (Schur; scan 0 violations in 4710 stable draws incl. general k⁴ terms). Gauge redundancy is what removes them: full spatial gauge leaves 3 modes, TT at ω = ck plus a transverse-trace scalar at ω² = −c²k² (gradient-unstable); adding the R⁽³⁾ = 0 constraint leaves exactly 2 at ω = ck (the GR count); the traceless gauge admits no 2-derivative invariant, its lowest invariant is 4-derivative (unique up to scale) and gives 2 modes at ω² = 2k⁴/I, i.e. ω ∝ k², not at c. All 28 gates pass."
+verdict: "No local stable isotropic tensor theory gaps h = 0, ±1 while leaving h = ±2 massless (Schur; scan 0 violations in 4710 stable draws incl. general k⁴ terms). Gauge redundancy (or a constraint, or a tuned zero-shear corner — fix-forward #17) is what removes them: full spatial gauge leaves 3 modes, TT at ω = ck plus a transverse-trace scalar at ω² = −c²k² (gradient-unstable); adding the R⁽³⁾ = 0 constraint leaves exactly 2 at ω = ck (the GR count); the traceless gauge admits no 2-derivative invariant, its lowest invariant is 4-derivative (unique up to scale) and gives 2 modes at ω² = 2k⁴/I, i.e. ω ∝ k², not at c. All 28 gates pass."
 canon: [none touched; spec is files/R1-derivation.md §8 (crew file, theorist item #7); nearest canon content/framework/alignment-laws.md:123-127 (Law 5 source conservation unestablished) is read, not edited]
 register: rigorous (symbolic algebra + numerical scan, validated against V0a–V0d); the identification "reoriented domains = tensor order parameter" is interpretive and not tested
 ---
@@ -135,7 +135,17 @@ What the numbers show (rigorous register, algebra validated by V0):
    parameter, h = 0 and ±1 share the h = ±2 gap (Schur, V0b; checked explicitly through k⁴). No choice
    of constitutive constants leaves only the two helicity-2 modes. A tensor substrate *as an ordinary
    medium* has three extra polarisations, all gapless when h = ±2 is.
-2. **Gauge redundancy is the only way out, and the spatial-only version is not enough — it is
+2. **Fix-forward 2026-10-27 (item #17, files/R1-adversary.md obj 6, 9):** "only way out" is too
+   strong. Within isotropic theories with all components dynamical, the ways out are gauge
+   redundancy **or** a constraint (the R⁽³⁾ multiplier below) **or** Dubovsky-type tuned corners
+   (literature-4 #14: Dubovsky §3.2, m₀ = 0, m₂ = 0 leaves only 2 massless TT, but m₂ = 0 is zero
+   shear stiffness). Lattice anisotropy (cubic: l = 2 → E + T₂) also escapes Schur at the price of
+   direction-dependent speeds (not tested here). The kinetic metric used here, Frobenius Ȧ·Ȧ, is the
+   λ = 0 member of the Hořava family KᵢⱼKⁱʲ − λK² ("K i-j K i-j minus λ (lambda) K squared"; GR's
+   DeWitt value is λ = 1); the ω² = −c²k² scalar below is the projectable-Hořava IR scalar at
+   λ = 0, a known result, not a sharpening. The λ dependence is run in the addendum
+   "Hořava λ scan". Original text follows.
+   **Gauge redundancy is the only way out, and the spatial-only version is not enough — it is
    unstable.** Step 25 (G-b) said "3 modes: h = ±2 plus one scalar". The run sharpens that: the scalar
    has ω² = −c²k², a gradient instability at every k, because the curl-curl gives the transverse trace
    the opposite sign to TT. This is the linearized form of GR's conformal-mode sign. So G-b without the
@@ -143,7 +153,7 @@ What the numbers show (rigorous register, algebra validated by V0):
 3. **Adding R⁽³⁾ = 0 removes it and gives exactly 2 modes at c** — the GR count, matching V0d. In GR
    that constraint comes from time reparametrisation (the lapse). So the route reaches GR's mode
    content only by importing both GR redundancies.
-4. **The traceless (Pretko-type) gauge gives 2 modes but not at c.** No two-derivative gauge-invariant
+4. **The traceless gauge gives 2 modes but not at c.** (Fix-forward #17, adversary obj 10: this is the Xu-type traceless/vector-charge gauge — Xu cond-mat/0602443, continuum limit in Gu–Wen 0907.1203 — not Pretko-type; Pretko 1702.07613's gauge is Aᵢⱼ → Aᵢⱼ + ∂ᵢ∂ⱼα with 5 modes. G4b is a reproduction of a known ω ∝ k² result.) No two-derivative gauge-invariant
    potential exists; the lowest is four-derivative, unique up to scale, and gives ω ∝ k². The theorist's
    conjecture holds within the class tested.
 
@@ -152,7 +162,7 @@ What the numbers do *not* show:
   gauge redundancy (gaps G8, G9, G10 for Chazz). These are inputs here, not results.
 - Where the R⁽³⁾ constraint would come from in the substrate. It was imposed by hand.
 - G4b uniqueness beyond parity-even, isotropic, local, quadratic potentials through k⁴ (k⁶ and
-  parity-odd terms not searched). I don't know whether the ω ∝ k² result is published.
+  parity-odd terms not searched). I don't know whether the ω ∝ k² result is published. (Fix-forward #17: it is — Xu 2006 soft ω ~ k²; Gu–Wen 2009 vector-constraint models.)
 - G5 (a non-conserved source radiating into h = 0, ±1) was not run; the Law 5 tie (Step 27) is untested
   here.
 - Nothing about Weinberg–Witten, preferred-frame bounds, or the ordered nematic phase.
@@ -215,3 +225,37 @@ What this does not show: the same limits as the calculator's record — the G4b 
 covers local, isotropic, parity-even quadratic potentials (now through every order, by the
 projector argument, but not parity-odd); nothing on G5, the source of R⁽³⁾, or the substrate
 identifications (G8–G10).
+
+## Addendum: Hořava λ scan (item #17, calculator-2)
+
+PRE-REGISTERED 2026-10-27, before the run. Prompted by files/R1-adversary.md obj 9 and validator-2's
+#16 note: the G4a scalar sign may hinge on the kinetic metric. Question: in the G4a setup (full
+symmetric Aᵢⱼ, spatial gauge Aᵢⱼ → Aᵢⱼ + ∂ᵢξⱼ + ∂ⱼξᵢ, shift Nᵢ, curl-curl potential), with the kinetic
+term replaced by the Hořava/DeWitt form
+
+  𝓛_kin = ½ (KᵢⱼKᵢⱼ − λ K²),  Kᵢⱼ = Ȧᵢⱼ − ∂ᵢNⱼ − ∂ⱼNᵢ,  K = Kₖₖ
+
+(read aloud: "script L kin equals one half of K i-j K i-j minus λ (lambda) K squared; K i-j equals
+A-dot i-j minus ∂-i N-j minus ∂-j N-i; K is the trace K k-k"), what are the sign of ω² and the sign
+of the kinetic coefficient of the scalar mode as functions of λ, and does the TT pair depend on λ?
+
+Method (`horava_lambda_scan.py`, sympy exact in λ, numpy check): k ∥ ẑ, 6 symmetric components
+(Frobenius-orthonormal basis), shift integrated out exactly (Schur complement over N, valid where
+the N-block is invertible), modes = generalized eigenproblem C x = ω² G_eff x on the complement of the
+gauge orbit; curl-curl sign fixed so TT has ω² = +k² (as in G4a). λ = 1, where the N-block is singular,
+is treated separately: there the longitudinal shift drops out (an extra redundancy), and the R⁽³⁾ = 0
+multiplier count is repeated.
+
+Gates:
+- **H0 (validation).** λ = 0 reproduces G4a exactly: TT ω² = k² (×2), scalar ω² = −k² (×1), 3 modes
+  (run-2026-10-27.txt and run-2026-10-27-validate.txt). Refuted otherwise.
+- **H1.** TT ω² is independent of λ (λ enters only through the trace). Refuted if it varies.
+- **H2 (the question).** Scalar ω²(λ)/k² and kinetic coefficient G_eff(λ) on the scalar, exact in λ.
+  Prediction from the literature, recalled not sourced (Blas–Pujolas–Sibiryakov 2009; Koyama–Arroja
+  2009; Sotiriou 2010, via the adversary's [memory]): ω²/k² = −(λ−1)/(3λ−1), i.e. gradient-unstable
+  for λ < 1/3 and λ > 1, ghost (negative kinetic coefficient) for 1/3 < λ < 1. **Refuted if the run's
+  rational function differs.** Reported either way; this is a reproduction of a known result, not a
+  new one.
+- **H3.** λ = 1 (DeWitt/GR value): count modes with and without the R⁽³⁾ = 0 multiplier. Expectation
+  (not a gate on correctness, the run decides): 2 modes at ω = ck with the constraint.
+

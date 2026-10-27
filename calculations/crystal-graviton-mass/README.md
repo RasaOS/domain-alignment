@@ -12,7 +12,7 @@ scripts: [crystal_graviton_mass.py]
 runs: [run-2026-10-27.txt]
 requires: [python3, sympy, numpy, scipy]
 ground-truth: ["M0 Planck stiffness c⁷/(ħG²) = 4.63e113 Pa (substrate-vacuum-and-lorentz)", "M1 sources' own λ_g–m_g pairs fix λ_g = h/(m_g c) (rel. diff ≤ 2.3e-3; ħ form off by −0.84)", "M2 sympy identities m_g² = 2μ/M_Pl² ⇔ λ_G = c²/√(16πGμ) (residual 0); solid-inflation 4εH²c_T² = 2μ/M_Pl² under c_T² = μ/(ρ+p) (assumption)", "M3 Zaanen steel ≈ a lightyear: 0.582 ly (order check)"]
-verdict: "Read as a shear modulus coupled by m_g² = 2μ/M_Pl², the Planck stiffness 4.63e113 Pa is REFUTED by every bound in both regimes: the shear modulus may be at most 3.62e10 Pa (GWTC-3 v3 propagation, regime a), 8.10e10 Pa (Bernus 2020 Yukawa, 99.7%) or 6.31e7 Pa (Mariani 2023 Yukawa, 99.7%; applies in a and b) — 10^102.2 to 10^105.9 below K_P; μ = K_P would screen gravity beyond λ_G = 2.28e-36 m."
+verdict: "Regime (a) applies (Zaanen eq. 67–72: the propagating TT graviton is massive; fix-forward #17). Read as a shear modulus coupled by m_g² = 2μ/M_Pl², the Planck stiffness 4.63e113 Pa is REFUTED by every bound in both regimes: the shear modulus may be at most 3.62e10 Pa (GWTC-3 v3 propagation, regime a), 8.10e10 Pa (Bernus 2020 Yukawa, 99.7%) or 6.31e7 Pa (Mariani 2023 Yukawa, 99.7%; applies in a and b) — 10^102.2 to 10^105.9 below K_P; μ = K_P would screen gravity beyond λ_G = 2.28e-36 m."
 canon: [none touched; draws from calculations/substrate-vacuum-and-lorentz (Planck stiffness K = ρ_P c²) and files/R1-literature-G7-A3.md (crew notes, literature-3 part 2/3)]
 register: rigorous (M0–M2 validated; bounds are cited source values) — the m_g² = 2μ/M_Pl² coupling itself is sourced, not derived here
 ---
@@ -165,6 +165,27 @@ excluded by factors of 10^102.21 to 10^105.87 (table column), in both regimes:
 Either way the allowed shear modulus is at or below that of ordinary steel
 (7.93e10 Pa); the Mariani bound (6.31e7 Pa) is below it.
 
+**Which regime applies — settled by source (fix-forward 2026-10-27, item
+#17, citing literature-4 #14 part 1/3, Zaanen–Balm–Beekman 2109.11325v2
+OPENED-PDF).** Regime **(a)** applies. Zaanen eq. 67 is a mass term for
+the *propagating* helicity-±2 graviton,
+L_MG = Σ_a c²/(64πG) (ω² − c²q² − m_G²) |h^(2,a)|² ("script L sub MG
+equals the sum over the two helicity-two polarisations a of c squared over
+sixty-four π G, times ω squared minus c squared q (wavenumber) squared
+minus m sub G squared, times the squared magnitude of h two-a"), with
+m_G = √(16πGμ/c²) (eq. 68, frequency units) and λ_G = c²/√(16πGμ)
+(eq. 69), and the strain correlator has poles at ω = √(c²q² + m_G²)
+(eq. 72). What stays massless are the *phonons* (helicity ±1 and 0, which
+do not couple to the helicity-2 graviton, eq. 79); "static" in the paper
+means gravitons couple only to static shear stress. The earlier summary
+reading ("only the static response is Higgsed") was a misreading. Zaanen,
+Dubovsky (m₂ = TT mass) and solid inflation agree, so the GWTC-3
+propagation bound applies (μ ≤ 3.62e10 Pa, 90%). Zaanen's scope is
+linearized and stationary (p. 27). Zaanen's steel check (μ = 1e11 Pa →
+λ ≈ 3e15 m ≈ 1 ly, p. 25) is consistent with M3 (7.93e10 Pa → 5.51e15 m).
+Regime (b) is kept below as the conditional it was pre-registered as.
+
+**Original text (2026-10-27 run), superseded by the paragraph above:**
 **Which regime applies when — not settled here.** The run does not decide
 between (a) and (b). Literature-3 records solid inflation (tensor mass
 4εH²c_T², a cosmological solid filling FRW) and Zaanen (summary: static

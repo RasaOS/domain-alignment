@@ -12,7 +12,7 @@ scripts: [crystal_substrate_modes.py, kerr_river_twist.py]
 runs: [run-2026-10-26.txt (Q-A + definition-free Q-B), run-2026-10-27.txt (Q-B twist, item #12)]
 requires: [python3, sympy, numpy, scipy]
 ground-truth: [Landau–Lifshitz §22 isotropic dispersion c_L² = (λ+2μ)/ρ, c_T² = μ/ρ; Eringen isotropic micropolar dispersion (Step 7 of files/R1-derivation.md, reproduced as a determinant identity); Lamé energy positivity μ > 0, K > 0; Kerr (Doran form) Ricci-flatness and its a = 0 Painlevé–Gullstrand limit; Hamilton–Lisle eq 31–36 vierbein, eq 71–73 river field and eq 76 gradient velocity (reproduced, T0–T2)]
-verdict: "Route A1 (substrate waves ARE gravitational waves) is ALGEBRA-CONFIRMED CLOSED: no Cauchy or Cosserat eigenmode has helicity ±2 and the plus/cross strain amplitude is identically 0 for every polarisation and every moduli value (symbolic), confirmed on 200 random moduli × 6 modes (numeric 0.0); stable solids have c_L/c_T > 2/√3. Kerr river (definition-free part): the Doran infall congruence is unit, geodesic and has zero 4-vorticity, its velocity is purely radial (dφ/dt = 0), yet ½∇×v taken in the t = const slice equals the Lense–Thirring dipole exactly at first order in a (post-hoc, exploratory). Twist (run-2026-10-27): H–L eq 71–73 reproduced exactly (tetrad connection = −∂ω/∂x at 1e-15, ε_0123 = +1, coordinate derivative); the velocity is a flat-background gradient (curl 0), so I1 and I2 coincide and ζ ≠ ½∇×v; ζ ~ (2/3)a√(2M) r^(−3/2) (not r^(−3) like Lense–Thirring); the steady micropolar spin balance with no body couple has only the all-zero solution, so the theorist's 'κ_v = 0 only' conjecture is refuted in the stronger direction — no coefficients at all work with l = 0."
+verdict: "Route A1 (substrate waves ARE gravitational waves) is ALGEBRA-CONFIRMED CLOSED: no Cauchy or Cosserat eigenmode has helicity ±2 and the plus/cross strain amplitude is identically 0 for every polarisation and every moduli value (symbolic), confirmed on 200 random moduli × 6 modes (numeric 0.0); stable solids have c_L/c_T > 2/√3. Kerr river (definition-free part): the Doran infall congruence is unit, geodesic and has zero 4-vorticity, its velocity is purely radial (dφ/dt = 0), yet ½∇×v taken in the t = const slice equals the Lense–Thirring dipole exactly at first order in a (post-hoc, exploratory; fix-forward #17: v_i = −g_ti, so this is the textbook GEM dipole of the shift, a validation, not a river/substrate finding). Twist (run-2026-10-27): H–L eq 71–73 reproduced exactly (tetrad connection = −∂ω/∂x at 1e-15, ε_0123 = +1, coordinate derivative); the velocity is a flat-background gradient (curl 0), so I1 and I2 coincide and ζ ≠ ½∇×v; ζ ~ (2/3)a√(2M) r^(−3/2) (not r^(−3) like Lense–Thirring); the steady micropolar spin balance with no body couple has only the all-zero solution, so the theorist's 'κ_v = 0 only' conjecture is refuted in the stronger direction — no coefficients at all work with l = 0."
 canon: [none touched; feeds files/R1-derivation.md §3.1–3.4/§7 (crew); content/framework/spirals-vortices.md interpretive elastic prose is the nearest canon and was not read as input]
 register: rigorous (G0–G2, QB0–QB1, T0–T4: symbolic + numerical validation) / exploratory (QB2, QB3, T5)
 ---
@@ -283,9 +283,18 @@ exploratory and uses a different metric for the curl.
   vorticity-free congruence whose coordinate velocity has no azimuthal
   component — the computed form of Hamilton–Lisle's "no azimuthal swirl".
   The same radial v, lowered with the slice's r–φ cross term, has a curl
-  whose half equals the Lense–Thirring dipole exactly at O(a). So frame
-  dragging is present in the river's spatial curl even though the 4-velocity
-  field has zero vorticity.
+  whose half equals the Lense–Thirring dipole exactly at O(a).
+  **Fix-forward 2026-10-27 (item #17, files/R1-adversary.md obj 1):** this
+  is the standard gravitoelectromagnetic (GEM) dipole, not a property of the
+  river or the substrate. run-2026-10-26.txt line 56 prints
+  `v_i + g_ti = [0, 0, 0]`: the lowered velocity is minus the shift
+  covector, v_i = −g_ti ("v sub i equals minus g sub t-i, the time–space
+  metric component"), so ½∇×v here is ½∇×(−g_ti), which is how GEM defines
+  the gravitomagnetic field from the vector potential A_g ∝ g_0i. Read QB3
+  as a reproduction of that known field (validation of the setup), not as
+  "frame dragging hidden in a vorticity-free flow": the flat-background
+  curl of v is 0 (run-2026-10-27, T1/T4) and the two curls differ only in
+  which metric lowers the index.
 
 **What the numbers do NOT show.**
 - Nothing here bears on route A2 (a crystal living on a GR metric) or on

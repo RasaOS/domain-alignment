@@ -6,13 +6,13 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-4, item #13)
 authors: [CKR (direction), Claude calculator-4 (implementation)]
-status: complete
+status: ongoing (strong-coupling addendum pre-registered, item #17)
 version-context: "v0.27.1 -> none (lab provenance; no canon change)"
-scripts: [crystal_stiffness_split.py]
+scripts: [crystal_stiffness_split.py, strong_coupling_cutoff.py]
 runs: [run-2026-10-27.txt]
 requires: [python3.11, numpy, scipy, sympy, mpmath]
 ground-truth: [crystal-graviton-mass GWTC-3 v3 mu_max = 3.6213e10 Pa (reproduced), closed form m_g c^2 = sqrt(6) hbar H for mu = rho_c c^2 (sympy), Christoffel eigenvalues of isotropic elasticity = (K + 4mu/3)/rho and mu/rho (closed form, 400-digit mpmath)]
-verdict: "(a) mu = rho_c c^2 passes every bound: m_g c^2 = sqrt(6) hbar H0 = 3.52e-33 eV (H0 = 67.4), 10^8.5-10^10 below the bounds. (b) K = K_P with mu <= mu_max is an incompressible near-fluid: 3 modes, helicity 0 at c_L = c(1 + 5e-104) and helicity +-1 at c_T <= 4.2e-52 c (rho = rho_P); same mode content as A1, no helicity 2; whether K feeds the graviton mass is not computed."
+verdict: "(a) mu = rho_c c^2 passes the graviton-mass bounds (fix-forward #17: strong-coupling scale and fifth-force not checked in this run; assumes rho + p = rho_c, i.e. w = 0): m_g c^2 = sqrt(6) hbar H0 = 3.52e-33 eV (H0 = 67.4), 10^8.5-10^10 below the bounds. (b) K = K_P with mu <= mu_max is an incompressible near-fluid: 3 modes, helicity 0 at c_L = c(1 + 5e-104) and helicity +-1 at c_T <= 4.2e-52 c (rho = rho_P); same mode content as A1, no helicity 2; whether K feeds the graviton mass is not computed."
 canon: [calculations/crystal-graviton-mass (follow-up: adversary objection 3), calculations/crystal-substrate-modes (route A1), calculations/tensor-substrate-modes (route A3), calculations/substrate-vacuum-and-lorentz (K_P = rho_P c^2); no content/ file touched]
 register: rigorous for the validations and the arithmetic of each stated assumption; exploratory for what the assumptions mean (the moduli and inertia are inputs, not canon)
 ---
@@ -152,6 +152,30 @@ every μ, and c_T = c exactly at μ = μ_c.
 
 ## Interpretation
 
+**Fix-forward 2026-10-27 (item #17, files/R1-adversary.md obj 11–13).**
+- (obj 11) "(a) passes every bound" covers the **graviton-mass bounds only**.
+  A Hubble-mass graviton has a low strong-coupling scale; that is computed in
+  the addendum below, not in this run.
+- (obj 12) Eq. 1 matches solid inflation only under c_T² = μ/(ρ+p) ("c sub T
+  squared equals μ over ρ plus p"), unsourced (crystal-graviton-mass M2b).
+  With c_T = c that gives μ = (ρ+p)c², not ρc². So (a) as run assumes
+  ρ + p = ρ_c, i.e. w = p/ρ = 0 ("w, the equation-of-state ratio, equals p
+  over ρ, equals zero"): cold matter, not a vacuum. For a vacuum-like
+  substrate, w = −1 gives ρ + p = 0 and so μ = 0 for any finite c_T. Whether
+  the substrate's energy is vacuum-like is a question for Chazz. Precedent
+  for a cosmological solid with μ ~ ρc²: Bucher & Spergel, "Is the dark
+  matter a solid?", PRD 60, 043505 (1999), astro-ph/9812022 (frustrated
+  string networks w = −1/3, domain walls w = −2/3).
+- (obj 13) (b) "bulk-stiff, shear-soft" is, for gravity, **a fluid**: every
+  allowed μ gives c_T ≤ 1.3e-43 m/s and ½ − ν < 1e-103, so shear waves do not
+  move on any observable scale. The wall forces the crystal to be a fluid
+  (Volovik-type vacuum); R1-audit.md:6 records Chazz's picture as a solid
+  with shear rigidity, not a superfluid. (b) is reported to Chazz as that
+  question, not as a crystal that passes. c_L = c is an input by
+  construction (ρ = ρ_P chosen so K_P = ρ_P c²), not an output.
+
+Original 2026-10-27 interpretation follows, read with the above.
+
 **What the numbers show.**
 - (a) Adversary objection 3 holds as arithmetic. A shear modulus equal to
   the cosmological critical energy density gives a graviton mass of exactly
@@ -202,3 +226,42 @@ cd calculations/crystal-stiffness-split && /opt/homebrew/bin/python3.11 crystal_
 ```
 (Any python3.11 with sympy + mpmath; on this machine the first python3.11 on
 PATH lacks sympy.)
+
+## Addendum: strong-coupling scale of the Hubble-mass graviton (item #17, calculator-2)
+
+PRE-REGISTERED 2026-10-27, before the run (adversary obj 11). Question: for the (a) graviton mass
+m_g c² = 3.5217e-33 eV (H₀ = 67.4) and 3.8164e-33 eV (H₀ = 73.04) — values read from this topic's
+run-2026-10-27.txt lines 28 and 34 — what are the strong-coupling length scales ħc/Λ of the
+effective theory, and how do they compare with the shortest tested gravity range and with the
+Earth–Moon distance?
+
+Cutoffs (sourced):
+- Λ₂ = (m M_Pl)^½ — "Λ two (lambda two) equals the square root of m times M sub Pl": Dubovsky
+  hep-th/0409124 eq. 3, the cutoff of the Lorentz-violating (m₀ = 0) massive gravity, which is the
+  solid's class (m₂ = TT mass). Dubovsky quotes Λ₂ ~ (0.1 mm)⁻¹ for m of order the Hubble scale.
+- Λ₃ = (m² M_Pl)^⅓ — "Λ three equals the cube root of m squared M sub Pl": Fierz–Pauli with
+  non-linear completion (Arkani-Hamed–Georgi–Schwartz hep-th/0210184, Ann. Phys. 305, 96 (2003);
+  Dubovsky eq. 1 quotes Λ₃ ~ (1000 km)⁻¹ for Hubble-scale m).
+- Λ₅ = (m⁴ M_Pl)^⅕ — "Λ five equals the fifth root of m to the fourth M sub Pl": generic
+  Fierz–Pauli (AGS 2003). Reported for comparison only.
+M_Pl is taken as the reduced Planck energy (ħc⁵/8πG)^½; the unreduced value is also printed, since
+the sources write "∼".
+
+Comparison lengths (sourced): Eöt-Wash, Lee et al. PRL 124, 101101 (2020), arXiv 2002.11761 —
+1/r² tested at separations down to 52 μm; gravitational-strength Yukawa excluded for ranges
+≥ 38.6 μm (95%). Lunar laser ranging scale: Moon orbit semimajor axis 3.844e8 m (384,400 km, NASA Moon Fact Sheet).
+
+Gates:
+- **C0 (validation).** With m c² = ħH₀ (H₀ = 67.4 km/s/Mpc, Planck 2018 as used in this topic's run),
+  ħc/Λ₂ is within a factor 3 of Dubovsky's 0.1 mm and ħc/Λ₃ within a factor 3 of his 1000 km (both
+  M_Pl conventions printed; pass if either is within factor 3, since the source writes "∼").
+  Refuted if neither is.
+- **C1 (the numbers).** ħc/Λ₂, ħc/Λ₃, ħc/Λ₅ for both m_g values and both M_Pl conventions.
+- **C2 (comparison, reported not pre-judged).** Is ħc/Λ₂ longer than 52 μm (the tested range
+  reaches inside the EFT's breakdown length) and is ħc/Λ₃ longer than the Earth–Moon distance?
+
+What a result would mean (stated before the run): a breakdown length longer than a tested range
+means the effective theory behind eq. 1 does not predict gravity at that range, so "passes" cannot
+be claimed there. It does not by itself mean the theory is excluded (a UV completion or Vainshtein-
+type screening might rescue it; not computed).
+

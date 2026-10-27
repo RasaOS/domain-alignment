@@ -194,3 +194,25 @@ The first Amendment-A launch (R0, R1, S1, S2, S6 in parallel) was killed by a ga
 phase and every hull centre under `_ckpt/<set>/` (not committed); a relaunch resumes, and the final capture says how
 many parts were loaded from checkpoints. Resume was tested on Z: a full run and a fully resumed run print identical
 numbers. Runs are launched in three detached lanes (S1 → S2g, S2 → R1, S6 → R0) to stay out of swap.
+
+## Amendment C (2026-10-27, the lead's completeness conditions (a)-(d); committed before any S-set number is read)
+
+(Called "Amendment B" in the lead's notes; that letter was already used above for the operational change.)
+Script `completeness_controls.py`, capture run-2026-10-27-controls.txt. The running measurement processes are not
+changed; these controls qualify their Gaussian check.
+
+- **(a) Planted-error positive control (ℤ², c₀ = 1, W = 30).** At a check centre y, remove one lattice point at
+  distance ≈ 0, W, 2W from y; separately, duplicate one point and remove its nearest neighbour (net count unchanged).
+  Report |S − c₀|/c₀ for each against the 1e−9 tolerance. Predicted: detected at 0 and W (shift W^{−2}e^{−πd²/W²}
+  ≥ 4.8e−5 relative); at 2W the shift is W^{−2}e^{−4π} ≈ 3.9e−9, detected for c₀ = 1 but below tolerance for
+  c₀ ≳ 4, which is why the coverage radius is 1.72W, not 2W. The duplicate-plus-missing-neighbour pair shifts S by
+  W^{−2}(e^{−πd₁²/W²} − e^{−πd₂²/W²}) ≈ 2π W^{−4} d ∂d, detectable only if it exceeds the tolerance: reported, with
+  the separate check (c) covering that blind spot.
+- **(b) Float floor.** For one check centre per set, S computed with np.sum and with math.fsum (correctly rounded);
+  report |np.sum − fsum| and |fsum − c₀|. The tolerance (1e−9·c₀) must exceed the floor by ≥ 10³.
+- **(c) Duplicates and minimum separation, every set.** In 3 windows of radius 200 (centre 0 and two hull centres),
+  report the number of pairs closer than 1e−6 (must be 0) and the minimum separation (must be ≥ 0.1 for the AKKV
+  sets: the fq-engine Delone checks gave 0.24-1.54).
+- **(d) Tail bound per set.** T = Σ_{s≠0} |c_s| e^{−πW²|s|²} at W = 30, reported as log₁₀ T (it underflows in float),
+  versus the tolerance 1e−9·c₀. Read aloud: T is the sum over nonzero s of the modulus of c-s times e to the minus pi
+  W squared times the squared modulus of s.

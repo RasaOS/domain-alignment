@@ -6,15 +6,15 @@ date: 2026-10-26
 logged: 2026-10-26
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator, item #6, R1)
 authors: [CKR (direction), Claude (calculator)]
-status: ongoing (Q-A complete; Q-B twist ζ waits on the Hamilton–Lisle definition from the lead)
+status: ongoing (Q-A and Q-B complete; only H–L eq 77–79, frame dragging from gradients of ω, is unrun: equation text not sourced)
 version-context: "v0.27.1 (lab provenance; no version bump)"
-scripts: [crystal_substrate_modes.py]
-runs: [run-2026-10-26.txt]
+scripts: [crystal_substrate_modes.py, kerr_river_twist.py]
+runs: [run-2026-10-26.txt (Q-A + definition-free Q-B), run-2026-10-27.txt (Q-B twist, item #12)]
 requires: [python3, sympy, numpy, scipy]
-ground-truth: [Landau–Lifshitz §22 isotropic dispersion c_L² = (λ+2μ)/ρ, c_T² = μ/ρ; Eringen isotropic micropolar dispersion (Step 7 of files/R1-derivation.md, reproduced as a determinant identity); Lamé energy positivity μ > 0, K > 0; Kerr (Doran form) Ricci-flatness and its a = 0 Painlevé–Gullstrand limit]
-verdict: "Route A1 (substrate waves ARE gravitational waves) is ALGEBRA-CONFIRMED CLOSED: no Cauchy or Cosserat eigenmode has helicity ±2 and the plus/cross strain amplitude is identically 0 for every polarisation and every moduli value (symbolic), confirmed on 200 random moduli × 6 modes (numeric 0.0); stable solids have c_L/c_T > 2/√3. Kerr river (definition-free part): the Doran infall congruence is unit, geodesic and has zero 4-vorticity, its velocity is purely radial (dφ/dt = 0), yet ½∇×v taken in the t = const slice equals the Lense–Thirring dipole exactly at first order in a (post-hoc, exploratory). The twist ζ is not computed: definition pending."
+ground-truth: [Landau–Lifshitz §22 isotropic dispersion c_L² = (λ+2μ)/ρ, c_T² = μ/ρ; Eringen isotropic micropolar dispersion (Step 7 of files/R1-derivation.md, reproduced as a determinant identity); Lamé energy positivity μ > 0, K > 0; Kerr (Doran form) Ricci-flatness and its a = 0 Painlevé–Gullstrand limit; Hamilton–Lisle eq 31–36 vierbein, eq 71–73 river field and eq 76 gradient velocity (reproduced, T0–T2)]
+verdict: "Route A1 (substrate waves ARE gravitational waves) is ALGEBRA-CONFIRMED CLOSED: no Cauchy or Cosserat eigenmode has helicity ±2 and the plus/cross strain amplitude is identically 0 for every polarisation and every moduli value (symbolic), confirmed on 200 random moduli × 6 modes (numeric 0.0); stable solids have c_L/c_T > 2/√3. Kerr river (definition-free part): the Doran infall congruence is unit, geodesic and has zero 4-vorticity, its velocity is purely radial (dφ/dt = 0), yet ½∇×v taken in the t = const slice equals the Lense–Thirring dipole exactly at first order in a (post-hoc, exploratory). Twist (run-2026-10-27): H–L eq 71–73 reproduced exactly (tetrad connection = −∂ω/∂x at 1e-15, ε_0123 = +1, coordinate derivative); the velocity is a flat-background gradient (curl 0), so I1 and I2 coincide and ζ ≠ ½∇×v; ζ ~ (2/3)a√(2M) r^(−3/2) (not r^(−3) like Lense–Thirring); the steady micropolar spin balance with no body couple has only the all-zero solution, so the theorist's 'κ_v = 0 only' conjecture is refuted in the stronger direction — no coefficients at all work with l = 0."
 canon: [none touched; feeds files/R1-derivation.md §3.1–3.4/§7 (crew); content/framework/spirals-vortices.md interpretive elastic prose is the nearest canon and was not read as input]
-register: rigorous (G0–G2, QB0–QB1: symbolic + numerical validation) / exploratory (QB2, QB3)
+register: rigorous (G0–G2, QB0–QB1, T0–T4: symbolic + numerical validation) / exploratory (QB2, QB3, T5)
 ---
 
 # Can an elastic or Cosserat substrate carry a plus/cross wave?
@@ -204,6 +204,65 @@ Read aloud:
   times a) over r cubed, times (three times (J-hat dot r-hat) r-hat minus
   J-hat)" — at first order in a, all orders in M.
 
+### Q-B addendum results (item #12, `kerr_river_twist.py`, `run-2026-10-27.txt`)
+
+Validation first: the implicit gradient of r(x, y, z) matches central
+differences (1.9e-9); **T0** the eq-36 vierbein metric pulled back to
+(t, r, θ, φ) equals the QB0-validated Doran metric (max diff 5.68e-14).
+One dry-run miss before the capture: T1 residuals did not simplify to 0
+until the spheroid constraint (x² + y²)/R² + z²/r² = 1 was imposed by
+substituting the spheroidal parametrisation; the run checks it that way
+and numerically (4.6e-16). A symbolic metric inverse that hung was
+replaced by numeric inversion, ∂g = −g(∂g⁻¹)g.
+
+| Gate | Result |
+|---|---|
+| T1a β_i = −∂ψ/∂xⁱ, dψ/dr = β (eq 76) | exact on the surface; numeric 4.6e-16 |
+| T1b flat curl of β | 0 exactly |
+| T2 tetrad connection Γ_kmn = g(e_k, ∇_{e_n} e_m) vs −∂ω_km/∂xⁿ (eq 71–73) | match 1.1e-15 with ε_0123 = +1, Γ_kmn as defined, ∂ along the coordinate xⁿ; every other convention misses by O(1) (0.64–2.0) |
+| T3 ζ(r) series | ζ = (2/3)a√(2M) r^(−3/2) − (3√2/7)√M a³ r^(−7/2) + (15√2/44)√M a⁵ r^(−11/2) + …; matches quadrature of eq 73 to < 1e-9 at r ≥ 100M (M = 1, a = 0.7: ζ(100) = 6.599455409784e-4, ζ(1000) = 2.086996121596e-5) |
+| T4 I1 vs I2 | flat ½∇×v = 0 ⇒ I1 ≡ I2, w = ζẑ; ζ ≠ 0 = ½∇×v at every sampled point with a ≠ 0 (the run's label says "ζ > 0"; for a < 0, ζ < 0 — the test uses |ζ|) |
+| T5 steady spin balance, l = 0 (exploratory) | 120 equations (40 points × 3 components) in (ρj, γ_v, α_v+β_v, κ_v): column-normalised singular values 1.777, 0.791, 0.459, 0.079 — full rank, null space trivial |
+
+Read aloud:
+- T1a: "β sub i (the river velocity, lower index) equals minus the partial
+  derivative of ψ (psi, the velocity potential) with respect to x super i,
+  where ψ equals minus the integral from r to infinity of β d r."
+- T2: "Γ sub k-m-n (gamma, the tetrad connection) equals minus the partial
+  derivative of ω sub k-m (omega, the river field) with respect to x super
+  n; ω sub k-m equals α sub k (alpha, the azimuthal vector) β sub m minus α
+  sub m β sub k, plus ε sub zero-k-m-i (the Levi-Civita symbol) ζ super i
+  (zeta, the twist)."
+- T3: "ζ equals a (the spin per unit mass) times the integral from r to
+  infinity of β over R squared, d r, which goes as two-thirds a times the
+  square root of two M (the mass), times r to the minus three-halves."
+- T5: "ρ j (density times microinertia) times (v dot ∇) w (the spin carried
+  along the flow) equals γ-v (spin viscosity) ∇² w plus (α-v plus β-v)
+  times the gradient of the divergence of w, plus κ-v (the vortex
+  viscosity) times (the curl of v minus two w)."
+
+**What these show.** The H–L river field is reproduced exactly from their
+own vierbein, which fixes the convention (ε_0123 = +1, coordinate
+derivative). In H–L's flat background the Kerr river's velocity is a pure
+gradient, so its vorticity is zero for any spin, and the twist is a
+separate field: ζ ≠ ½∇×v, I1 and I2 are the same identification. ζ falls
+as r^(−3/2), so the twist itself is not the Lense–Thirring r^(−3) dipole.
+Taken as a micropolar spin w = ζẑ in a steady flow with no body couple,
+no nonzero set of (ρj, γ_v, α_v+β_v, κ_v) satisfies the spin balance.
+So "κ_v = 0 only" is refuted. It fails more strongly than predicted: even
+κ_v = 0 needs a body couple l ≠ 0, or a different w.
+
+**What they do not show.** Frame dragging from gradients of ω (H–L eq
+77–79) is not computed (equation text not sourced). T5 uses the
+flat-background derivatives and the Eringen form as transcribed from a
+secondary source (arXiv 2209.13747 via the crew notes; Eringen 1966 not
+opened). Its smallest singular value, 0.079 in column-normalised units, is
+far from zero but is not a margin I calibrated. H–L say the flat
+background has no observable meaning (§III.I per the notes), so the
+I1 ≡ I2 statement holds in that background only. The run-2026-10-26 QB3
+result (curl in the curved slice = Lense–Thirring at O(a)) stays
+exploratory and uses a different metric for the curl.
+
 ## Interpretation
 
 **What the numbers show.**
@@ -235,9 +294,9 @@ Read aloud:
 - QB3 is post-hoc and covers first order in a only; it compares with the
   LT dipole in one normalisation and does not fix the "frame rotation vs
   gyroscope precession" factor against Gravity Probe B.
-- Whether "½∇×v in the slice" is what Hamilton–Lisle mean by the twist ζ
-  is not known: ζ is not computed. So I1 vs I2, the micropolar spin
-  balance and the κ_v = 0 conjecture are untested.
+- "½∇×v in the slice" is not Hamilton–Lisle's twist ζ: settled by the
+  Q-B addendum (run-2026-10-27): ζ ~ r^(−3/2), and in H–L's flat background
+  ½∇×v = 0.
 - My recollection that the Doran slices are flat was wrong (QB3: they are
   not). No result depends on that recollection.
 
@@ -253,3 +312,5 @@ for the crew's R1 synthesis; any canon reading (e.g. against
     python3.11 crystal_substrate_modes.py   # needs sympy (not in requirements.txt), numpy, scipy
 
 Runs in ~15 s. Expected: 19 `[PASS]` lines, last line `SUMMARY: all gates pass`.
+
+    python3.11 kerr_river_twist.py           # Q-B twist addendum, ~5 s; 9 [PASS], SUMMARY: all gates pass

@@ -1,0 +1,25 @@
+# calculations run capture - topic: fq-variance-constant (measurement, set S1, Amendment A)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/measure.py S1
+
+==================== S1: c0 = 4.146264369941973 ====================
+  centre 0: 54634542 points with |x| <= 2048; count/(pi R^2) = 4.146269523 [3262s]
+  Gaussian coverage check (W = 30), centre-0 disk: 2593 grid centres, 0 failing, max |S - c0|/c0 = 4.28e-16 (ok); every point of the disk lies within 51.6 of a grid centre, so coverage = all blocks
+  block R   Meas0(B)        Pred0(B)        ratio
+      32   1.93763887   1.93780933   0.99991
+      64   1.79339173   1.79320242   1.00011
+     128   1.79110234   1.79127457   0.99990
+     256   1.81906715   1.81934070   0.99985
+     512   1.82087913   1.82108908   0.99988
+    1024   1.81958231   1.81989825   0.99983
+    2048   1.81603169   1.81627623   0.99987
+  C0(inf) = 1.81959306; Meas0(1024)/C0(inf) = 0.99999; Meas0(2048)/C0(inf) = 0.99804
+  Lemma 6.1 gamma=1.000000000 l=+2.658506: measured -1.148258e-01-1.148405e-01i, predicted -1.148331e-01-1.148331e-01i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  Lemma 6.1 gamma=1.414213562 l=+4.220414: measured -1.083908e-01-1.084006e-01i, predicted -1.083957e-01-1.083957e-01i, |ratio| 1.0000, phase diff +0.0000 rad ok
+  Lemma 6.1 gamma=1.439373742 l=-0.395980: measured +9.904283e-03+9.905162e-03i, predicted +9.904722e-03+9.904722e-03i, |ratio| 1.0000, phase diff +0.0000 rad ok
+  rho^(0) = 0.3838172640  [3353s]
+    hull centres done: 10/100 [6352s]
+    hull centres done: 20/100 [8910s]
+    hull centres done: 30/100 [11969s]
+    hull centres done: 40/100 [13985s]

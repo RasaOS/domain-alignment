@@ -185,3 +185,12 @@ failed record; R1 is rerun into run-2026-10-27b-measure-R1.txt.
   for |s′| ≤ σ_min(Aᵗ)·Γ. Gate P-c on the mapped points (summation identity) checks the det A scaling. S2g's
   Gaussian check runs in S2g coordinates with c₀(S2g) and κ′ ≥ σ_min·κ. P1 tolerances as for the other AKKV sets.
 - Scripts: predict_p2.py (run and committed before counting), measure.py updated for A2 and S2g.
+
+## Amendment B (2026-10-27, operational only; no rule or tolerance changed)
+
+The first Amendment-A launch (R0, R1, S1, S2, S6 in parallel) was killed by a galt node restart at hull centre
+40-90/100. The partial captures are kept as failed records: run-2026-10-27b-measure-{R0,R1,S1,S2,S6}-dead.txt
+(their centre-0 numbers are valid but are superseded by the complete reruns). measure.py now checkpoints the centre-0
+phase and every hull centre under `_ckpt/<set>/` (not committed); a relaunch resumes, and the final capture says how
+many parts were loaded from checkpoints. Resume was tested on Z: a full run and a fully resumed run print identical
+numbers. Runs are launched in three detached lanes (S1 → S2g, S2 → R1, S6 → R0) to stay out of swap.

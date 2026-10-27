@@ -166,61 +166,82 @@ def run(name):
     print(f"==================== {name}: c0 = {c0:.15f} ====================")
 
     # ---- centre 0
+    # checkpointed (Amendment B): centre-0 results and every hull centre are saved under _ckpt/<set>/
+    ckdir = os.path.join(HERE, "_ckpt", name)
+    os.makedirs(ckdir, exist_ok=True)
+    ck0 = os.path.join(ckdir, "centre0.json")
+    lines0 = []
+
+    def say(msg):
+        lines0.append(msg)
+        print(msg)
     from scipy.spatial import cKDTree
     lattice = name in ("Z", "Zs")
-    tiles = np.arange(-R0MAX - 256, R0MAX + 256 + 1, 512)
-    dists = []
-    n_nodes0, n_fail0, dev0 = 0, 0, 0.0
-    for tx in tiles:
-        for ty in tiles:
-            xc = np.array([tx, ty])
-            if np.hypot(*(np.abs(xc) - 256).clip(0)) > R0MAX + DETECT * W:
-                continue
-            P = points_around(name, xc, 256 * math.sqrt(2) + (0 if lattice else MARGIN))
-            inside = (P[:, 0] >= tx - 256) & (P[:, 0] < tx + 256) & (P[:, 1] >= ty - 256) & (P[:, 1] < ty + 256)
-            r = np.hypot(P[inside, 0], P[inside, 1])
-            dists.append(r[r <= R0MAX])
-            if not lattice:
-                nodes = grid_nodes(xc - 256, xc + 256)
-                nodes = nodes[np.hypot(nodes[:, 0], nodes[:, 1]) <= R0MAX + DETECT * W]
-                dv, nf = grid_check(cKDTree(P), P, nodes, c0)
-                n_nodes0 += len(nodes)
-                n_fail0 += nf
-                dev0 = max(dev0, dv)
-    d0 = np.sort(np.concatenate(dists))
-    print(f"  centre 0: {len(d0)} points with |x| <= {R0MAX:g}; count/(pi R^2) = {len(d0) / (math.pi * R0MAX ** 2):.9f} "
-          f"[{time.time() - t0:.0f}s]")
-    g_ok0 = n_fail0 == 0
-    gn = np.array([len(d0)])
-    if not lattice:
-        print(f"  Gaussian coverage check (W = {W:g}), centre-0 disk: {n_nodes0} grid centres, {n_fail0} failing, "
-              f"max |S - c0|/c0 = {dev0:.2e} ({'ok' if g_ok0 else 'FAIL'}); every point of the disk lies within "
-              f"{DETECT * W:.1f} of a grid centre, so coverage = {'all blocks' if g_ok0 else 'INCOMPLETE'}")
-    meas0 = {}
-    print("  block R   Meas0(B)        Pred0(B)        ratio")
-    for R in BLOCKS0:
-        m0, _, _ = block_measures(d0, c0, R)
-        p0 = pred["pred0"][str(int(R))]
-        meas0[str(int(R))] = m0
-        print(f"  {R:>6g}   {m0:.8f}   {p0:.8f}   {m0 / p0:.5f}")
-    res["meas0"] = meas0
-    print(f"  C0(inf) = {pred['C0_inf']:.8f}; Meas0(1024)/C0(inf) = {meas0['1024'] / pred['C0_inf']:.5f}; "
-          f"Meas0(2048)/C0(inf) = {meas0['2048'] / pred['C0_inf']:.5f}")
-    # Lemma 6.1
-    tg = pred["lemma61"]
-    rho0, vals = lemma61(d0, c0, R0MAX, [g for g, _ in tg])
-    lem_ok = True
-    for (g, l), v in zip(tg, vals):
-        pv = rho0 * np.exp(-0.75j * math.pi) * l / (2 * math.pi * g ** 1.5)
-        ratio = abs(v) / abs(pv)
-        dph = float(np.angle(v / pv))
-        ok = abs(ratio - 1) <= 0.10 and abs(dph) <= 0.10
-        lem_ok &= ok
-        print(f"  Lemma 6.1 gamma={g:.9f} l={l:+.6f}: measured {v.real:+.6e}{v.imag:+.6e}i, predicted "
-              f"{pv.real:+.6e}{pv.imag:+.6e}i, |ratio| {ratio:.4f}, phase diff {dph:+.4f} rad {'ok' if ok else 'FAIL'}")
-    res["lemma61_ok"] = bool(lem_ok)
-    print(f"  rho^(0) = {rho0:.10f}  [{time.time() - t0:.0f}s]")
-    del d0, dists
+    if os.path.exists(ck0):
+        st = json.load(open(ck0))
+        print(f"  [resumed: centre-0 phase loaded from checkpoint, computed in an earlier process of this run]")
+        for ln in st["lines"]:
+            print(ln)
+        meas0, lem_ok, g_ok0, gn = st["meas0"], st["lemma61_ok"], st["g_ok0"], np.array([st["n0"]])
+        res["meas0"] = meas0
+        res["lemma61_ok"] = lem_ok
+    else:
+        from scipy.spatial import cKDTree
+        lattice = name in ("Z", "Zs")
+        tiles = np.arange(-R0MAX - 256, R0MAX + 256 + 1, 512)
+        dists = []
+        n_nodes0, n_fail0, dev0 = 0, 0, 0.0
+        for tx in tiles:
+            for ty in tiles:
+                xc = np.array([tx, ty])
+                if np.hypot(*(np.abs(xc) - 256).clip(0)) > R0MAX + DETECT * W:
+                    continue
+                P = points_around(name, xc, 256 * math.sqrt(2) + (0 if lattice else MARGIN))
+                inside = (P[:, 0] >= tx - 256) & (P[:, 0] < tx + 256) & (P[:, 1] >= ty - 256) & (P[:, 1] < ty + 256)
+                r = np.hypot(P[inside, 0], P[inside, 1])
+                dists.append(r[r <= R0MAX])
+                if not lattice:
+                    nodes = grid_nodes(xc - 256, xc + 256)
+                    nodes = nodes[np.hypot(nodes[:, 0], nodes[:, 1]) <= R0MAX + DETECT * W]
+                    dv, nf = grid_check(cKDTree(P), P, nodes, c0)
+                    n_nodes0 += len(nodes)
+                    n_fail0 += nf
+                    dev0 = max(dev0, dv)
+        d0 = np.sort(np.concatenate(dists))
+        say(f"  centre 0: {len(d0)} points with |x| <= {R0MAX:g}; count/(pi R^2) = {len(d0) / (math.pi * R0MAX ** 2):.9f} "
+              f"[{time.time() - t0:.0f}s]")
+        g_ok0 = n_fail0 == 0
+        gn = np.array([len(d0)])
+        if not lattice:
+            say(f"  Gaussian coverage check (W = {W:g}), centre-0 disk: {n_nodes0} grid centres, {n_fail0} failing, "
+                  f"max |S - c0|/c0 = {dev0:.2e} ({'ok' if g_ok0 else 'FAIL'}); every point of the disk lies within "
+                  f"{DETECT * W:.1f} of a grid centre, so coverage = {'all blocks' if g_ok0 else 'INCOMPLETE'}")
+        meas0 = {}
+        say("  block R   Meas0(B)        Pred0(B)        ratio")
+        for R in BLOCKS0:
+            m0, _, _ = block_measures(d0, c0, R)
+            p0 = pred["pred0"][str(int(R))]
+            meas0[str(int(R))] = m0
+            say(f"  {R:>6g}   {m0:.8f}   {p0:.8f}   {m0 / p0:.5f}")
+        res["meas0"] = meas0
+        say(f"  C0(inf) = {pred['C0_inf']:.8f}; Meas0(1024)/C0(inf) = {meas0['1024'] / pred['C0_inf']:.5f}; "
+              f"Meas0(2048)/C0(inf) = {meas0['2048'] / pred['C0_inf']:.5f}")
+        # Lemma 6.1
+        tg = pred["lemma61"]
+        rho0, vals = lemma61(d0, c0, R0MAX, [g for g, _ in tg])
+        lem_ok = True
+        for (g, l), v in zip(tg, vals):
+            pv = rho0 * np.exp(-0.75j * math.pi) * l / (2 * math.pi * g ** 1.5)
+            ratio = abs(v) / abs(pv)
+            dph = float(np.angle(v / pv))
+            ok = abs(ratio - 1) <= 0.10 and abs(dph) <= 0.10
+            lem_ok &= ok
+            say(f"  Lemma 6.1 gamma={g:.9f} l={l:+.6f}: measured {v.real:+.6e}{v.imag:+.6e}i, predicted "
+                  f"{pv.real:+.6e}{pv.imag:+.6e}i, |ratio| {ratio:.4f}, phase diff {dph:+.4f} rad {'ok' if ok else 'FAIL'}")
+        res["lemma61_ok"] = bool(lem_ok)
+        say(f"  rho^(0) = {rho0:.10f}  [{time.time() - t0:.0f}s]")
+        del d0, dists
+        json.dump({"lines": lines0, "meas0": meas0, "lemma61_ok": bool(lem_ok), "g_ok0": bool(g_ok0), "n0": int(gn.sum()), "lattice": lattice}, open(ck0, "w"))
 
     # ---- hull
     rng = np.random.default_rng(12)
@@ -235,7 +256,18 @@ def run(name):
     kst = np.zeros((M, len(BLOCKSH)))
     gdev = np.zeros(M)
     nchk, hull_fail, hull_nodes = 0, 0, 0
+    resumed_h = 0
     for i, x0 in enumerate(cen):
+        ckh = os.path.join(ckdir, f"hull_{i:03d}.npz")
+        if os.path.exists(ckh):
+            z = np.load(ckh)
+            meas[i], e2[i], sups[i], kst[i], gdev[i] = z["meas"], z["e2"], z["sups"], z["kst"], float(z["gdev"])
+            hull_fail += int(z["nf"])
+            hull_nodes += int(z["nn"])
+            nchk += int(z["nchk"])
+            resumed_h += 1
+            continue
+        nf, nn = 0, 0
         P = points_around(name, x0, RHMAX * 1.0000001 + (0 if lattice else MARGIN))
         d = np.hypot(P[:, 0] - x0[0], P[:, 1] - x0[1])
         if not lattice:
@@ -244,14 +276,19 @@ def run(name):
             gdev[i], nf = grid_check(cKDTree(P), P, nodes, c0)
             hull_fail += nf
             hull_nodes += len(nodes)
+            nn = len(nodes)
         d = np.sort(d[d <= RHMAX * 1.0000001])
         nchk += len(d)
         for j, R in enumerate(BLOCKSH):
             meas[i, j], e2[i, j], sups[i, j] = block_measures(d, c0, R)
             kst[i, j] = k_stat(d, c0, R)
+        np.savez(ckh + ".tmp.npz", meas=meas[i], e2=e2[i], sups=sups[i], kst=kst[i], gdev=gdev[i], nf=nf, nn=nn, nchk=len(d))
+        os.replace(ckh + ".tmp.npz", ckh)
         if i % 10 == 9:
             print(f"    hull centres done: {i + 1}/{M} [{time.time() - t0:.0f}s]")
     g_ok = hull_fail == 0
+    if resumed_h:
+        print(f"  [resumed: {resumed_h} of {M} hull centres loaded from checkpoints written by earlier processes of this run]")
     if not lattice:
         print(f"  Gaussian coverage check (W = {W:g}) over {M} hull balls: {hull_nodes} grid centres, {hull_fail} failing, "
               f"max |S - c0|/c0 = {gdev.max():.2e} ({'ok' if g_ok else 'FAIL'}); points covered {nchk}; "

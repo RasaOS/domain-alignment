@@ -189,3 +189,42 @@ CKR's call via the lead, not this record's.
     python3.11 river_model.py      # needs sympy (not in requirements.txt), numpy, scipy
 
 Runs in ~25 s. Expected last line: `SUMMARY: all gates pass`.
+
+## Independent reproduction (validator, item #5)
+
+PRE-REGISTERED 2026-10-26, before the validator script was written or run.
+
+**Route (independent of `river_model.py`).** Cartesian coordinates
+(t, x, y, z) throughout, not spherical; no coordinate pullback; curvature
+by **numerical finite differences of the metric at 60-digit precision**
+(mpmath), not symbolic simplification; the conformal-metric curvature by the
+**closed-form conformal identity** R̃ = −6 Ω⁻³ □Ω, not by recomputing
+Riemann. Read aloud: "R tilde (the Ricci scalar of the rescaled metric)
+equals minus six times Omega (the conformal factor) to the minus three,
+times box Omega (the wave operator of the original metric acting on
+Omega)." Valid for g̃ = Ω² g in four dimensions when g is Ricci-flat.
+
+- **V1** Ricci tensor of the Cartesian PG metric = 0 and Kretschmann =
+  48G²M²/(c⁴r⁶) at three off-axis points, two (GM, c) pairs; plus
+  Birkhoff: spherically symmetric + Ricci-flat ⇒ Schwarzschild, mass read
+  from the Kretschmann scalar. Also ds² equality for random displacement
+  vectors mapped by dT = dt + v/(c² − v²) dr.
+- **V2** continuity in Cartesian: ∇·(ρv) for ρ = const and ρ = r^(−3/2);
+  Ricci scalar of r^(−3/2) g_PG by the conformal identity, compared to the
+  record's 9(6GM + c²r)/(8c²r^(3/2)), and by finite differences at one point.
+- **V3** g_tt root by numerical root-finding vs 2GM/c².
+- **V4** (v·∇)v = −GM x/r³ in vector form; numerical geodesic integration
+  from a river initial condition, compared to the closed-form free fall
+  r(τ) = (r₀^(3/2) − (3/2)√(2GM) τ)^(2/3).
+- **V5** radial null speeds by numerical roots of the null quadratic.
+- **V6** river form with vⁱ = H(t)xⁱ in Cartesian: G_μν u^μ u^ν = 3H²
+  and Ricci scalar = 6(Ḣ + 2H²)/c² (the flat-FRW values); constant H:
+  R_μν = (3H²/c²) g_μν.
+
+**Tolerances.** Symbolic: residual exactly 0. Finite differences: relative
+1e-15 (the scheme's truncation error is ~1e-24 at the chosen steps, so a
+miss of 1e-15 is a real discrepancy, not noise). ODE integration: relative
+1e-8, as the record's own numerical gates.
+
+**Refutation.** Any V-check missing its target by more than its tolerance
+is a mismatch, reported to the lead with both numbers.

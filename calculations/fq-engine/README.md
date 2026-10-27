@@ -3,16 +3,21 @@ topic: fq-engine
 title: "Can we generate Kurasov-Sarnak 1-D and AKKV d = 2 Fourier quasicrystals, certified against their known answers, and measure their ball-counting error E(r)?"
 question: "Does a numerical engine reproduce the known answers for KS 1-D Fourier quasicrystals (zero set, density, summation formula) and AKKV d = 2 Fourier quasicrystals (trigonometric equations, density 1+√2+√3, Edwin-Lin Fig 3 slope, the AKKV summation formula), so that its first E(r) curves can be trusted?"
 date: 2026-10-26
-logged: 2026-10-26
+logged: 2026-10-27
 session: crew/fourier-quasicrystals-survey-ope-8b1e (crew fourier-quasicrystals-survey-ope-8b1e, item #10, R1 Phase 1)
 authors: [CKR (direction), Claude calculator (implementation)]
-status: ongoing (pre-registered; no run yet)
+status: complete
 version-context: "v0.27.1 (pure mathematics; feeds no canon)"
 scripts: [fq_engine.py, run_gates.py, run_curves.py]
-runs: []
+runs: [run-2026-10-26.txt]
 requires: [python3, numpy, scipy]
-ground-truth: [see Pre-registration below]
-verdict: "pending"
+ground-truth:
+  - "Poisson summation on Z, Z^2 (Gaussian)"
+  - "KS lasso: zero set eq 43, density (xi1+2xi2)/2pi, coefficients eq 42, summation formula eq 44 (KS arXiv:2004.05678)"
+  - "rational b = (2,4): periodic zero set, period 2pi/ln2"
+  - "Z^2 exact ball counts; Z^2 RMS error slope 1/2; Poisson-process RMS error = sqrt(7pi/12) R; Sturmian bounded discrepancy"
+  - "AKKV Ex 1.3 / Edwin-Lin Ex 2 trigonometric equations; density 1+sqrt2+sqrt3 (AKKV Thm 2.6(1)); Lemma 7.2 support; Thm 2.6(3) + Sec 7 eq 9 coefficients in the summation formula; Edwin-Lin Fig 3 fit s = 1.52889, C = 0.73382"
+verdict: "YES for the engine: 26 of 27 pre-registered gates pass (KS eq 44 and the AKKV 2-D summation formula both hold to ~4e-16; Ex 1.3 density 4.14628 vs 4.14626; EL Fig 3 slope 1.507 vs 1.529); the one failure is the Poisson-process estimator control G9 (overlapping centres in one realisation), fixed post hoc as G9b. First E(r) curves for three AKKV sets: RMS local slope 0.50 on every block pair (bootstrap sd <= 0.003 at large R); the max-over-centres slope has no plateau (0.29 to 0.79). No theta claimed."
 canon: ["none touched; inputs are crew files R1-derivation.md (theorist spec) and R1-extraction.md (KS / AKKV / Edwin-Lin / Wei statements)"]
 register: "rigorous (numerical validation) for the gates; exploratory for the E(r) curves (no theta claim)"
 ---
@@ -31,7 +36,7 @@ sense (a measure whose own Fourier transform is atomic), not the corpus's
 model-set sense (`content/vocabulary.md`). No projector or allowed-mode set
 is applied, so the projector-context rule has nothing to bind.
 
-## Pre-registration (written before any run)
+## Pre-registration (written and committed before any run, 51d32de)
 
 Conventions. Engine Fourier transform: f̂(ξ) = ∫ f(x) e^{−2πi x·ξ} dx.
 Read aloud: f-hat of xi (the Fourier transform of f at xi) equals the
@@ -152,3 +157,146 @@ unknown in detail) is reported as "not reproduced", with the measured s, C.
 Three AKKV sets, M = 200 centres uniform in the disk of radius 300,
 dyadic blocks R = 8 … 512, M(R), √V(R), and local slopes. Logged as curves;
 no θ is read off.
+
+## Method
+
+`fq_engine.py` holds the generators and the estimator; `run_gates.py`
+runs every gate above; `run_curves.py` draws the curves.
+
+- **KS lasso.** Zeros come from solving Θ(x) = kπ by bisection inside the
+  bracket [(kπ − δ)/a, (kπ + δ)/a], δ = arcsin(1/3) (delta, arcsine of one
+  third). That bracket is valid because Θ − a x is the argument of 3 + e^{iw},
+  whose modulus is at most δ. A second, independent method (sign changes of
+  3 sin(ax) + sin(cx) on a fine grid, then Brent) must give the same list.
+- **AKKV d = 2.** The engine runs one monotone 1-D solve of g_m(t) = k for
+  each m ∈ ℤ² (m in the integer plane) and each integer k in the range of
+  g_m. It uses the variable φ = arctan t (phi, the arctangent of t): either
+  64 bisections, or 30 bisections plus 3 Newton steps. The fast path is
+  checked against the default in the run: max displacement 3.6e−11. The
+  t = ∞ point x = 0 is added once.
+- **Completeness (A2).** An independent damped 2-D Newton solve of the
+  Edwin-Lin equations starts from 1,256,641 seeds.
+- **Summation gate (A6).** m̂_j(k) uses trapezoid quadrature in φ, where the
+  integrand is smooth and periodic, with 8192 nodes. Only k with var(k) < 2
+  are summed, in a box with |k_i| ≤ 40 (each component at most 40 in size).
+  The box is checked against |k_i| ≤ 30: the difference is 0.
+- **Estimator.** E(r) jumps only at the point distances, so the exact sup of
+  |E(r)| over a block [R/2, R] is taken at those jumps (just before and just
+  after each one) and at the block ends. The mean of E² is sampled on 2048
+  values of r per block.
+- **Curves.** 100 centres are uniform in the disk of radius 10⁵, and points
+  are generated around each centre separately. The radius is 512 (2048 for
+  EL-ex1, whose density is 0.17). Bootstrap uses 1000 resamples over centres.
+
+## Ground truth & validation
+
+Run: `run-2026-10-26.txt`. 26 of 27 pre-registered gates pass.
+
+| gate | result |
+|---|---|
+| G1 Poisson ℤ, ℤ² | max rel err 4.4e−16 |
+| Θ monotone (lasso) | Θ′ ∈ [0.895880, 2.543798] |
+| G2a–e lasso roots | 1839 = 1839 roots on [−2000, 2000], max diff 9.1e−13; residual 2.7e−12; symmetric to 9.1e−13, root at 0; exactly 1 zero in each of 1837 KS brackets; min \|g′\| = 3.58 |
+| G2f real-rootedness | 20 windows out to \|x\| = 10⁶: argument-principle count = real count (15) in every one |
+| G3 density | N([−10⁵, 10⁵]) = 92003; N/2X = 0.4600150 vs ρ = 0.4600170 (diff −2.0e−6) |
+| G4 bounded error | max \|E\| = 1.212268 < 1 + 2 arcsin(1/3)/π = 1.216347, flat from R = 16 to 16384 |
+| G5a eq 42 vs FFT of log\|P\| | max diff 4.6e−13 |
+| G5b KS eq 44 | rel err ≤ 1.8e−16 (σ = 0.7, 1, 2; shifted t₀ = 0.3) |
+| G6 rational b = (2, 4) | x_{k+5} − x_k = 2π/ln 2 to 1.9e−13 |
+| G7 ℤ² counts | 317, 31417, 3141549 (the recalled values agree) |
+| G8 ℤ² RMS slope | 0.4994, 0.4991, 0.5011 (R = 64…512) |
+| **G9 Poisson, as registered** | **FAIL**: slopes 1.301, 1.232, 1.022 |
+| G9b Poisson, post hoc | slopes 1.036, 1.058, 1.050; max \|rms/pred − 1\| = 0.090 (tol 0.1, close to the edge) |
+| G10 Sturmian | max \|E\| = 1.4301 < 3, flat |
+| A1 EL equations | 32554 points with \|x\| ≤ 50; max \|f\| 5.4e−14, \|g\| 3.2e−13 |
+| A2 completeness | engine 415 = Newton 415 in [−5, 5]²; matched within 7.0e−9 (the size of the 1e−8 rounding used to deduplicate the Newton roots) |
+| A3 density Ex 1.3 | 4.14628070 vs 1 + √2 + √3 = 4.14626437 (rel 3.9e−6) |
+| Q4 density = M₁₂ + M₁₃ + M₂₃ | EL-ex1 0.17326131 vs 0.17326191 (3.5e−6); generic 4.12479081 vs 4.12473418 (1.4e−5) |
+| A4 Edwin-Lin Fig 3 | s = 1.50692 vs 1.52889; C = 0.69427 vs 0.73382 (inside tolerance) |
+| A5 Lemma 7.2 | m̂_j(0) = 1 for each j; max \|m̂_j(k)\| = 4.0e−16 over the 432 k with var(k) ≥ 2 |
+| A6 AKKV summation | rel err ≤ 4.3e−16, all three L, s ∈ {1, 1.5} |
+
+Reading the A3/Q4 row: the density equals M-one-two plus M-one-three plus
+M-two-three, the sum of the 2×2 minors of L (multidegree (1, 1, 1)).
+
+G9 failure, diagnosed. The registered G9 put 200 centres within 300 of
+each other in one Poisson realisation, but the balls reach r = 512. The
+centres therefore share one large-scale fluctuation, and the average over
+them is not an ensemble average. G9b uses an independent realisation per
+centre and matches the known value. Known value:
+⟨E²⟩ = π·mean(r²) = (7π/12)R², read aloud: the mean square counting error
+equals pi times the mean of r squared over the block, which is seven pi over
+twelve times R squared. G9b was added after G9 failed and is labelled post
+hoc in the script and the capture. **Consequence for any estimator:**
+overlapping centres taken from one realisation under-sample. That is why
+the curve centres are spread over a disk of radius 10⁵ (≫ R).
+
+## Key results (exploratory: E(r) curves, no θ claim)
+
+Here M(R) is the maximum over the 100 centres of sup |E| on [R/2, R], and
+"rms" is √V(R) (the square root of the mean of E²).
+
+| set | density c₀ | R range | rms local slopes | max-over-centres local slopes | mean-sup local slopes |
+|---|---|---|---|---|---|
+| Ex 1.3 (minors 1, √3, √2) | 4.1462644 | 8–512 | 0.516, 0.484, 0.506, 0.497, 0.501, 0.501 (sd ≤ 0.013, ≤ 0.003 from R = 64) | 0.649, 0.615, 0.653, 0.383, 0.435, 0.721 (sd 0.03–0.07) | 0.635, 0.543, 0.598, 0.572, 0.526, 0.567 |
+| generic (p = 1.6804, q = 1.4443) | 4.1247342 | 8–512 | 0.504, 0.497, 0.506, 0.498, 0.500, 0.501 | 0.460, 0.607, 0.475, 0.560, 0.621, 0.566 | 0.617, 0.598, 0.569, 0.563, 0.568, 0.556 |
+| EL-ex1 | 0.1732619 | 32–2048 | 0.510, 0.492, 0.505, 0.499, 0.500, 0.500 | 0.446, 0.530, 0.786, 0.285, 0.715, 0.486 (sd 0.06–0.09) | 0.602, 0.601, 0.597, 0.553, 0.579, 0.572 |
+
+At R = 512, Ex 1.3 has M = 136.6, mean sup = 93.3 and rms = 22.7, against
+an expected count c₀πR² = 3.4e6. The full tables are in the capture.
+
+## Interpretation
+
+**What the numbers show.**
+
+- The engine is validated. Both summation formulas, KS eq 44 in 1-D and
+  AKKV Thm 2.6(3) with the Sec 7 coefficients in 2-D, hold to machine
+  precision on the generated sets. That is the defining property of a
+  Fourier quasicrystal, checked directly, and it also confirms the
+  extraction's transcription of eq 42 and of the d = 2 coefficient formula.
+- Lemma 7.2's support statement holds numerically.
+- The density formula c₀ = Σ L_I d_I holds for three L, including a
+  non-identity A. (Read aloud: c-nought, the density, equals the sum over
+  index pairs I of L-sub-I, the minor, times d-sub-I, the multidegree.)
+  This confirms the theorist's B.2 for this X.
+- Q3: H-T as stated ("P ≠ 0 on the closed torus") cannot hold. min |P| = 0
+  on the torus, because the FQ support is exactly where the line meets
+  {P = 0}. The condition the bounded-error argument actually uses is that
+  Θ is monotone (Θ′ > 0). It holds for the lasso, and the bound it gives
+  (1.2163) is met: the observed maximum is 1.2123, flat to r = 16384.
+- In all three d = 2 sets the RMS counting error grows with local slope
+  0.50 ± 0.003 over two to three decades of R. This is consistent with
+  θ_rms = (d − 1)/2 = 1/2 (theta-rms, the root-mean-square exponent, equals
+  d minus one over two), the theorist's D.2.
+- The worst case over 100 centres moves with a local slope between 0.29
+  and 0.79, with no plateau. The mean over centres of the sup sits at
+  0.53–0.64 and drifts slowly downward.
+
+**What they do not show.**
+
+- No θ_max. 100 centres is a small sample of the hull, the max statistic
+  is dominated by single centres (bootstrap sd up to 0.09), and nothing
+  here separates C1, C2 or C3.
+- The mean-sup slope above 0.5 could be a log factor or a pre-asymptotic
+  effect. It is not evidence for θ > 1/2.
+- A4 reproduces Edwin-Lin Fig 3 only to the pre-registered tolerance: s is
+  1.507 against their 1.529. Their exact R grid is not known.
+- The RMS slope matching 1/2 is not a proof of D.2's convergence condition.
+- The gates certify the generated sets inside the tested windows. They are
+  not a proof of completeness everywhere: A2 covered [−5, 5]², and density
+  and summation were checked globally only in an averaged sense.
+
+## Canon disposition
+
+None. Pure mathematics. No `content/` file is touched and there is no
+version bump. One flag for the lead and theorist: the theorist's
+H-T premise (R1-derivation A.2/A.3/G4) should be restated as monotonicity
+of Θ (see Q3 above).
+
+## Reproduce
+
+```
+pip install -r calculations/requirements.txt
+python3 calculations/fq-engine/run_gates.py    # ~4 min
+python3 calculations/fq-engine/run_curves.py   # ~1 h (100 centres x 3 sets)
+```

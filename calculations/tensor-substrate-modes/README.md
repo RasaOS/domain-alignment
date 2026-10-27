@@ -2,26 +2,26 @@
 topic: tensor-substrate-modes
 title: "Can a substrate whose local order is a symmetric rank-2 tensor carry exactly two helicity-±2 modes at c?"
 question: "For a substrate whose order parameter is a symmetric rank-2 tensor (route A3), does any stable local isotropic theory leave helicity ±2 gapless with helicity 0 and ±1 gapped, and how many modes, with what dispersion, survive under the three gauge variants (full diffeomorphism, spatial-only, traceless)?"
-date: <filled after the run>
+date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-3, item #10, R1)
 authors: [CKR (direction), Claude (calculator-3)]
-status: ongoing (pre-registered; not yet run)
+status: complete (G3, G4; G5 decoupling is outside item #10 and not run)
 version-context: "v0.27.1 (lab provenance; no version bump)"
 scripts: [tensor_substrate_modes.py]
-runs: [<filled after the run>]
+runs: [run-2026-10-27.txt]
 requires: [python3, sympy, numpy, scipy]
-ground-truth: [<filled after the run; planned list in "Ground truth & validation">]
-verdict: "<filled after the run>"
+ground-truth: [Landau–Lifshitz §22 isotropic vector dispersion (V0a); Schur commutant dimensions 1 (l=2) and 2 (l=0⊕2) (V0b); Maxwell 2 modes at ω = ck (V0c); linearized GR / massless Fierz–Pauli 2 modes at ω = ck (V0d); mode count = deg det P(ω) / 2 for linear constant-coefficient systems]
+verdict: "No local stable isotropic tensor theory gaps h = 0, ±1 while leaving h = ±2 massless (Schur; scan 0 violations in 4710 stable draws incl. general k⁴ terms). Gauge redundancy is what removes them: full spatial gauge leaves 3 modes, TT at ω = ck plus a transverse-trace scalar at ω² = −c²k² (gradient-unstable); adding the R⁽³⁾ = 0 constraint leaves exactly 2 at ω = ck (the GR count); the traceless gauge admits no 2-derivative invariant, its lowest invariant is 4-derivative (unique up to scale) and gives 2 modes at ω² = 2k⁴/I, i.e. ω ∝ k², not at c. All 28 gates pass."
 canon: [none touched; spec is files/R1-derivation.md §8 (crew file, theorist item #7); nearest canon content/framework/alignment-laws.md:123-127 (Law 5 source conservation unestablished) is read, not edited]
-register: <filled after the run>
+register: rigorous (symbolic algebra + numerical scan, validated against V0a–V0d); the identification "reoriented domains = tensor order parameter" is interpretive and not tested
 ---
 
 # Can a tensor-order substrate carry exactly two helicity-±2 modes at c?
 
 ## Question
 
-PRE-REGISTERED 2026-10-27, before any run. Spec: `files/R1-derivation.md` §8 (route A3, Steps
+PRE-REGISTERED 2026-10-27, before any run (commit bb670e9; run captured at 56ad81a, after it). Spec: `files/R1-derivation.md` §8 (route A3, Steps
 20–25 and §8.7 gates G3, G4). Route A3 = Chazz's "reoriented domains" picture with a symmetric
 rank-2 tensor order parameter (assumption A8, not canon text; gap G8). Item #10 covers G3 and G4;
 G5 (source decoupling) is not in this item and is not run here.
@@ -77,25 +77,92 @@ minus L-two over two ∂-j Q-i-j ∂-k Q-i-k, minus a over two Q-i-j Q-i-j."
 
 ## Method
 
-<filled after the run>
+`tensor_substrate_modes.py` (sympy 1.12 exact algebra, numpy for the Schur commutant and the
+scan; rng seed 20261027). Each theory is a quadratic Lagrangian in Fourier space with k ∥ ẑ; the
+script builds the Hessian in a Frobenius-orthonormal tensor basis (5 traceless or 6 symmetric
+components), diagonalises it, and labels each eigenspace by h² from the rotation generator about k̂.
+Gauge variants use a shift multiplier Nᵢ (Ȧᵢⱼ → Ȧᵢⱼ − ∂ᵢNⱼ − ∂ⱼNᵢ) so time-dependent gauge is a
+symmetry, then fix the gauge completely (drop the longitudinal A-components; completeness checked by
+rank) and count modes as deg_ω det / 2. The G4b search writes the most general isotropic, parity-even
+quadratic potential at orders k⁰, k², k⁴ (1, 2, 3 structures) and solves "W·(gauge vector) = 0" for
+the coefficients. The G3b scan draws 20000 random (a, L₁, L₂, M₁, M₂, M₃), half with a = 0 exactly,
+keeps the dynamically stable ones (all ω² ≥ 0 on k ∈ [0, 3]), and looks for h = ±2 gapless with
+h = 0 or ±1 gapped.
 
 ## Ground truth & validation
 
-Planned: V0a–V0d above (Landau–Lifshitz isotropic dispersion; Schur commutant dimensions; Maxwell
-and linearized-GR mode counts via the determinant-degree theorem). <results filled after the run>
+All four validations pass before any G-number is read (run-2026-10-27.txt, "== V0"):
+
+| Gate | Known answer | Got |
+|---|---|---|
+| V0a | isotropic vector: L₁k² (×2, \|h\| = 1), (L₁+L₂)k² (×1, h = 0), Landau–Lifshitz §22 | exact match |
+| V0b | Schur commutant dim 1 (l = 2), 2 (l = 0 ⊕ 2) | 1, 2 |
+| V0c | Maxwell: 2 modes at ω = ck | reduced det k²(k−ω)²(k+ω)²/8: degree 4, ω² = k² |
+| V0d | linearized GR (massless Fierz–Pauli): 4 gauge directions, 2 modes at ω = ck | gauge annihilated, orbit rank 4, det −k⁸(k−ω)²(k+ω)²/4: degree 4, ω² = k² |
+
+V0c/V0d show the determinant-degree counting returns the textbook counts with this gauge-fixing
+procedure.
 
 ## Key results
 
-<filled after the run>
+28/28 gates pass. Units: I = 1 in G4 (so c = 1); ω² is in units of (stiffness/I)·k².
+
+| Gate | Result |
+|---|---|
+| G3a | I ω² = L₁k² + a (×2, \|h\| = 2); (L₁ + L₂/2)k² + a (×2, \|h\| = 1); (L₁ + 2L₂/3)k² + a (×1, h = 0). k = 0: all five = a. Third Landau–de Gennes term has the L₂ symbol. Step 22 confirmed. |
+| G3b | With the general k⁴ terms the gap of every helicity is a. Scan: 4710 stable draws of 20000, **0 violations**; max h = 0/±1 gap when h = ±2 is gapless = 0.0. Step 24: L₂ = −2L₁ ⇒ c₀² = −L₁/(3I); L₂ = −3L₁/2 ⇒ c₁² = L₁/(4I). |
+| G3c | 6-component hᵢⱼ + trace mass b(hₖₖ)²: k = 0 eigenvalues a (×5), a + 3b (×1). Only the trace gaps. |
+| G4a | Spatial gauge, full symmetric Aᵢⱼ: orbit rank 3 (also at 5 random k̂); curl-curl annihilates it. Curl-curl on unit TT = −k², on unit transverse trace = +k² (opposite signs). With the sign that makes TT stable: reduced det 16k⁶(k−ω)²(k+ω)²(k²+ω²) → **3 modes: TT pair at ω² = k², scalar at ω² = −k²**. |
+| G4a + R⁽³⁾ | R⁽³⁾ = kᵢkⱼAᵢⱼ − k²Aₖₖ is spatially gauge-invariant; imposed by a multiplier: det −32k¹⁰(k−ω)²(k+ω)² → **2 modes, ω² = k²** (the GR count). |
+| G4b | Traceless gauge: orbit rank 3; projected curl-curl not invariant (residual −2√6k³/9 on the longitudinal-traceless component). Gauge-invariant isotropic potentials: dim 0 at k⁰, **dim 0 at k²**, **dim 1 at k⁴**: V = c·[2k⁴ Q·Q − 4k² \|kQ\|² + (k·Q·k)²]. Its eigenvalues: 0 on the 3 gauge directions, 2k⁴ on TT. Reduced det (32/3)k⁶(2k⁴ − ω²)² → **2 modes, ω² = 2k⁴, i.e. ω ∝ k²**. |
+
+Equations, read aloud:
+- I ω² = L₁k² + a — "I (the orientational inertia) times ω (omega, the angular frequency) squared
+  equals L-one (the first gradient stiffness) times k (the wavenumber) squared plus a (the Landau mass
+  coefficient)."
+- ω² = −c²k² — "ω squared equals minus c (the wave speed) squared times k squared": a negative ω²
+  means the amplitude grows as e^{ckt} ("e to the c k t") instead of oscillating.
+- R⁽³⁾ ∝ kᵢkⱼAᵢⱼ − k²Aₖₖ = 0 — "R-three (the linearized spatial scalar curvature) is proportional to
+  k-i k-j A-i-j minus k squared times A-k-k (the trace), and is set to zero."
+- V = 2k⁴ Q·Q − 4k²|kQ|² + (k·Q·k)² — "V (the potential) equals two k to the fourth Q dot Q, minus
+  four k squared times the squared magnitude of k contracted with Q, plus k Q k squared."
+- ω² = 2k⁴ — "ω squared equals two k to the fourth", so ω ∝ k² ("ω is proportional to k squared").
 
 ## Interpretation
 
-<filled after the run>
+What the numbers show (rigorous register, algebra validated by V0):
+1. **Steps 22–24 hold.** For any local, isotropic, rotation-analytic theory of a tensor order
+   parameter, h = 0 and ±1 share the h = ±2 gap (Schur, V0b; checked explicitly through k⁴). No choice
+   of constitutive constants leaves only the two helicity-2 modes. A tensor substrate *as an ordinary
+   medium* has three extra polarisations, all gapless when h = ±2 is.
+2. **Gauge redundancy is the only way out, and the spatial-only version is not enough — it is
+   unstable.** Step 25 (G-b) said "3 modes: h = ±2 plus one scalar". The run sharpens that: the scalar
+   has ω² = −c²k², a gradient instability at every k, because the curl-curl gives the transverse trace
+   the opposite sign to TT. This is the linearized form of GR's conformal-mode sign. So G-b without the
+   scalar constraint is not "an extra polarisation"; it is an exponentially growing mode.
+3. **Adding R⁽³⁾ = 0 removes it and gives exactly 2 modes at c** — the GR count, matching V0d. In GR
+   that constraint comes from time reparametrisation (the lapse). So the route reaches GR's mode
+   content only by importing both GR redundancies.
+4. **The traceless (Pretko-type) gauge gives 2 modes but not at c.** No two-derivative gauge-invariant
+   potential exists; the lowest is four-derivative, unique up to scale, and gives ω ∝ k². The theorist's
+   conjecture holds within the class tested.
 
-## Canon disposition
+What the numbers do *not* show:
+- That the substrate's order parameter is a tensor, has inertia, or that coherent reorientation is a
+  gauge redundancy (gaps G8, G9, G10 for Chazz). These are inputs here, not results.
+- Where the R⁽³⁾ constraint would come from in the substrate. It was imposed by hand.
+- G4b uniqueness beyond parity-even, isotropic, local, quadratic potentials through k⁴ (k⁶ and
+  parity-odd terms not searched). I don't know whether the ω ∝ k² result is published.
+- G5 (a non-conserved source radiating into h = 0, ±1) was not run; the Law 5 tie (Step 27) is untested
+  here.
+- Nothing about Weinberg–Witten, preferred-frame bounds, or the ordered nematic phase.
 
-None. Calculations do not change canon. Any bearing on `content/framework/alignment-laws.md`
-Law 5 (source conservation, A9) is reported to the lead.
+## ## Canon disposition
+
+None. Calculations do not change canon. Bearing reported to the lead, not acted on: result 2 means
+a tensor-order substrate needs the scalar constraint (or full Lorentz/diffeomorphism invariance) to be
+stable; `content/framework/alignment-laws.md:123-127` (Law 5 source conservation unestablished) stays
+load-bearing via Step 27 and is untested until G5.
 
 ## Reproduce
 

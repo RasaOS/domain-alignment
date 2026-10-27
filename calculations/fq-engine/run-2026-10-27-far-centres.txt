@@ -1,0 +1,24 @@
+# calculations run capture - topic: fq-engine (addendum: far-centre completeness)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-engine/far_centre_completeness.py
+
+[PASS] F0: max |p1|, |p2| on the parametrised curve (200001 t) = 1.41e-15
+  ex1.3    centre (+56334.8, -69831.4) |x0|=89722: engine 415, Newton 415 (from 1125721 seeds, max residual 4.0e-14); max match engine->Newton 6.6e-09, Newton->engine 6.6e-09  ok [71s]
+  ex1.3    centre (+42706.6, -79092.1) |x0|=89886: engine 413, Newton 413 (from 1125721 seeds, max residual 3.8e-14); max match engine->Newton 6.7e-09, Newton->engine 6.7e-09  ok [113s]
+  ex1.3    centre (+45831.4, +55251.6) |x0|=71786: engine 412, Newton 412 (from 1125721 seeds, max residual 4.9e-14); max match engine->Newton 6.7e-09, Newton->engine 6.7e-09  ok [113s]
+  ex1.3    centre (-52686.9, -9061.2) |x0|=53460: engine 416, Newton 416 (from 1125721 seeds, max residual 3.9e-14); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [90s]
+  ex1.3    centre (-1187.4, +23192.6) |x0|=23223: engine 414, Newton 414 (from 1125721 seeds, max residual 4.0e-14); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [62s]
+  generic  centre (+56334.8, -69831.4) |x0|=89722: engine 413, Newton 413 (from 1125721 seeds, max residual 3.2e-14); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [64s]
+  generic  centre (+42706.6, -79092.1) |x0|=89886: engine 414, Newton 414 (from 1125721 seeds, max residual 3.7e-14); max match engine->Newton 6.8e-09, Newton->engine 6.8e-09  ok [66s]
+  generic  centre (+45831.4, +55251.6) |x0|=71786: engine 412, Newton 412 (from 1125721 seeds, max residual 3.9e-14); max match engine->Newton 7.0e-09, Newton->engine 7.0e-09  ok [91s]
+  generic  centre (-52686.9, -9061.2) |x0|=53460: engine 413, Newton 413 (from 1125721 seeds, max residual 4.9e-14); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [137s]
+  generic  centre (-1187.4, +23192.6) |x0|=23223: engine 412, Newton 412 (from 1125721 seeds, max residual 4.1e-14); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [189s]
+  EL-ex1   centre (+56334.8, -69831.4) |x0|=89722: engine 277, Newton 277 (from 1032256 seeds, max residual 1.0e-11); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [118s]
+  EL-ex1   centre (+42706.6, -79092.1) |x0|=89886: engine 279, Newton 279 (from 1032256 seeds, max residual 9.4e-12); max match engine->Newton 6.8e-09, Newton->engine 6.8e-09  ok [120s]
+  EL-ex1   centre (+45831.4, +55251.6) |x0|=71786: engine 278, Newton 278 (from 1032256 seeds, max residual 1.0e-11); max match engine->Newton 6.8e-09, Newton->engine 6.8e-09  ok [215s]
+  EL-ex1   centre (-52686.9, -9061.2) |x0|=53460: engine 278, Newton 278 (from 1032256 seeds, max residual 9.3e-12); max match engine->Newton 6.9e-09, Newton->engine 6.9e-09  ok [144s]
+  EL-ex1   centre (-1187.4, +23192.6) |x0|=23223: engine 276, Newton 276 (from 1032256 seeds, max residual 1.0e-11); max match engine->Newton 6.7e-09, Newton->engine 6.7e-09  ok [48s]
+[PASS] F1: all 15 windows identical = True; 5522 engine points checked
+  rule of three (zero misses): missed fraction f < 3/5522 = 5.4e-04 at 95%; the R = 2048 requirement f < 8e-7 is NOT reached by this sample
+  wall 1641s

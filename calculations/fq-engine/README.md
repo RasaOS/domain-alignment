@@ -8,8 +8,8 @@ session: crew/fourier-quasicrystals-survey-ope-8b1e (crew fourier-quasicrystals-
 authors: [CKR (direction), Claude calculator (implementation)]
 status: complete
 version-context: "v0.27.1 (pure mathematics; feeds no canon)"
-scripts: [fq_engine.py, run_gates.py, run_curves.py]
-runs: [run-2026-10-26.txt]
+scripts: [fq_engine.py, run_gates.py, run_curves.py, far_centre_completeness.py]
+runs: [run-2026-10-26.txt, run-2026-10-27-far-centres.txt]
 requires: [python3, numpy, scipy]
 ground-truth:
   - "Poisson summation on Z, Z^2 (Gaussian)"
@@ -327,3 +327,22 @@ three). With N ≈ 5 × (415 + 413 + 277) ≈ 5500, that is f < ~5·10⁻⁴. It
 R = 2048 (that would take ~4·10⁶ checked points). The bound that does reach it is structural, not sampled: per m, g_m
 is strictly increasing, so the engine finds every root by construction; the only open failure modes are the m-range
 and the disk filter, which this check exercises at the far centres.
+
+**Result (run-2026-10-27-far-centres.txt).**
+
+| gate | result |
+|---|---|
+| F0 the two descriptions of X agree | max \|p₁\|, \|p₂\| on the parametrised curve = 1.4e−15 |
+| F1 far-centre windows | PASS: all 15 windows identical (5 centres at \|x₀\| = 23223 to 89886 × 3 L). Engine = Newton counts: ex1.3 415, 413, 412, 416, 414; generic 413, 414, 412, 413, 412; EL-ex1 277, 279, 278, 278, 276. Max match distance 7.0e−9 both ways |
+| sampled bound on missed roots | 5522 points, zero misses: f < 3/5522 = 5.4e−4 at 95% |
+
+Two caveats:
+- The 7e−9 match distance is the 1e−8 rounding used to deduplicate the Newton roots, not an engine error.
+- The EL-ex1 Newton residuals reach 1.0e−11, which is the acceptance threshold. Counts still match, so no root was
+  lost to it, but the margin is small.
+
+**What this shows and does not.** The engine is complete in every far window checked, and the window and disk
+bookkeeping holds at |x| ~ 10⁵. As stated before the run, the sampled bound (5e−4) does **not** reach the 8e−7 the
+R = 2048 runs need. That rests on the structural argument: g_m is strictly increasing, so each m yields exactly the
+integers in its range. The curves give a consistent indirect check, since the RMS slopes stay at 0.50 with no upward
+drift to R = 512 / 2048; a missed fraction f would add f·c₀πR² and push the slope toward 2.

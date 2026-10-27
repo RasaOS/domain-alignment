@@ -24,8 +24,12 @@ fq = sp.fq
 FAST = dict(iters=30, newton=3)
 R0MAX, RHMAX = 2048.0, 1024.0
 M, NGROUP = 100, 10
-W = 300.0                      # Gaussian completeness width
-DETECT = 1.72                  # a missing point within DETECT*W moves S by > 1e-9 c0
+W = 30.0                       # Gaussian completeness width (Amendment A2)
+DETECT = 1.72                  # a missing point within DETECT*W moves S by >= 1.0e-7 (tol 1e-9 c0)
+HGRID = DETECT * W * math.sqrt(2)   # check-centre grid spacing: every point within DETECT*W of a grid node
+TRUNC = 4 * W                  # Gaussian sums truncated at 4W (dropped mass < e^{-16 pi})
+MARGIN = DETECT * W + TRUNC + 1     # generate points this far beyond the region to be covered
+P2 = json.load(open(os.path.join(HERE, "predictions-p2.json"))) if os.path.exists(os.path.join(HERE, "predictions-p2.json")) else None
 GL_X = np.array([-math.sqrt(3 / 5), 0.0, math.sqrt(3 / 5)])
 GL_W = np.array([5 / 9, 8 / 9, 5 / 9])
 
@@ -42,13 +46,40 @@ def points_around(name, x0, R):
         G1, G2 = np.meshgrid(g1, g2, indexing="ij")
         P = np.column_stack([G1.ravel(), G2.ravel()]) + v
         return P[np.hypot(P[:, 0] - x0[0], P[:, 1] - x0[1]) <= R]
+    if name == "S2g":                      # S2g = A^{-1} Lambda(L_S2): map S2 points (Amendment A4)
+        A = np.array([[1.0, P2["S2g"]["alpha"]], [0.0, P2["S2g"]["beta"]]])
+        p, q = SETS["S2"]
+        Q = fq.akkv_points(L_of(p, q), np.linalg.norm(A, 2) * R + 1, x0=A @ x0, **FAST) @ np.linalg.inv(A).T
+        return Q[np.hypot(Q[:, 0] - x0[0], Q[:, 1] - x0[1]) <= R]
     p, q = SETS[name]
     return fq.akkv_points(L_of(p, q), R, x0=x0, **FAST)
 
 
-def gauss_sum(P, x0):
-    d2 = ((P - x0) ** 2).sum(axis=1)
-    return (np.exp(-math.pi * d2 / W ** 2) / W ** 2).sum(), int((d2 <= (DETECT * W) ** 2).sum())
+def L_for(name):
+    if name == "S2g":
+        A = np.array([[1.0, P2["S2g"]["alpha"]], [0.0, P2["S2g"]["beta"]]])
+        return L_of(*SETS["S2"]) @ A
+    return L_of(*SETS[name])
+
+
+def grid_nodes(lo, hi):
+    """Global check-centre grid (spacing HGRID) inside the box [lo, hi)."""
+    i0 = np.ceil(lo / HGRID).astype(int)
+    i1 = np.ceil(hi / HGRID).astype(int)
+    a = np.arange(i0[0], i1[0]) * HGRID
+    b = np.arange(i0[1], i1[1]) * HGRID
+    A_, B_ = np.meshgrid(a, b, indexing="ij")
+    return np.column_stack([A_.ravel(), B_.ravel()])
+
+
+def grid_check(tree, P, nodes, c0):
+    """S(y) = sum W^-2 exp(-pi |lambda - y|^2 / W^2) at each node; returns max |S - c0|/c0, #fail."""
+    dev = np.zeros(len(nodes))
+    lists = tree.query_ball_point(nodes, TRUNC, workers=-1) if len(nodes) else []
+    for i, (y, idx) in enumerate(zip(nodes, lists)):
+        d2 = ((P[idx] - y) ** 2).sum(axis=1)
+        dev[i] = abs((np.exp(-math.pi * d2 / W ** 2)).sum() / W ** 2 - c0) / c0
+    return dev.max() if len(dev) else 0.0, int((dev > 1e-9).sum())
 
 
 # ------------------------------------------------------------------ exact block integrals
@@ -129,37 +160,42 @@ def local(Rs, vals):
 # ------------------------------------------------------------------ main
 def run(name):
     t0 = time.time()
-    pred = json.load(open(os.path.join(HERE, "predictions.json")))[name]
+    pred = P2["S2g"] if name == "S2g" else json.load(open(os.path.join(HERE, "predictions.json")))[name]
     c0 = pred["c0"]
     res = {"set": name, "c0": c0}
     print(f"==================== {name}: c0 = {c0:.15f} ====================")
 
     # ---- centre 0
-    tiles = np.arange(-R0MAX + 256, R0MAX, 512)
-    checks = [np.zeros(2)] + [700 * np.array([math.cos(a), math.sin(a)]) for a in np.arange(8) * math.pi / 4]
-    gs = np.zeros(len(checks))
-    gn = np.zeros(len(checks), int)
+    from scipy.spatial import cKDTree
+    lattice = name in ("Z", "Zs")
+    tiles = np.arange(-R0MAX - 256, R0MAX + 256 + 1, 512)
     dists = []
+    n_nodes0, n_fail0, dev0 = 0, 0, 0.0
     for tx in tiles:
         for ty in tiles:
             xc = np.array([tx, ty])
-            if np.hypot(*(np.abs(xc) - 256).clip(0)) > R0MAX:
+            if np.hypot(*(np.abs(xc) - 256).clip(0)) > R0MAX + DETECT * W:
                 continue
-            P = points_around(name, xc, 256 * math.sqrt(2) + 1)
+            P = points_around(name, xc, 256 * math.sqrt(2) + (0 if lattice else MARGIN))
             inside = (P[:, 0] >= tx - 256) & (P[:, 0] < tx + 256) & (P[:, 1] >= ty - 256) & (P[:, 1] < ty + 256)
-            P = P[inside]
-            r = np.hypot(P[:, 0], P[:, 1])
+            r = np.hypot(P[inside, 0], P[inside, 1])
             dists.append(r[r <= R0MAX])
-            for i, xk in enumerate(checks):
-                s_, n_ = gauss_sum(P, xk)
-                gs[i] += s_
-                gn[i] += n_
+            if not lattice:
+                nodes = grid_nodes(xc - 256, xc + 256)
+                nodes = nodes[np.hypot(nodes[:, 0], nodes[:, 1]) <= R0MAX + DETECT * W]
+                dv, nf = grid_check(cKDTree(P), P, nodes, c0)
+                n_nodes0 += len(nodes)
+                n_fail0 += nf
+                dev0 = max(dev0, dv)
     d0 = np.sort(np.concatenate(dists))
     print(f"  centre 0: {len(d0)} points with |x| <= {R0MAX:g}; count/(pi R^2) = {len(d0) / (math.pi * R0MAX ** 2):.9f} "
           f"[{time.time() - t0:.0f}s]")
-    g_ok0 = np.abs(gs - c0).max() <= 1e-9 * c0
-    print(f"  Gaussian identity, 9 centres in the centre-0 disk: max |S - c0| / c0 = {np.abs(gs - c0).max() / c0:.2e} "
-          f"({'ok' if g_ok0 else 'FAIL'}), points checked {gn.sum()}")
+    g_ok0 = n_fail0 == 0
+    gn = np.array([len(d0)])
+    if not lattice:
+        print(f"  Gaussian coverage check (W = {W:g}), centre-0 disk: {n_nodes0} grid centres, {n_fail0} failing, "
+              f"max |S - c0|/c0 = {dev0:.2e} ({'ok' if g_ok0 else 'FAIL'}); every point of the disk lies within "
+              f"{DETECT * W:.1f} of a grid centre, so coverage = {'all blocks' if g_ok0 else 'INCOMPLETE'}")
     meas0 = {}
     print("  block R   Meas0(B)        Pred0(B)        ratio")
     for R in BLOCKS0:
@@ -198,25 +234,31 @@ def run(name):
     sups = np.zeros((M, len(BLOCKSH)))
     kst = np.zeros((M, len(BLOCKSH)))
     gdev = np.zeros(M)
-    nchk = 0
+    nchk, hull_fail, hull_nodes = 0, 0, 0
     for i, x0 in enumerate(cen):
-        P = points_around(name, x0, RHMAX * 1.0000001)
-        s_, n_ = gauss_sum(P, x0)
-        gdev[i] = abs(s_ - c0) / c0
-        nchk += n_
-        d = np.sort(np.hypot(P[:, 0] - x0[0], P[:, 1] - x0[1]))
+        P = points_around(name, x0, RHMAX * 1.0000001 + (0 if lattice else MARGIN))
+        d = np.hypot(P[:, 0] - x0[0], P[:, 1] - x0[1])
+        if not lattice:
+            nodes = x0 + grid_nodes(-np.full(2, RHMAX + HGRID), np.full(2, RHMAX + HGRID))
+            nodes = nodes[np.hypot(nodes[:, 0] - x0[0], nodes[:, 1] - x0[1]) <= RHMAX + DETECT * W]
+            gdev[i], nf = grid_check(cKDTree(P), P, nodes, c0)
+            hull_fail += nf
+            hull_nodes += len(nodes)
+        d = np.sort(d[d <= RHMAX * 1.0000001])
+        nchk += len(d)
         for j, R in enumerate(BLOCKSH):
             meas[i, j], e2[i, j], sups[i, j] = block_measures(d, c0, R)
             kst[i, j] = k_stat(d, c0, R)
         if i % 10 == 9:
             print(f"    hull centres done: {i + 1}/{M} [{time.time() - t0:.0f}s]")
-    g_ok = gdev.max() <= 1e-9
-    print(f"  Gaussian identity at {M} hull centres: max |S - c0|/c0 = {gdev.max():.2e} ({'ok' if g_ok else 'FAIL'}); "
-          f"points checked {nchk}")
+    g_ok = hull_fail == 0
+    if not lattice:
+        print(f"  Gaussian coverage check (W = {W:g}) over {M} hull balls: {hull_nodes} grid centres, {hull_fail} failing, "
+              f"max |S - c0|/c0 = {gdev.max():.2e} ({'ok' if g_ok else 'FAIL'}); points covered {nchk}; "
+              f"coverage = {'all blocks' if g_ok else 'INCOMPLETE'}")
     newton_ok, n_newton = True, 0
     if name not in ("Z", "Zs"):
-        p, q = SETS[name]
-        L = L_of(p, q)
+        L = L_for(name)
         for x0 in cen[:5]:
             uN, _, _ = newton_window(L, x0, 5.0, 0.01)
             P = points_around(name, x0, 5 * math.sqrt(2) + 1) - x0
@@ -227,7 +269,8 @@ def run(name):
             newton_ok &= ok
             n_newton += len(uE)
             print(f"  Newton window at ({x0[0]:+.1f}, {x0[1]:+.1f}): engine {len(uE)}, Newton {len(uN)} {'ok' if ok else 'MISMATCH'}")
-    complete = g_ok and g_ok0 and newton_ok
+    complete = g_ok and g_ok0      # Newton windows reported, not used for the cut (Amendment A2)
+    print(f"  Newton windows (reported only): {'all match' if newton_ok else 'MISMATCH'}, {n_newton} points")
     n_tot = nchk + int(gn.sum())
     f = 3.0 / n_tot if complete else float("inf")
     r_f = (1 / (10 * f * c0 * math.pi)) ** (2 / 3) if complete else 0.0
@@ -303,8 +346,8 @@ def run(name):
                 print(f"  Delta theta_max vs Z = {dth:+.4f} +- {sd:.4f} -> "
                       f"{'no difference from Z^2 at R <= 1024' if abs(dth) < 2 * sd else 'difference (evidence)'}")
     print(f"  ratio C0/C_H (prediction side): {pred['ratio_inf']:.6f}")
-    allr[name] = res
-    json.dump(allr, open(rpath, "w"), indent=1, default=float)
+    # per-set file: sets run in parallel (Amendment A); measure_results.json keeps Z, Zs and the first R0
+    json.dump(res, open(os.path.join(HERE, f"measure_results-{name}.json"), "w"), indent=1, default=float)
     print(f"  wall {time.time() - t0:.0f}s")
 
 

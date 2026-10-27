@@ -6,7 +6,7 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/fourier-quasicrystals-survey-ope-8b1e (calculator-2, item #11, request R3)
 authors: [CKR (direction), calculator-2 (implementation), theorist-2 (readings and predictions, files/R3-derivation.md)]
-status: complete
+status: ongoing (item #18 pre-registered; run 4 pending)
 version-context: "v0.27.1 -> none (lab provenance only)"
 scripts: [a4_families.py, analyze_dv.py]
 runs: [run-2026-10-26.txt, run-2026-10-27.txt, run-2026-10-27b.txt, run-2026-10-27-analyze.txt, run-2026-10-27-analyze-b.txt]
@@ -53,6 +53,33 @@ one. Dv: no prediction.
 
 **Refutation.** Any gate failing; any reading where D0/D+/Dℤ_N changes the family; any §3.4 entry that
 differs from the computed family at any N ≤ 400.
+
+## Pre-registration #18 (written 2026-10-27, before run 4)
+
+Item #18 answers files/R3-adversary.md (objections 1-7). Run 4 is a new file; run-2026-10-27b.txt stays as is.
+
+- **(a) Precision.** The Dv scan is rerun at 120 digits with zero threshold 1e-60. Every thresholded
+  quantity is logged as a margin per reading and per category: the smallest |value| called nonzero and
+  the largest |value| called zero. The G-j reference runs at **100 digits / 1e-45**, a different precision
+  and threshold. The families are diffed against `families-2026-10-27b.json`.
+  - Prediction: 0 changed entries; margin gap > 20 orders of magnitude around the threshold.
+  - Refutation: any changed entry, or a margin within 10 orders of the threshold.
+- **(b) A2.** K (9×9, K_ij = k̃(d_N(ιi, ιj))) must be positive semidefinite at some feasible κ (kappa), for some
+  image. When κ is free ('all' path) it is tested at κ = 1e-3; when κ is pinned, at the root itself.
+  Reads: K sub i j equals k-tilde of the ring distance between the embedded sites i and j.
+  - Gate G-l: the 9-cycle circulant closed form, and Kac–Murdock–Szegő positive definiteness.
+  - Prediction: no removal where κ is free (K → I as κ → 0). Removals are possible only at pinned roots.
+    No prediction on which.
+- **(c) Literal complex reading (DvC).** k̃ complex, k̂ supported in {0} ∪ Div(N) with no ± mirror.
+  - Under O, the basis is e^{2πind/N}, n ∈ {0} ∪ Div(N). Reads: e to the 2 pi i n d over N.
+  - Under E, evenness forces n and N − n both in the support, so the basis is cos over that symmetric part.
+  - Same constraints, A2 filter, G-j reference, and margins as Dv. No prediction.
+- **(d) τ conjecture (theorist-2).** P9 E Zf A6 Dv_sub family = {even N ≤ 400 : τ(N) ≥ 9}. Reads: tau of N,
+  the number of divisors of N, is at least 9. Exact set comparison against run 3 and run 4; every mismatch
+  listed.
+  - Refutation: any mismatch.
+- **(e) DivGap.** M = 7 → (60, 7) and M = 8 → (120, 7), derived by lcm arithmetic in R3-adversary.md §6. They are
+  now run as gate G-c and in the DivGap section.
 
 ## Method
 

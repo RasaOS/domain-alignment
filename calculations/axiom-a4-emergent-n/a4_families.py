@@ -14,11 +14,13 @@ Unknown: a real kernel kt (k-tilde) on Z_N. Constraints per reading:
 All right-hand sides are polynomials in kappa of degree <= 8, so "solvable" and "identically zero"
 are decided on polynomial coefficients; finitely-many-kappa cases use np.roots.
 
-Usage: python3 a4_families.py [NMAX] [--json OUT.json]
+Usage: python3 a4_families.py [NMAX] [--json OUT.json] [--diff-json OLD.json] [--dps D --zero-exp Z]
+       [--ref-dps D --ref-zero-exp Z]
 """
 import itertools
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -33,7 +35,8 @@ PARS = ["E", "O"]
 ZEROS = ["Zf", "Zh"]
 A6S = ["A6", "A6p"]
 DIVS_FAST = ["none", "D0", "Dp", "DZN"]
-DIVS_DV = ["Dv_sub", "Dv_eq"]
+DV_KINDS = ["Dv", "DvC"]
+DIVS_DV = [f"{k}_{w}{a}" for k in DV_KINDS for w in ("sub", "eq") for a in ("", "_A2")]
 
 
 def dN(x, y, N):
@@ -464,28 +467,54 @@ def svd_solve(B, cls, N, prof, dstar, par, zero, a6, need_all_classes=None):
     return res
 
 
-# --------------------------------------------------------------------------- Dv solver v2 (mpmath)
-# Run 1 (run-2026-10-26.txt) decided Dv in double precision; its own checks G-g/G-h failed at N >= 80
-# (constraint matrices with singular values ~1e-9 hide forced zeros). v2 decides rank, consistency and
-# forced values in 40-digit mpmath; double precision is only a prefilter whose candidates mp re-decides.
+# --------------------------------------------------------------------------- Dv solver (mpmath)
+# Run 1 (run-2026-10-26.txt) decided Dv in double precision; its own checks failed at N >= 80 (constraint
+# singular values ~1e-9 hide forced zeros). Run 2 (50 digits, threshold 1e-38) lost 12 digits normalising a
+# ~3e-12 residual (24 L6 violations). Run 3 used 80 digits / 1e-40. Item #18 (files/R3-adversary.md obj. 2):
+# precision and threshold are CLI parameters (default 120 digits / 1e-60), every thresholded quantity is
+# logged as a margin (smallest value called nonzero, largest called zero), and the G-j reference runs at a
+# different precision and threshold (default 100 digits / 1e-45).
+# The core is conjugate-aware, so the same code solves the real basis (cos/sin, Dv = {0} U +-Div(N)) and the
+# literal complex reading (exp(2 pi i n d/N) over {0} U Div(N), no mirror; objection 1).
 
 import mpmath as mp
 
-MP_DPS = 80
+PREC = {"dps": 120, "zero_exp": 60, "ref_dps": 100, "ref_zero_exp": 45}
+MP_DPS = None
 MP_ZERO = None
 
 
-def _mpinit():
-    global MP_ZERO
+def _mpinit(dps=None, zero_exp=None):
+    global MP_DPS, MP_ZERO
+    MP_DPS = PREC["dps"] if dps is None else dps
     mp.mp.dps = MP_DPS
-    # one threshold, 1e-40, at 80 digits: arithmetic noise stays below ~1e-55 even after dividing by the
-    # smallest residuals met (~1e-12, run 2 failed at 50 digits with 1e-38), genuine small quantities stay above ~1e-26
-    MP_ZERO = mp.mpf(10) ** (-40)
+    MP_ZERO = mp.mpf(10) ** (-(PREC["zero_exp"] if zero_exp is None else zero_exp))
+
+
+def note(mg, cat, val, called_zero):
+    """Margin log: mg[cat] = [smallest value called nonzero, largest value called zero] (relative units)."""
+    v = float(val) if val > mp.mpf(10) ** -300 else 0.0
+    e = mg.setdefault(cat, [float("inf"), 0.0])
+    if called_zero:
+        e[1] = max(e[1], v)
+    else:
+        e[0] = min(e[0], v)
+
+
+def merge_mg(dst, src):
+    for cat, (nz, z) in src.items():
+        e = dst.setdefault(cat, [float("inf"), 0.0])
+        e[0] = min(e[0], nz)
+        e[1] = max(e[1], z)
 
 
 def mp_row(N, spec, d, cache):
     if d not in cache:
-        cache[d] = [(mp.cos if t == "c" else mp.sin)(2 * mp.pi * n * d / N) for (n, t) in spec]
+        row = []
+        for (n, t) in spec:
+            x = 2 * mp.pi * n * d / N
+            row.append(mp.cos(x) if t == "c" else mp.sin(x) if t == "s" else mp.expj(x))
+        cache[d] = row
     return cache[d]
 
 
@@ -493,14 +522,27 @@ def mp_dot(a, b):
     return mp.fsum(x * y for x, y in zip(a, b))
 
 
-def mp_roots_consistent(G):
-    """G: list of polynomials (mp coefficient lists, kappa^0..kappa^8). Returns ('all', []) or
+def mp_hdot(a, b):
+    """Hermitian inner product <a, b> = sum a conj(b)."""
+    return mp.fsum(x * mp.conj(y) for x, y in zip(a, b))
+
+
+def mp_norm(a):
+    return mp.sqrt(mp.fsum(abs(x) ** 2 for x in a))
+
+
+def mp_roots_consistent(G, mg):
+    """G: list of polynomials (mp coefficients, kappa^0..kappa^8; real or complex). Returns ('all', []) or
     ('roots', [kappa in (0,1) where every polynomial vanishes])."""
     gmax = max([abs(x) for g in G for x in g] + [mp.mpf(0)])
+    note(mg, "consistency_all_kappa", gmax, gmax < MP_ZERO)
     if gmax < MP_ZERO:
         return "all", []
     g = max(G, key=lambda gg: max(abs(x) for x in gg))
-    c = [x if abs(x) > MP_ZERO * gmax else mp.mpf(0) for x in g]
+    c = []
+    for x in g:
+        note(mg, "poly_coeff_trim", abs(x) / gmax, abs(x) <= MP_ZERO * gmax)
+        c.append(x if abs(x) > MP_ZERO * gmax else mp.mpf(0))
     while c and c[-1] == 0:
         c.pop()
     while c and c[0] == 0:
@@ -508,12 +550,17 @@ def mp_roots_consistent(G):
     if len(c) < 2:
         return "roots", []
     out = []
-    for z in mp.polyroots(c[::-1], maxsteps=800, extraprec=400):
+    for z in mp.polyroots(c[::-1], maxsteps=1000, extraprec=2 * MP_DPS):
         z = mp.mpc(z)
+        if not (-mp.mpf("0.01") < z.real < mp.mpf("1.01")):
+            continue
+        note(mg, "root_imag", abs(z.imag), abs(z.imag) <= MP_ZERO)
         if abs(z.imag) > MP_ZERO or not (0 < z.real < 1) or abs(1 - z.real) < MP_ZERO:
             continue
         k = z.real
-        if all(abs(mp.fsum(gg[i] * k ** i for i in range(DEG))) < MP_ZERO * max(1, gmax) for gg in G):
+        worst = max(abs(mp.fsum(gg[i] * k ** i for i in range(DEG))) for gg in G) / max(1, gmax)
+        note(mg, "root_verify", worst, worst < MP_ZERO)
+        if worst < MP_ZERO:
             out.append(k)
     uniq = []
     for k in sorted(out):
@@ -522,27 +569,51 @@ def mp_roots_consistent(G):
     return "roots", uniq
 
 
-class DvBase:
-    """mp structure of the base system rows0 = {0} U R for one (N, support S, parity, profile)."""
+def complex_spec(N):
+    """Literal reading: k-tilde complex, Fourier support inside {0} U Div(N) (no +- mirror)."""
+    S = sorted({d % N for d in range(1, N + 1) if N % d == 0})
+    return [(n, "e") for n in S]
 
-    def __init__(self, N, S, par, prof):
+
+def complex_basis(N, spec):
+    d = np.arange(N)
+    B = np.array([np.exp(2j * np.pi * n * d / N) for (n, _) in spec]).T
+    return B, np.arange(len(spec))
+
+
+class DvBase:
+    """mp structure of the base system rows0 = {0} U R for one (N, basis, profile)."""
+
+    def __init__(self, N, prof, spec, B, cls):
         _mpinit()
-        self.N, self.par, self.prof = N, par, prof
-        self.spec = basis_spec(N, S, par)
-        self.m = len(self.spec)
-        self.B, self.cls = basis(N, S, par)
+        self.N, self.prof, self.spec, self.B, self.cls = N, prof, spec, B, cls
+        self.m = len(spec)
+        self.cplx = any(t == "e" for _, t in spec)
         self.rc = {}
+        self.mg = {}
         self.rows0 = [0] + sorted(prof)
-        A0 = mp.matrix([mp_row(N, self.spec, d, self.rc) for d in self.rows0])
-        U, Sv, V = mp.svd_r(A0, full_matrices=True)
+        A0 = mp.matrix([mp_row(N, spec, d, self.rc) for d in self.rows0])
+        U, Sv, V = (mp.svd_c if self.cplx else mp.svd_r)(A0, full_matrices=True)
         s0 = max([abs(x) for x in Sv] + [mp.mpf(1)])
+        for x in Sv:
+            note(self.mg, "base_rank_sv", abs(x) / s0, abs(x) <= MP_ZERO * s0)
         self.r0 = sum(1 for x in Sv if abs(x) > MP_ZERO * s0)
         r0, nr = self.r0, len(self.rows0)
-        self.V0 = [[V[i, j] for j in range(self.m)] for i in range(r0)]
-        self.Y0 = [[U[i, j] for i in range(nr)] for j in range(r0, nr)]          # left null vectors
-        # pseudo-inverse rows: A0^+ = sum_i v_i u_i^T / s_i
-        self.Ap = [[mp.fsum(V[i, a] * U[b, i] / Sv[i] for i in range(r0)) for b in range(nr)]
-                   for a in range(self.m)]                                          # m x nr
+        self.V0 = [[V[i, j] for j in range(self.m)] for i in range(r0)]                 # orthonormal rowspace
+        self.Y0 = [[mp.conj(U[i, j]) for i in range(nr)] for j in range(r0, nr)]       # left null (conj)
+        self.Ap = [[mp.fsum(mp.conj(V[i, a]) * mp.conj(U[b, i]) / Sv[i] for i in range(r0)) for b in range(nr)]
+                   for a in range(self.m)]                                               # A0^+ (m x nr)
+
+    @classmethod
+    def real(cls, N, S, par, prof):
+        B, cl = basis(N, S, par)
+        return cls(N, prof, basis_spec(N, S, par), B, cl)
+
+    @classmethod
+    def complex(cls, N, prof):
+        spec = complex_spec(N)
+        B, cl = complex_basis(N, spec)
+        return cls(N, prof, spec, B, cl)
 
     def P0(self, dstar, a6):
         """RHS polys for rows0 (A6' puts 0 at a realized d*)."""
@@ -565,63 +636,72 @@ def poly_eval(p, k):
 
 
 def dv_decide(base, dstar, a6):
-    """Returns dict: path, kappas, and per zero range (Zf, Zh) the sub/eq feasibility."""
+    """Returns dict: path, kappas, per zero range (Zf, Zh) the sub/eq feasibility, the feasible kappas for each
+    (zero range, sub/eq) ('all' = every kappa but finitely many), and the margin log mg."""
     N, m = base.N, base.m
-    res = {"path": "none", "kappas": [], "Zf": (False, False), "Zh": (False, False)}
+    mg = {}
+    res = {"path": "none", "kappas": [], "Zf": (False, False), "Zh": (False, False),
+           "kf": {"Zf": ([], []), "Zh": ([], [])}, "mg": mg}
     if dstar in base.prof and a6 == "A6":
         return res
     P = base.P0(dstar, a6)
     C = poly_mat(base.Ap, P)                                  # particular solution of base rows
     G = [[mp.fsum(y[b] * P[b][k] for b in range(len(P))) for k in range(DEG)] for y in base.Y0]
     V = [row[:] for row in base.V0]
-    rows_val = {d: P[i] for i, d in enumerate(base.rows0)}
     if dstar not in base.prof:
         b = mp_row(N, base.spec, dstar, base.rc)
-        coef = [mp_dot(b, v) for v in base.V0]
+        coef = [mp_hdot(b, v) for v in base.V0]
         q = [b[j] - mp.fsum(coef[i] * base.V0[i][j] for i in range(len(base.V0))) for j in range(m)]
-        nq = mp.sqrt(mp.fsum(x * x for x in q))
+        nq = mp_norm(q)
+        note(mg, "dstar_row_independent", nq, nq <= MP_ZERO)
         bc = [mp_dot(b, [C[a][k] for a in range(m)]) for k in range(DEG)]   # b . C(kappa)
         if nq > MP_ZERO:
-            # independent row: shift particular solution along q (q is orthogonal to rowspace(A0))
-            C = [[C[a][k] - bc[k] * q[a] / nq ** 2 for k in range(DEG)] for a in range(m)]
+            # independent row: shift the particular solution along conj(q), which A0 annihilates
+            C = [[C[a][k] - bc[k] * mp.conj(q[a]) / nq ** 2 for k in range(DEG)] for a in range(m)]
             V.append([x / nq for x in q])
         else:
             G.append(bc)                                      # dependent row: b.C(kappa) must equal 0
-        rows_val[dstar] = [mp.mpf(0)] * DEG
-    path, kaps = mp_roots_consistent(G) if G else ("all", [])
+    path, kaps = mp_roots_consistent(G, mg) if G else ("all", [])
     res["path"], res["kappas"] = path, [float(k) for k in kaps]
     if path == "roots" and not kaps:
         return res
     # forced functionals: rows of B (and unit vectors for Dv-eq) inside rowspace(V)
-    Vd = np.array([[float(x) for x in v] for v in V]) if V else np.zeros((0, m))
+    Vd = np.array([[complex(x) if base.cplx else float(x) for x in v] for v in V]) if V else np.zeros((0, m))
     Bd = base.B
-    resid = np.linalg.norm(Bd - (Bd @ Vd.T) @ Vd, axis=1) if len(V) else np.linalg.norm(Bd, axis=1)
+    resid = np.linalg.norm(Bd - (Bd @ Vd.conj().T) @ Vd, axis=1) if len(V) else np.linalg.norm(Bd, axis=1)
     forced_d = []
-    for d in np.nonzero(resid < 1e-6)[0]:
-        d = int(d)
-        if d == 0 or d == dstar:
+    for d in range(1, N):
+        if d == dstar:
+            continue
+        if resid[d] >= 1e-6:
+            note(mg, "row_residual_double_prefilter", resid[d], False)
             continue
         r = mp_row(N, base.spec, d, base.rc)
-        cf = [mp_dot(r, v) for v in V]
-        rr = [r[j] - mp.fsum(cf[i] * V[i][j] for i in range(len(V))) for j in range(m)]
-        if mp.sqrt(mp.fsum(x * x for x in rr)) < MP_ZERO:
+        cf = [mp_hdot(r, v) for v in V]
+        rr = mp_norm([r[j] - mp.fsum(cf[i] * V[i][j] for i in range(len(V))) for j in range(m)])
+        note(mg, "row_residual_mp", rr, rr < MP_ZERO)
+        if rr < MP_ZERO:
             forced_d.append((d, [mp_dot(r, [C[a][k] for a in range(m)]) for k in range(DEG)]))
     E = np.eye(m)
-    residE = np.linalg.norm(E - (E @ Vd.T) @ Vd, axis=1) if len(V) else np.ones(m)
+    residE = np.linalg.norm(E - (E @ Vd.conj().T) @ Vd, axis=1) if len(V) else np.ones(m)
     forced_c = []
-    for j in np.nonzero(residE < 1e-6)[0]:
-        j = int(j)
-        rr = [(1 if jj == j else 0) - mp.fsum(v[j] * v[jj] for v in V) for jj in range(m)]
-        if mp.sqrt(mp.fsum(x * x for x in rr)) < MP_ZERO:
+    for j in range(m):
+        if residE[j] >= 1e-6:
+            note(mg, "coord_residual_double_prefilter", residE[j], False)
+            continue
+        rr = mp_norm([(1 if jj == j else 0) - mp.fsum(mp.conj(v[j]) * v[jj] for v in V) for jj in range(m)])
+        note(mg, "coord_residual_mp", rr, rr < MP_ZERO)
+        if rr < MP_ZERO:
             forced_c.append((j, [C[j][k] for k in range(DEG)]))
 
     # near-singular systems give particular solutions of size up to ~1/sigma_min^2: zero tests are relative
     cscale = 1 + max(abs(C[a][k]) for a in range(m) for k in range(DEG))
 
     def is_zero(p, k):
-        if k is None:
-            return max(abs(x) for x in p) < MP_ZERO * cscale
-        return abs(poly_eval(p, k)) < MP_ZERO * cscale
+        v = (max(abs(x) for x in p) if k is None else abs(poly_eval(p, k))) / cscale
+        z = v < MP_ZERO
+        note(mg, "forced_value_rel", v, z)
+        return z
 
     out = {"Zf": [False, False], "Zh": [False, False]}
     for k in (kaps if path == "roots" else [None]):
@@ -630,40 +710,45 @@ def dv_decide(base, dstar, a6):
         zh_ok = all(d > N // 2 for d in zero_d)
         zc = {j for j, p in forced_c if is_zero(p, k)}
         eq_ok = not any(all(j in zc for j in np.nonzero(base.cls == c)[0]) for c in np.unique(base.cls))
+        kk = "all" if k is None else float(k)
         for key, ok in (("Zf", zf_ok), ("Zh", zh_ok)):
             if ok:
                 out[key][0] = True
-                out[key][1] |= eq_ok
+                res["kf"][key][0].append(kk)
+                if eq_ok:
+                    out[key][1] = True
+                    res["kf"][key][1].append(kk)
     res["Zf"], res["Zh"] = tuple(out["Zf"]), tuple(out["Zh"])
     return res
 
 
-def mp_full_decide(N, S, par, prof, dstar, a6, rng=None):
+def mp_full_decide(N, prof, dstar, a6, spec, cls, rng=None, dps=None, zero_exp=None):
     """Reference: the whole system in mp at once (SVD of the full constraint matrix, every row of B tested
-    against the null space directly). Independent of DvBase's incremental rowspace and double prefilter.
-    With rng, also builds an mp witness kernel for each feasible (zero range, kappa) and checks it."""
-    _mpinit()
+    against the null space directly), at its OWN precision and threshold (PREC ref_dps / ref_zero_exp).
+    Independent of DvBase's incremental rowspace and double prefilter. With rng, also builds an mp witness
+    kernel for each feasible (zero range, kappa) and checks it."""
+    _mpinit(PREC["ref_dps"] if dps is None else dps, PREC["ref_zero_exp"] if zero_exp is None else zero_exp)
     res = {"Zf": (False, False), "Zh": (False, False), "wit_fail": 0}
     cons = constraints(prof, dstar, a6)
     if cons is None:
         return res
-    spec = basis_spec(N, S, par)
     m = len(spec)
-    _, cls = basis(N, S, par)
+    cplx = any(t == "e" for _, t in spec)
     rows = [d for d, _ in cons]
     P = [[mp.mpf(int(round(v))) for v in p] for _, p in cons]
     cache = {}
     A = mp.matrix([mp_row(N, spec, d, cache) for d in rows])
-    U, Sv, V = mp.svd_r(A, full_matrices=True)
+    U, Sv, V = (mp.svd_c if cplx else mp.svd_r)(A, full_matrices=True)
     s0 = max([abs(x) for x in Sv] + [mp.mpf(1)])
     r = sum(1 for x in Sv if abs(x) > MP_ZERO * s0)
     nr = len(rows)
-    G = [[mp.fsum(U[i, j] * P[i][k] for i in range(nr)) for k in range(DEG)] for j in range(r, nr)]
-    path, kaps = mp_roots_consistent(G) if G else ("all", [])
+    G = [[mp.fsum(mp.conj(U[i, j]) * P[i][k] for i in range(nr)) for k in range(DEG)] for j in range(r, nr)]
+    path, kaps = mp_roots_consistent(G, {}) if G else ("all", [])
     if path == "roots" and not kaps:
         return res
-    Nul = [[V[i, a] for i in range(r, m)] for a in range(m)]          # m x (m-r)
-    Ap = [[mp.fsum(V[i, a] * U[b, i] / Sv[i] for i in range(r)) for b in range(nr)] for a in range(m)]
+    Nul = [[mp.conj(V[i, a]) for i in range(r, m)] for a in range(m)]          # m x (m-r), A Nul = 0
+    Ap = [[mp.fsum(mp.conj(V[i, a]) * mp.conj(U[b, i]) / Sv[i] for i in range(r)) for b in range(nr)]
+          for a in range(m)]
     C = poly_mat(Ap, P)
     out = {"Zf": [False, False], "Zh": [False, False]}
     for k in (kaps if path == "roots" else [mp.mpf("0.4637"), mp.mpf("0.6173")]):
@@ -701,6 +786,22 @@ def mp_full_decide(N, S, par, prof, dstar, a6, rng=None):
             res["wit_fail"] += int(bad)
     res["Zf"], res["Zh"] = tuple(out["Zf"]), tuple(out["Zh"])
     return res
+
+
+def psd_min_eig(N, img, prof, dstar, a6, kappa):
+    """A2: smallest eigenvalue of the 9x9 K_ij = kt(d_N(iota i, iota j)) at kappa (kappa = 'all' -> 1e-3)."""
+    k = 1e-3 if kappa == "all" else kappa
+    K = np.zeros((SITES, SITES))
+    for i in range(SITES):
+        for j in range(SITES):
+            a = dN(img[i], img[j], N)
+            if a == 0:
+                K[i, j] = 1.0
+            elif a6 == "A6p" and a == dstar:
+                K[i, j] = 0.0
+            else:
+                K[i, j] = k ** prof[a]
+    return float(np.linalg.eigvalsh(K).min())
 
 
 def div_set(N):
@@ -856,7 +957,7 @@ def gates(gate_n=20, gf_n=60):
             out = out * x // math.gcd(out, x)
         return out
     table = []
-    for M in range(8, 13):
+    for M in range(7, 13):
         best = None
         for e in range(1, M + 1):
             L = lcm_all([x for x in range(1, M + 1) if x != e])
@@ -866,7 +967,8 @@ def gates(gate_n=20, gf_n=60):
         table.append(best)
     chk("G-c known lcm(1..8)=840, lcm(1..9)=2520", lcm_all(range(1, 9)) == 840 and lcm_all(range(1, 10)) == 2520,
         f"{lcm_all(range(1, 9))}, {lcm_all(range(1, 10))}")
-    chk("G-c DivGap minimum (N, excluded) for M = 8..12", table == [(120, 7), (360, 7), (360, 7), (2520, 11), (2520, 11)],
+    chk("G-c DivGap minimum (N, excluded) for M = 7..12 (lcm arithmetic)",
+        table == [(60, 7), (120, 7), (360, 7), (360, 7), (2520, 11), (2520, 11)],
         f"{table}")
 
     # G-d utoy-2.py:949-960 reimplemented
@@ -881,6 +983,22 @@ def gates(gate_n=20, gf_n=60):
     mx2 = min(np.abs(utoy(k, 2) - utoy(k, None)).max() for k in np.linspace(0.05, 0.95, 19))
     chk("G-d utoy-2 ring kernel, forbidden_d=7 == plain kappa^d (zero never fires)", mx7 == 0.0,
         f"max |diff| = {mx7}; control forbidden_d=2 min max|diff| = {mx2:.3e} (> 0)")
+
+    # G-l A2 eigenvalue routine: 9-cycle circulant closed form, and Kac-Murdock-Szego positive definiteness
+    cyc = tuple(range(9))
+    prof9 = {a: a for a in range(1, 5)}
+    errl = 0.0
+    for kap in (0.2, 0.6, 0.9):
+        closed_min = min(1 + 2 * sum(kap ** d * math.cos(2 * math.pi * kk * d / 9) for d in range(1, 5))
+                         for kk in range(9))
+        errl = max(errl, abs(psd_min_eig(9, cyc, prof9, 6, "A6", kap) - closed_min))
+    path = tuple(range(9))
+    profp = {a: a for a in range(1, 9)}
+    kms = min(psd_min_eig(40, path, profp, 20, "A6", kap) for kap in np.linspace(0.01, 0.99, 99))
+    chk("G-l A2 routine: 9-cycle K min eigenvalue == min_k [1 + 2 sum_d kappa^d cos(2 pi k d/9)]", errl < 1e-12,
+        f"max err {errl:.2e}")
+    chk("G-l A2 routine: Kac-Murdock-Szego kappa^|i-j| is positive definite for kappa in (0,1)", kms > 0,
+        f"min eigenvalue over kappa grid 0.01..0.99 = {kms:.3e}")
 
     # G-e DFT convention and closed form
     errf, errc = 0.0, 0.0
@@ -926,9 +1044,10 @@ def gates(gate_n=20, gf_n=60):
 # --------------------------------------------------------------------------- main scan
 
 def scan_N(N):
-    """All readings at one N (worker). Returns (family additions, undecided, image summary, Dv decisions)."""
+    """All readings at one N (worker). Returns (family additions, undecided, image summary, Dv decisions,
+    margin logs per (emb, kind, par, A6), A2 eigenvalue margins)."""
     adds, undecided, imgs, cases = [], [], [], []
-    dvS = div_set(N)
+    mgs, psd_mg = {}, {}
     dv_cache = {}
     for emb in EMBS:
         ims = images(emb, N)
@@ -947,31 +1066,68 @@ def scan_N(N):
                                         adds.append(((emb, par, zero, a6, div), ds))
                                     else:
                                         undecided.append((emb, par, zero, a6, div, N, ds))
-                # Dv (v2, mp): one decision per (d*, A6) serves both zero ranges; shared by equal profiles
-                bkey = (par, pt)
-                if bkey not in dv_cache:
-                    base = DvBase(N, dvS, par, prof)
-                    dec = {}
-                    for ds in range(1, N):
-                        for a6 in A6S:
-                            r = dv_decide(base, ds, a6)
-                            dec[(ds, a6)] = (r["Zf"], r["Zh"])
-                            cases.append((N, par, pt, ds, a6, {"Zf": r["Zf"], "Zh": r["Zh"]}))
-                    dv_cache[bkey] = dec
-                for (ds, a6), (zf, zh) in dv_cache[bkey].items():
-                    for zero, (sub, eq) in (("Zf", zf), ("Zh", zh)):
-                        if zero == "Zh" and ds > N // 2:
-                            continue
-                        if sub:
-                            adds.append(((emb, par, zero, a6, "Dv_sub"), ds))
-                        if eq:
-                            adds.append(((emb, par, zero, a6, "Dv_eq"), ds))
-    return adds, undecided, imgs, cases
+                # Dv (mp): one decision per (kind, d*, A6) serves both zero ranges; shared by equal profiles
+                pimgs = [im for im in ims if tuple(sorted(profile(emb, N, im).items())) == pt]
+                for kind in DV_KINDS:
+                    bkey = (kind, par, pt)
+                    if bkey not in dv_cache:
+                        base = dv_base(kind, N, par, prof)
+                        dec = {}
+                        for ds in range(1, N):
+                            for a6 in A6S:
+                                r = dv_decide(base, ds, a6)
+                                merge_mg(r["mg"], base.mg)
+                                dec[(ds, a6)] = r
+                                cases.append((N, kind, par, pt, ds, a6, {"Zf": r["Zf"], "Zh": r["Zh"]}))
+                        dv_cache[bkey] = dec
+                    for (ds, a6), r in dv_cache[bkey].items():
+                        merge_mg(mgs.setdefault((emb, kind, par, a6), {}), r["mg"])
+                        for zero in ZEROS:
+                            if zero == "Zh" and ds > N // 2:
+                                continue
+                            for which, lab in ((0, "sub"), (1, "eq")):
+                                ks = r["kf"][zero][which]
+                                if not ks:
+                                    continue
+                                adds.append(((emb, par, zero, a6, f"{kind}_{lab}"), ds))
+                                eigs = [psd_min_eig(N, im, prof, ds, a6, k) for k in ks for im in pimgs]
+                                best = max(eigs)
+                                note(psd_mg.setdefault((emb, kind, par, a6), {}), "A2_best_min_eig",
+                                     abs(best), best < -1e-12)
+                                if best >= -1e-12:
+                                    adds.append(((emb, par, zero, a6, f"{kind}_{lab}_A2"), ds))
+    return adds, undecided, imgs, cases, mgs, psd_mg
+
+
+def dv_base(kind, N, par, prof):
+    """kind Dv: real kernel, support {0} U +-Div(N) (cos, + sin under O).
+    kind DvC: literal complex kernel, support {0} U Div(N) with no mirror. Under O the basis is
+    exp(2 pi i n d/N); under E, evenness needs n and N-n both in the support, so the basis is cos over
+    S' and -S' together (complex coefficients change nothing for a real system)."""
+    if kind == "Dv":
+        return DvBase.real(N, div_set(N), par, prof)
+    if par == "O":
+        return DvBase.complex(N, prof)
+    Sp = {d % N for d in range(1, N + 1) if N % d == 0}
+    return DvBase.real(N, frozenset(n for n in Sp if (N - n) % N in Sp), "E", prof)
+
+
+def kind_spec(kind, N, par):
+    if kind == "Dv":
+        spec = basis_spec(N, div_set(N), par)
+        return spec, basis(N, div_set(N), par)[1]
+    if par == "O":
+        spec = complex_spec(N)
+        return spec, complex_basis(N, spec)[1]
+    Sp = {d % N for d in range(1, N + 1) if N % d == 0}
+    Ssym = frozenset(n for n in Sp if (N - n) % N in Sp)
+    return basis_spec(N, Ssym, "E"), basis(N, Ssym, "E")[1]
 
 
 def ref_check(case):
-    N, par, pt, ds, a6, r = case
-    ref = mp_full_decide(N, div_set(N), par, dict(pt), ds, a6, rng=np.random.default_rng(N * 100003 + ds))
+    N, kind, par, pt, ds, a6, r = case
+    spec, cls = kind_spec(kind, N, par)
+    ref = mp_full_decide(N, dict(pt), ds, a6, spec, cls, rng=np.random.default_rng(N * 100003 + ds))
     return case, ref
 
 
@@ -988,7 +1144,14 @@ def main():
         nmax = int(args[0])
     if "--json" in args:
         out_json = args[args.index("--json") + 1]
+    diff_json = args[args.index("--diff-json") + 1] if "--diff-json" in args else None
+    for flag, key in (("--dps", "dps"), ("--zero-exp", "zero_exp"), ("--ref-dps", "ref_dps"),
+                      ("--ref-zero-exp", "ref_zero_exp")):
+        if flag in args:
+            PREC[key] = int(args[args.index(flag) + 1])
     print(f"# python {sys.version.split()[0]} | numpy {np.__version__} | NMAX = {nmax}")
+    print(f"# Dv solver: {PREC['dps']} digits, zero threshold 1e-{PREC['zero_exp']}; "
+          f"G-j reference: {PREC['ref_dps']} digits, threshold 1e-{PREC['ref_zero_exp']}")
 
     ok = gates()
     print(f"\nALL GATES: {'PASS' if ok else 'FAIL'}")
@@ -997,9 +1160,13 @@ def main():
         sys.exit(1)
 
     rng = np.random.default_rng(7)
-    fam, undecided, img_summary, dv_cases = {}, [], {}, []
+    fam, undecided, img_summary, dv_cases, mgs, psd_mg = {}, [], {}, [], {}, {}
     with mp_pool() as pool:
-        for N, (adds, und, imgs, cases) in zip(range(9, nmax + 1), pool.imap(scan_N, range(9, nmax + 1))):
+        for N, (adds, und, imgs, cases, mg_n, pm_n) in zip(range(9, nmax + 1), pool.imap(scan_N, range(9, nmax + 1))):
+            for key, mg in mg_n.items():
+                merge_mg(mgs.setdefault(key, {}), mg)
+            for key, mg in pm_n.items():
+                merge_mg(psd_mg.setdefault(key, {}), mg)
             for key, ds in adds:
                 fam.setdefault(key, {}).setdefault(N, set()).add(ds)
             undecided += und
@@ -1015,11 +1182,11 @@ def main():
         nprof = sorted({npf for N, ni, npf in img_summary[emb] if ni})
         print(f"  {emb:6s}: N in {nset(Ns)}; distinct realized-distance profiles per N: {nprof}")
 
-    report("Dv SOLVER CHECKS (v2, mpmath %d digits)" % MP_DPS)
-    # G-i: v2 == run-1 double solver for N <= 40 (where run 1's own G-g/G-h passed with 0 failures)
+    report("Dv SOLVER CHECKS (mpmath %d digits, threshold 1e-%d)" % (PREC["dps"], PREC["zero_exp"]))
+    # G-i: real Dv == run-1 double solver for N <= 40 (where run 1's own G-g/G-h passed with 0 failures)
     n_i = d_i = 0
-    for (N, par, pt, ds, a6, r) in dv_cases:
-        if N > 40:
+    for (N, kind, par, pt, ds, a6, r) in dv_cases:
+        if N > 40 or kind != "Dv":
             continue
         prof = dict(pt)
         B, cls = basis(N, div_set(N), par)
@@ -1031,39 +1198,99 @@ def main():
             if (sv["sub"], sv["eq"]) != tuple(r[zero]):
                 d_i += 1
                 if d_i <= 10:
-                    print(f"     G-i disagree N={N} {par} d*={ds} {a6} {zero}: double {sv['sub'], sv['eq']} v2 {r[zero]}")
-    print(f"  [{'PASS' if d_i == 0 else 'FAIL'}] G-i v2 == run-1 double solver, N <= 40: {n_i} decisions, {d_i} disagreements")
-    # G-j: v2 == full-mp reference (+ mp witness kernels): every case N <= 30, random sample above
-    ref_cases = [c for c in dv_cases if c[0] <= 30]
-    big = [c for c in dv_cases if c[0] > 30]
-    pick = rng.choice(len(big), size=min(1000, len(big)), replace=False) if big else []
-    ref_cases += [big[i] for i in sorted(pick)]
-    n_j = d_j = wf = nfeas = 0
-    with mp_pool() as pool:
-        refs = pool.map(ref_check, ref_cases, chunksize=4)
-    for (N, par, pt, ds, a6, r), ref in refs:
-        wf += ref["wit_fail"]
-        for zero in ZEROS:
-            if zero == "Zh" and ds > N // 2:
-                continue
-            n_j += 1
-            nfeas += int(ref[zero][0])
-            if tuple(ref[zero]) != tuple(r[zero]):
-                d_j += 1
-                if d_j <= 10:
-                    print(f"     G-j disagree N={N} {par} d*={ds} {a6} {zero}: ref {ref[zero]} v2 {r[zero]}")
-    big_n = sorted({c[0] for c in ref_cases if c[0] > 30})
-    print(f"  [{'PASS' if d_j == 0 else 'FAIL'}] G-j v2 == full-mp reference: {n_j} decisions ({nfeas} feasible) "
-          f"over all N <= 30 + {len(ref_cases) - sum(1 for c in ref_cases if c[0] <= 30)} random cases at N in "
-          f"{big_n[0] if big_n else '-'}..{big_n[-1] if big_n else '-'}; {d_j} disagreements")
-    print(f"  [{'PASS' if wf == 0 else 'FAIL'}] G-j mp witness kernels (constraints to 1e-40 x solution scale, required nonzeros > 1e-12): {wf} failures")
+                    print(f"     G-i disagree N={N} {par} d*={ds} {a6} {zero}: double {sv['sub'], sv['eq']} mp {r[zero]}")
+    print(f"  [{'PASS' if d_i == 0 else 'FAIL'}] G-i real Dv == run-1 double solver, N <= 40: {n_i} decisions, {d_i} disagreements")
+    # G-j: == full-mp reference at a DIFFERENT precision and threshold (+ mp witness kernels): per kind, every
+    # case N <= 30 and 1000 random cases above
+    d_all = wf_all = 0
+    for kind in DV_KINDS:
+        kc = [c for c in dv_cases if c[1] == kind]
+        ref_cases = [c for c in kc if c[0] <= 30]
+        big = [c for c in kc if c[0] > 30]
+        pick = rng.choice(len(big), size=min(1000, len(big)), replace=False) if big else []
+        ref_cases += [big[i] for i in sorted(pick)]
+        n_j = d_j = wf = nfeas = 0
+        with mp_pool() as pool:
+            refs = pool.map(ref_check, ref_cases, chunksize=4)
+        for (N, _, par, pt, ds, a6, r), ref in refs:
+            wf += ref["wit_fail"]
+            for zero in ZEROS:
+                if zero == "Zh" and ds > N // 2:
+                    continue
+                n_j += 1
+                nfeas += int(ref[zero][0])
+                if tuple(ref[zero]) != tuple(r[zero]):
+                    d_j += 1
+                    if d_j <= 10:
+                        print(f"     G-j disagree {kind} N={N} {par} d*={ds} {a6} {zero}: ref {ref[zero]} main {r[zero]}")
+        big_n = sorted({c[0] for c in ref_cases if c[0] > 30})
+        print(f"  [{'PASS' if d_j == 0 else 'FAIL'}] G-j {kind}: main ({PREC['dps']} dig, 1e-{PREC['zero_exp']}) == reference "
+              f"({PREC['ref_dps']} dig, 1e-{PREC['ref_zero_exp']}): {n_j} decisions ({nfeas} feasible) over all N <= 30 + "
+              f"{len(ref_cases) - sum(1 for c in ref_cases if c[0] <= 30)} random cases at N in "
+              f"{big_n[0] if big_n else '-'}..{big_n[-1] if big_n else '-'}; {d_j} disagreements")
+        print(f"  [{'PASS' if wf == 0 else 'FAIL'}] G-j {kind} mp witness kernels (constraints to threshold x solution scale, "
+              f"required nonzeros > 1e-12): {wf} failures")
+        d_all += d_j
+        wf_all += wf
     # G-k: lemma L6 over the whole scan - under E with Zf, a feasible d* must equal N/2 (every reading, every Div)
     l6 = [(k, N, ds) for k, f in fam.items() if k[1] == "E" and k[2] == "Zf" for N, v in f.items() for ds in v
           if 2 * ds != N]
     print(f"  [{'PASS' if not l6 else 'FAIL'}] G-k lemma L6 (E + Zf => d* = N/2) over every family entry: "
           f"{len(l6)} violations" + (f", first {l6[:3]}" if l6 else ""))
-    dv_ok = d_i == 0 and d_j == 0 and wf == 0 and not l6
+    dv_ok = d_i == 0 and d_all == 0 and wf_all == 0 and not l6
     print(f"  Dv checks: {'PASS' if dv_ok else 'FAIL - Dv families below are NOT validated'}")
+
+    report("MARGINS per reading (Dv kinds): smallest |value| called nonzero / largest |value| called zero, "
+           "threshold 1e-%d; relative units as compared" % PREC["zero_exp"])
+    glob = {}
+    for key in sorted(mgs):
+        merge_mg(glob, mgs[key])
+    for key in sorted(mgs):
+        emb, kind, par, a6 = key
+        mg = mgs[key]
+        nz = min(v[0] for v in mg.values())
+        z = max(v[1] for v in mg.values())
+        print(f"  {emb:6s} {kind:3s} {par} {a6:3s}: min nonzero {nz:.3e} | max zero {z:.3e}")
+    print("  GLOBAL by category:")
+    for cat, (nz, z) in sorted(glob.items()):
+        print(f"    {cat:34s} min nonzero {nz:.3e} | max zero {z:.3e}")
+    gnz = min(v[0] for c, v in glob.items() if "prefilter" not in c)
+    gz = max(v[1] for c, v in glob.items() if "prefilter" not in c)
+    print(f"  GLOBAL (mp decisions): smallest value called nonzero {gnz:.3e}; largest value called zero {gz:.3e}; "
+          f"threshold 1e-{PREC['zero_exp']}")
+
+    report("A2 (K positive semidefinite at a feasible kappa, any image) post-filter on the Dv families")
+    removed = []
+    for kind in DV_KINDS:
+        for emb in EMBS:
+            for par in PARS:
+                for zero in ZEROS:
+                    for a6 in A6S:
+                        for lab in ("sub", "eq"):
+                            f = fam.get((emb, par, zero, a6, f"{kind}_{lab}"), {})
+                            g = fam.get((emb, par, zero, a6, f"{kind}_{lab}_A2"), {})
+                            for N, v in f.items():
+                                for ds in sorted(v - g.get(N, set())):
+                                    removed.append((emb, kind, lab, par, zero, a6, N, ds))
+    print(f"  entries removed by A2: {len(removed)}")
+    for x in removed[:60]:
+        print("    ", x)
+    for key in sorted(psd_mg):
+        nz, z = psd_mg[key]["A2_best_min_eig"]
+        print(f"  {key}: best min-eigenvalue magnitude, passing entries >= {nz:.3e} (smallest), failing <= {z:.3e}")
+
+    if diff_json:
+        report("DIFF against %s" % os.path.basename(diff_json))
+        old = json.load(open(diff_json))
+        nd = 0
+        for kstr, f in sorted(old.items()):
+            key = tuple(kstr.split("|"))
+            new = {str(N): ranges(v) for N, v in sorted(fam.get(key, {}).items())}
+            if new != f:
+                diffN = sorted(int(N) for N in set(new) | set(f) if new.get(N) != f.get(N))
+                nd += len(diffN)
+                print(f"  DIFFERS {kstr}: N {ranges(diffN)}")
+        print(f"  (reading, N) entries that differ from the old run, over the old run's {len(old)} reading keys: {nd}")
 
     report("UNDECIDED (generic support not divisor-closed; smaller supports not searched)")
     print(f"  count = {len(undecided)}")
@@ -1124,7 +1351,7 @@ def main():
 
     report("DivGap reading (R3-derivation.md sec 3.3; distance domain, not A4's Fourier text): "
            "N <= %d whose divisors include all of 1..M but exactly one" % nmax)
-    for M in range(8, 13):
+    for M in range(7, 13):
         hits = []
         for N in range(1, nmax + 1):
             miss = [d for d in range(1, M + 1) if N % d]

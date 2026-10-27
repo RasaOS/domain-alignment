@@ -6,13 +6,13 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-4, item #13)
 authors: [CKR (direction), Claude calculator-4 (implementation)]
-status: ongoing (strong-coupling addendum pre-registered, item #17)
+status: complete (incl. strong-coupling addendum, item #17)
 version-context: "v0.27.1 -> none (lab provenance; no canon change)"
 scripts: [crystal_stiffness_split.py, strong_coupling_cutoff.py]
-runs: [run-2026-10-27.txt]
+runs: [run-2026-10-27.txt, run-2026-10-27-cutoff.txt]
 requires: [python3.11, numpy, scipy, sympy, mpmath]
 ground-truth: [crystal-graviton-mass GWTC-3 v3 mu_max = 3.6213e10 Pa (reproduced), closed form m_g c^2 = sqrt(6) hbar H for mu = rho_c c^2 (sympy), Christoffel eigenvalues of isotropic elasticity = (K + 4mu/3)/rho and mu/rho (closed form, 400-digit mpmath)]
-verdict: "(a) mu = rho_c c^2 passes the graviton-mass bounds (fix-forward #17: strong-coupling scale and fifth-force not checked in this run; assumes rho + p = rho_c, i.e. w = 0): m_g c^2 = sqrt(6) hbar H0 = 3.52e-33 eV (H0 = 67.4), 10^8.5-10^10 below the bounds. (b) K = K_P with mu <= mu_max is an incompressible near-fluid: 3 modes, helicity 0 at c_L = c(1 + 5e-104) and helicity +-1 at c_T <= 4.2e-52 c (rho = rho_P); same mode content as A1, no helicity 2; whether K feeds the graviton mass is not computed."
+verdict: "(a) mu = rho_c c^2 passes the graviton-mass bounds (fix-forward #17: assumes rho + p = rho_c, i.e. w = 0; strong-coupling addendum: the solid-class breakdown length hbar c/Lambda_2 = 67 um (reduced M_Pl) / 30 um (unreduced) sits at the Eot-Wash 52 um range, so 'passes' is not established at sub-mm; fifth-force not checked): m_g c^2 = sqrt(6) hbar H0 = 3.52e-33 eV (H0 = 67.4), 10^8.5-10^10 below the bounds. (b) K = K_P with mu <= mu_max is an incompressible near-fluid: 3 modes, helicity 0 at c_L = c(1 + 5e-104) and helicity +-1 at c_T <= 4.2e-52 c (rho = rho_P); same mode content as A1, no helicity 2; whether K feeds the graviton mass is not computed."
 canon: [calculations/crystal-graviton-mass (follow-up: adversary objection 3), calculations/crystal-substrate-modes (route A1), calculations/tensor-substrate-modes (route A3), calculations/substrate-vacuum-and-lorentz (K_P = rho_P c^2); no content/ file touched]
 register: rigorous for the validations and the arithmetic of each stated assumption; exploratory for what the assumptions mean (the moduli and inertia are inputs, not canon)
 ---
@@ -264,4 +264,36 @@ What a result would mean (stated before the run): a breakdown length longer than
 means the effective theory behind eq. 1 does not predict gravity at that range, so "passes" cannot
 be claimed there. It does not by itself mean the theory is excluded (a UV completion or Vainshtein-
 type screening might rescue it; not computed).
+
+**Result (run-2026-10-27-cutoff.txt, 2/2 gates; `/opt/homebrew/bin/python3.11
+strong_coupling_cutoff.py`).**
+- C0 PASS: with m c² = ħH₀ = 1.4377e-33 eV, ħc/Λ₂ = 1.05e-4 m (reduced M_Pl) / 4.71e-5 m
+  (unreduced) against Dubovsky's ~0.1 mm; ħc/Λ₃ = 1.15e6 m / 6.73e5 m against his ~1000 km.
+- C1, m_g c² = 3.5217e-33 eV (H₀ = 67.4); reduced M_Pl / unreduced M_Pl:
+
+| Cutoff | Λ [eV] | ħc/Λ [m] | ÷ 52 μm | ÷ R_Moon |
+|---|---|---|---|---|
+| Λ₂ = (m M_Pl)^½ (solid class) | 2.93e-3 / 6.56e-3 | 6.74e-5 / 3.01e-5 | 1.30 / 0.579 | 1.75e-13 / 7.83e-14 |
+| Λ₃ = (m² M_Pl)^⅓ | 3.11e-13 / 5.33e-13 | 6.34e5 / 3.70e5 | 1.22e10 / 7.12e9 | 1.65e-3 / 9.63e-4 |
+| Λ₅ = (m⁴ M_Pl)^⅕ (generic FP) | 3.27e-21 / 4.52e-21 | 6.03e13 / 4.37e13 | 1.16e18 / 8.40e17 | 1.57e5 / 1.14e5 |
+
+  (H₀ = 73.04, m_g c² = 3.8164e-33 eV: ħc/Λ₂ = 6.47e-5 / 2.89e-5 m; full table in the capture.)
+  Read aloud: "ħ c over Λ, the length at which the effective theory stops being predictive".
+- C2: ħc/Λ₂ is longer than 52 μm with reduced M_Pl (ratio 1.30) and shorter with unreduced
+  (0.579) — the comparison is convention-limited, i.e. the solid-class breakdown length lands on the
+  Eöt-Wash range itself. ħc/Λ₃ (6.34e5 m) is shorter than the Moon's orbit; ħc/Λ₅ (6.03e13 m) is
+  longer than it.
+
+**Reading.** For the solid class (Dubovsky's Λ₂, the one that applies to a crystal with m₂ = TT
+mass), the effective theory behind eq. 1 stops being predictive at tens of micrometres, the same
+scale the torsion-balance tests probe. So (a) "passes the graviton-mass bounds" stands, but whether
+it survives sub-millimetre gravity tests is not decided by this calculation: the breakdown length
+and the tested range coincide within the M_Pl-convention spread. If the theory were in the generic
+Fierz–Pauli class instead, Λ₅'s breakdown length would exceed the solar system and the effective
+theory would not cover lunar laser ranging at all. Neither statement is an exclusion: a UV
+completion or Vainshtein-type screening could change the picture (not computed).
+
+What this does not show: which cutoff the substrate actually has (that needs its full mass matrix,
+Dubovsky eq. 2 m₀…m₄, not mapped), any fifth-force amplitude, or anything at H₀ other than the two
+quoted values.
 

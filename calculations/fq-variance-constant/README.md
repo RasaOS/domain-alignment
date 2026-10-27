@@ -9,7 +9,7 @@ authors: [CKR (direction), Claude calculator (implementation)]
 status: ongoing (pre-registered; no counting run yet)
 version-context: "v0.27.1 (pure mathematics; feeds no canon)"
 scripts: [spectrum.py, predict.py, measure.py]
-runs: []
+runs: [run-2026-10-27-predict.txt]
 requires: [python3, numpy, scipy]
 ground-truth: [see Pre-registration]
 verdict: "pending"

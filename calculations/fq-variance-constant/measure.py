@@ -1,0 +1,313 @@
+"""fq-variance-constant, measurement side. Reads predictions.json (committed first).
+Run from the repo root, one set per call:
+  python3 calculations/fq-variance-constant/measure.py Z
+Results are appended to measure_results.json (Z must run first: the exponent
+comparison and the engine gate use it).
+"""
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+from scipy.integrate import quad
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "fq-engine"))
+import spectrum as sp  # noqa: E402
+from predict import SETS, ZS_SHIFT, L_of, BLOCKS0, BLOCKSH  # noqa: E402
+from far_centre_completeness import newton_window  # noqa: E402
+
+fq = sp.fq
+FAST = dict(iters=30, newton=3)
+R0MAX, RHMAX = 2048.0, 1024.0
+M, NGROUP = 100, 10
+W = 300.0                      # Gaussian completeness width
+DETECT = 1.72                  # a missing point within DETECT*W moves S by > 1e-9 c0
+GL_X = np.array([-math.sqrt(3 / 5), 0.0, math.sqrt(3 / 5)])
+GL_W = np.array([5 / 9, 8 / 9, 5 / 9])
+
+
+# ------------------------------------------------------------------ points
+def points_around(name, x0, R):
+    x0 = np.asarray(x0, float)
+    if name in ("Z", "Zs"):
+        v = np.zeros(2) if name == "Z" else np.asarray(ZS_SHIFT)
+        lo = np.floor(x0 - v - R) - 1
+        hi = np.ceil(x0 - v + R) + 1
+        g1 = np.arange(lo[0], hi[0] + 1)
+        g2 = np.arange(lo[1], hi[1] + 1)
+        G1, G2 = np.meshgrid(g1, g2, indexing="ij")
+        P = np.column_stack([G1.ravel(), G2.ravel()]) + v
+        return P[np.hypot(P[:, 0] - x0[0], P[:, 1] - x0[1]) <= R]
+    p, q = SETS[name]
+    return fq.akkv_points(L_of(p, q), R, x0=x0, **FAST)
+
+
+def gauss_sum(P, x0):
+    d2 = ((P - x0) ** 2).sum(axis=1)
+    return (np.exp(-math.pi * d2 / W ** 2) / W ** 2).sum(), int((d2 <= (DETECT * W) ** 2).sum())
+
+
+# ------------------------------------------------------------------ exact block integrals
+def gl_integrals(d, w, R, fn, chunk=4_000_000):
+    """Sum over the constancy intervals of N inside [R/2, R] of int fn(r, E(r)) dr,
+    3-point Gauss-Legendre per interval; E(r) = n - w r^2 is written relative to the
+    interval start to avoid cancellation. d: sorted distances (N counts d <= r)."""
+    lo, hi = R / 2, R
+    i0 = np.searchsorted(d, lo, side="right")
+    i1 = np.searchsorted(d, hi, side="right")
+    a_all = np.concatenate([[lo], d[i0:i1]])
+    b_all = np.concatenate([d[i0:i1], [hi]])
+    tot = 0.0
+    for s0 in range(0, len(a_all), chunk):
+        a, b = a_all[s0:s0 + chunk], b_all[s0:s0 + chunk]
+        n = (i0 + s0 + np.arange(len(a))).astype(float)
+        ea = n - w * a ** 2
+        half, mid = (b - a) / 2, (b + a) / 2
+        for xg, wg in zip(GL_X, GL_W):
+            r = mid + half * xg
+            x = r - a
+            E = ea - w * (2 * a * x + x * x)
+            tot = tot + (wg * half * fn(r, E)).sum()
+    return tot
+
+
+def block_measures(d, c0, R):
+    w = c0 * math.pi
+    meas = gl_integrals(d, w, R, lambda r, E: E * E / r) / (R / 2)
+    e2 = gl_integrals(d, w, R, lambda r, E: E * E) / (R / 2)
+    sup, _ = fq.block_stats(d, c0, 2, R, nsamp=2)
+    return meas, e2, sup
+
+
+def k_stat(d, c0, R, rmin=32.0):
+    """max over r in [rmin, R] of |E|/r^(1/2) (diagnostic K(R)), at jumps."""
+    w = c0 * math.pi
+    i0 = np.searchsorted(d, rmin, side="left")
+    i1 = np.searchsorted(d, R, side="right")
+    dj = d[i0:i1]
+    idx = np.arange(i0, i1)
+    v = np.maximum(np.abs(idx + 1 - w * dj ** 2), np.abs(idx - w * dj ** 2)) / np.sqrt(dj)
+    return v.max()
+
+
+def lemma61(d, c0, R, gam):
+    w = c0 * math.pi
+    rho = lambda u: np.where((u > 0) & (u < 1), np.exp(4 - 1 / np.clip(u * (1 - u), 1e-300, None)), 0.0)  # noqa: E731
+    rho0 = quad(lambda u: float(rho(np.array(u))), 0, 1, limit=200)[0]
+    inner = d[(d > 1e-9) & (d < R)]
+    a_all = np.concatenate([[1e-9], inner])
+    b_all = np.concatenate([inner, [R]])
+    out = np.zeros(len(gam), complex)
+    for s0 in range(0, len(a_all), 4_000_000):
+        a, b = a_all[s0:s0 + 4_000_000], b_all[s0:s0 + 4_000_000]
+        n = np.searchsorted(d, a, side="right").astype(float)
+        ea = n - w * a ** 2
+        half, mid = (b - a) / 2, (b + a) / 2
+        for xg, wg in zip(GL_X, GL_W):
+            r = mid + half * xg
+            x = r - a
+            E = ea - w * (2 * a * x + x * x)
+            base = wg * half * rho(r / R) * E / np.sqrt(r)
+            for gi, g in enumerate(gam):
+                out[gi] += (base * np.exp(-2j * math.pi * g * r)).sum()
+    out = list(out / R)
+    return rho0, out
+
+
+def ols(Rs, vals):
+    return np.polyfit(np.log(Rs), np.log(vals), 1)[0]
+
+
+def local(Rs, vals):
+    return fq.local_slopes(Rs, vals)
+
+
+# ------------------------------------------------------------------ main
+def run(name):
+    t0 = time.time()
+    pred = json.load(open(os.path.join(HERE, "predictions.json")))[name]
+    c0 = pred["c0"]
+    res = {"set": name, "c0": c0}
+    print(f"==================== {name}: c0 = {c0:.15f} ====================")
+
+    # ---- centre 0
+    tiles = np.arange(-R0MAX + 256, R0MAX, 512)
+    checks = [np.zeros(2)] + [700 * np.array([math.cos(a), math.sin(a)]) for a in np.arange(8) * math.pi / 4]
+    gs = np.zeros(len(checks))
+    gn = np.zeros(len(checks), int)
+    dists = []
+    for tx in tiles:
+        for ty in tiles:
+            xc = np.array([tx, ty])
+            if np.hypot(*(np.abs(xc) - 256).clip(0)) > R0MAX:
+                continue
+            P = points_around(name, xc, 256 * math.sqrt(2) + 1)
+            inside = (P[:, 0] >= tx - 256) & (P[:, 0] < tx + 256) & (P[:, 1] >= ty - 256) & (P[:, 1] < ty + 256)
+            P = P[inside]
+            r = np.hypot(P[:, 0], P[:, 1])
+            dists.append(r[r <= R0MAX])
+            for i, xk in enumerate(checks):
+                s_, n_ = gauss_sum(P, xk)
+                gs[i] += s_
+                gn[i] += n_
+    d0 = np.sort(np.concatenate(dists))
+    print(f"  centre 0: {len(d0)} points with |x| <= {R0MAX:g}; count/(pi R^2) = {len(d0) / (math.pi * R0MAX ** 2):.9f} "
+          f"[{time.time() - t0:.0f}s]")
+    g_ok0 = np.abs(gs - c0).max() <= 1e-9 * c0
+    print(f"  Gaussian identity, 9 centres in the centre-0 disk: max |S - c0| / c0 = {np.abs(gs - c0).max() / c0:.2e} "
+          f"({'ok' if g_ok0 else 'FAIL'}), points checked {gn.sum()}")
+    meas0 = {}
+    print("  block R   Meas0(B)        Pred0(B)        ratio")
+    for R in BLOCKS0:
+        m0, _, _ = block_measures(d0, c0, R)
+        p0 = pred["pred0"][str(int(R))]
+        meas0[str(int(R))] = m0
+        print(f"  {R:>6g}   {m0:.8f}   {p0:.8f}   {m0 / p0:.5f}")
+    res["meas0"] = meas0
+    print(f"  C0(inf) = {pred['C0_inf']:.8f}; Meas0(1024)/C0(inf) = {meas0['1024'] / pred['C0_inf']:.5f}; "
+          f"Meas0(2048)/C0(inf) = {meas0['2048'] / pred['C0_inf']:.5f}")
+    # Lemma 6.1
+    tg = pred["lemma61"]
+    rho0, vals = lemma61(d0, c0, R0MAX, [g for g, _ in tg])
+    lem_ok = True
+    for (g, l), v in zip(tg, vals):
+        pv = rho0 * np.exp(-0.75j * math.pi) * l / (2 * math.pi * g ** 1.5)
+        ratio = abs(v) / abs(pv)
+        dph = float(np.angle(v / pv))
+        ok = abs(ratio - 1) <= 0.10 and abs(dph) <= 0.10
+        lem_ok &= ok
+        print(f"  Lemma 6.1 gamma={g:.9f} l={l:+.6f}: measured {v.real:+.6e}{v.imag:+.6e}i, predicted "
+              f"{pv.real:+.6e}{pv.imag:+.6e}i, |ratio| {ratio:.4f}, phase diff {dph:+.4f} rad {'ok' if ok else 'FAIL'}")
+    res["lemma61_ok"] = bool(lem_ok)
+    print(f"  rho^(0) = {rho0:.10f}  [{time.time() - t0:.0f}s]")
+    del d0, dists
+
+    # ---- hull
+    rng = np.random.default_rng(12)
+    rc = 1e5 * np.sqrt(rng.uniform(0, 1, M))
+    pc = rng.uniform(0, 2 * math.pi, M)
+    cen = np.column_stack([rc * np.cos(pc), rc * np.sin(pc)])
+    if name in ("Z", "Zs"):
+        cen = rng.uniform(0, 1, (M, 2))      # periodic: the unit cell samples the hull
+    meas = np.zeros((M, len(BLOCKSH)))
+    e2 = np.zeros((M, len(BLOCKSH)))
+    sups = np.zeros((M, len(BLOCKSH)))
+    kst = np.zeros((M, len(BLOCKSH)))
+    gdev = np.zeros(M)
+    nchk = 0
+    for i, x0 in enumerate(cen):
+        P = points_around(name, x0, RHMAX * 1.0000001)
+        s_, n_ = gauss_sum(P, x0)
+        gdev[i] = abs(s_ - c0) / c0
+        nchk += n_
+        d = np.sort(np.hypot(P[:, 0] - x0[0], P[:, 1] - x0[1]))
+        for j, R in enumerate(BLOCKSH):
+            meas[i, j], e2[i, j], sups[i, j] = block_measures(d, c0, R)
+            kst[i, j] = k_stat(d, c0, R)
+        if i % 10 == 9:
+            print(f"    hull centres done: {i + 1}/{M} [{time.time() - t0:.0f}s]")
+    g_ok = gdev.max() <= 1e-9
+    print(f"  Gaussian identity at {M} hull centres: max |S - c0|/c0 = {gdev.max():.2e} ({'ok' if g_ok else 'FAIL'}); "
+          f"points checked {nchk}")
+    newton_ok, n_newton = True, 0
+    if name not in ("Z", "Zs"):
+        p, q = SETS[name]
+        L = L_of(p, q)
+        for x0 in cen[:5]:
+            uN, _, _ = newton_window(L, x0, 5.0, 0.01)
+            P = points_around(name, x0, 5 * math.sqrt(2) + 1) - x0
+            uE = P[np.abs(P).max(axis=1) <= 5 - 1e-6]
+            uN = uN[np.abs(uN).max(axis=1) <= 5 - 1e-6]
+            from scipy.spatial import cKDTree
+            ok = len(uE) == len(uN) and len(uE) > 0 and cKDTree(uN).query(uE)[0].max() <= 1e-8
+            newton_ok &= ok
+            n_newton += len(uE)
+            print(f"  Newton window at ({x0[0]:+.1f}, {x0[1]:+.1f}): engine {len(uE)}, Newton {len(uN)} {'ok' if ok else 'MISMATCH'}")
+    complete = g_ok and g_ok0 and newton_ok
+    n_tot = nchk + int(gn.sum())
+    f = 3.0 / n_tot if complete else float("inf")
+    r_f = (1 / (10 * f * c0 * math.pi)) ** (2 / 3) if complete else 0.0
+    if name in ("Z", "Zs"):
+        r_f, f = float("inf"), 0.0
+    print(f"  completeness: {'PASS' if complete else 'KILL'}; f < {f:.2e}; blocks used up to r_f = {r_f:.4g}")
+    MH = meas.mean(axis=0)
+    grp = meas.reshape(NGROUP, M // NGROUP, -1).mean(axis=1)
+    sdg = grp.std(axis=0, ddof=1)
+    print("  block R   Meas_H(B)       group sd     Pred_H(B)       ratio")
+    for j, R in enumerate(BLOCKSH):
+        ph = pred["predH"][str(int(R))]
+        print(f"  {R:>6g}   {MH[j]:.8f}   {sdg[j]:.6f}   {ph:.8f}   {MH[j] / ph:.5f}")
+    res.update(measH=dict(zip(map(lambda x: str(int(x)), BLOCKSH), MH.tolist())), measH_sd=sdg.tolist(),
+               f=f, r_f=r_f, complete=bool(complete))
+
+    # ---- exponents (reproduction), blocks 64..1024
+    Rs = np.array(BLOCKSH)
+    sel = Rs >= 64
+    rms = np.sqrt(e2.mean(axis=0))
+    mx = sups.max(axis=0)
+    th_rms, th_max = ols(Rs[sel], rms[sel]), ols(Rs[sel], mx[sel])
+    lr, lm = local(Rs, rms), local(Rs, mx)
+    gslopes = []
+    for g in range(NGROUP):
+        sl = slice(g * M // NGROUP, (g + 1) * M // NGROUP)
+        gslopes.append(ols(Rs[sel], sups[sl].max(axis=0)[sel]))
+    gslopes = np.array(gslopes)
+    stable = bool(np.all(np.abs(lm[1:] - th_max) <= 0.10))
+    drift = lr[-1] - lr[-3]
+    print(f"  theta_rms (OLS 64..1024) {th_rms:.4f}; local {np.round(lr, 4).tolist()}; drift over last 3 = {drift:+.4f} "
+          f"({'DROP top blocks' if drift > 0.05 else 'ok'})")
+    print(f"  theta_max(M=100) OLS {th_max:.4f}; local {np.round(lm, 4).tolist()}; stable (+-0.10 of OLS, 64..1024): {stable}")
+    print(f"  theta_max group slopes (M=10 each): mean {gslopes.mean():.4f}, sd {gslopes.std(ddof=1):.4f}")
+    print(f"  K(R) = max_centres max_(32<=r<=R) |E|/r^(1/2): {np.round(kst.max(axis=0), 4).tolist()} (diagnostic only)")
+    res.update(theta_rms=th_rms, theta_max=th_max, stable=stable, drift=drift,
+               gslope_mean=gslopes.mean(), gslope_sd=gslopes.std(ddof=1), K=kst.max(axis=0).tolist())
+
+    # ---- decisions
+    rpath = os.path.join(HERE, "measure_results.json")
+    allr = json.load(open(rpath)) if os.path.exists(rpath) else {}
+    used0 = [R for R in BLOCKS0 if R >= 128 and R <= r_f]
+    usedH = [R for R in BLOCKSH if R >= 128 and R <= r_f]
+    if drift > 0.05:
+        usedH = usedH[:-3] if len(usedH) > 3 else []
+    r0 = [meas0[str(int(R))] / pred["pred0"][str(int(R))] for R in used0]
+    rH = [MH[BLOCKSH.index(R)] / pred["predH"][str(int(R))] for R in usedH]
+    print(f"  used blocks: centre 0 {used0}, hull {usedH}")
+    if name == "Z":
+        okb = all(0.95 <= x <= 1.05 for x in r0)
+        okc = abs(meas0["1024"] / pred["C0_inf"] - 1) <= 0.05
+        print(f"  ENGINE GATE Z: Meas0/Pred0 in [0.95,1.05] for R>=128: {okb} {np.round(r0, 4).tolist()}; "
+              f"C0 vs Meas0(1024) within 5%: {okc} -> {'PASS' if okb and okc else 'FAIL'}")
+        res["gate_Z"] = bool(okb and okc)
+        print(f"  exponent pre-check (Z stable): {stable}")
+    elif name != "Zs":
+        a0 = all(0.90 <= x <= 1.10 for x in r0) and len(r0) > 0
+        aH = all(0.85 <= x <= 1.15 for x in rH) and len(rH) > 0
+        above = (len(r0) > 0 and all(x > 1.10 for x in r0)) or (len(rH) > 0 and all(x > 1.15 for x in rH))
+        below = any(x < 0.90 for x in r0) or any(x < 0.85 for x in rH)
+        verdict = "P1 HOLDS" if (a0 and aH) else ("FINDING: Meas > Pred" if above else
+                                                  ("FAULT: Meas < Pred" if below else "P1 NOT CONFIRMED (mixed)"))
+        print(f"  P1: centre-0 ratios {np.round(r0, 4).tolist()} in [0.90,1.10]: {a0}; hull ratios "
+              f"{np.round(rH, 4).tolist()} in [0.85,1.15]: {aH} -> {verdict}")
+        res["P1"] = verdict
+        if "Z" in allr:
+            z = allr["Z"]
+            dth = th_max - z["theta_max"]
+            sd = math.hypot(res["gslope_sd"], z["gslope_sd"])
+            if not z["stable"]:
+                print("  Delta theta_max: theta_max not resolvable at this R (Z pre-check failed); no comparison")
+            else:
+                print(f"  Delta theta_max vs Z = {dth:+.4f} +- {sd:.4f} -> "
+                      f"{'no difference from Z^2 at R <= 1024' if abs(dth) < 2 * sd else 'difference (evidence)'}")
+    print(f"  ratio C0/C_H (prediction side): {pred['ratio_inf']:.6f}")
+    allr[name] = res
+    json.dump(allr, open(rpath, "w"), indent=1, default=float)
+    print(f"  wall {time.time() - t0:.0f}s")
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1:]:
+        run(n)

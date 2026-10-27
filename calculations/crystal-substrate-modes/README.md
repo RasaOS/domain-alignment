@@ -70,6 +70,39 @@ waves ARE gravitational waves".
 
 **Refutation for Q-B pieces:** QB0 residual > 1e-9, or QB1 not exactly 0.
 
+### Q-B addendum (item #12) — PRE-REGISTERED 2026-10-27, before the run
+
+Definitions now sourced (`files/R1-literature-G7-A3.md`, literature-3
+reading Hamilton–Lisle gr-qc/0411060 pp1-13): Doran-Cartesian coordinates
+x = R sinθ cosφ, y = R sinθ sinφ, z = r cosθ on a flat background η;
+α_μ = (1, ay/R², −ax/R², 0) (eq 32); β^μ = (βR/ρ)(0, −xr/(Rρ), −yr/(Rρ),
+−zR/(rρ)) (eq 31); vierbein e_m^μ = δ_m^μ + α_m β^μ (eq 36); river field
+Γ_kmn = −∂ω_km/∂x^n (eq 71), ω_km = α_kβ_m − α_mβ_k + ε_0kmi ζⁱ (eq 72),
+ζⁱ = (0, 0, 0, ζ), ζ = a ∫_r^∞ β dr/R² (eq 73); β_i = −∂ψ/∂xⁱ,
+ψ = −∫_r^∞ β dr (eq 76). Script `kerr_river_twist.py`, capture
+`run-2026-10-27.txt`.
+
+- **T0 (validation).** The eq-36 vierbein metric
+  g^{μν} = η^{mn} e_m^μ e_n^ν, mapped to (t, r, θ, φ), equals the QB0-validated
+  Doran metric (numeric, < 1e-9).
+- **T1.** β_i = −∂ψ/∂xⁱ and the flat curl of β is 0 (symbolic).
+- **T2 (reproduction of eq 71–73).** The tetrad connection of the eq-36
+  vierbein, Γ_kmn = g(e_k, ∇_{e_n} e_m), equals −∂ω_km/∂xⁿ with ζ from eq 73,
+  at random points (< 1e-9). Conventions scanned and reported: overall sign
+  (Γ_kmn vs Γ_mkn), ε_0123 = ±1, ∂/∂xⁿ along the coordinate vs along e_n.
+  **Refuted as transcribed** if no convention matches.
+- **T3.** Far field ζ = (2/3) a √(2M) r^{−3/2} + higher order (symbolic series).
+- **T4 (I1 vs I2).** In the flat background ½∇×v = 0 (T1), so I1 and I2
+  coincide (w = ζ ẑ) and ζ ≠ ½∇×v wherever a ≠ 0.
+- **T5 (exploratory; the κ_v conjecture).** Steady micropolar-fluid spin
+  balance with l = 0, flat-background derivatives:
+  ρj (v·∇)w = γ_v ∇²w + (α_v+β_v) ∇(∇·w) + κ_v(∇×v − 2w), with w = ζ ẑ.
+  Null space of the linear system in (ρj, γ_v, α_v+β_v, κ_v) over many
+  points. Theorist's conjecture: only κ_v = 0. **Refutation:** a null vector
+  with κ_v > 0 (and the others ≥ 0).
+- **Not run:** H–L eq 77–79 (frame dragging from gradients of ω): the
+  equation text is not in the sourced notes; asked of the lead.
+
 ## Method
 
 `crystal_substrate_modes.py` (sympy 1.12, numpy, scipy; rng seed 20261026).

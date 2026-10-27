@@ -4,15 +4,15 @@ title: "Do the quadrature facts of R3 sec 3.5 (resultants, sign of c0, sign chan
 question: "For the P9 E Zf A6 Dv reading of axiom A4, recast as a signed tau(N)-atom quadrature at Chebyshev nodes x_j = cos(2 pi/j), j | N, do the per-N facts (tau in {6,7,8}: no common root in (0,1) of the left-kernel polynomials; tau = 9: sign of c0 and roots of Q; tau >= 10: sign changes / rank) reproduce the computed tau law exactly for even N <= 400, and does any of them show a uniform pattern?"
 date: 2026-10-27
 logged: 2026-10-27
-session: crew/fourier-quasicrystals-survey-ope-8b1e (calculator-2, item #20, request R3)
+session: crew/fourier-quasicrystals-survey-ope-8b1e (calculator-2, items #20 and #22, request R3)
 authors: [CKR (direction), calculator-2 (implementation), theorist-2 (recast and proof route, files/R3-derivation.md sec 3.5)]
 status: complete
 version-context: "v0.27.1 -> none (lab provenance only)"
-scripts: [quadrature.py]
-runs: [run-2026-10-27.txt]
+scripts: [quadrature.py, shapes_margins.py]
+runs: [run-2026-10-27.txt, run-2026-10-27-shapes.txt]
 requires: [python3, numpy, mpmath]
 ground-truth: [Chebyshev identity T_d(cos t) = cos(d t) to 1e-120 (G1), Poisson-kernel cosine moments = kappa^d by mp quadrature to 1e-43 (G1), the hand-proved tau <= 5 positivity certificate integrates > 0 (G3), recast == run-6 family at N = 24, 36, 48 (G2), every decision identical at 60 and 120 digits]
-verdict: "Yes. The sec 3.5 recast reproduces the tau law exactly on every even N in 18..400 (feasible <=> tau(N) >= 9; equal to the run-6 family). tau in {6,7,8} (79 N): no common root in (0,1); the smallest residual of the other kernel polynomials at a root of Q1 is 2.2e-4. tau = 9 (N = 36, 100, 196, 256): c0 < 0 at all four, with exactly one root of Q in (0,1), creeping toward 1. tau >= 10 (67 N): rank 10 at every N, so feasible for every kappa; the >= 9 sign-change sufficient condition holds at only 19 of 67. No uniform pattern certifies a proof for all N; rank 10 at tau >= 10 is the uniform empirical fact."
+verdict: "Yes (#20); #22 adds: of the 67 tau >= 10 N, 27 are closed by (1a), 30 by (1c), and 10 are open (80, 112, 140, 150, 272, 304, 308, 350, 364, 368), with rank 10 at margin sigma_min/sigma_max >= 7.4e-13 against a 1e-60 tolerance; G-NV9 holds at tau = 9 with min |k(d)(kappa*)| >= 3.0e-4, stable from 60 to 120 digits. The #20 verdict follows: The sec 3.5 recast reproduces the tau law exactly on every even N in 18..400 (feasible <=> tau(N) >= 9; equal to the run-6 family). tau in {6,7,8} (79 N): no common root in (0,1); the smallest residual of the other kernel polynomials at a root of Q1 is 2.2e-4. tau = 9 (N = 36, 100, 196, 256): c0 < 0 at all four, with exactly one root of Q in (0,1), creeping toward 1. tau >= 10 (67 N): rank 10 at every N, so feasible for every kappa; the >= 9 sign-change sufficient condition holds at only 19 of 67. No uniform pattern certifies a proof for all N; rank 10 at tau >= 10 is the uniform empirical fact."
 canon: [none; feeds files/R3-derivation.md sec 3.5; draws on calculations/axiom-a4-emergent-n (run 6 families)]
 register: rigorous (numerical validation) for the per-N facts at N <= 400; any all-N statement is conjecture
 ---
@@ -179,3 +179,59 @@ N = 2^a·o with o odd. The plus nodes are P = {x_j : 2^a ∤ j} and the minus no
 
 Refutation of a prediction: an N whose (1c) class differs between implementations (not applicable here, one
 implementation), σ_min below the rank tolerance, or min |k̃(d)| at noise level.
+
+## Item #22 results (`shapes_margins.py`, `run-2026-10-27-shapes.txt`)
+
+**Gates.**
+- The (1c) implementation reproduces the two hand-checked cases: N = 48 is closed by (1c), with 1 odd gap
+  > 8 − |P| = 0; N = 80 is not closed, with odd-gap counts 0 and 2.
+- The after-(1a) list equals the adversary's 40-N list exactly, with no N only on one side.
+
+**(1) Classification of the 67 even N in 18..400 with τ(N) ≥ 10.**
+
+| class | count | N |
+|---|---|---|
+| closed by (1a), max(\|P\|, \|M\|) ≥ 9 | 27 | (in the capture) |
+| closed by (1c), the parity count | 30 | (per-N gap counts in the capture) |
+| **open** | **10** | **80, 112, 140, 150, 272, 304, 308, 350, 364, 368** |
+
+So rank 10 is proved by (1a) or (1c) at 57 of the 67 N ≤ 400. At the 10 open N it rests on computation alone.
+
+**(2) Rank margin.** The ratio σ_min/σ_max of the 10 × τ matrix is identical at 60 and 120 digits (agreement
+to 1e-40) at every N.
+- Over the open N it ranges from 1.29e-8 to 8.04e-7 at N = 80, 112, 140, 150, 308. It is 4.6e-10 at N = 350
+  and 3.6e-10 at N = 364. The smallest are 8.8e-12 (N = 272), 3.5e-12 (N = 304) and **7.4e-13 (N = 368)**.
+- 7.4e-13 is also the smallest over all 67 N.
+- The rank tolerance is 1e-60 at 120 digits. Rank 10 therefore rests on a margin of more than 47 orders of
+  magnitude, not on a print.
+- The margin does shrink with N (8.8e-12 to 7.4e-13 at the largest open N). Like the τ ∈ {6, 7, 8}
+  separation, it gives no extrapolation past 400.
+- σ_min/σ_max reads: sigma-min over sigma-max, the smallest singular value relative to the largest.
+
+**(3) G-NV9 at τ = 9.** κ* is the unique root of Q in (0,1); min |k̃(d)(κ*)| is taken over d ≠ 0, N/2.
+
+| N | κ* (30 digits) | 1 − κ* | min \|k̃(d)(κ*)\| (120 dig / 60 dig) | sign-row residual (120 / 60 dig) |
+|---|---|---|---|---|
+| 36 | 0.999802913865760523591650577953 | 1.97e-4 | 0.040939552 / 0.040939552 | 1.4e-117 / 3.9e-57 |
+| 100 | 0.999999994353851711314547792577 | 5.65e-9 | 0.0012390417 / 0.0012390417 | 4.5e-114 / 1.4e-54 |
+| 196 | 0.999999999989732517415130583932 | 1.03e-11 | 0.00049068524 / 0.00049068524 | 4.9e-111 / 3.1e-51 |
+| 256 | 0.999999999999120072607623062219 | 8.80e-13 | 0.00030118130 / 0.00030118130 | 1.8e-109 / 1.4e-49 |
+
+- κ* agrees between precisions to ≤ 6.3e-61.
+- The minimum sits at d = N/2 ± 1. The reported d differs between precisions only between that mirror pair:
+  k̃(d) = k̃(N − d) under E, so they tie.
+- So the nonvanishing gap G-NV9 is closed numerically at all four τ = 9 N ≤ 400. Every k̃(d) is nonzero at κ*
+  with a stable margin of at least 3.0e-4.
+- The margin shrinks with N (0.041 to 3.0e-4), and κ* → 1. No all-N statement follows.
+
+**Interpretation #22.**
+- The proof status for the τ law at N ≤ 400 is: rank 10 proved at 57 N; verified, with σ_min ≥ 7.4e-13, at the
+  10 open N; G-NV9 verified at 4 N.
+- Gap G-NV (feasibility given rank 10) is a hand argument (R3-adversary-21) and was not computed here. The
+  #20 run tested nonvanishing at every feasible N, which supports it numerically.
+- These results do not cover N > 400 or other readings.
+
+```
+python3 calculations/tau-law-quadrature/shapes_margins.py 400   # ~1 min
+```
+

@@ -6,22 +6,22 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-2, item #9, R1)
 authors: [CKR (direction), Claude (calculator-2)]
-status: ongoing (pre-registered; not yet run)
+status: complete
 version-context: "v0.27.1 (lab provenance; no version bump)"
 scripts: [crystal_graviton_mass.py]
-runs: []
+runs: [run-2026-10-27.txt]
 requires: [python3, sympy, numpy, scipy]
-ground-truth: [see Ground truth & validation — gates M0-M2 written before the run]
-verdict: "(pending run)"
+ground-truth: ["M0 Planck stiffness c⁷/(ħG²) = 4.63e113 Pa (substrate-vacuum-and-lorentz)", "M1 sources' own λ_g–m_g pairs fix λ_g = h/(m_g c) (rel. diff ≤ 2.3e-3; ħ form off by −0.84)", "M2 sympy identities m_g² = 2μ/M_Pl² ⇔ λ_G = c²/√(16πGμ) (residual 0); solid-inflation 4εH²c_T² = 2μ/M_Pl² under c_T² = μ/(ρ+p) (assumption)", "M3 Zaanen steel ≈ a lightyear: 0.582 ly (order check)"]
+verdict: "Read as a shear modulus coupled by m_g² = 2μ/M_Pl², the Planck stiffness 4.63e113 Pa is REFUTED by every bound in both regimes: the shear modulus may be at most 3.62e10 Pa (GWTC-3 v3 propagation, regime a), 8.10e10 Pa (Bernus 2020 Yukawa, 99.7%) or 6.31e7 Pa (Mariani 2023 Yukawa, 99.7%; applies in a and b) — 10^102.2 to 10^105.9 below K_P; μ = K_P would screen gravity beyond λ_G = 2.28e-36 m."
 canon: [none touched; draws from calculations/substrate-vacuum-and-lorentz (Planck stiffness K = ρ_P c²) and files/R1-literature-G7-A3.md (crew notes, literature-3 part 2/3)]
-register: "(pending run)"
+register: rigorous (M0–M2 validated; bounds are cited source values) — the m_g² = 2μ/M_Pl² coupling itself is sourced, not derived here
 ---
 
 # How stiff may a crystal substrate be, given the graviton-mass bounds?
 
 ## Question
 
-PRE-REGISTERED 2026-10-27, before any run. Item #9 of R1 (crew
+PRE-REGISTERED 2026-10-27, before any run (commit c1b03a0). Item #9 of R1 (crew
 crystal-spacetime). Literature-3 (files/R1-literature-G7-A3.md part 2/3)
 sourced three statements that a solid (shear modulus μ) coupled to
 gravity gives the graviton a mass:
@@ -115,19 +115,83 @@ the graviton-mass bounds." It **survives** if K_P ≤ μ_max for the bound
 of its regime; it is **refuted** if K_P > μ_max. Both regimes reported;
 neither outcome pre-judged here.
 
+**Gate outcomes (run-2026-10-27.txt).** M0 PASS: K_P = 4.6329e113 Pa.
+M1 PASS: h c/(m_g c²) reproduces every quoted λ_g to |rel| ≤ 2.26e-3; the
+ħ form misses by −0.84, so the sources quote λ_g = h/(m_g c) and λ_G
+(= ħ/(m_g c)) is 2π (two pi) shorter. M2a/M2b PASS, sympy residual 0
+(M2b rests on the stated, unsourced assumption c_T² = μ/(ρ+p)). M3 PASS:
+steel 7.93e10 Pa gives λ_G = 5.51e15 m = 0.582 ly.
+
 ## Key results
 
-(pending run)
+μ_max = c⁴/(16πG λ̄²), λ̄ = ħ/(m_g c) — "μ sub max (the largest allowed
+shear modulus) equals c to the fourth over sixteen π G times λ-bar (the
+reduced Compton length) squared; λ-bar equals ħ (h-bar) over m sub g times
+c."
+
+| Source (C.L.) | Regime | m_g bound [eV/c²] | λ̄ [m] | μ_max [Pa] | log₁₀(K_P/μ_max) |
+|---|---|---|---|---|---|
+| GWTC-3 v3, 43 events (90%) | (a) | 2.42e-23 | 8.154e15 | 3.621e10 | 103.11 |
+| GWTC-3 v1, superseded (90%) | — | 1.27e-23 | 1.554e16 | 9.973e9 | 103.67 |
+| Bernus 2019 (90%) | (a), (b) | 6.76e-23 | 2.919e15 | 2.826e11 | 102.21 |
+| Bernus 2020 (99.7%) | (a), (b) | 3.62e-23 | 5.451e15 | 8.103e10 | 102.76 |
+| Bernus 2020 (90%) | (a), (b) | 3.16e-23 | 6.245e15 | 6.175e10 | 102.88 |
+| Mariani 2023 (99.7%) | (a), (b) | 1.01e-24 | 1.954e17 | 6.308e7 | 105.87 |
+
+log₁₀(K_P/μ_max) reads "log base ten of K sub P (the Planck stiffness) over
+μ sub max": the number of decades the Planck stiffness sits above the bound.
+
+If μ = K_P: λ_G = 2.2797e-36 m = ℓ_P/√(16π) ("ℓ sub P, the Planck length,
+over the square root of sixteen π"), and m_g c² = 8.66e28 eV, above the
+reduced Planck energy 2.44e27 eV. Pre-registered refutation test: K_P >
+μ_max for every bound in both regimes — **refuted** throughout.
 
 ## Interpretation
 
-(pending run)
+**What the numbers show (rigorous register, conditional on the sourced
+coupling).** If the substrate's stiffness is a shear modulus and the
+substrate couples to gravity the way a solid does in Dubovsky / solid
+inflation / Zaanen–Balm–Beekman (m_g² = 2μ/M_Pl²), the Planck stiffness is
+excluded by factors of 10^102.21 to 10^105.87 (table column), in both regimes:
+
+- Regime (a), TT graviton massive: the binding bound is the strongest of
+  propagation and static, here Mariani 2023 (μ ≤ 6.31e7 Pa, 99.7%) if the
+  static potential in that theory is Yukawa with the same mass; the
+  propagation bound alone gives μ ≤ 3.62e10 Pa (GWTC-3 v3, 90%).
+- Regime (b), only static response screened (Zaanen): GW propagation says
+  nothing; the Yukawa ephemeris bounds apply, μ ≤ 6.31e7 Pa (Mariani 2023)
+  or 8.10e10 Pa (Bernus 2020, the more conservative method).
+
+Either way the allowed shear modulus is at or below that of ordinary steel
+(7.93e10 Pa); the Mariani bound (6.31e7 Pa) is below it.
+
+**Which regime applies when — not settled here.** The run does not decide
+between (a) and (b). Literature-3 records solid inflation (tensor mass
+4εH²c_T², a cosmological solid filling FRW) and Zaanen (summary: static
+response only, a crystal transparent to GWs) as in tension, with the
+Zaanen PDF unchecked. Whether a massive TT mode also gives a Yukawa static
+potential depends on Dubovsky's other masses (m₀, m₁, m₃, m₄), not
+computed here. The bound in (b) is the static one either way, so the
+verdict does not depend on this.
+
+**What the numbers do not show.** (1) That canon's "stiffness" is a shear
+modulus: substrate-vacuum-and-lorentz fixes a stiffness *scale* by
+dimensional analysis (K = ρc², a bulk-type modulus); a fluid (μ = 0)
+carries no graviton mass by this mechanism and is untouched. (2) That the
+substrate couples to the metric as a solid on GR (route A2); if the
+substrate *is* the metric there is no separate μ to bound. (3) Anything
+about helicity content (crystal-substrate-modes). (4) The GWTC-3 bound
+used is arXiv v3 (2.42e-23 eV); the widely quoted 1.27e-23 eV is v1 and
+superseded by the collaboration — it would only tighten μ_max.
 
 ## Canon disposition
 
-None. Calculations alone do not change the version. Whether canon's
-"stiffness" is a shear modulus at all is a question for Chazz
-(literature-3 flagged it), not settled here.
+None touched. Calculations alone do not change the version. Feeds the
+lead / Chazz question (literature-3 flagged it): is canon's "stiffness" a
+shear modulus of a solid coupled to the metric? If yes, this topic
+excludes a Planck-stiff value; if it is a bulk modulus or the substrate is
+the metric itself, this topic does not apply. Draws from
+calculations/substrate-vacuum-and-lorentz (K_P).
 
 ## Reproduce
 

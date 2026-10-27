@@ -170,3 +170,19 @@ load-bearing via Step 27 and is untested until G5.
 cd calculations/tensor-substrate-modes
 python3.11 tensor_substrate_modes.py   # needs sympy (not in requirements.txt), numpy, scipy
 ```
+
+## Independent reproduction (validator-2, item #16)
+
+PRE-REGISTERED 2026-10-27, before the validator's run. Script `validate_tensor_modes.py`
+(numpy only; seed 16016). Route differs from the calculator's on purpose: random k directions
+(never ẑ), 9-dim index space with projectors instead of a hand basis, signed helicity from the
+rotation generator about k̂; gauge variants by integrating out the shift Nᵢ exactly (kinetic form
+becomes |P⊥Ȧ|², P⊥ the projector off the gauge orbit), so modes are the spectrum of the potential
+on the orbit complement (and on R⁽³⁾ = 0), a dimension count rather than deg_ω det; G4b by Schur on
+the TT pair (any invariant is f(k)·P_TT) plus a polynomial-fit test of k²ⁿP_TT; Schur validated by
+an exact icosahedral-group average; scan extended to k⁶. Validation first: W0a Landau–Lifshitz
+vector, W0b Maxwell by the same projection route, W0c helicity labels of known tensors, W0d Schur.
+Compared against the Key results above; tolerance 1e-10 absolute on O(1) quantities (float64
+round-off ~1e-15). **Mismatch = any Key-results branch, multiplicity, helicity, mode count or
+dispersion differing beyond tolerance, or a fitted invariant at k⁰/k².** The scan's stable-draw
+count is not expected to match (different distribution and k-order).

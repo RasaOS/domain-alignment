@@ -154,3 +154,28 @@ pip install -r calculations/requirements.txt
 python3 calculations/tau-law-quadrature/quadrature.py 400 --families calculations/axiom-a4-emergent-n/families-2026-10-27e.json   # ~10 min
 ```
 
+
+## Pre-registration #22 (written 2026-10-27, before the run; new files only)
+
+Follow-up to adversary #21 (files/R3-adversary-21.md), for every even N in 18..400 with τ(N) ≥ 10. Write
+N = 2^a·o with o odd. The plus nodes are P = {x_j : 2^a ∤ j} and the minus nodes are M = {x_j : 2^a | j}
+(R3-derivation.md §3.6).
+
+1. **Classify each N.**
+   - **Closed by (1a)** if max(|P|, |M|) ≥ 9.
+   - Otherwise **closed by (1c)**, implemented exactly as stated in §3.6. Order all nodes by x ascending. Count
+     the consecutive minus-node pairs with an odd number of plus nodes strictly between them; the direction
+     closes if that count exceeds 8 − |P|. The mirror direction swaps the roles of P and M.
+   - Otherwise **open**.
+   - The script reproduces (or corrects) the adversary's after-(1a) list: a = 1: 90..390 (15 N);
+     a = 2: 4 × {15..95} (17 N); a = 4: 16 × {3..23} (8 N).
+2. **Rank margin.** For every N with τ ≥ 10, and listed per N for the open ones, log the smallest and largest
+   singular values of M (10 × τ) at 60 and at 120 digits. They must agree. The prediction is σ_min ≫ the
+   10^(−dps/2) rank tolerance.
+3. **G-NV9.** At τ = 9 (N = 36, 100, 196, 256), log κ* (the root of Q in (0,1)) to 30 digits and
+   min_{d ≠ 0, N/2} |k̃(d)(κ*)| at 60 and 120 digits, with the solution's residual. The prediction is nonzero
+   and stable between precisions.
+   - k̃(d)(κ*) reads: k-tilde of d at kappa-star.
+
+Refutation of a prediction: an N whose (1c) class differs between implementations (not applicable here, one
+implementation), σ_min below the rank tolerance, or min |k̃(d)| at noise level.

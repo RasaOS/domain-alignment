@@ -83,8 +83,8 @@ def block_measures(d, c0, R):
     return meas, e2, sup
 
 
-def k_stat(d, c0, R, rmin=32.0):
-    """max over r in [rmin, R] of |E|/r^(1/2) (diagnostic K(R)), at jumps."""
+def k_stat(d, c0, R, rmin=16.0):
+    """max over r in [rmin, R] of |E|/r^(1/2) (diagnostic K(R)), at jumps (rmin = 16, the first block edge)."""
     w = c0 * math.pi
     i0 = np.searchsorted(d, rmin, side="left")
     i1 = np.searchsorted(d, R, side="right")
@@ -262,7 +262,7 @@ def run(name):
           f"({'DROP top blocks' if drift > 0.05 else 'ok'})")
     print(f"  theta_max(M=100) OLS {th_max:.4f}; local {np.round(lm, 4).tolist()}; stable (+-0.10 of OLS, 64..1024): {stable}")
     print(f"  theta_max group slopes (M=10 each): mean {gslopes.mean():.4f}, sd {gslopes.std(ddof=1):.4f}")
-    print(f"  K(R) = max_centres max_(32<=r<=R) |E|/r^(1/2): {np.round(kst.max(axis=0), 4).tolist()} (diagnostic only)")
+    print(f"  K(R) = max_centres max_(16<=r<=R) |E|/r^(1/2): {np.round(kst.max(axis=0), 4).tolist()} (diagnostic only)")
     res.update(theta_rms=th_rms, theta_max=th_max, stable=stable, drift=drift,
                gslope_mean=gslopes.mean(), gslope_sd=gslopes.std(ddof=1), K=kst.max(axis=0).tolist())
 

@@ -1,0 +1,47 @@
+# calculations run capture - topic: fq-variance-constant (measurement, set Zs)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/measure.py Zs
+
+==================== Zs: c0 = 1.000000000000000 ====================
+  centre 0: 13176762 points with |x| <= 2048; count/(pi R^2) = 0.999997523 [4s]
+  Gaussian identity, 9 centres in the centre-0 disk: max |S - c0| / c0 = 4.44e-16 (ok), points checked 7528210
+  block R   Meas0(B)        Pred0(B)        ratio
+      32   0.46078412   0.46058193   1.00044
+      64   0.44526871   0.44534704   0.99982
+     128   0.44717790   0.44722369   0.99990
+     256   0.44976692   0.44973556   1.00007
+     512   0.44884718   0.44884744   1.00000
+    1024   0.44878348   0.44878107   1.00001
+    2048   0.44876803   0.44876970   1.00000
+  C0(inf) = 0.44874052; Meas0(1024)/C0(inf) = 1.00010; Meas0(2048)/C0(inf) = 1.00006
+  Lemma 6.1 gamma=1.000000000 l=+2.189055: measured -9.454935e-02-9.456144e-02i, predicted -9.455539e-02-9.455539e-02i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  Lemma 6.1 gamma=1.414213562 l=+1.170266: measured -3.005536e-02-3.005808e-02i, predicted -3.005672e-02-3.005672e-02i, |ratio| 1.0000, phase diff +0.0000 rad ok
+  Lemma 6.1 gamma=2.000000000 l=-1.548570: measured +2.364839e-02+2.364990e-02i, predicted +2.364914e-02+2.364914e-02i, |ratio| 1.0000, phase diff +0.0000 rad ok
+  rho^(0) = 0.3838172640  [8s]
+    hull centres done: 10/100 [14s]
+    hull centres done: 20/100 [19s]
+    hull centres done: 30/100 [24s]
+    hull centres done: 40/100 [29s]
+    hull centres done: 50/100 [34s]
+    hull centres done: 60/100 [39s]
+    hull centres done: 70/100 [44s]
+    hull centres done: 80/100 [50s]
+    hull centres done: 90/100 [55s]
+    hull centres done: 100/100 [60s]
+  Gaussian identity at 100 hull centres: max |S - c0|/c0 = 2.22e-16 (ok); points checked 83646892
+  completeness: PASS; f < 0.00e+00; blocks used up to r_f = inf
+  block R   Meas_H(B)       group sd     Pred_H(B)       ratio
+      32   0.43120920   0.086791   0.45755052   0.94243
+      64   0.43256017   0.087202   0.45787673   0.94471
+     128   0.43218476   0.087032   0.45762531   0.94441
+     256   0.43223122   0.087126   0.45766599   0.94443
+     512   0.43224430   0.087078   0.45763792   0.94451
+    1024   0.43223769   0.087071   0.45763854   0.94450
+  theta_rms (OLS 64..1024) 0.4998; local [0.5016, 0.4992, 0.4999, 0.5, 0.5]; drift over last 3 = +0.0000 (ok)
+  theta_max(M=100) OLS 0.5236; local [0.6526, 0.4603, 0.6162, 0.5147, 0.4616]; stable (+-0.10 of OLS, 64..1024): True
+  theta_max group slopes (M=10 each): mean 0.5483, sd 0.0159
+  K(R) = max_centres max_(16<=r<=R) |E|/r^(1/2): [3.3199, 3.4299, 3.7954, 3.8798, 3.8798, 3.8798] (diagnostic only)
+  used blocks: centre 0 [128.0, 256.0, 512.0, 1024.0, 2048.0], hull [128.0, 256.0, 512.0, 1024.0]
+  ratio C0/C_H (prediction side): 0.980535
+  wall 60s

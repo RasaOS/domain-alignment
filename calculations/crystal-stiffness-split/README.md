@@ -6,13 +6,13 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-4, item #13)
 authors: [CKR (direction), Claude calculator-4 (implementation)]
-status: ongoing (pre-registered; run pending)
+status: complete
 version-context: "v0.27.1 -> none (lab provenance; no canon change)"
 scripts: [crystal_stiffness_split.py]
-runs: []
+runs: [run-2026-10-27.txt]
 requires: [python3.11, numpy, scipy, sympy, mpmath]
-ground-truth: [crystal-graviton-mass GWTC-3 v3 mu_max = 3.6213e10 Pa (reproduced), closed form m_g c^2 = sqrt(6) hbar H for mu = rho_c c^2 (sympy), Christoffel eigenvalues of isotropic elasticity = (K + 4mu/3)/rho and mu/rho (closed form, 200-digit mpmath)]
-verdict: "(pending run)"
+ground-truth: [crystal-graviton-mass GWTC-3 v3 mu_max = 3.6213e10 Pa (reproduced), closed form m_g c^2 = sqrt(6) hbar H for mu = rho_c c^2 (sympy), Christoffel eigenvalues of isotropic elasticity = (K + 4mu/3)/rho and mu/rho (closed form, 400-digit mpmath)]
+verdict: "(a) mu = rho_c c^2 passes every bound: m_g c^2 = sqrt(6) hbar H0 = 3.52e-33 eV (H0 = 67.4), 10^8.5-10^10 below the bounds. (b) K = K_P with mu <= mu_max is an incompressible near-fluid: 3 modes, helicity 0 at c_L = c(1 + 5e-104) and helicity +-1 at c_T <= 4.2e-52 c (rho = rho_P); same mode content as A1, no helicity 2; whether K feeds the graviton mass is not computed."
 canon: [calculations/crystal-graviton-mass (follow-up: adversary objection 3), calculations/crystal-substrate-modes (route A1), calculations/tensor-substrate-modes (route A3), calculations/substrate-vacuum-and-lorentz (K_P = rho_P c^2); no content/ file touched]
 register: rigorous for the validations and the arithmetic of each stated assumption; exploratory for what the assumptions mean (the moduli and inertia are inputs, not canon)
 ---
@@ -59,7 +59,7 @@ assignments pass the wall, and with what modes):
 6. Stability (from A1): c_L/c_T > 2/√3 — "c sub L over c sub T is greater than
    two over the square root of three" (holds iff K > 0 given μ > 0).
 
-## Method (pre-registered)
+## Method (pre-registered; precision amended, see validation)
 
 One script, `crystal_stiffness_split.py`, python3.11 + numpy/scipy/sympy/mpmath.
 
@@ -103,15 +103,91 @@ One script, `crystal_stiffness_split.py`, python3.11 + numpy/scipy/sympy/mpmath.
 
 ## Ground truth & validation
 
-(pending run)
+S0 passed (run-2026-10-27.txt):
+
+| gate | test | result |
+|---|---|---|
+| S0a | reproduce `crystal-graviton-mass` GWTC-3 v3 μ_max | 3.6213e+10 Pa, matches 5 s.f. |
+| S0b-i | sympy residual (m_g c²)² − 6ħ²H² with μ = ρ_c c² | 0 |
+| S0b-ii | numeric m_g vs closed form √6 ħH₀ | rel 0.00e+00 |
+| S0c-i | Christoffel eigen vs closed form, steel-like moduli | rel 2.1e-401; \|k̂·e\| = 0, 0, 1 |
+| S0c-ii | same at K = K_P, μ = 6.31e7 Pa, ρ = ρ_P | c_T² rel 5.2e-296, c_L² rel 1.2e-400 |
+| S0d (control) | float64 eigh at K/μ ~ 10¹⁰⁶ | transverse lost (−4.7e96, 5.5e97 vs exact 6.31e7), as expected |
+
+**Deviation from the pre-registration, recorded:** the first execution at
+200 digits (uncaptured; the script raises SystemExit if any gate fails) failed
+S0c-ii with c_T² rel err 1.71e-95. 200 digits minus the 10¹⁰⁶ dynamic range
+leaves ~94. Precision raised to 400 digits, tolerance (1e-150) unchanged.
+A second uncaptured execution showed c_L/c − 1 = 5.7e-17 for every μ: float64
+roundoff of ρ_P c² against K_P. The S2 inertia is now ρ_P = K_P/c² computed in
+mpmath. The capture shows c_L/c − 1 = (2/3)μ/K_P to all printed digits.
 
 ## Key results
 
-(pending run)
+**(a) μ = ρ_c c²** (eq. 3: m_g c² = √6 ħH₀)
+
+| H₀ [km/s/Mpc] | ρ_c [kg/m³] | μ_c [Pa] | m_g [eV] | λ̄/(c/H₀) | m_g/bound: GWTC-3 v3 · Bernus 2020 · Mariani 2023 |
+|---|---|---|---|---|---|
+| 67.4 (Planck 2018) | 8.5329e-27 | 7.6689e-10 | 3.5217e-33 | 0.408248 | 1.46e-10 · 9.73e-11 · 3.49e-9 |
+| 73.04 (SH0ES 2022) | 1.0021e-26 | 9.0061e-10 | 3.8164e-33 | 0.408248 | 1.58e-10 · 1.05e-10 · 3.78e-9 |
+
+Read: λ̄ (lambda-bar, the reduced graviton Compton length) over c/H₀ (the
+Hubble radius) equals 0.408248 = 1/√6. m_g²c⁴/(ħH_Λ)² = 8.7630, where
+H_Λ = H₀√Ω_Λ (H sub Lambda, the de Sitter rate; Ω_Λ, omega Lambda, the dark-energy
+fraction = 0.6847). The Higuchi bound is 2. This is indicative only: Higuchi
+is an exact-de Sitter statement.
+
+**(b) K = K_P = 4.6329e113 Pa, inertia ρ_P = K_P/c² = 5.1548e96 kg/m³**
+
+| μ | μ [Pa] | c_L/c − 1 | c_T/c | c_T [m/s] | ½ − ν |
+|---|---|---|---|---|---|
+| μ_max GWTC-3 v3 | 3.6213e10 | 5.21e-104 | 2.80e-52 | 8.38e-44 | 3.91e-104 |
+| μ_max Bernus 2020 | 8.1031e10 | 1.17e-103 | 4.18e-52 | 1.25e-43 | 8.75e-104 |
+| μ_max Mariani 2023 | 6.3078e7 | 9.08e-107 | 1.17e-53 | 3.50e-45 | 6.81e-107 |
+| μ_c (H₀ = 67.4) | 7.6689e-10 | 1.10e-123 | 4.07e-62 | 1.22e-53 | 8.28e-124 |
+
+Every row: 3 modes, helicities {±1, ±1, 0} (the two transverse degenerate),
+c_L/c_T ≫ 2/√3. Secondary inertia ρ_c: c_L/c = 2.46e61 (superluminal) for
+every μ, and c_T = c exactly at μ = μ_c.
 
 ## Interpretation
 
-(pending run)
+**What the numbers show.**
+- (a) Adversary objection 3 holds as arithmetic. A shear modulus equal to
+  the cosmological critical energy density gives a graviton mass of exactly
+  √6 times ħH₀/c² (√6, root six, ≈ 2.449). That is ~10⁻³³ eV, 8.5 to 10 orders
+  below every bound used in `crystal-graviton-mass`. The graviton-mass wall
+  does not close this reading. The Compton length is the Hubble radius over √6.
+- (b) A bulk-Planck, shear-soft isotropic crystal is, for every allowed μ, an
+  incompressible near-fluid: ν (Poisson's ratio) differs from ½ by
+  < 10⁻¹⁰³. Its modes are unchanged from A1: one helicity-0 longitudinal wave at
+  c_L = c(1 + (2/3)μ/K_P) and two helicity-±1 shear waves at
+  c_T = c√(μ/K_P) ≤ 4.2×10⁻⁵² c, i.e. ≤ 1.3×10⁻⁴³ m/s. Read: c sub L equals c
+  times one plus two-thirds μ over K sub P; c sub T equals c times the square
+  root of μ over K sub P. No helicity-2 mode at any μ, as A1 requires for any
+  vector-displacement medium. The split does not reopen A1, and it does not
+  touch A3 (A3 needs a tensor order parameter, not a displacement field).
+- The shear-soft limit sits beside `river-model-schwarzschild`. A steady river
+  flow needs a fluid, and the theorist's note says a solid cannot carry one.
+  As μ → 0 the crystal becomes that fluid, with the longitudinal wave at c
+  playing the acoustic metric's c_s = c. This is a consistency observation,
+  not a derivation.
+- The inertia is load-bearing. With ρ = ρ_c instead of ρ_P, the bulk wave is
+  10⁶¹ times faster than light.
+
+**What the numbers do not show.**
+- Whether K affects the graviton. Eq. 1 sources m_g from μ alone (Dubovsky's
+  m₂ is the TT mass). How K maps onto the other mass terms of Dubovsky's eq. 2
+  (m₀, m₁, m₃, m₄) is not sourced and was not computed here. A Planck-size K could give Planck-size masses or strong
+  coupling in gravity's scalar sector. That is open, for literature/theory.
+- Whether the helicity-0 wave at c is allowed. A scalar disturbance at c in
+  the substrate faces the GW scalar-polarisation and fifth-force constraints;
+  they were not tested here.
+- Whether μ = ρ_c c² or K = K_P is what canon means. Canon has no elastic
+  constants. Both are readings, not theory. Which modulus "stiffness" names,
+  and what the substrate's inertia is, are questions for Chazz.
+- Cosserat extension: the (μ + κ/2) acoustic shear and the 2κ/(ρj) optical gap
+  were not run under the split.
 
 ## Canon disposition
 

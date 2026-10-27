@@ -300,3 +300,30 @@ pip install -r calculations/requirements.txt
 python3 calculations/fq-engine/run_gates.py    # ~4 min
 python3 calculations/fq-engine/run_curves.py   # ~1 h (100 centres x 3 sets)
 ```
+
+## Addendum 2026-10-27: far-centre completeness (pre-registered before the run)
+
+Requested by the lead after R1-adversary objection 6: A2 checked completeness only in [−5, 5]², but the curve
+centres sit out to |x| ~ 10⁵. A missed-root fraction f adds f·c₀πR² to E; staying below r^{1/2} at R = 2048 needs
+f < 8·10⁻⁷ (adversary's arithmetic). Read aloud: f times c-nought times pi times R squared.
+
+**Question.** At the actual far centres, does an independent solver find exactly the engine's points?
+
+**Method (script `far_centre_completeness.py`).** Independent of the engine's t-parametrisation: Gauss-Newton on
+the defining polynomials of AKKV Ex 1.3's X, p₁(z₁, z₂) = (1 − 2i) − z₁ − z₂ + (1 + 2i)z₁z₂ = 0 and
+p₂(z₁, z₃) = 1 − (1 + i)z₁ − (1 − i)z₃ + z₁z₃ = 0, with z = e^{2πi Lx}. Read aloud: p-one equals one minus two i,
+minus z-one, minus z-two, plus one plus two i times z-one z-two; p-two equals one minus one plus i times z-one, minus
+one minus i times z-three, plus z-one z-three; z is e to the two pi i L x, entrywise. Four real residuals (real and
+imaginary parts of p₁, p₂), two unknowns, from a dense seed grid. Works for any L.
+Centres: the first 5 centres of `run_curves.py` (seed 5, disk 10⁵). Windows: 10 × 10 for ex1.3 and generic (seed
+spacing 0.01); 40 × 40 for EL-ex1 (density 0.17; spacing 0.04). Engine points come from the curve fast path
+(30 bisections + 3 Newton), the path the curves used.
+
+**Gates.** (F0) p₁ = p₂ = 0 on the engine's parametrised curve to ≤ 1e−13 (the two descriptions of X agree).
+(F1) in every window: engine count = Newton count, every point matched within 1e−8 both ways.
+
+**What it can and cannot show, stated now.** Zero misses among N checked points bounds f < 3/N at 95% (rule of
+three). With N ≈ 5 × (415 + 413 + 277) ≈ 5500, that is f < ~5·10⁻⁴. It **cannot** reach the 8·10⁻⁷ needed at
+R = 2048 (that would take ~4·10⁶ checked points). The bound that does reach it is structural, not sampled: per m, g_m
+is strictly increasing, so the engine finds every root by construction; the only open failure modes are the m-range
+and the disk filter, which this check exercises at the far centres.

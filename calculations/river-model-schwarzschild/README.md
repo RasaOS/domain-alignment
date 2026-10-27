@@ -8,9 +8,9 @@ session: crew/crystal-spacetime-elastic-substr-0b38 (calculator, item #3, R1)
 authors: [CKR (direction), Claude (calculator)]
 status: complete
 version-context: "v0.27.1 (lab provenance; no version bump)"
-scripts: [river_model.py]
-runs: [run-2026-10-26.txt]
-requires: [python3, sympy, numpy, scipy]
+scripts: [river_model.py, validate_river.py]
+runs: [run-2026-10-26.txt, run-2026-10-27-validate.txt]
+requires: [python3, sympy, numpy, scipy, mpmath (validator)]
 ground-truth: [Schwarzschild metric + Kretschmann 48G²M²/(c⁴r⁶), Ricci-flatness of vacuum GR, Newton g = −GM/r², free-fall time (2/3)r₀^{3/2}/√(2GM), Schwarzschild ingoing-null coordinate time (log form), flat-FRW Friedmann tensor G^t_t = −3H²/c², de Sitter R_μν = (3H²/c²)g_μν]
 verdict: "YES on all six pre-registered gates, exactly (symbolic residuals 0): Schwarzschild is Minkowski plus the inflow v = −√(2GM/r), the river is in free fall with Dv/Dt = −GM/r², the horizon is |v| = c, and flat FRW is the Hubble flow v = HR. One limit found: the PG flow is NOT a consistent constant-density fluid — continuity forces ρ ∝ r^(−3/2), and the acoustic metric with that ρ is only conformal to Schwarzschild (Ricci scalar ≠ 0)."
 canon: [none — drew from nothing in content/; feeds the crystal-spacetime R1 crew (files/R1-literature.md river-model row); no canon file touched]
@@ -228,3 +228,33 @@ miss of 1e-15 is a real discrepancy, not noise). ODE integration: relative
 
 **Refutation.** Any V-check missing its target by more than its tolerance
 is a mismatch, reported to the lead with both numbers.
+
+**Result (run `run-2026-10-27-validate.txt`, 26 PASS, 0 FAIL).** Every
+Key result above is reproduced by the independent route:
+
+| Record claim | Validator check | Agreement |
+|---|---|---|
+| G1 Ricci 0, K = 48G²M²/(c⁴r⁶) | V1: FD Ricci + Kretschmann, Cartesian, 3 points (one inside r_s) × (GM, c) = (1, 1), (1.3, 1.7) | max\|Ric\|/K ≤ 5e-25; K rel ≤ 3e-25 |
+| G1 PG = Schwarzschild | V1: ds² for 20 random displacements per (GM, c), mapped by dT = dt + v/(c²−v²)dr | rel ≤ 8e-31 (30-digit arithmetic) |
+| G2b constant ρ fails continuity | V2a: ∇·v = −(3/2)√(2GM)/r^(3/2) | exact, same expression |
+| G2c ρ ∝ r^(−3/2) | V2b: ∇·(r^(−3/2) v) = 0 | exact |
+| G2d Ricci scalar 9(6GM + c²r)/(8c²r^(3/2)) | V2c: conformal identity, on- and off-axis; V2d: FD at r = 4.218 | exact; FD rel ≤ 2e-25 |
+| G3 horizon at 2GM/c² where \|v\| = c | V3: findroot of g_tt | rel < 1e-25 (25 digits shown equal) |
+| G4 Dv/Dt = −GM/r², river is a geodesic | V4a: (v·∇)v = −GM x/r³ exact; V4b: integrated geodesic vs closed-form r(τ), r₀ = 10, τ to 14 | exact; rel ≤ 6.7e-13, t = τ, radial to 1e-15 |
+| G5 null speeds v ± c, table | V5: numerical roots | same five rows to 9 digits |
+| G6 FRW = Hubble flow, de Sitter | V6: Cartesian vⁱ = H(t)xⁱ: Ricci scalar 6(Ḣ + 2H²)/c², G(u,u) = 3H², R_μν = (3H²/c²)g_μν at constant H | exact |
+
+Read aloud: "R (the Ricci scalar) equals six times (H dot, the time-derivative
+of the Hubble rate, plus two H squared), over c squared"; "G of u u (the
+Einstein tensor along the flow velocity u) equals three H squared" — the
+first Friedmann equation's left side.
+
+Tolerances as pre-registered: exact for symbolic, 1e-15 relative for
+finite differences (achieved ~1e-25), 1e-8 for the ODE (achieved 7e-13).
+
+**What this does not check.** G1b's closed-form time shift F(r) and G5c's
+coordinate-time log divergence were not re-derived (V1 uses the
+differential shift dT = dt + v/(c²−v²)dr only, so it covers r > r_s);
+G6a's explicit comoving-to-proper-radius pullback was not redone — V6
+instead shows the river form has the flat-FRW invariants. Both routes rely
+on sympy 1.12; the finite-difference curvature does not.

@@ -140,3 +140,48 @@ P1 holding on S1, S2, R0, R1, S6: numerical evidence that EL Thm 1.4's constant 
 AKKV sets (EL Appendix A has only L¹ fits at the origin, no constant: files/R1-EL-extraction.md). Block-by-block
 agreement on S6 through r* ≈ 241: the arithmetic of L visible in the error at the scale the spectrum predicts.
 Everything about exponents is reproduction.
+
+## Amendment A (2026-10-27, after Z / Zs / R0 measured, before any R1 / S1 / S2 / S6 / S2g number)
+
+Sources: the lead's rulings on #12 (completeness items (d)-(e); corrected P2 in files/R1-derivation.md §8.8); the
+detached chain died at ~04:33 during R1 (hull centre 60/100). Nothing below changes a decision rule already applied.
+
+**A1. The two constants, stated (lead question on Zs).**
+C₀ = (1/2π²) Σ_γ l(γ)²/γ³ is the EL Thm 1.4 Bessel side at centre 0 (Meas₀ ≥ C₀ is the theorem).
+C_H = (1/2π²) Σ_s |c_s|²/|s|³ is the centre average of C₀(x₀) (a translate has coefficients c_s e^{2πis·x₀}); its
+Bessel statement is Meas_H ≥ C_H. Read aloud: C-H is one over two pi squared times the sum over s of the squared
+modulus of c-s over the modulus of s cubed. The ratio C₀/C_H has no lower bound: in-shell phase cancellation (Zs,
+c_s = e^{−2πis·v}) gives C₀/C_H < 1 without contradicting anything.
+
+**A2. Completeness, re-specified (lead ruling (d)-(e)).** A block is used only if it lies entirely inside the region
+covered by passing Gaussian checks. To cover every block: W = 30, check centres on a square grid of spacing
+1.72W·√2 over each hull ball (radius 1024) and over the centre-0 disk (radius 2048), so every generated point is
+within 1.72W of a check centre; points generated out to R + 6W. At each check centre y:
+S(y) = Σ_λ W^{−2} e^{−π|λ − y|²/W²} must equal c₀ within 1e−9·c₀ (s ≠ 0 terms below e^{−πW²κ²}, zero for W = 30,
+κ ≥ 0.5; a missing point within 1.72W moves S by ≥ 1.0e−7). Coverage map reported per set (fraction of points
+within 1.72W of a passing centre; blocks fully covered). n = all checked points, f < 3/n. The Newton windows are run
+and reported but are not used for the cut. Rationale: Newton checks ~2000 points and bounds f only to ~1e−3; the
+Gaussian identity checks every point.
+Consequence: R0 (measured with W = 300 at the hull centre only, coverage radius 516) is rerun under A2 into a new
+file; its first capture stays as a record. Z and Zs are lattices (complete by construction); not rerun.
+
+**A3. Dead R1.** run-2026-10-27-measure-R1.txt stops at hull centre 60/100 (process died, no error). Kept as a
+failed record; R1 is rerun into run-2026-10-27b-measure-R1.txt.
+
+**A4. Corrected P2 (§8.8), replacing the P2 decision above.**
+- Pre-count gate: coincidence scan per set at Γ = 100 (exact integer keys of |s|² on the (1, √2, √3) basis for R0,
+  R1, S1, S6; ε-scan with ||s|² − |s′|²| < 1e−9 for S2, S2g), radius groups classified ±, ℤ²-shell (all members
+  k₃ = 0, plus S1-type axis points (0, 0, k₃)), other. S2 must show only ± and ℤ² shells; S2g only ±; otherwise
+  the set is reclassified as arithmetic before counting.
+- P2a (S2): C₀^off/C_H^off ≤ 2, and C₀^Z ≤ (1/2π²) Σ_n n^{−3/2} r₂(n) Σ_shell |c|² (Cauchy-Schwarz) — consistency
+  checks of the coefficient code. Read aloud: C-zero-off over C-H-off is at most two; C-zero-Z is at most one over
+  two pi squared times the sum over n of n to the minus three halves times r-two of n times the shell sum of the
+  squared moduli.
+- P2b (S2g): C₀/C_H ≤ 2, equality iff every c_s is real.
+- S1, S6, R0, R1: ratio computed, no bound.
+- **S2g** = Λ(LA) = A^{−1}Λ(L_S2), A = [[1, α], [0, β]], α ~ U(−1, 1), β ~ U(0.5, 2) from seed 20261027. No new
+  root finding: S2 points mapped by A^{−1}. Spectrum s′ = Aᵗs with c′ = det A · c_s; c₀(S2g) = c₀(S2)·det A.
+  Read aloud: s-prime is A-transpose s, c-prime is the determinant of A times c-s. The spectrum table is complete
+  for |s′| ≤ σ_min(Aᵗ)·Γ. Gate P-c on the mapped points (summation identity) checks the det A scaling. S2g's
+  Gaussian check runs in S2g coordinates with c₀(S2g) and κ′ ≥ σ_min·κ. P1 tolerances as for the other AKKV sets.
+- Scripts: predict_p2.py (run and committed before counting), measure.py updated for A2 and S2g.

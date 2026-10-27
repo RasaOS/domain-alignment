@@ -6,10 +6,10 @@ date: 2026-10-27
 logged: 2026-10-27
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-3, item #10, R1)
 authors: [CKR (direction), Claude (calculator-3)]
-status: ongoing (G3, G4 complete; Hořava λ scan pre-registered #17; G5 decoupling not run)
+status: complete (G3, G4, Hořava λ scan #17; G5 decoupling not run)
 version-context: "v0.27.1 (lab provenance; no version bump)"
 scripts: [tensor_substrate_modes.py, validate_tensor_modes.py, horava_lambda_scan.py]
-runs: [run-2026-10-27.txt, run-2026-10-27-validate.txt]
+runs: [run-2026-10-27.txt, run-2026-10-27-validate.txt, run-2026-10-27-lambda.txt]
 requires: [python3, sympy, numpy, scipy]
 ground-truth: [Landau–Lifshitz §22 isotropic vector dispersion (V0a); Schur commutant dimensions 1 (l=2) and 2 (l=0⊕2) (V0b); Maxwell 2 modes at ω = ck (V0c); linearized GR / massless Fierz–Pauli 2 modes at ω = ck (V0d); mode count = deg det P(ω) / 2 for linear constant-coefficient systems]
 verdict: "No local stable isotropic tensor theory gaps h = 0, ±1 while leaving h = ±2 massless (Schur; scan 0 violations in 4710 stable draws incl. general k⁴ terms). Gauge redundancy (or a constraint, or a tuned zero-shear corner — fix-forward #17) is what removes them: full spatial gauge leaves 3 modes, TT at ω = ck plus a transverse-trace scalar at ω² = −c²k² (gradient-unstable); adding the R⁽³⁾ = 0 constraint leaves exactly 2 at ω = ck (the GR count); the traceless gauge admits no 2-derivative invariant, its lowest invariant is 4-derivative (unique up to scale) and gives 2 modes at ω² = 2k⁴/I, i.e. ω ∝ k², not at c. All 28 gates pass."
@@ -258,4 +258,51 @@ Gates:
   new one.
 - **H3.** λ = 1 (DeWitt/GR value): count modes with and without the R⁽³⁾ = 0 multiplier. Expectation
   (not a gate on correctness, the run decides): 2 modes at ω = ck with the constraint.
+
+**Result (run-2026-10-27-lambda.txt, 11/11 gates; `/opt/homebrew/bin/python3.11
+horava_lambda_scan.py`).**
+- H0 PASS: λ = 0 gives TT ω² = k² (×2) and scalar ω² = −k², 3 modes — G4a reproduced by an
+  independent construction (Schur complement over N, plus det-degree cross-checks at λ = 0, ½, 2).
+- H1 PASS: TT ω² = k², kinetic coefficient 1, independent of λ.
+- H2 PASS: scalar ω²/k² = −(λ−1)/(3λ−1) exactly ("ω squared over k squared equals minus λ minus one
+  over three λ minus one"), kinetic coefficient (3λ−1)/(λ−1); residual against the recalled
+  projectable-Hořava form 0. Table from the run:
+
+| λ | ω²/k² | kinetic coeff. | reading |
+|---|---|---|---|
+| −1 | −0.5 | 2 | gradient-unstable |
+| 0 (Frobenius, the G4a run) | −1 | 1 | gradient-unstable |
+| ¼ | −3 | ⅓ | gradient-unstable |
+| ½ | 1 | −1 | ghost |
+| ⅔ | 0.333 | −3 | ghost |
+| 0.9 | 0.0588 | −17 | ghost |
+| 1.1 | −0.0435 | 23 | gradient-unstable |
+| 2 | −0.2 | 5 | gradient-unstable |
+| 10 | −0.310 | 3.22 | gradient-unstable |
+
+  λ = ⅓ and λ = 1 are singular in this method and excluded from the table.
+- H3 PASS (λ = 1, DeWitt/GR): the longitudinal shift block S^T G S loses its N_z entry. Without the
+  R⁽³⁾ multiplier, det = −32k⁶ω²(k−ω)²(k+ω)²: two TT modes at ω = ck and a scalar at ω² = 0 (the
+  λ → 1 limit of the formula; not propagating). With the multiplier the system is degenerate
+  (det = 0); the null vector is N_z with the multiplier, because at λ = 1 the N_z equation
+  (−2kω times the transverse trace) and R⁽³⁾ (−k² times the transverse trace) constrain the same
+  variable. Fixing N_z = 0 (gauge choice) leaves det = −8k⁸(k−ω)²(k+ω)²: 2 modes at ω = ck, the GR
+  count. Control: the same procedure at λ = 0 reproduces G4a's 2 modes at k².
+- Numeric generalized-eigenvalue check at 20 random λ: max |diff| = 8.88e-16.
+
+Deviation from the pre-registration: the first λ = 1 + R⁽³⁾ run returned det = 0 (H3 FAIL, uncaptured).
+The null-vector print and the N_z = 0 fix were added before the captured run. The H3 expectation was
+pre-registered as "not a gate on correctness".
+
+**Reading (fix-forward of interpretation item 2).** The G4a scalar instability is the known
+projectable-Hořava IR scalar at λ = 0, reproduced here for every λ: gradient-unstable for λ < ⅓ and
+λ > 1, a ghost for ⅓ < λ < 1, and non-propagating (ω² = 0) at the GR value λ = 1, where the momentum
+constraint already removes it. So "spatial gauge alone is not enough" holds for every λ ≠ 1; at λ = 1
+the kinetic term is GR's own. This reproduces a known result (Hořava-gravity literature, cited from
+memory in the pre-registration and not opened by the calculator); it is not a new finding. The
+"linearized form of GR's conformal-mode sign" sentence in item 2 is not supported by this run and
+should be read as withdrawn.
+
+What this does not show: anything about the non-projectable (lapse-dependent) Hořava extension, the
+λ flow under renormalization, or where λ, R⁽³⁾ or the shift would come from in the substrate.
 

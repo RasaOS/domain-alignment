@@ -710,7 +710,7 @@ def dv_decide(base, dstar, a6):
         zh_ok = all(d > N // 2 for d in zero_d)
         zc = {j for j, p in forced_c if is_zero(p, k)}
         eq_ok = not any(all(j in zc for j in np.nonzero(base.cls == c)[0]) for c in np.unique(base.cls))
-        kk = "all" if k is None else float(k)
+        kk = "all" if k is None else k                    # mp root kept for the A2 eigenvalue check
         for key, ok in (("Zf", zf_ok), ("Zh", zh_ok)):
             if ok:
                 out[key][0] = True
@@ -786,6 +786,22 @@ def mp_full_decide(N, prof, dstar, a6, spec, cls, rng=None, dps=None, zero_exp=N
             res["wit_fail"] += int(bad)
     res["Zf"], res["Zh"] = tuple(out["Zf"]), tuple(out["Zh"])
     return res
+
+
+def psd_min_eig_mp(N, img, prof, dstar, a6, kappa):
+    """A2 in mp at the current precision (kappa an mp root, or 'all' -> 1e-3): smallest eigenvalue of K."""
+    k = mp.mpf("1e-3") if kappa == "all" else kappa
+    K = mp.matrix(SITES, SITES)
+    for i in range(SITES):
+        for j in range(SITES):
+            a = dN(img[i], img[j], N)
+            if a == 0:
+                K[i, j] = 1
+            elif a6 == "A6p" and a == dstar:
+                K[i, j] = 0
+            else:
+                K[i, j] = k ** prof[a]
+    return min(mp.eigsy(K, eigvals_only=True))
 
 
 def psd_min_eig(N, img, prof, dstar, a6, kappa):
@@ -999,6 +1015,11 @@ def gates(gate_n=20, gf_n=60):
         f"max err {errl:.2e}")
     chk("G-l A2 routine: Kac-Murdock-Szego kappa^|i-j| is positive definite for kappa in (0,1)", kms > 0,
         f"min eigenvalue over kappa grid 0.01..0.99 = {kms:.3e}")
+    _mpinit()
+    errm = max(abs(float(psd_min_eig_mp(9, cyc, prof9, 6, "A6", mp.mpf(kap))) - psd_min_eig(9, cyc, prof9, 6, "A6", kap))
+               for kap in (0.2, 0.6, 0.9))
+    chk("G-l A2 routine: mp eigenvalue (used when |eig| < 1e-8) == double routine on the 9-cycle", errm < 1e-12,
+        f"max diff {errm:.2e}")
 
     # G-e DFT convention and closed form
     errf, errc = 0.0, 0.0
@@ -1090,11 +1111,21 @@ def scan_N(N):
                                 if not ks:
                                     continue
                                 adds.append(((emb, par, zero, a6, f"{kind}_{lab}"), ds))
-                                eigs = [psd_min_eig(N, im, prof, ds, a6, k) for k in ks for im in pimgs]
+                                eigs = [psd_min_eig(N, im, prof, ds, a6, k if k == "all" else float(k))
+                                        for k in ks for im in pimgs]
                                 best = max(eigs)
-                                note(psd_mg.setdefault((emb, kind, par, a6), {}), "A2_best_min_eig",
-                                     abs(best), best < -1e-12)
-                                if best >= -1e-12:
+                                pm = psd_mg.setdefault((emb, kind, par, a6), {})
+                                if abs(best) < 1e-8:
+                                    # double cannot sign this eigenvalue (kappa near 1 makes K nearly all-ones):
+                                    # re-decide in mp at the root itself; PSD iff min eigenvalue >= -threshold
+                                    _mpinit()
+                                    bm = max(psd_min_eig_mp(N, im, prof, ds, a6, k) for k in ks for im in pimgs)
+                                    psd_ok = bm >= -MP_ZERO
+                                    note(pm, "A2_best_min_eig_mp_rechecked", abs(bm), not psd_ok)
+                                else:
+                                    psd_ok = best >= 0
+                                    note(pm, "A2_best_min_eig_double", abs(best), not psd_ok)
+                                if psd_ok:
                                     adds.append(((emb, par, zero, a6, f"{kind}_{lab}_A2"), ds))
     return adds, undecided, imgs, cases, mgs, psd_mg
 
@@ -1275,9 +1306,11 @@ def main():
     print(f"  entries removed by A2: {len(removed)}")
     for x in removed[:60]:
         print("    ", x)
+    print("  per reading: |best smallest eigenvalue| - passing entries (smallest) / failing entries (largest);")
+    print("  double decisions only when |eig| >= 1e-8, otherwise re-decided in mp (PSD iff eig >= -threshold)")
     for key in sorted(psd_mg):
-        nz, z = psd_mg[key]["A2_best_min_eig"]
-        print(f"  {key}: best min-eigenvalue magnitude, passing entries >= {nz:.3e} (smallest), failing <= {z:.3e}")
+        for cat, (nz, z) in sorted(psd_mg[key].items()):
+            print(f"  {key} {cat}: passing >= {nz:.3e} | failing <= {z:.3e}")
 
     if diff_json:
         report("DIFF against %s" % os.path.basename(diff_json))

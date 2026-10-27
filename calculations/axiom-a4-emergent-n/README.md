@@ -4,17 +4,17 @@ title: "Axiom A4: which (N, d*) emerge under each reading, for N <= 400?"
 question: "For every reading of axiom A4 in files/R3-derivation.md sec 3 (embedding x parity x zero range x divisor rule x A6), which pairs (N, d*) with N <= 400 admit a kernel, what is the minimal N, and does the divisor rule ever change the family?"
 date: 2026-10-27
 logged: 2026-10-27
-session: crew/fourier-quasicrystals-survey-ope-8b1e (calculator-2, item #11, request R3)
+session: crew/fourier-quasicrystals-survey-ope-8b1e (calculator-2, items #11 and #18, request R3)
 authors: [CKR (direction), calculator-2 (implementation), theorist-2 (readings and predictions, files/R3-derivation.md)]
-status: ongoing (item #18 pre-registered; run 4 pending)
+status: complete
 version-context: "v0.27.1 -> none (lab provenance only)"
 scripts: [a4_families.py, analyze_dv.py]
-runs: [run-2026-10-26.txt, run-2026-10-27.txt, run-2026-10-27b.txt, run-2026-10-27-analyze.txt, run-2026-10-27-analyze-b.txt]
+runs: [run-2026-10-26.txt, run-2026-10-27.txt, run-2026-10-27b.txt, run-2026-10-27-analyze.txt, run-2026-10-27-analyze-b.txt, run-2026-10-27c.txt, run-2026-10-27c-analyze.txt, run-2026-10-27c-analyze-b.txt]
 requires: [python3, numpy, scipy, mpmath]
-ground-truth: [lemmas L1-L3 of R3-derivation.md reproduced by brute force over all 9-subsets for N <= 20 (G-a), lemma L5 (G-b), lemma L6 over every family entry (G-k), lcm(1..8) = 840 and lcm(1..9) = 2520 with the DivGap table (G-c), utoy-2.py:949-960 ring kernel (G-d), FFT = direct DFT sum and the geometric-sum closed form of the DFT of kappa^{d_N} (G-e), two independent solvers agree (G-f, G-i, G-j), explicit mp witness kernels (G-j)]
-verdict: "All 37 readings with a hand prediction in R3-derivation.md sec 3.2/3.4 match exactly for all N <= 400; the divisor-closure rules D0/D+/DZN change 0 of 144 families; the only rule with teeth, Dv (spectrum inside the divisors of N), removes N with too few divisors (a degrees-of-freedom threshold) but never selects one N: no reading has minimum 360 or picks d* = 7, and at N = 360 the forced d* is 180 (= N/2) wherever d* is unique."
+ground-truth: [lemmas L1-L3 of R3-derivation.md reproduced by brute force over all 9-subsets for N <= 20 (G-a), lemma L5 (G-b), lemma L6 over every family entry (G-k), lcm(1..8) = 840 and lcm(1..9) = 2520 with the DivGap table M = 7..12 (G-c), utoy-2.py:949-960 ring kernel (G-d), FFT = direct DFT sum and the geometric-sum closed form of the DFT of kappa^{d_N} (G-e), two independent solvers agree (G-f, G-i, G-j), explicit mp witness kernels (G-j), 9-cycle circulant closed form and Kac-Murdock-Szego positive definiteness for the A2 eigenvalue routine (G-l)]
+verdict: "The literal reading (induced C9, no parity, zero range 1..N-1, A6) admits only N = 9, with d* in 5..8, a forbidden distance that never enters K. Across all computed readings (N <= 400): the 37 hand-predicted families match; divisor closure (D0/D+/DZN) changes 0 of 144 families; Dv (spectrum inside the divisors of N) removes N with too few divisors (P9 E Zf A6: exactly the even N with tau(N) >= 9) and never selects one N. No computed reading has minimum 360 or singles out d* = 7. A2 (K PSD) removes d* = 7 wherever kappa is pinned in P9 E Zh A6-prime; the literal complex reading changes families but selects neither. The precision rerun (120 digits) changes 0 entries."
 canon: [none touched; source text is outside content/ (Flavor repo flavor/v2/360-axioms.txt:21-119); nearest canon row content/EQUATIONS.md:161; feeds files/R3-derivation.md (theorist-2)]
-register: rigorous (numerical validation) for the families at N <= 400; the "degrees-of-freedom threshold" description of Dv is an empirical fit (exploratory)
+register: rigorous (numerical validation) for the families at N <= 400 under the computed readings; the "degrees-of-freedom threshold" description of Dv is an empirical fit (exploratory); the tau(N) law is a computed identity for N <= 400, not a theorem
 ---
 
 # Axiom A4: which (N, d*) emerge under each reading, for N <= 400?
@@ -106,33 +106,58 @@ Two solvers:
    coefficients.
 2. **Spectral solver** (Dv). k̃ = Σ_c α_c cos(2πn_c d/N) (+ β_c sin under O), with n_c ranging over
    classes of {0} ∪ ±Div(N). Reads: k-tilde of d is the sum over classes c of alpha sub c times cosine of
-   2 pi n sub c d over N. The constraint matrices are badly conditioned: singular values reach ~1e-11
-   for N in the 300s. The final solver (v2) therefore decides rank, consistency in κ (polyroots on degree
-   ≤ 8 polynomials) and forced values in 80-digit mpmath, with one zero threshold of 1e-40. Double precision
-   is used only as a prefilter, and every candidate it raises is re-decided in mp. The 9 worker processes
-   are deterministic per N.
+   2 pi n sub c d over N. The constraint matrices are badly conditioned: base singular values reach 5.7e-14
+   relative (run 4). The solver therefore decides rank, consistency in κ (polyroots on degree ≤ 8
+   polynomials) and forced values in mpmath: 80 digits with a 1e-40 threshold in run 3, and 120 digits with
+   1e-60 in run 4. Double precision is only a prefilter. A row whose double residual is ≥ 1e-6 is called
+   non-forced without an mp check; double error on that residual is ~1e-15, because the mp-orthonormal basis
+   makes it well conditioned. Every candidate below 1e-6 is re-decided in mp. The 9 worker processes are
+   deterministic per N.
+3. **Literal complex reading (DvC, run 4).** k̃ is complex, with k̂ supported in {0} ∪ Div(N) and no mirror.
+   - Under O the basis is e^{2πind/N}. Reads: e to the 2 pi i n d over N.
+   - Under E the basis is cos over the part of the support that is closed under n ↦ N − n.
+   - The solver is the same, conjugate-aware code.
+4. **A2 filter (run 4).** For each feasible entry, K (9×9, K_ij = k̃(d_N(ιi, ιj))) must have smallest
+   eigenvalue ≥ −1e-12 at some feasible κ, for some image. Pinned κ is tested at the root; free κ at
+   κ = 1e-3.
 
-## Ground truth & validation (run 3, `run-2026-10-27b.txt`)
+## Ground truth & validation (run 3 `run-2026-10-27b.txt`; run 4 `run-2026-10-27c.txt` repeats every gate)
 
 | gate | what | result |
 |---|---|---|
 | G-a | fast enumerators vs brute force over all 9-subsets ∋ 0, N ≤ 20 (up to rotation) | all equal; induced C₉, isometric C₉, realized {0..4} only at N = 9; isometric P₉ first at 16; induced P₉ first at 10 (L1-L3 confirmed) |
 | G-b | L5: random k̃ in the constraint space, N 9..40, E and O | 0 vanishing k̂(n); min abs k̂(n) 5.504e-04 |
-| G-c | lcm(1..8), lcm(1..9); DivGap table M = 8..12 | 840, 2520; (120,7),(360,7),(360,7),(2520,11),(2520,11) |
+| G-c | lcm(1..8), lcm(1..9); DivGap table M = 8..12 (run 3), M = 7..12 (run 4) | 840, 2520; (60,7) [run 4], (120,7), (360,7), (360,7), (2520,11), (2520,11) |
 | G-d | utoy-2.py:949-960 ring kernel, forbidden_d = 7 vs plain κ^d | max abs diff 0.0 (the zero never fires); control forbidden_d = 2 differs (2.5e-03) |
 | G-e | FFT vs direct DFT; DFT of κ^{d_N} vs 1 + 2 Re[z(1−z^m)/(1−z)] | 8.4e-13; 6.2e-15 |
 | G-f | coordinate solver vs spectral SVD solver with full support, N ≤ 60 | 21740 cases, 0 disagreements |
 | G-i | Dv v2 vs run-1 double solver, N ≤ 40 (where run 1's own checks passed) | 5016 decisions, 0 disagreements |
 | G-j | Dv v2 vs independent full-mp reference (one SVD of the whole system, every row tested against the null space), all N ≤ 30 + 1000 random cases N 36..400; plus mp witness kernels | 4197 decisions (925 feasible), 0 disagreements; 0 witness failures |
-| G-k | lemma L6 (E + Zf ⇒ d* = N/2) over every family entry of the scan | 0 violations |
+| G-k | lemma L6 (E + Zf ⇒ d* = N/2) over every family entry of the scan | 0 violations (runs 3 and 4) |
+| G-j run 4 | main solver (120 digits, 1e-60) vs reference at a **different** precision and threshold (100 digits, 1e-45), for Dv and for DvC | Dv: 4197 decisions (925 feasible), 0 disagreements; DvC: 4214 decisions (227 feasible), 0 disagreements; 0 witness failures for both |
+| G-l run 4 | A2 eigenvalue routine: 9-cycle K vs min_k [1 + 2 Σ_{d=1}^{4} κ^d cos(2πkd/9)]; Kac–Murdock–Szegő positive definiteness | max err 1.23e-15; min eigenvalue 5.181e-03 over κ = 0.01..0.99 |
 
 In G-e, z = κe^{iθ} and m = (N−1)/2. Reads: z equals kappa times e to the i theta; m is N minus 1, over 2.
+G-l reads: the smallest eigenvalue is the minimum over k of 1 plus twice the sum, over d from 1 to 4, of
+kappa to the d times cosine of 2 pi k d over 9.
 
 ## Key results
+
+**0. The literal reading.** The text fixes these choices:
+- the embedding is an induced subgraph ≅ C₉ (I);
+- the zero range is 1..N−1 (Zf);
+- no parity is stated, and k̃ is defined on 0..N−1 (O);
+- A6 applies.
+
+That reading admits **only N = 9, with d* ∈ {5, 6, 7, 8}**. Every one of those distances exceeds ⌊9/2⌋ = 4,
+so by L7 it never enters K̃: the forbidden distance does nothing. d* = 7 is one of the four, not singled out.
+The line-119 Proposition (N = 360, d* = 7) does not hold under the literal reading.
 
 **1. Predictions.** Theorist-2 gives a family for 37 of the 48 (Emb × Par × Zero × A6) readings. All 37
 match the computed family at **every N ≤ 400 where the reading has an embedding**
 (`run-2026-10-27-analyze-b.txt`: "readings with a prediction: 37; matching at every embedded N: 37").
+24 of the 37 are single-N checks at N = 9 (I/M/R4); 13 are checked at many N
+(`run-2026-10-27c-analyze-b.txt`: "single-N checks (N = 9): 24, multi-N: 13").
 The other 11 readings (S with A6′; P9-iso O Zf A6′; P9-ind except E Zf) have no prediction. Their
 computed families are in the capture and the JSON.
 
@@ -165,43 +190,105 @@ N = 18, 19, where the range 9..⌊N/2⌋ has one element. All 48 no-rule lines a
 **4. Dv (spectrum inside {0} ∪ ±Div(N)), the one rule with teeth.**
 - Dv-sub and Dv-eq give identical families in all 48 readings.
 - Every Dv family is a subset of its no-rule family. Dv removes N; it never adds one.
-- What it removes is mostly N with too few divisors. In 37 of 48 readings the feasible set is exactly
-  {N in the no-rule family : m(N) ≥ t}, where m(N) is the number of real basis functions on the divisor
-  spectrum. Here t = 9 or 10 for P9 with A6 and t = 8 for P9 with A6′. The 11 readings with exceptions have
-  1-4 exceptional N each (P9 Zh A6: 225; S, E: 162, 306, 342; and others listed in
-  `run-2026-10-27-analyze.txt`). Example values: m(36) = 9, m(60) = 12 and m(360) = 24 under E.
+- What it removes is mostly N with too few divisors. 24 of the 48 readings are trivial (family inside
+  {9}), and every threshold fits them. Among the **24 non-trivial readings, 15 are exact fits** of
+  {N in the no-rule family : m(N) ≥ t}, with **t refitted per reading** (one free parameter each). Here m(N)
+  is the number of real basis functions on the divisor spectrum.
+  - The other 9 have 1-4 exceptional N each, all listed in `run-2026-10-27c-analyze-b.txt`. For example,
+    225 is excluded under P9 E Zh A6 although m(225) ≥ t, so something beyond the count acts there;
+    unexplained.
+  - R3-adversary.md §3 counted 13 exact of 24. The code counts 15: it finds 9 readings with exceptions,
+    where the adversary listed 11.
+  - Example values under E: m(36) = 9, m(60) = 12, m(360) = 24.
+- **τ law (theorist-2's conjecture, item #18 (d)), exact for N ≤ 400:** the P9-iso and P9-ind E Zf A6
+  Dv-sub families are each exactly {even N ≤ 400 : τ(N) ≥ 9} (71 N), with d* = N/2 at every N. This holds
+  in run 3, run 4, and after A2, with 0 mismatches either way. Reads: tau of N, the number of divisors of N,
+  is at least 9.
 - Minima move up: P9 or S with E, Zf has minimum **(36, 18)** (no rule: (18, 9)); P9-iso Zh A6′ has
   (24, {2, 5, 7}); P9-ind Zh A6′ has (12, {2, 5}); P9 O Zf A6′ has (16, {2, 5, 7}).
 - 360 is a member wherever the no-rule family contains it, with the same d* set. It is never the
   minimum, and d* = 7 is never singled out: it appears only inside multi-element sets such as {2, 5, 7}
   at N = 16 or 24.
 
-**5. DivGap (R3 §3.3, distance domain).** These are the N ≤ 400 whose divisors include all of 1..M except
-exactly one. M = 9 and M = 10 give only (360, 7). M = 8 gives (120,7), (168,5), (240,7), (336,5),
-(360,7). M = 11 and 12 give none.
+**5. DivGap (R3 §3.3, distance domain; lcm arithmetic).** Take the N whose divisors include all of 1..M
+except exactly one. The minimum is lcm of the rest, with the excluded value e required not to divide it.
+Run 4 gate G-c gives:
+- **M = 7 → (60, 7)**, M = 8 → (120, 7), M = 9 → (360, 7), M = 10 → (360, 7), M = 11 and 12 → (2520, 11).
+- So d* = 7 is stable for M = 7..10 while N moves 60 → 120 → 360 → 360. That is 360 = lcm(1..9)/7
+  restated, not an emergence.
+- M = 8 is the distance range of the 9-site path the code uses (1..8), and it gives 120. M = 9 has no
+  derivation from A4: 9 is the site count, not a distance.
+
+All N ≤ 400 (run 4):
+- M = 7: 11 N, (60,7) (84,5) (120,7) (168,5) (180,7) (210,4) (240,7) (252,5) (300,7) (336,5) (360,7).
+- M = 8: (120,7) (168,5) (240,7) (336,5) (360,7).
+- M = 9, 10: only (360, 7).
+
+**6. A2 (K positive semidefinite) on the Dv families (run 4).**
+- A2 removes **868 entries** (sub and eq together), all in three readings with E, Zh and A6′, where κ is
+  pinned to a root.
+- No entry with free κ is removed, as predicted. No N = 360 entry changes.
+- **P9-ind E Zh A6′:** 212 entries removed, 47 N leave the family. The minimum (12, {2, 5}) becomes
+  **(12, 5)**, and d* is unique (= 5) at N = 12, 24, 30, 42, 54, 66.
+- **P9-iso E Zh A6′:** 211 entries removed. The minimum (24, {2, 5, 7}) becomes **(24, 5)**, and d* is
+  unique (= 5) at N = 24, 30, 42, 54, 66.
+- **In both P9 readings, d* = 7 is removed by A2** at N = 24, 30, 40, 42, 54, 56, 66, 70, 78, 88, … (list
+  in the capture).
+- **S E Zh A6′:** 11 entries removed and no N leaves. The minimum (18, {4, 8}) becomes (18, 4); d* becomes
+  unique at 11 N, e.g. (18, 4), (54, 12), (162, 36).
+- The τ law survives A2 unchanged.
+- Removal margin: in the removed cases the best smallest-eigenvalue was negative by more than 0.2 at N ≤ 30
+  (run-4 capture, A2 section, per reading).
+
+**7. The literal complex reading DvC (k̂ in {0} ∪ Div(N), no mirror; run 4).**
+- Under E it admits **no model at any N ≤ 400** in every reading. Evenness needs the support closed under
+  n ↦ N − n, which leaves too few functions.
+- Under O the families shrink further than under Dv:
+  - P9 O Zf/Zh A6 starts at **(48, 9..47)** / (48, 9..24);
+  - P9 O A6′ starts at (36, 1..8);
+  - S O starts at (18, ·).
+- 360 is a member with the same d* sets as under Dv. 360 is never the minimum, and d* is never unique.
+- DvC-sub = DvC-eq throughout. A2 removes nothing in DvC.
+- The threshold description fits 20 of 24 non-trivial readings (t refitted).
+
+**8. Precision (run 4 vs run 3).**
+- Rerun at 120 digits with a 1e-60 threshold: **0 entries differ** from run 3 over all 144 reading keys.
+- Measured margins over every mp decision of the scan: the **smallest value called nonzero is 5.8e-26**
+  and the **largest value called zero is 5.0e-108**. Both are relative, as compared. The threshold 1e-60
+  sits 34 orders below the first and 48 above the second.
+- Run 3's 1e-40 threshold was therefore 14 orders below the smallest genuine value.
+- Per category and per reading, in the capture's MARGINS section:
+  - base singular values ≥ 5.7e-14;
+  - d* row residuals ≥ 4.3e-13;
+  - forced values ≥ 5.8e-26;
+  - noise ≤ 2e-108 in every category.
 
 ## Interpretation
 
 **What the numbers show.**
-- Under every Fourier reading of A4, the emergent N is fixed by three inputs: the site count (9, through
-  the cycle or the path diameter 8), the parity of k̃, and A6. This is theorist-2's §3.4 pattern, now
-  confirmed exhaustively for N ≤ 400.
+- Under every **computed** reading (the grid of §3 plus A2 and the literal complex reading, N ≤ 400), the
+  emergent N with no divisor rule is fixed by three inputs: the site count (9, through the cycle or the path
+  diameter 8), the parity of k̃, and A6. This is theorist-2's §3.4 pattern. It is not a claim about
+  readings that were not computed (Inj, or other choices of the A3 permutation group).
 - Divisor closure contributes nothing (L5, 0/144).
 - Dv is the only rule under which the divisor structure of N matters, and it acts as a
   degrees-of-freedom filter: N needs enough divisors for the spectrum to carry the ~10 constraints. It
   raises some minima (to 36, 24, 16 or 12). Under it, 360 = 2³·3²·5 (2 cubed times 3 squared times 5)
   passes because it has many divisors, as many other N do; it is not selected.
-- The only statement found that yields (360, 7) is DivGap. That is a distance-domain statement, not
-  A4's text, and the families with M = 8 show that its output moves with M.
+- A2 bites only where κ is pinned. There it prefers d* = 5 over 7 on the 9-site path (P9 E Zh A6′).
+- The only statement found that yields (360, 7) is DivGap. That is lcm arithmetic in the distance domain,
+  not A4's text, and its N moves with M (60, 120, 360 for M = 7, 8, 9).
 
 **What they do not show.**
 - Nothing here bears on N > 400 (Dv was not scanned to 720 as R3 §7 suggested).
 - The Inj reading was not computed (out of scope).
-- PSD of K (A2, gap G8) was not imposed or checked.
-- The threshold description of Dv is an empirical fit with listed exceptions, not a theorem.
-- Dv results rest on an mp solver whose thresholds are justified by the margins stated in Method, and on
-  G-j/G-k. G-j covers all N ≤ 30 and a 1000-case random sample above 30, not every case. G-k is a
-  theorem check on the E/Zf readings only.
+- A2 was imposed on the Dv and DvC families only. The no-rule families keep free κ, and K → I as κ → 0, so A2
+  removes nothing there (argument, not computed).
+- The threshold description of Dv is an empirical fit with t per reading and listed exceptions, not a
+  theorem. The τ law is an identity checked for N ≤ 400 only.
+- Infeasible verdicts carry no certificate beyond the solver logic. The measured margins and two
+  independent solvers at different precision and threshold (G-j covers all N ≤ 30 plus 1000 random cases
+  per kind) are the evidence. G-k is a theorem check on the E/Zf readings only.
 - Nothing here says which reading Chazz intends. Gaps G1-G8 of R3-derivation.md §6 stay open.
 
 ## Run history (every capture kept; none edited)
@@ -214,9 +301,15 @@ exactly one. M = 9 and M = 10 give only (360, 7). M = 8 gives (120,7), (168,5), 
   the new full-scan check G-k found 24 L6 violations (e.g. N = 304, d* = 9), from a 12-digit precision
   loss when normalizing a ~3e-12 residual. **Its Dv families are invalid** in those 16 (reading, N)
   entries. Every other entry is identical to run 3.
-- `run-2026-10-27b.txt` (run 3, the record of this topic): 80 digits, single 1e-40 threshold, all checks
-  pass. `families-2026-10-27b.json` holds every family as d* ranges per N. The JSON files for runs 1 and 2
-  are kept beside their captures.
+- `run-2026-10-27b.txt` (run 3): 80 digits, single 1e-40 threshold, all checks pass.
+  `families-2026-10-27b.json` holds every family as d* ranges per N. The JSON files for runs 1 and 2 are kept
+  beside their captures.
+- `run-2026-10-27c.txt` (run 4, item #18, the current record): 120 digits / 1e-60, reference 100 / 1e-45,
+  margins, A2, DvC, DivGap M = 7. All checks pass; 0 diffs vs run 3; 84 min on 9 workers.
+  `families-2026-10-27c.json` adds the `_A2` and `DvC_*` families.
+- `run-2026-10-27c-analyze.txt` and `run-2026-10-27c-analyze-b.txt`: `analyze_dv.py` on the run-3 and run-4
+  JSON (τ law, threshold tally, prediction count). analyze-b adds the A2-effect section and is otherwise
+  identical.
 - `run-2026-10-27-analyze.txt`: `analyze_dv.py` applied to the run-3 JSON (Dv-sub = Dv-eq; threshold law).
 - `run-2026-10-27-analyze-b.txt`: the same, plus the explicit prediction count (37 of 37 match). Its
   first section is identical to the analyze capture.
@@ -230,8 +323,8 @@ filled for N ≤ 400). Any canon row for A4 waits on Chazz's reading (gaps G1-G8
 ## Reproduce
 
 ```
-pip install -r calculations/requirements.txt mpmath
-python3 calculations/axiom-a4-emergent-n/a4_families.py 400 --json calculations/axiom-a4-emergent-n/families-2026-10-27b.json   # ~70 min on 10 cores
-python3 calculations/axiom-a4-emergent-n/analyze_dv.py calculations/axiom-a4-emergent-n/families-2026-10-27b.json
+pip install -r calculations/requirements.txt
+python3 calculations/axiom-a4-emergent-n/a4_families.py 400 --json calculations/axiom-a4-emergent-n/families-2026-10-27c.json --diff-json calculations/axiom-a4-emergent-n/families-2026-10-27b.json   # run 4, ~85 min on 10 cores
+python3 calculations/axiom-a4-emergent-n/analyze_dv.py calculations/axiom-a4-emergent-n/families-2026-10-27b.json calculations/axiom-a4-emergent-n/families-2026-10-27c.json
 python3 calculations/axiom-a4-emergent-n/a4_families.py 40     # quick check, ~2 min
 ```

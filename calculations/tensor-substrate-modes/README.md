@@ -8,8 +8,8 @@ session: crew/crystal-spacetime-elastic-substr-0b38 (calculator-3, item #10, R1)
 authors: [CKR (direction), Claude (calculator-3)]
 status: complete (G3, G4; G5 decoupling is outside item #10 and not run)
 version-context: "v0.27.1 (lab provenance; no version bump)"
-scripts: [tensor_substrate_modes.py]
-runs: [run-2026-10-27.txt]
+scripts: [tensor_substrate_modes.py, validate_tensor_modes.py]
+runs: [run-2026-10-27.txt, run-2026-10-27-validate.txt]
 requires: [python3, sympy, numpy, scipy]
 ground-truth: [Landau–Lifshitz §22 isotropic vector dispersion (V0a); Schur commutant dimensions 1 (l=2) and 2 (l=0⊕2) (V0b); Maxwell 2 modes at ω = ck (V0c); linearized GR / massless Fierz–Pauli 2 modes at ω = ck (V0d); mode count = deg det P(ω) / 2 for linear constant-coefficient systems]
 verdict: "No local stable isotropic tensor theory gaps h = 0, ±1 while leaving h = ±2 massless (Schur; scan 0 violations in 4710 stable draws incl. general k⁴ terms). Gauge redundancy is what removes them: full spatial gauge leaves 3 modes, TT at ω = ck plus a transverse-trace scalar at ω² = −c²k² (gradient-unstable); adding the R⁽³⁾ = 0 constraint leaves exactly 2 at ω = ck (the GR count); the traceless gauge admits no 2-derivative invariant, its lowest invariant is 4-derivative (unique up to scale) and gives 2 modes at ω² = 2k⁴/I, i.e. ω ∝ k², not at c. All 28 gates pass."
@@ -186,3 +186,32 @@ Compared against the Key results above; tolerance 1e-10 absolute on O(1) quantit
 round-off ~1e-15). **Mismatch = any Key-results branch, multiplicity, helicity, mode count or
 dispersion differing beyond tolerance, or a fitted invariant at k⁰/k².** The scan's stable-draw
 count is not expected to match (different distribution and k-order).
+
+**Result (run-2026-10-27-validate.txt, 23/23 gates; `/opt/homebrew/bin/python3.11
+validate_tensor_modes.py`).** Match on every Key-results row, within 1e-10:
+- W0 validation of the route: Landau–Lifshitz vector branches, Maxwell 2 modes at ω² = k² by orbit
+  projection, helicity labels 2/1/0 of e₊e₊, sym(e₊k̂), 3k̂k̂ − 1, and the icosahedral group (order 60)
+  giving commutant dimensions 1 (l = 2) and 2 (l = 0 ⊕ 2).
+- G3a branches, multiplicities 2/2/1 and |h| = 2/1/0 at 20 random (k̂, a, L₁, L₂, k); third LdG term =
+  L₂ symbol; k = 0 all five = a. Step 24: c₀² = −0.300000000000 = −L₁/3, c₁² = 0.225000000000 = L₁/4
+  (L₁ = 0.9). G3c: a (×5), a + 3b (×1).
+- G3b scan through k⁶ (calculator: k⁴): 800 stable of 4000 draws, 0 violations (largest h = 0/±1
+  ω² at k = 10⁻⁴ when h = ±2 gapless: 3.25e-8, i.e. the k² term, no gap). Stable count is not
+  comparable to the calculator's 4710/20000 (different distribution), as pre-registered.
+- G4a: orbit rank 3, curl-curl annihilates it; spectrum on the 3-dim orbit complement, with the
+  TT-stable sign: ω²/k² = +1 (×2, |h| = 2) and −1 (×1, h = 0). With R⁽³⁾ = 0 (gauge-invariant): 2 modes,
+  |h| = 2, ω² = k².
+- G4b: orbit rank 3; complement = the TT pair; |⟨e₀|P_T S P_T|orbit(ξ = k̂)⟩|/k³ = 0.544331053952 =
+  2√6/9 (magnitude of the calculator's residual; sign is convention). Polynomial-fit residual of
+  k²ⁿP_TT on traceless tensors: 0.774 (k⁰), 0.162 (k²), 1.1e-15 (k⁴) — so no invariant at k⁰ or k², one at
+  k⁴, unique up to scale by Schur on the TT pair. The calculator's V equals 2k⁴P_TT and annihilates
+  the orbit; modes ω² = 2k⁴.
+Also re-ran the calculator's script: output identical to run-2026-10-27.txt (diff below the header).
+
+Read aloud: "k to the 2n times P-TT (the transverse-traceless projector)"; "ω (omega) squared over
+k squared equals plus one, twice, and minus one, once".
+
+What this does not show: the same limits as the calculator's record — the G4b uniqueness argument
+covers local, isotropic, parity-even quadratic potentials (now through every order, by the
+projector argument, but not parity-odd); nothing on G5, the source of R⁽³⁾, or the substrate
+identifications (G8–G10).

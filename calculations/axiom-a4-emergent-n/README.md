@@ -8,8 +8,8 @@ session: crew/fourier-quasicrystals-survey-ope-8b1e (calculator-2, items #11 and
 authors: [CKR (direction), calculator-2 (implementation), theorist-2 (readings and predictions, files/R3-derivation.md)]
 status: complete
 version-context: "v0.27.1 -> none (lab provenance only)"
-scripts: [a4_families.py, analyze_dv.py]
-runs: [run-2026-10-26.txt, run-2026-10-27.txt, run-2026-10-27b.txt, run-2026-10-27-analyze.txt, run-2026-10-27-analyze-b.txt, run-2026-10-27c.txt, run-2026-10-27c-analyze.txt, run-2026-10-27c-analyze-b.txt, run-2026-10-27d.txt, run-2026-10-27e.txt, run-2026-10-27e-analyze.txt]
+scripts: [a4_families.py, analyze_dv.py, validate_a4.py]
+runs: [run-2026-10-26.txt, run-2026-10-27.txt, run-2026-10-27b.txt, run-2026-10-27-analyze.txt, run-2026-10-27-analyze-b.txt, run-2026-10-27c.txt, run-2026-10-27c-analyze.txt, run-2026-10-27c-analyze-b.txt, run-2026-10-27d.txt, run-2026-10-27e.txt, run-2026-10-27e-analyze.txt, run-2026-10-27-validate.txt, run-2026-10-27-validate-b.txt]
 requires: [python3, numpy, scipy, mpmath]
 ground-truth: [lemmas L1-L3 of R3-derivation.md reproduced by brute force over all 9-subsets for N <= 20 (G-a), lemma L5 (G-b), lemma L6 over every family entry (G-k), lcm(1..8) = 840 and lcm(1..9) = 2520 with the DivGap table M = 7..12 (G-c), utoy-2.py:949-960 ring kernel (G-d), FFT = direct DFT sum and the geometric-sum closed form of the DFT of kappa^{d_N} (G-e), two independent solvers agree (G-f, G-i, G-j), explicit mp witness kernels (G-j), 9-cycle circulant closed form and Kac-Murdock-Szego positive definiteness for the A2 eigenvalue routine (G-l)]
 verdict: "The literal reading (induced C9, no parity, zero range 1..N-1, A6) admits only N = 9, with d* in 5..8, a forbidden distance that never enters K. Across all computed readings (N <= 400): the 37 hand-predicted families match; divisor closure (D0/D+/DZN) changes 0 of 144 families; Dv (spectrum inside the divisors of N) removes N with too few divisors (P9 E Zf A6: exactly the even N with tau(N) >= 9) and never selects one N. No computed reading has minimum 360 or singles out d* = 7. A2 (K PSD; borderline eigenvalues decided at 80 and 120 digits, none undecided) removes d* = 7 at many pinned-kappa N in P9 E Zh A6-prime, leaving d* = 5 as the unique d* at several N; the literal complex reading changes families but selects neither. The precision rerun (120 digits) changes 0 entries."
@@ -364,3 +364,52 @@ python3 calculations/axiom-a4-emergent-n/a4_families.py 400 --json calculations/
 python3 calculations/axiom-a4-emergent-n/analyze_dv.py calculations/axiom-a4-emergent-n/families-2026-10-27b.json calculations/axiom-a4-emergent-n/families-2026-10-27e.json
 python3 calculations/axiom-a4-emergent-n/a4_families.py 40     # quick check, ~2 min
 ```
+
+## Independent reproduction (validator, item #19, 2026-10-27)
+
+Script `validate_a4.py` (own code; `a4_families.py` is neither imported nor read). It was written from
+R3-derivation.md §1 and §3 and this record's Method section. The families JSON is read only for the final
+comparison. Environment: python 3.11.10, numpy 1.26.4, mpmath 1.3.0.
+
+**Solver.**
+- Embeddings are built directly: P9-iso is a 9-site arc with N ≥ 16; P9-ind is the same arc with N ≥ 10,
+  valued κ to the ambient distance; S is N = 9s.
+- I (the induced C₉ embedding) is tested by brute force over every 9-subset containing 0, for N ≤ 20.
+- No rule and D0 use a coordinate solver, plus the DFT support of a random generic member.
+- Dv_sub writes k̃ = Σ_c α_c cos(2πn_c d/N) over the classes of {0} ∪ ±Div(N). Read aloud: k-tilde of d
+  equals the sum over classes c of alpha sub c times cosine of 2 pi n sub c d over N. The solver does
+  Gauss-Jordan elimination in mpmath (not SVD) to get the rank, the polynomial consistency conditions in κ
+  (kappa), with roots from `mp.polyroots`, and the forced values.
+- Every decision is taken at 50 and at 90 digits, and the two must agree.
+- Every feasible entry gets an explicit witness kernel, checked directly at 80 digits: imposed values to
+  1e−30, the other zero-range values > 1e−20, and the DFT off {0} ∪ ±Div(N) below 1e−30.
+- A2: K_ij = k̃(|i−j|), i, j = 0..8. Read aloud: K sub i j equals k-tilde of the absolute value of i minus j.
+  Its smallest eigenvalue is computed by `mp.eigsy` at each pinned κ root, at 50 and 90 digits.
+
+**Runs.**
+- `run-2026-10-27-validate.txt` (run 1): every family matched, but 3 witnesses per embedding failed my own
+  1e−30 bar, at N = 336, 360, 396. The imposed-value error was 1e−30 to 3e−28 and the off-support DFT
+  about 1e−55. The witness α had been taken from the 50-digit solve, and the constraint matrix is
+  ill-conditioned at large N. This was a tolerance artefact in the check, not a family difference. The run 1
+  script is in commit 0f672b1.
+- `run-2026-10-27-validate-b.txt` (run 2): the witness is built from the 90-digit solve, with the same bar.
+  All gates pass.
+
+| item | my result (run 2) | record / JSON (families-2026-10-27e.json) | verdict |
+|---|---|---|---|
+| (1) P9-iso and P9-ind, E Zf A6 Dv_sub, N ≤ 400, every d* tried | 71 N each, d* = N/2, minimum (36, 18); 0 precision disagreements; 0 witness failures | {even N ≤ 400 : τ(N) ≥ 9}, 71 N; JSON identical | **MATCH** |
+| (2) L5 on P9-iso E Zh A6, P9-iso O Zf A6, S E Zf A6, P9-ind E Zf A6′, N ≤ 120 | no-rule family = D0 family in all four (103, 105, 6, 56 N). The generic DFT support is closed in every entry | JSON no-rule families identical; the record's claim is D0 = no rule | **MATCH** |
+| (3) literal reading I O Zf A6 | induced C₉ exists only at N = 9 (brute force, N ≤ 20); d* ∈ {5, 6, 7, 8} | (9, {5..8}) | **MATCH** |
+| (4) A2 at P9-iso E Zh A6′ Dv_sub, N = 24, d* = 1..12 | Dv_sub {2, 5, 7}, each κ pinned. Smallest eigenvalue of K at 50 / 90 digits: d* = 2, κ = 0.553592, −0.213071; d* = 5, κ = 0.687456, +0.055373; d* = 7, κ = 0.817654, −0.081945. After A2: {5} | Dv_sub {2, 5, 7}; Dv_sub_A2 {5} | **MATCH** |
+
+τ(N), tau of N, is the number of divisors of N. Tolerances: decisions are relative 10^(−dps/2), that is 1e−25 at
+50 digits and 1e−45 at 90 digits, chosen as half the working precision. Equal decisions at both precisions are
+the evidence they are not threshold-driven. The A2 removals sit far from zero: the eigenvalues are −0.21 and
+−0.08, against an A2 tolerance of −1e−12.
+
+**What this does not show.**
+- The τ law is reproduced as a computed identity for N ≤ 400 only. It is not proved.
+- Items 2–4 cover the readings and ranges listed, not all 144 keys.
+- DvC, Dv_eq, the M and R4 embeddings, and the S readings under Dv were not reproduced.
+- The I-embedding brute force stops at N = 20; above that it rests on lemma L1.
+

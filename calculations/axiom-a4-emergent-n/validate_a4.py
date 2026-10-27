@@ -293,12 +293,14 @@ def item1(fam, NMAX):
         for N in range(9, NMAX + 1):
             ds = set()
             for dstar in range(1, N):
-                ok50, info = dv_decide(emb, "Zf", False, N, dstar, 50)
-                ok90, _ = dv_decide(emb, "Zf", False, N, dstar, 90)
+                ok50, _ = dv_decide(emb, "Zf", False, N, dstar, 50)
+                ok90, info = dv_decide(emb, "Zf", False, N, dstar, 90)
                 if ok50 != ok90:
                     disagree_prec += 1
                 if ok50:
                     ds.add(dstar)
+                    # witness from the 90-digit solve: run 1 (50-digit alpha) missed the 1e-30 bar at
+                    # N = 336, 360, 396 (imposed-value error 1e-30..3e-28, B ill-conditioned)
                     w, _ = witness_ok(N, dstar, "Zf", info, seed=N * 1000 + dstar)
                     wfail += (not w)
             if ds:
@@ -404,7 +406,7 @@ def item4(fam):
         line = f"  d*={dstar:2d}: Dv_sub {ok50} (90 digits {ok90})"
         if ok50:
             sub.add(dstar)
-            w, wd = witness_ok(N, dstar, "Zh", info, seed=dstar)
+            w, wd = witness_ok(N, dstar, "Zh", info90, seed=dstar)
             line += f", witness {'ok' if w else 'FAIL'}"
             if info["free"]:
                 line += ", kappa free"

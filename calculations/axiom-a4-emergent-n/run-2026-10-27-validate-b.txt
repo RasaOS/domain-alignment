@@ -1,0 +1,58 @@
+# calculations run capture - topic: axiom-a4-emergent-n (validator: independent reproduction, item #19, run 2: witness from the 90-digit solve)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.10 / numpy 1.26.4 / mpmath 1.3.0
+# cmd: /opt/homebrew/bin/python3.11 calculations/axiom-a4-emergent-n/validate_a4.py 400 120
+
+
+== (3) literal reading I O Zf A6 ==
+  induced 9-cycles containing 0, brute force: {9: 1, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0}
+  family: {9: {8, 5, 6, 7}}; JSON: {9: {8, 5, 6, 7}}
+[PASS] (3) literal I O Zf A6: induced C9 only at N = 9 (N <= 20); d* in {5..8}; = JSON
+
+== (4) A2 removal: P9iso E Zh A6' Dv_sub at N = 24, every d* in 1..12 ==
+  d*= 1: Dv_sub False (90 digits False)
+  d*= 2: Dv_sub True (90 digits True), witness ok; pinned kappa -> min eig K (50 / 90 digits): 0.553591949465 -> -0.21307149 / -0.21307149
+  d*= 3: Dv_sub False (90 digits False)
+  d*= 4: Dv_sub False (90 digits False)
+  d*= 5: Dv_sub True (90 digits True), witness ok; pinned kappa -> min eig K (50 / 90 digits): 0.687456187653 -> 0.055373054 / 0.055373054
+  d*= 6: Dv_sub False (90 digits False)
+  d*= 7: Dv_sub True (90 digits True), witness ok; pinned kappa -> min eig K (50 / 90 digits): 0.81765400889 -> -0.081945279 / -0.081945279
+  d*= 8: Dv_sub False (90 digits False)
+  d*= 9: Dv_sub False (90 digits False)
+  d*=10: Dv_sub False (90 digits False)
+  d*=11: Dv_sub False (90 digits False)
+  d*=12: Dv_sub False (90 digits False)
+  mine: Dv_sub [2, 5, 7], after A2 [5]; JSON: Dv_sub [2, 5, 7], Dv_sub_A2 [5]
+[PASS] (4) A2 at N = 24: Dv_sub [2, 5, 7] = JSON; A2 leaves [5] = JSON; d* = 7 removed by A2
+
+== (2) L5: D0 changes no family (coordinate solver + generic DFT support), N <= 120 ==
+  P9iso|E|Zh|A6|none: none-family 103 N (min 18); D0 family 103 N; generic support not closed in 0 entries; none = JSON none: True
+[PASS] (2) L5 P9iso|E|Zh|A6: my none family = my D0 family = JSON none (the record's D0 = none claim): True
+  P9iso|O|Zf|A6|none: none-family 105 N (min 16); D0 family 105 N; generic support not closed in 0 entries; none = JSON none: True
+[PASS] (2) L5 P9iso|O|Zf|A6: my none family = my D0 family = JSON none (the record's D0 = none claim): True
+  S|E|Zf|A6|none: none-family 6 N (min 18); D0 family 6 N; generic support not closed in 0 entries; none = JSON none: True
+[PASS] (2) L5 S|E|Zf|A6: my none family = my D0 family = JSON none (the record's D0 = none claim): True
+  P9ind|E|Zf|A6p|none: none-family 56 N (min 10); D0 family 56 N; generic support not closed in 0 entries; none = JSON none: True
+[PASS] (2) L5 P9ind|E|Zf|A6p: my none family = my D0 family = JSON none (the record's D0 = none claim): True
+
+== (1) P9iso / P9ind  E Zf A6  Dv_sub, N = 9..400, all d* tried; vs tau law ==
+  P9iso: 71 N in family; min 36; first 10: [(36, [18]), (48, [24]), (60, [30]), (72, [36]), (80, [40]), (84, [42]), (90, [45]), (96, [48]), (100, [50]), (108, [54])]
+    50 vs 90 digits disagreements: 0; witness failures: 0
+    vs tau law {even N : tau(N) >= 9} (71 N): equal = True; sym diff = []
+    vs families-2026-10-27e.json (71 N <= 400): equal = True; sym diff = []
+[PASS] (1) P9iso E Zf A6 Dv_sub: 71 N, = tau law, = JSON, d* = N/2 throughout; precision disagreements 0, witness failures 0
+  P9ind: 71 N in family; min 36; first 10: [(36, [18]), (48, [24]), (60, [30]), (72, [36]), (80, [40]), (84, [42]), (90, [45]), (96, [48]), (100, [50]), (108, [54])]
+    50 vs 90 digits disagreements: 0; witness failures: 0
+    vs tau law {even N : tau(N) >= 9} (71 N): equal = True; sym diff = []
+    vs families-2026-10-27e.json (71 N <= 400): equal = True; sym diff = []
+[PASS] (1) P9ind E Zf A6 Dv_sub: 71 N, = tau law, = JSON, d* = N/2 throughout; precision disagreements 0, witness failures 0
+
+== summary ==
+  PASS  (3) literal I O Zf A6
+  PASS  (4) A2 at N = 24
+  PASS  (2) L5 P9iso|E|Zh|A6
+  PASS  (2) L5 P9iso|O|Zf|A6
+  PASS  (2) L5 S|E|Zf|A6
+  PASS  (2) L5 P9ind|E|Zf|A6p
+  PASS  (1) P9iso E Zf A6 Dv_sub
+  PASS  (1) P9ind E Zf A6 Dv_sub

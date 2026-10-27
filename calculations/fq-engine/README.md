@@ -8,8 +8,8 @@ session: crew/fourier-quasicrystals-survey-ope-8b1e (crew fourier-quasicrystals-
 authors: [CKR (direction), Claude calculator (implementation)]
 status: complete
 version-context: "v0.27.1 (pure mathematics; feeds no canon)"
-scripts: [fq_engine.py, run_gates.py, run_curves.py, far_centre_completeness.py]
-runs: [run-2026-10-26.txt, run-2026-10-27-far-centres.txt]
+scripts: [fq_engine.py, run_gates.py, run_curves.py, far_centre_completeness.py, validate_fq_engine.py]
+runs: [run-2026-10-26.txt, run-2026-10-27-far-centres.txt, run-2026-10-27-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth:
   - "Poisson summation on Z, Z^2 (Gaussian)"
@@ -346,3 +346,26 @@ bookkeeping holds at |x| ~ 10⁵. As stated before the run, the sampled bound (5
 R = 2048 runs need. That rests on the structural argument: g_m is strictly increasing, so each m yields exactly the
 integers in its range. The curves give a consistent indirect check, since the RMS slopes stay at 0.50 with no upward
 drift to R = 512 / 2048; a missed fraction f would add f·c₀πR² and push the slope toward 2.
+
+## Independent reproduction (validator, item #14, 2026-10-27)
+
+Script `validate_fq_engine.py`, capture `run-2026-10-27-validate.txt` (python 3.11.10 / numpy 1.26.4 /
+scipy 1.10.1, a different environment from the calculator's). 9 of 9 checks pass. Each check takes a route
+different from the engine's. The engine is imported only to compare point and root lists.
+
+| check | different route | result | tolerance and why |
+|---|---|---|---|
+| V1 AKKV Ex 1.3 points | X as Moebius maps z₂ = F₂(z₁), z₃ = F₃(z₁); scan in u₁ = l₁·x (not t); every integer crossing of G_n(u₁) found by sign change, with no monotonicity assumed; grid halved as a check | 415 points in [−5, 5]² (both grids) = engine 415 = record A2. Same points to 3.6e−15. Edwin-Lin residual 4.8e−14. In [−100, 100]²: N = 165849, density 4.146225 against 1 + √2 + √3 = 4.146264 (rel −9.5e−6) | count exact; match 1e−8 (record's A2); density 1e−3 (record's A3) |
+| V2 KS lasso eq 44 | zeros by Brent inside each KS bracket I_k; c(n₁, 2n₂) from the series recurrence P ∂_{z₁} log P = ∂_{z₁}P in exact rationals; test functions sech(t), sech(t − 0.4) and a Gaussian with σ = 1.3 | recurrence = eq 42 exactly for n₁, n₂ ≤ 8. Zeros = engine to 4.5e−13. Eq 44 holds to rel 3.6e−16 | 1e−12 relative: double-precision sums of about 10³ terms. The zero gate is \|P\|/(1 + \|x\|) ≤ 1e−14 because rounding in e^{iξx} grows with \|x\|. My first draft gate (absolute 1e−12) failed on that rounding alone at \|x\| ≈ 1300 in a dry run, and was rescaled before this capture |
+| V3 AKKV 2-D summation | points from V1's generator; m̂_j(k) by adaptive Gauss-Kronrod on t ∈ ℝ (`quad_vec`), not the φ-trapezoid; shifted Gaussian centred at x₁ = (0.3, −0.7) to test the sign convention; k box 35 vs 50 | Lemma 7.2: var ≥ 2 terms ≤ 1.9e−16, m̂_j(0) = 1. Summation holds for all three L to rel 1.1e−15. The unshifted s = 1.5 LHS values equal the record's A6 to all 12 printed digits (4.148530805927, 0.463368734653, 4.126993476078) | 1e−10: quadrature error estimate ≤ 2.6e−11 |
+| V4 Poisson control (G9b) | own seed, 400 independent realisations; block mean of E² integrated exactly between jumps (not sampled on 2048 radii); bootstrap error bars | rms/(√(7π/12) R) = 0.946 to 1.021, at most 2.0 bootstrap sd from 1; local slopes for R ≥ 64: 1.036, 1.047, 0.974 | ≤ 0.1 (record's) and ≤ 3 sd |
+
+V4's known value: ⟨E²⟩ = (7π/12)R². Read aloud: the mean square counting error over the block [R/2, R]
+equals seven pi over twelve times R squared. Eq 44 and the AKKV formula are as stated in the
+pre-registration above.
+
+**What this does not show.** V1 checks completeness in [−5, 5]² and density in a box of side 200 near the
+origin only. It does not cover the far centres, which the addendum above covers. The E(r) curves and the
+Edwin-Lin Fig 3 fit (A4) were not reproduced. The engine's G9b at 200 realisations had max deviation 0.090,
+close to its 0.1 tolerance. V4's 0.054 at 400 realisations is consistent with that being statistical scatter.
+

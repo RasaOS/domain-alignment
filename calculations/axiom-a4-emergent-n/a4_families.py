@@ -14,7 +14,7 @@ Unknown: a real kernel kt (k-tilde) on Z_N. Constraints per reading:
 All right-hand sides are polynomials in kappa of degree <= 8, so "solvable" and "identically zero"
 are decided on polynomial coefficients; finitely-many-kappa cases use np.roots.
 
-Usage: python3 a4_families.py [NMAX] [--json OUT.json] [--diff-json OLD.json] [--dps D --zero-exp Z]
+Usage: python3 a4_families.py [NMAX] [--json OUT.json] [--diff-json OLD.json] [--cache DIR] [--dps D --zero-exp Z]
        [--ref-dps D --ref-zero-exp Z]
 """
 import itertools
@@ -1068,7 +1068,7 @@ def scan_N(N):
     """All readings at one N (worker). Returns (family additions, undecided, image summary, Dv decisions,
     margin logs per (emb, kind, par, A6), A2 eigenvalue margins)."""
     adds, undecided, imgs, cases = [], [], [], []
-    mgs, psd_mg = {}, {}
+    mgs, psd_mg, borderline = {}, {}, []
     dv_cache = {}
     for emb in EMBS:
         ims = images(emb, N)
@@ -1116,18 +1116,50 @@ def scan_N(N):
                                 best = max(eigs)
                                 pm = psd_mg.setdefault((emb, kind, par, a6), {})
                                 if abs(best) < 1e-8:
-                                    # double cannot sign this eigenvalue (kappa near 1 makes K nearly all-ones):
-                                    # re-decide in mp at the root itself; PSD iff min eigenvalue >= -threshold
-                                    _mpinit()
-                                    bm = max(psd_min_eig_mp(N, im, prof, ds, a6, k) for k in ks for im in pimgs)
-                                    psd_ok = bm >= -MP_ZERO
-                                    note(pm, "A2_best_min_eig_mp_rechecked", abs(bm), not psd_ok)
+                                    # double cannot sign this eigenvalue (kappa near 1 makes K nearly all-ones).
+                                    # Lead's condition: evaluate in mp at TWO precisions (root rounded to 80 digits
+                                    # at 80 digits; root at 120 digits at 120 digits). A true zero shrinks with
+                                    # precision, a genuine small value converges; otherwise the entry is undecided.
+                                    cls_, e80, e120 = a2_two_precision(N, pimgs, prof, ds, a6, ks)
+                                    borderline.append(((emb, kind, lab, par, zero, a6), N, ds, e80, e120, cls_))
+                                    if cls_ == "undecided":
+                                        adds.append(((emb, par, zero, a6, f"{kind}_{lab}_A2undecided"), ds))
+                                        continue
+                                    psd_ok = cls_ == "zero" or e120 >= 0
+                                    note(pm, "A2_best_min_eig_mp_" + cls_, abs(e120), not psd_ok)
                                 else:
                                     psd_ok = best >= 0
                                     note(pm, "A2_best_min_eig_double", abs(best), not psd_ok)
                                 if psd_ok:
                                     adds.append(((emb, par, zero, a6, f"{kind}_{lab}_A2"), ds))
-    return adds, undecided, imgs, cases, mgs, psd_mg
+    return adds, undecided, imgs, cases, mgs, psd_mg, borderline
+
+
+def a2_two_precision(N, pimgs, prof, ds, a6, ks):
+    """Best (largest over kappa roots and images) smallest eigenvalue of K at 120 digits and at 80 digits.
+    Class: 'zero' if it shrinks with precision (|e120| < 1e-90 and |e80| < 1e-60), 'converged' if the two agree
+    to 1e-6 relative and exceed 1e-30, else 'undecided'."""
+    hi = PREC["dps"]
+    cands = []
+    for k in ks:
+        for im in pimgs:
+            _mpinit()
+            e_hi = psd_min_eig_mp(N, im, prof, ds, a6, k)
+            mp.mp.dps = 80
+            k80 = k if k == "all" else +k                       # unary plus rounds to the 80-digit context
+            e_lo = psd_min_eig_mp(N, im, prof, ds, a6, k80)
+            mp.mp.dps = hi
+            cands.append((e_hi, e_lo))
+    _mpinit()
+    e120, e80 = max(cands, key=lambda c: c[0])
+    a120, a80 = abs(e120), abs(e80)
+    if a120 < mp.mpf(10) ** -90 and a80 < mp.mpf(10) ** -60:
+        cls_ = "zero"
+    elif a120 > mp.mpf(10) ** -30 and abs(e120 - e80) <= mp.mpf(10) ** -6 * a120:
+        cls_ = "converged"
+    else:
+        cls_ = "undecided"
+    return cls_, float(e80), float(e120)
 
 
 def dv_base(kind, N, par, prof):
@@ -1155,6 +1187,26 @@ def kind_spec(kind, N, par):
     return basis_spec(N, Ssym, "E"), basis(N, Ssym, "E")[1]
 
 
+CACHE_DIR = None
+
+
+def scan_N_cached(N):
+    """Resumable scan: one pickle per N in CACHE_DIR (scratch, not committed)."""
+    import pickle
+    if CACHE_DIR:
+        path = os.path.join(CACHE_DIR, f"N{N:03d}.pkl")
+        if os.path.exists(path):
+            with open(path, "rb") as fh:
+                return pickle.load(fh)
+    out = scan_N(N)
+    if CACHE_DIR:
+        tmp = path + ".tmp"
+        with open(tmp, "wb") as fh:
+            pickle.dump(out, fh)
+        os.replace(tmp, path)
+    return out
+
+
 def ref_check(case):
     N, kind, par, pt, ds, a6, r = case
     spec, cls = kind_spec(kind, N, par)
@@ -1176,6 +1228,10 @@ def main():
     if "--json" in args:
         out_json = args[args.index("--json") + 1]
     diff_json = args[args.index("--diff-json") + 1] if "--diff-json" in args else None
+    global CACHE_DIR
+    CACHE_DIR = args[args.index("--cache") + 1] if "--cache" in args else None
+    if CACHE_DIR:
+        os.makedirs(CACHE_DIR, exist_ok=True)
     for flag, key in (("--dps", "dps"), ("--zero-exp", "zero_exp"), ("--ref-dps", "ref_dps"),
                       ("--ref-zero-exp", "ref_zero_exp")):
         if flag in args:
@@ -1191,9 +1247,11 @@ def main():
         sys.exit(1)
 
     rng = np.random.default_rng(7)
-    fam, undecided, img_summary, dv_cases, mgs, psd_mg = {}, [], {}, [], {}, {}
+    fam, undecided, img_summary, dv_cases, mgs, psd_mg, borderline = {}, [], {}, [], {}, {}, []
     with mp_pool() as pool:
-        for N, (adds, und, imgs, cases, mg_n, pm_n) in zip(range(9, nmax + 1), pool.imap(scan_N, range(9, nmax + 1))):
+        for N, (adds, und, imgs, cases, mg_n, pm_n, bl_n) in zip(range(9, nmax + 1),
+                                                                  pool.imap(scan_N_cached, range(9, nmax + 1))):
+            borderline += bl_n
             for key, mg in mg_n.items():
                 merge_mg(mgs.setdefault(key, {}), mg)
             for key, mg in pm_n.items():
@@ -1306,8 +1364,22 @@ def main():
     print(f"  entries removed by A2: {len(removed)}")
     for x in removed[:60]:
         print("    ", x)
+    print(f"  A2 eigenvalues re-decided in mp (double |eig| < 1e-8): {len(borderline)}")
+    for c in ("zero", "converged", "undecided"):
+        print(f"    class {c}: {sum(1 for b in borderline if b[5] == c)}")
+    win = [b for b in borderline if 1e-30 < abs(b[4]) < 1e-8]
+    print(f"    deciding eigenvalues with 1e-30 < |eig(120 digits)| < 1e-8: {len(win)}")
+    for b in win[:40]:
+        print(f"      {b[0]} N={b[1]} d*={b[2]}: eig80 {b[3]:.6e} eig120 {b[4]:.6e} -> {b[5]}")
+    zs = [b for b in borderline if b[5] == "zero"]
+    if zs:
+        print(f"    'zero' class: max |eig80| {max(abs(b[3]) for b in zs):.3e}, max |eig120| {max(abs(b[4]) for b in zs):.3e}")
+    und = [b for b in borderline if b[5] == "undecided"]
+    print(f"  UNDECIDED A2 entries (listed, not forced into or out of the A2 family): {len(und)}")
+    for b in und[:40]:
+        print(f"      {b[0]} N={b[1]} d*={b[2]}: eig80 {b[3]:.6e} eig120 {b[4]:.6e}")
     print("  per reading: |best smallest eigenvalue| - passing entries (smallest) / failing entries (largest);")
-    print("  double decisions only when |eig| >= 1e-8, otherwise re-decided in mp (PSD iff eig >= -threshold)")
+    print("  double decisions only when |eig| >= 1e-8; below that, two-precision mp classes as listed above")
     for key in sorted(psd_mg):
         for cat, (nz, z) in sorted(psd_mg[key].items()):
             print(f"  {key} {cat}: passing >= {nz:.3e} | failing <= {z:.3e}")

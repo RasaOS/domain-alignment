@@ -6,22 +6,22 @@ date: 2026-10-26
 logged: 2026-10-26
 session: crew/crystal-spacetime-elastic-substr-0b38 (calculator, item #3, R1)
 authors: [CKR (direction), Claude (calculator)]
-status: ongoing (pre-registered; results pending)
+status: complete
 version-context: "v0.27.1 (lab provenance; no version bump)"
 scripts: [river_model.py]
-runs: []
+runs: [run-2026-10-26.txt]
 requires: [python3, sympy, numpy, scipy]
-ground-truth: [PENDING]
-verdict: "PENDING"
-canon: [PENDING]
-register: PENDING
+ground-truth: [Schwarzschild metric + Kretschmann 48G²M²/(c⁴r⁶), Ricci-flatness of vacuum GR, Newton g = −GM/r², free-fall time (2/3)r₀^{3/2}/√(2GM), Schwarzschild ingoing-null coordinate time (log form), flat-FRW Friedmann tensor G^t_t = −3H²/c², de Sitter R_μν = (3H²/c²)g_μν]
+verdict: "YES on all six pre-registered gates, exactly (symbolic residuals 0): Schwarzschild is Minkowski plus the inflow v = −√(2GM/r), the river is in free fall with Dv/Dt = −GM/r², the horizon is |v| = c, and flat FRW is the Hubble flow v = HR. One limit found: the PG flow is NOT a consistent constant-density fluid — continuity forces ρ ∝ r^(−3/2), and the acoustic metric with that ρ is only conformal to Schwarzschild (Ricci scalar ≠ 0)."
+canon: [none — drew from nothing in content/; feeds the crystal-spacetime R1 crew (files/R1-literature.md river-model row); no canon file touched]
+register: rigorous (symbolic validation of textbook GR; no Alignment claim tested)
 ---
 
 # Is Schwarzschild flat space plus a Newtonian inflow?
 
 ## Question
 
-PRE-REGISTERED 2026-10-26, before any run.
+PRE-REGISTERED 2026-10-26, before any run (commit a5fb1b3).
 
 The crystal-spacetime crew (R1) needs to know exactly what the river
 model (Hamilton–Lisle 2008; Painlevé 1921, Gullstrand 1922; acoustic
@@ -64,12 +64,128 @@ says which one and why.
 
 ## Method
 
+`river_model.py` (sympy 1.12, plus numpy/scipy for numerical cross-checks).
+Coordinates (t, r, θ, φ), signature (−,+,+,+), G, M, c kept symbolic,
+r_s = 2GM/c². A hand-written Christoffel → Riemann → Ricci → Kretschmann
+chain, and a `pullback(g, X_old, old(new), X_new)` = Jᵀ g J coordinate
+change. Each gate prints its residual; a gate passes only if the residual
+simplifies to exactly 0 (numerical gates: relative error < 1e-8). Numerical
+checks use GM = c = 1.
+
+The metric under test (PG / river form):
+
+    ds² = −c² dt² + (dr − v dt)² + r² dΩ²,   v = −√(2GM/r)
+
+Read aloud: "d s squared (the squared spacetime interval) equals minus c
+(the speed of light) squared times d t squared, plus the square of (d r
+minus v (the river velocity) times d t), plus r squared times d Omega
+squared (the round-sphere angle element); v equals minus the square root of
+two times G (Newton's constant) times M (the mass) divided by r (the
+radius)." Plain meaning: flat space, with space itself flowing inward at
+the Newtonian escape speed.
+
+Two script bugs were caught in dry runs before the captured run (not
+physics): `pullback` first did not substitute the old coordinates into the
+old metric (G2a showed a spurious residual), and `solve_ivp` integrated to
+r → 0 overshot into r < 0; it now stops at r_f = 10⁻³r₀ against the closed
+form to r_f. A third dry-run miss (G1b) was a sympy simplification issue
+fixed by declaring r positive. The captured run is the corrected script.
+
 ## Ground truth & validation
+
+All validation is against textbook GR; this topic tests no Alignment claim.
+From `run-2026-10-26.txt`:
+
+| Gate | Ground truth | Result |
+|---|---|---|
+| G1a | Schwarzschild pulled back by T = t + ∫ v/(c²−v²) dr | residual 0 |
+| G1b | closed-form time shift F(r) differentiates to v/(c²−v²) (r > r_s branch) | residual 0 |
+| G1c | Ricci tensor of PG = 0 | 0 |
+| G1d | Kretschmann = 48G²M²/(c⁴r⁶) | exact |
+| G4d | free-fall time r₀ = 10 → 0: (2/3)r₀^{3/2}/√2 = 14.907119849998596 | quad rel 1.2e-16; solve_ivp (to r_f) rel 1.5e-14 |
+| G5c | Schwarzschild ingoing-null T(2r_s → r_s(1+ε)) = (2r_s − r) + r_s ln(r_s/(r − r_s)) | rel ≤ 5.5e-12 for ε = 1e-2, 1e-4, 1e-6 |
+| G6d | flat FRW: G^t_t = −3H²/c², G^R_R = −(2Ḣ + 3H²)/c² | exact |
+| G6e | de Sitter: R_μν = (3H²/c²) g_μν | residual 0 |
+
+Read aloud, G1a's shift: "T (Schwarzschild time) equals t (river time)
+plus the integral of v divided by (c squared minus v squared), d r."
+G1d: "K (the Kretschmann scalar, curvature squared) equals forty-eight
+times G squared times M squared, over c to the fourth times r to the sixth."
+G6e: "R sub mu nu (the Ricci tensor) equals three H (the Hubble rate)
+squared over c squared, times g sub mu nu (the metric)" — i.e. Λ (lambda,
+the cosmological constant) = 3H²/c².
 
 ## Key results
 
+| Claim | Result |
+|---|---|
+| PG = Schwarzschild (G1) | exact: pullback residual 0, Ricci 0, Kretschmann exact |
+| Acoustic form (G2a) | g_PG in Cartesian = −(c² − v²)dt² − 2vᵢdxⁱdt + δᵢⱼdxⁱdxʲ exactly, c_s = c, prefactor ρ/c_s = 1 |
+| Fluid consistency (G2b–d) | constant ρ violates continuity: ∇·(ρv)/ρ = −(3/2)√(2GM)/r^{3/2} ≠ 0; continuity needs ρ = C₁ r^{−3/2}; with that ρ the acoustic metric has Ricci scalar 9(6GM + c²r)/(8c²r^{3/2}) (at C₁ = 1) ≠ 0 |
+| Horizon (G3) | g_tt = −(c² − v²) = 0 only at r = 2GM/c², the same r where |v| = c |
+| River acceleration (G4a–c) | Dv/Dt = −GM/r² exactly; river worldline has g(u,u) = −c² and is a geodesic (residual 0) |
+| Light cones (G5) | radial null speeds dr/dt = v ± c; outgoing/c at r/r_s = 4, 2, 1, 0.5, 0.25: +0.5, +0.2929, 0, −0.4142, −1.0 |
+| Finite crossing (G5c) | ingoing light 2r_s → r_s(1+ε): Schwarzschild T = 11.19, 20.42, 29.63 (ε = 1e-2, 1e-4, 1e-6, diverging as ln ε) vs PG t = 1.0860, 1.0960, 1.0961 (converging); PG t for 2r_s → r_s/2 = 1.557867236374 |
+| FRW (G6a–c) | flat FRW in proper radius R = a r_c is exactly −c²dt² + (dR − HR dt)² + R²dΩ²; Dv/Dt = (ä/a)R; g_tt = 0 at R = c/H |
+
+Read aloud:
+- G2a: "g (the acoustic metric) equals minus (c squared minus v squared) d t
+  squared, minus two v sub i d x super i d t, plus delta sub i j (the
+  Kronecker delta, 1 when i equals j) d x super i d x super j."
+- G2b: "the divergence of rho (the fluid density) times v, divided by rho,
+  equals minus three halves times the square root of two G M, over r to the
+  three-halves." Plain: a constant-density river would pile up mass.
+- G2c: "rho equals C one (a constant) times r to the minus three-halves."
+- G3: "g sub t t equals minus (c squared minus v squared), which is zero at
+  r equals two G M over c squared."
+- G4a: "D v over D t (the acceleration following the flow) equals partial t
+  of v plus v times partial r of v, equals minus G M over r squared" —
+  Newton's gravity, exactly, at every r including inside r_s.
+- G5: "d r over d t equals v plus or minus c."
+- G6a: "d s squared equals minus c squared d t squared plus (d R minus H R
+  d t) squared plus R squared d Omega squared", with H = ȧ/a, "H equals a
+  dot (the time-derivative of the scale factor a) over a."
+- G6b: "D v over D t equals a double-dot over a, times R."
+
 ## Interpretation
+
+**What the numbers show.** The river model is exact, not an analogy in the
+Schwarzschild case: the textbook Schwarzschild geometry is, in PG
+coordinates, flat space with a radial inflow at the Newtonian escape speed,
+and the inflow's convective acceleration is Newton's −GM/r² with no
+correction at any radius. The horizon is the surface where the inflow
+reaches c; inside it both radial light speeds are negative (the "tipped
+cone"); light crosses r_s in finite PG time while Schwarzschild time
+diverges logarithmically. Flat FRW is the same construction with
+v = HR, its flow acceleration is the cosmic deceleration (ä/a)R, and the
+Friedmann tensor comes out unchanged in river coordinates.
+
+**What the numbers do NOT show.**
+- That the river is a *material* flow. G2b–d: the PG velocity field is not
+  a consistent constant-density fluid (continuity fails), and making it
+  consistent (ρ ∝ r^{−3/2}) turns the acoustic metric into a non-vacuum,
+  merely conformal cousin of Schwarzschild. The exact identity is a
+  statement about the metric, not about a conserved substrate density.
+  This matches the known acoustic-analog limit (Visser 1998); the record
+  does not claim the citation's wording, only the computed numbers.
+- Anything about an elastic or crystalline substrate: no elastic moduli,
+  no defect, no stress enter. The flow is kinematic; its "Newtonian"
+  acceleration is put in by choosing v = −√(2GM/r).
+- Rotation (Kerr / Doran river with twist) and non-flat FRW: not run.
+- Whether the Hubble sphere R = c/H is an event horizon: g_tt = 0 there
+  only marks where the flow reaches c (apparent/Hubble sphere), not a
+  causal boundary in general.
 
 ## Canon disposition
 
+No canon touched; no content/ file read as an input. The result is
+textbook GR validated for the crew's use. Whether the river reading is
+adopted as an interpretive picture of the substrate ("space flows") is
+CKR's call via the lead, not this record's.
+
 ## Reproduce
+
+    cd calculations/river-model-schwarzschild
+    python3.11 river_model.py      # needs sympy (not in requirements.txt), numpy, scipy
+
+Runs in ~25 s. Expected last line: `SUMMARY: all gates pass`.

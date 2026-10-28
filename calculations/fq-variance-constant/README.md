@@ -216,3 +216,20 @@ changed; these controls qualify their Gaussian check.
 - **(d) Tail bound per set.** T = Σ_{s≠0} |c_s| e^{−πW²|s|²} at W = 30, reported as log₁₀ T (it underflows in float),
   versus the tolerance 1e−9·c₀. Read aloud: T is the sum over nonzero s of the modulus of c-s times e to the minus pi
   W squared times the squared modulus of s.
+
+## Amendment D (2026-10-27, R1-derivation §8.9; committed before any S2g / R1 hull number is read)
+
+The theorist's §8.9 predicts the hull shortfall is the realisation of the 100 shared centres, not a bias.
+Script `hull_delta.py` computes, from committed spectra and centres only, the centre-conditional prediction
+Pred_H^{(x)}(B) = (1/M) Σ_j Pred(x_j, B), where Pred(x, B) is Pred₀(B) with l(γ) replaced by
+l_x(γ) = Σ_{|s|=γ} c_s e^{2πi s·x} (real). Read aloud: l sub x of gamma is the sum over spectrum points of radius
+gamma of c-s times e to the two pi i s dot x. Then δ(B) = Pred_H^{(x)}(B)/Pred_H(B) − 1 (delta of B).
+Method: spectrum to Γ = 100, radii ≤ G_p = 20 coherent on an r grid (4·G_p samples per unit r), the rest diagonal in γ
+(l_x², exact ⟨cos²⟩_B), plus the committed C_H tail. Convergence check against the committed G_p = 50 Pred₀ at
+centre 0: G_p = 20 differs by ≤ 4e−4 (S2, ℤ², R = 128, 1024). Blocks R = 128 … 1024.
+- **H-hull-1:** |Meas_H(B)/Pred_H^{(x)}(B) − 1| ≤ 2·10⁻³ for every set and block, R ≥ 128.
+- **H-hull-2:** observed ratio Meas_H/Pred_H = 1 + δ(B) within the same tolerance.
+- Prediction for S2g and R1 (hull not yet read). **Retrodiction** (labelled) for Z, Zs, S1, S2, S6 and R0: R0's
+  hull (first capture, ratio 0.989) was read before this; the rerun uses the same centres and points.
+- Findings per §8.9.4: H-hull-1 failing consistently while centre 0 passes; ℤ² failing (code fault); δ ≈ 0 with the
+  shortfall persisting.

@@ -1,0 +1,62 @@
+# calculations run capture - topic: crystal-substrate-modes
+# 2026-10-27T04:42:50Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ e9717c3
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1 / sympy 1.12
+# cmd: python3.11 crystal_substrate_modes.py  (from calculations/crystal-substrate-modes/; rng seed 20261026)
+
+== G0: Cauchy and Cosserat dispersion ==
+   Cauchy det(A - rho w^2) = (-W*rho + k**2*mu)**2*(-W*rho + k**2*lambda + 2*k**2*mu)
+[PASS] G0a Cauchy branches w^2 = c_L^2 k^2 (x1), c_T^2 k^2 (x2), c_L^2=(lam+2mu)/rho, c_T^2=mu/rho
+[PASS] G0b Cosserat det = [L][Lphi][T]^2 (Step 7 forms), kappa-coupling sign s=+1
+      hermitian: True
+[PASS] G0b Cosserat det = [L][Lphi][T]^2 (Step 7 forms), kappa-coupling sign s=-1
+      hermitian: True
+   transverse branches: lim_{k->0} w^2/k^2 = [(kappa/2 + mu)/rho, oo]
+[PASS] G0c acoustic transverse long-wave speed c_T,ac^2 = (mu + kappa/2)/rho
+   transverse branches at k=0: w^2 = [0, 2*kappa/(j*rho)]
+[PASS] G0d optical gap w0^2 = 2 kappa/(rho j) (transverse optical and longitudinal microrotation at k=0)
+[PASS] G0e numeric 6x6 eigenvalues (200 random moduli, random k) match the closed-form branches  max rel err=2.29e-13
+   all sampled w^2 > 0: True
+
+== G1: helicity content and Eardley polarisation classes ==
+   symmetric strain: plus=0 cross(sym)=0 xy-antisym=0 breathing=0 zz=I*e3*k xz=I*e1*k/2 yz=I*e2*k/2 zx=I*e1*k/2 zy=I*e2*k/2
+[PASS] G1a symbolic: symmetric strain has plus = cross = 0 for ANY polarisation (k along z)
+   Cosserat strain d_j u_i - eps_ijk phi_k: plus=0 cross(sym)=0 xy-antisym=-q3 breathing=0 zz=I*e3*k xz=I*e1*k + q2 yz=I*e2*k - q1 zx=-q2 zy=q1
+[PASS] G1a symbolic: Cosserat strain d_j u_i - eps_ijk phi_k has plus = cross = 0 for ANY polarisation (k along z)
+   wryness d_j phi_i: plus=0 cross(sym)=0 xy-antisym=0 breathing=0 zz=I*k*q3 xz=I*k*q1 yz=I*k*q2 zx=0 zy=0
+[PASS] G1a symbolic: wryness d_j phi_i has plus = cross = 0 for ANY polarisation (k along z)
+   helicities found over 200 samples x 6 modes: [-1.0, 0.0, 1.0]
+   max |[M^-1 A, J_k]| / |A| = 1.40e-14;  max |plus|,|cross| over all modes (strain + wryness) = 0.00e+00
+[PASS] G1b dynamical matrix commutes with rotations about k (helicity is a good label)
+[PASS] G1c numeric helicity set is {-1, 0, +1}: no +-2
+[PASS] G1d numeric plus/cross amplitude identically 0 for every mode and moduli sample
+
+== G2: c_L / c_T ==
+   20000 stable samples (K/mu in [1e-8, 1e4]): min c_L/c_T = 1.154700542711 at K/mu = 1.000e-08;  2/sqrt3 = 1.154700538379
+[PASS] G2a Lame energy positive definite on every sample (mu > 0, K > 0)
+[PASS] G2b c_L/c_T > 2/sqrt(3) on every stable sample, approaching it as K/mu -> 0+
+   symbolic: c_L^2/c_T^2 = K_mu + 4/3  -> limit K/mu->0: 4/3
+   [INFO] dynamically stable only (mu>0, lam+2mu>0): 20000 samples, 6742 with K<0; min c_L/c_T among K<0 = 0.008579 (below 2/sqrt3: True)
+   [INFO] Cosserat long-wave ratio c_1^2/c_T,ac^2 = 4/3 + (lam + (2mu+kappa)/3)/(mu + kappa/2); identity residual: 0
+
+== Q-B (definition-free): Doran Kerr river, G = c = 1 ==
+   g^tt = -1
+   max |Ricci| over 12 random (M, a, r, theta) points = 1.42e-14
+[PASS] QB0a Doran form with beta = sqrt(2Mr)/R is Ricci-flat (numeric, < 1e-9)
+[PASS] QB0b a = 0 gives PG: -dt^2 + (dr + sqrt(2M/r) dt)^2 + r^2 dOmega^2  residual=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+[PASS] QB1a infall congruence u = -dt is unit: g^{mn} u_m u_n = -1  norm=-1
+[PASS] QB1b congruence is geodesic: u^m nabla_m u_n = 0 (numeric, < 1e-9)  max |a|=1.78e-15
+[PASS] QB1c congruence vorticity nabla_[m u_n] = 0 exactly (u is a gradient)
+   coordinate swirl dphi/dt = u^phi/u^t = 0
+   far-field series (x = 1/r): 0
+   Lense-Thirring rate for comparison: 2J/r^3 = 2*M*a*x**3 (J = M a; x = 1/r)
+   [INFO] QB2 exploratory: leading far-field term of dphi/dt = 0
+
+-- QB3 (post-hoc, exploratory): river velocity v^i = u^i/u^t in the t = const slice, its curl --
+   max |Ricci of the t=const slice metric| (3D: Ricci = 0 <=> flat) = 2.39e+00  -> slice flat: False
+   v^i = [-sqrt(2)*sqrt(M*r)*sqrt(a**2 + r**2)/(a**2*cos(theta)**2 + r**2), 0, 0] ;  v_i + g_ti = [0, 0, 0]
+   d/da [ (1/2) curl v ]^i at a = 0  (coordinate components r, theta, phi): [M*sin(2*theta)/(r**3*Abs(sin(theta))), M*sin(theta)**2/(r**4*Abs(sin(theta))), 0]
+   |(1/2) curl v| / |(G/c^2 r^3)(3(J.rhat)rhat - J)| to first order in a = 1
+   orthonormal components of (1/2) curl v at O(a): r-hat = M*a*sin(2*theta)/(r**3*Abs(sin(theta))) , theta-hat = M*a*sin(theta)**2*Abs(r/sin(theta))/r**4
+   LT dipole (J = M a zhat) components: r-hat = 2*M*a*cos(theta)/r**3 , theta-hat = M*a*sin(theta)/r**3
+
+SUMMARY: all gates pass

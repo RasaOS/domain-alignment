@@ -1,0 +1,82 @@
+# calculations run capture - topic: flavor-emergence-baseline (validator, item #5)
+# date: 2026-10-24 | corpus: v0.27.1 | session branch: crew/flavor-fit-emergence-of-b5a3
+# python 3.13.7 | numpy 2.5.4 | scipy 1.18.1
+# cmd: python3 calculations/flavor-emergence-baseline/validate_baseline.py   (python3 = crew venv, files/venv)
+
+# validate flavor-emergence-baseline (validator, item #5)
+vendored sha256 7f18d95e6fa86885c5ddbab842210df7ffd558b2e5050985ae14472dda439357  (record G0: 7f18d95e6fa86885...)
+L_int: 39 sites, integer-valued: True
+
+B  DEGENERACY (exact arithmetic)
+  scipy eigvalsh (driver ev), first 10: [-4.930602278e-15  9.809512868e-01  1.815646386e+00  2.000000000e+00
+  2.000000000e+00  2.000000000e+00  2.000000000e+00  2.000000000e+00
+  4.383027177e+00  5.000000000e+00]
+  [PASS] B1 nullity(L_int - 2I) over Q  = 5 (record G8a: 5)
+  [PASS] B1 nullity(L_int) over Q (connected => 1)  = 1
+  [PASS] B1 triad = lowest three nonzero eigenvalues  [0.980951287 1.815646386 2.         ]
+
+A  MODEL OUTPUTS (closed form)
+  paper   alpha=3: mu/mt=1.6653e-05, mc/mt=6.0168e-03, md/mb=9.0922e-04, ms/mb=1.6355e-02, me/mtau=2.9956e-04, mmu/mtau=4.9642e-02
+  current alpha=10.0458: mu/mt=1.1986e-12, mc/mt=3.0485e-12, md/mb=8.2868e-12, ms/mb=6.5440e-11, me/mtau=1.5178e-13, mmu/mtau=3.5729e-09
+  [PASS] A1 paper ratios = paper capture lines 758-760 (4 s.f.)  
+  [PASS] A1 current ratios = trailer capture (4 s.f.)  
+  [PASS] A2 V_ckm = rot12(2pi/28) (U_u = U_d by construction)  max|V - C12| = 3.3e-16
+  PMNS from captured |U| (atan2 route): 13.905 / 68.991 / 31.402 deg
+  row/col unitarity of captured |U|: max|sum|U|^2 - 1| = 1.4e-08
+  [PASS] A3 atan2 angles = code's asin angles 0.2427/1.204/0.5481 rad (capture rounding)  
+
+S  HONEST SCORE
+  paper alpha=3, mu=M_Z, NuFIT 6.0 IC24 NO:
+    mu/mt      pull     +4.821   record    +4.80
+    mc/mt      pull    +17.651   record   +17.70
+    md/mb      pull     -0.471   record    -0.47
+    ms/mb      pull     -1.552   record    -1.55
+    me/mtau    pull    +73.435   record   +73.40
+    mmu/mtau   pull   -613.355   record  -613.00
+    theta12_q  pull     -3.660   record    -3.66
+    theta23_q  pull    -60.589   record   -60.60
+    theta13_q  pull    -43.906   record   -43.90
+    theta12_l  pull    -28.250   record   -28.30
+    theta23_l  pull    +25.691   record   +25.70
+    theta13_l  pull   +207.652   record  +207.70
+  [PASS] S1 all 12 pulls = record table (to the record's printed digits / 1%)  
+  [PASS] S2 paper alpha=3, mu=M_Z: chi2 = 432124 (dof 12, log10 p = -93809.9)  record 432124, rel diff 3.9e-07
+  [PASS] S2 paper alpha=3, mu=1e12: chi2 = 52836.2 (dof 12, log10 p = -11453.2)  record 52836, rel diff 4.6e-06
+  [PASS] S2 current, mu=M_Z: chi2 = 4.08129e+09 (dof 12, log10 p = -8.86242e+08)  record 4.08e+09, rel diff 3.2e-04
+  [PASS] S2 CKM block: chi2 = 5612.09 (dof 3, log10 p = -1216.87)  record 5612, rel diff 1.6e-05
+  [PASS] S2 PMNS block: chi2 = 44577.3 (dof 3, log10 p = -9677.62)  record 44577, rel diff 7.3e-06
+  record log10 p: paper M_Z -93810, current -8.86e8, CKM -1217, PMNS -9678
+    NuFIT IC19 w/o SK-atm NO: paper M_Z total chi2 432472, PMNS block 44925.3
+    NuFIT IC19 w/o SK-atm IO: paper M_Z total chi2 432237, PMNS block 44690.4
+    NuFIT IC24 with SK-atm NO: paper M_Z total chi2 432124, PMNS block 44577.3
+    NuFIT IC24 with SK-atm IO: paper M_Z total chi2 432258, PMNS block 44711.9
+
+B  EIGENSPACE AMBIGUITY
+  relative sign v2 -> +1v2: best max| |U| - captured | over 30 LSQ starts = 3.63e-01
+  relative sign v2 -> -1v2: best max| |U| - captured | over 30 LSQ starts = 1.11e-08
+  [PASS] B2 some eigenspace vector reproduces captured |U| (printed 8 digits)  (record G8b: 4.65e-9, needs relative sign flip; same-sign >= 0.363)
+  [PASS] B2 only one sign class reaches it  other class floor 0.363
+  [PASS] B2 paper: code's selection on the fitted basis -> chi2 11.8969, pe=(1, 2, 0) pn=(2, 0, 1)  (capture 11.9, ((1, 2, 0), (2, 0, 1)))
+  [PASS] B2 current: code's selection on the fitted basis -> chi2 4654.3711, pe=(1, 0, 2) pn=(2, 0, 1)  (capture 4654.37, ((1, 0, 2), (2, 0, 1)))
+  300 random eigenspace vectors (both sign classes), code's selection, alpha=3:
+    theta12_l 8.1-14.2, theta23_l 68.8-71.4, theta13_l 16.6-32.1 deg; code chi2 11.32-11.99
+    record B (400/sign class, other seed): 8.0-14.2 / 68.8-71.4 / 16.4-32.1 deg; chi2 11.34-11.99
+  [PASS] B3 theta13_l spread > 10 deg (output basis-dependent)  ptp 15.6 deg
+
+C  DISCRETE-CHOICE TALLY
+  [PASS] C1 q_nu inert: 20 random q_nu leave all 12 outputs bit-identical  
+  charges in build_sector_charges: 12; scored (q_nu inert): 9
+  2pi/n denominators set in main(): ['cab_denom', 'N_SOLAR', 'N_REACTOR']; phi_order=5 also literal (golden, not tuned)
+  permutation pair (pe, pn) chosen by chi2 over 36: 1
+  [PASS] C2 tally = 13 data-selected choices vs 12 observables  = 13
+  L1 e: chosen (4, 0, 3) chi2 3.816e+05; 5/729 at least as good (5 of them uniform shifts q0+(k,k,k)); grid best 3.816e+05   (record: 1/729 (grid best))
+  L1 d: chosen (5, 5, 0) chi2 2.629; 4/729 at least as good (4 of them uniform shifts q0+(k,k,k)); grid best 2.629   (record: 4/729 at least as good)
+  L1 u: chosen (4, 8, 0) chi2 334.8; 23/729 at least as good (1 of them uniform shifts q0+(k,k,k)); grid best 209.5   (record: top 23/729)
+  [PASS] L1 e: chosen charges attain the grid minimum; every tie is a uniform shift  ties 5/729 (record says '1 of 729': counts shift-classes, or strict-better rank)
+  [PASS] L1 d: chosen ties the grid best, 4/729  
+  [PASS] L1 u: chosen in top 23/729, best 209.5 vs 334.8  
+  [PASS] L2 n=28 best Cabibbo denominator in 2..60  pull(28) = -3.660, pull(27) = +8.249  (record -3.66 / +8.25)
+  [PASS] L4 trial factor log10 N = 9 charges x 3 denominators x 36 perms  15.457 (q 0..8, n 2..60) / 16.916 (q 0..10, n 2..100); record 15.457 / 16.916
+  log10(N p) best case = -93793  (record -93794)
+
+python 3.13.7 | numpy 2.5.4 | scipy 1.18.1

@@ -99,6 +99,10 @@ Frustration aside-test: three **isospectral** sectors still give
 `min E_△ = 4.39 > 0` — triadic alignment is cyclically frustrated even
 at equal spectra (you cannot simultaneously align all three pairs).
 
+> Pointer note (v0.27.2): the 4.39 inputs were `rand_orth.T @ H0 @ rand_orth`
+> with independent Q's (non-symmetric). Hermitian isospectral rerun:
+> `calculations/triangle-frustration-spectra/`. (The run capture is unedited.)
+
 ## Interpretation
 
 **"Yields an n-simplex," operationally, reduces to: one rotation per

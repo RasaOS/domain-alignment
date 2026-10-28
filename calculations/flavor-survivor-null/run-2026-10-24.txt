@@ -1,0 +1,15 @@
+# calculations run capture - topic: flavor-survivor-null
+# 2026-10-24 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (calculator-7, item #25, R1)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 -u calculations/flavor-survivor-null/survivor_null.py --n 400 --procs 9
+# pre-registration: calculations/flavor-survivor-null/README.md (commit 8749262)
+# EVERY CONFIGURATION BELOW IS A MODIFICATION, NOT CANON. flavor-survivor-null (#25).
+tau = 2.04288; grid 501 x 301; Nelder-Mead starts 64 + grid best; seeds {'A': 20263525, 'B': 20263526, 'G3': 20263527, 'G1': 20263528}
+=== GATES ===
+  GATE G0 scrambled NuFIT-bfp m_nu through eigh + vectorised scorer: chi2_4 ~ 0, D4 = 0 (NO, IO): PASS 
+  GATE G1 vectorised score == fixforward_check.score4 (chi2_4 min, D4 min): PASS max rel dev 0.00e+00 over 440 points
+  GATE G2 survivor (2.7217475, 1.9408967): chi2_4 = 2.04288 (6 sig. printed), D4 = 0: PASS chi2_4 2.042881, D4 0
+  G3 runs (8 seeds): min chi2_4 [2.042881, 2.042881, 2.042881, 2.042881, 2.042881, 2.042881, 2.042881, 2.042881]; grid best 413.726; grid points <= tau 0; wall 202.3 s
+  GATE G3 search rediscovers the survivor (chi2_4 <= 2.04288 + 5e-5) in >= 1 of 8 seeds: PASS 8/8
+/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:324: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-4f40zcxl', '/mp-iqocg_fk', '/mp-u7btxro9', '/mp-y7_il6pa', '/mp-s4cac1se', '/mp-oqgvxyyc'}
+  warnings.warn(

@@ -1,0 +1,40 @@
+# calculations run capture - topic: flavor-sector-modifications (E2 survivor check, #21 reopened, Addendum B)
+# 2026-10-24 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (calculator-6, item #21, R1)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 -u calculations/flavor-sector-modifications/e2_survivor_check.py
+# pre-registration: FIXFORWARD.md Addendum B (commit 289a736); trial 1 stopped at gate B2 (rounded-literal comparison), kept at files/R1-calculator6-21-e2-trial1.txt
+# MODIFICATION, NOT CANON: P4c-e1-E2 point of validator-2 (#26). FIXFORWARD.md Addendum B.
+=== GATES ===
+  GATE B1 #24 T1 survivor re-scores: PASS chi2_4 2.04288
+  GATE B2 E2 m_bb range contains the S2 closed-form value (computed; 1e-15 tolerance): PASS closed form 1.491929021e-03; range [1.491929021e-03, 3.713165954e-03]
+
+=== (1) validator point as given ===
+  E2: physical True; eig N [0.643754 0.66716  1.430302]; min D4 0 [rows (2, 0, 1) cols (0, 1, 2) vs IC24 NO]; min chi2_4 2.42014 [rows (2, 1, 0) cols (0, 1, 2) vs IC24 NO], angles [33.6655  8.5601 44.8544], R 0.0297588
+  type-I: physical True; eig N [0.643754 0.66716  1.430302]; min D4 10.8765 [rows (2, 0, 1) cols (0, 1, 2) vs IC24 NO]; min chi2_4 194.975 [rows (2, 1, 0) cols (0, 1, 2) vs IC24 NO], angles [33.6655  8.5601 44.8544], R 0.0188092
+  E2 under the validator's labelling (rows (2, 0, 1), NO): chi2_4 3.40988, angles [33.6655  8.5601 45.1456], R 0.0297588
+
+=== (2) local refinement (E2) ===
+  min chi2_4 2.42008 at (r, t) = (-0.1282618571, 0.3296647464), 1/M 0.33566854; D4 there 0; rows (2, 1, 0) cols (0, 1, 2) vs IC24 NO; angles [33.6656  8.5609 44.8544]; R 0.0297593; dof 2 exact log10 p_loc -0.525514; min D4 0
+  predictions: masses [0.045352 0.046169 0.0676  ] eV; Sigma m 0.159122 eV; m_beta 0.046206 eV; m_bb in [0.015348, 0.046091] eV (no Majorana phases in E2); dm21 7.47851e-05 eV^2; theta23 44.8544 (lower); delta 180.00; eig N [0.643759 0.667166 1.430297]
+  delta vs NuFIT 6.0 IC24 NO Table 1: inside 1sigma True, 3sigma True, asym-Gaussian pull -0.780 (NOT the profile); NuFIT theta23 bfp 43.3
+  Sigma m vs DESI DR2 LCDM < 0.0642: EXCLUDED
+  Sigma m vs DESI DR2 w0waCDM < 0.163: allowed
+  Sigma m vs Planck 2018 LCDM < 0.12: EXCLUDED
+
+=== (3) island (E2) ===
+  grid 401x401 half-widths [0.01 0.01], doublings 0, touches edge False
+  A (chi2_4 <= min + 4): cells 3263, components 1, area (r,t) 8.1575e-06, area (r,1/M) 8.60479e-06, r [-0.130462, -0.126062], t [0.327415, 0.331915]; fraction of #21 domain 5.3661e-08
+    Sigma m [0.158765, 0.159479] eV; m_beta [0.046039, 0.046373]; m_bb lower [0.013361, 0.017193], upper [0.045929, 0.046253]; theta23 [44.8499, 44.8589]; delta [np.float64(180.0)]; orderings ['IC24 NO']
+    vs DESI DR2 LCDM < 0.0642: fraction allowed 0
+    vs DESI DR2 w0waCDM < 0.163: fraction allowed 1
+    vs Planck 2018 LCDM < 0.12: fraction allowed 0
+  B (D4 = 0): cells 10665, components 1, area (r,t) 2.66625e-05, area (r,1/M) 2.8126e-05, r [-0.131862, -0.124212], t [0.325065, 0.334615]; fraction of #21 domain 1.7539e-07
+    Sigma m [0.158391, 0.159773] eV; m_beta [0.045857, 0.046521]; m_bb lower [0.011960, 0.018269], upper [0.045750, 0.046400]; theta23 [45.1380, 45.1524]; delta [np.float64(0.0)]; orderings ['IC24 NO']
+    vs DESI DR2 LCDM < 0.0642: fraction allowed 0
+    vs DESI DR2 w0waCDM < 0.163: fraction allowed 1
+    vs Planck 2018 LCDM < 0.12: fraction allowed 0
+
+=== (4) #21 search coverage ===
+  #21 grid nodes inside the island map box: 1 x 0; of them inside the D4 box: 0
+  nearest #21 node to the refined point: (-0.12, 0.3547), D4 18.03; #21 node steps: r 0.02, t 0.05067
+$PY -u calculations/flavor-sector-modifications/e2_survivor_check.py  47.39s user 0.45s system 25% cpu 3:09.36 total

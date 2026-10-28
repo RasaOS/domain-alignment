@@ -1,0 +1,55 @@
+# calculations run capture - topic: fq-variance-constant (measurement, set S6, Amendment A)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/measure.py S6
+
+==================== S6: c0 = 3.736192943192608 ====================
+  centre 0: 49231104 points with |x| <= 2048; count/(pi R^2) = 3.736197260 [3969s]
+  Gaussian coverage check (W = 30), centre-0 disk: 2593 grid centres, 0 failing, max |S - c0|/c0 = 4.75e-16 (ok); every point of the disk lies within 51.6 of a grid centre, so coverage = all blocks
+  block R   Meas0(B)        Pred0(B)        ratio
+      32   1.49440846   1.49401221   1.00027
+      64   1.47076012   1.47108899   0.99978
+     128   1.45498049   1.45485000   1.00009
+     256   1.50354378   1.50387468   0.99978
+     512   1.48200741   1.48217891   0.99988
+    1024   1.47809869   1.47831857   0.99985
+    2048   1.47784937   1.47808239   0.99984
+  C0(inf) = 1.48148567; Meas0(1024)/C0(inf) = 0.99771; Meas0(2048)/C0(inf) = 0.99755
+  Lemma 6.1 gamma=1.000000000 l=+2.494477: measured -1.077411e-01-1.077549e-01i, predicted -1.077480e-01-1.077480e-01i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  Lemma 6.1 gamma=1.039277729 l=-0.281160: measured +1.146196e-02+1.146337e-02i, predicted +1.146266e-02+1.146266e-02i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  Lemma 6.1 gamma=1.242658366 l=-0.200828: measured +6.261882e-03+6.262526e-03i, predicted +6.262204e-03+6.262204e-03i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  rho^(0) = 0.3838172640  [4161s]
+    hull centres done: 10/100 [6915s]
+    hull centres done: 20/100 [9921s]
+    hull centres done: 30/100 [13897s]
+    hull centres done: 40/100 [16846s]
+    hull centres done: 50/100 [18913s]
+    hull centres done: 60/100 [20470s]
+    hull centres done: 70/100 [21641s]
+    hull centres done: 80/100 [22529s]
+    hull centres done: 90/100 [23475s]
+    hull centres done: 100/100 [24400s]
+  Gaussian coverage check (W = 30) over 100 hull balls: 67300 grid centres, 0 failing, max |S - c0|/c0 = 1.90e-14 (ok); points covered 1230776732; coverage = all blocks
+  Newton window at (+31820.1, -38674.6): engine 370, Newton 370 ok
+  Newton window at (-94900.1, -21482.6): engine 370, Newton 370 ok
+  Newton window at (+6940.5, -42953.9): engine 380, Newton 380 ok
+  Newton window at (-11287.6, +40810.6): engine 371, Newton 371 ok
+  Newton window at (+34729.4, +47882.8): engine 370, Newton 370 ok
+  Newton windows (reported only): all match, 1861 points
+  completeness: PASS; f < 2.34e-09; blocks used up to r_f = 2.364e+04
+  block R   Meas_H(B)       group sd     Pred_H(B)       ratio
+      32   1.20493930   0.082402   1.21191294   0.99425
+      64   1.21090369   0.084509   1.21399379   0.99745
+     128   1.20610575   0.080925   1.21275574   0.99452
+     256   1.20606099   0.082721   1.21284983   0.99440
+     512   1.20909923   0.083381   1.21278679   0.99696
+    1024   1.20768250   0.082521   1.21279030   0.99579
+  theta_rms (OLS 64..1024) 0.4999; local [0.5035, 0.4978, 0.4999, 0.5015, 0.4993]; drift over last 3 = -0.0005 (ok)
+  theta_max(M=100) OLS 0.5256; local [0.532, 0.4876, 0.7363, 0.3288, 0.5426]; stable (+-0.10 of OLS, 64..1024): False
+  theta_max group slopes (M=10 each): mean 0.5377, sd 0.0293
+  K(R) = max_centres max_(16<=r<=R) |E|/r^(1/2): [5.1059, 5.5863, 5.5863, 5.8936, 5.8936, 5.8936] (diagnostic only)
+  used blocks: centre 0 [128.0, 256.0, 512.0, 1024.0, 2048.0], hull [128.0, 256.0, 512.0, 1024.0]
+  P1: centre-0 ratios [1.0001, 0.9998, 0.9999, 0.9999, 0.9998] in [0.90,1.10]: True; hull ratios [0.9945, 0.9944, 0.997, 0.9958] in [0.85,1.15]: True -> P1 HOLDS
+  Delta theta_max: theta_max not resolvable at this R (Z pre-check failed); no comparison
+  ratio C0/C_H (prediction side): 1.221518
+  wall 24777s

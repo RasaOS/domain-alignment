@@ -1,0 +1,42 @@
+# calculations run capture - topic: fq-variance-constant (Amendment C completeness controls)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/completeness_controls.py
+
+== (a) planted-error positive control, Z^2, W = 30, tolerance 1e-9 c0 ==
+  intact: |S - 1| = 0.00e+00
+  remove point at distance 0.4254 (~0): |S - 1| = 1.110e-03 (predicted shift 1.110e-03); DETECTED at c0 = 1; at c0 = 4 the tolerance is 4e-9: detected
+  remove point at distance 30.0013 (~30): |S - 1| = 4.800e-05 (predicted shift 4.800e-05); DETECTED at c0 = 1; at c0 = 4 the tolerance is 4e-9: detected
+  remove point at distance 60.0013 (~60): |S - 1| = 3.873e-09 (predicted shift 3.873e-09); DETECTED at c0 = 1; at c0 = 4 the tolerance is 4e-9: not detected
+  duplicate point at 0.4254 + remove its neighbour at 0.8724: |S - 1| = 2.246e-06; DETECTED (count unchanged; check (c) covers duplicates)
+  duplicate point at 30.0013 + remove its neighbour at 30.7028: |S - 1| = 6.630e-06; DETECTED (count unchanged; check (c) covers duplicates)
+
+== (b) float floor: np.sum vs math.fsum at one check centre per set ==
+  Z   : |np.sum - fsum| = 0.00e+00, |fsum - c0|/c0 = 0.00e+00; tolerance/floor = 1.0e+08 (want >= 1e3)
+  Zs  : |np.sum - fsum| = 0.00e+00, |fsum - c0|/c0 = 0.00e+00; tolerance/floor = 1.0e+08 (want >= 1e3)
+  R0  : |np.sum - fsum| = 0.00e+00, |fsum - c0|/c0 = 0.00e+00; tolerance/floor = 1.0e+08 (want >= 1e3)
+  R1  : |np.sum - fsum| = 4.44e-16, |fsum - c0|/c0 = 2.02e-14; tolerance/floor = 4.9e+04 (want >= 1e3)
+  S1  : |np.sum - fsum| = 0.00e+00, |fsum - c0|/c0 = 1.71e-15; tolerance/floor = 5.8e+05 (want >= 1e3)
+  S2  : |np.sum - fsum| = 0.00e+00, |fsum - c0|/c0 = 2.15e-16; tolerance/floor = 4.6e+06 (want >= 1e3)
+  S6  : |np.sum - fsum| = 0.00e+00, |fsum - c0|/c0 = 8.32e-16; tolerance/floor = 1.2e+06 (want >= 1e3)
+  S2g : |np.sum - fsum| = 1.78e-15, |fsum - c0|/c0 = 5.32e-15; tolerance/floor = 1.9e+05 (want >= 1e3)
+
+== (c) duplicates and minimum separation (3 windows of radius 200 per set) ==
+  Z   : 125629 pts, 0 pairs < 1e-6, min sep 1.0000; 125678 pts, 0 pairs < 1e-6, min sep 1.0000; 125667 pts, 0 pairs < 1e-6, min sep 1.0000  -> ok
+  Zs  : 125655 pts, 0 pairs < 1e-6, min sep 1.0000; 125654 pts, 0 pairs < 1e-6, min sep 1.0000; 125659 pts, 0 pairs < 1e-6, min sep 1.0000  -> ok
+  R0  : 376970 pts, 0 pairs < 1e-6, min sep 0.3244; 377004 pts, 0 pairs < 1e-6, min sep 0.3244; 376982 pts, 0 pairs < 1e-6, min sep 0.3244  -> ok
+  R1  : 468976 pts, 0 pairs < 1e-6, min sep 0.2536; 468982 pts, 0 pairs < 1e-6, min sep 0.2536; 468958 pts, 0 pairs < 1e-6, min sep 0.2536  -> ok
+  S1  : 521013 pts, 0 pairs < 1e-6, min sep 0.2408; 521042 pts, 0 pairs < 1e-6, min sep 0.2408; 521014 pts, 0 pairs < 1e-6, min sep 0.2408  -> ok
+  S2  : 518333 pts, 0 pairs < 1e-6, min sep 0.2508; 518349 pts, 0 pairs < 1e-6, min sep 0.2508; 518302 pts, 0 pairs < 1e-6, min sep 0.2508  -> ok
+  S6  : 469501 pts, 0 pairs < 1e-6, min sep 0.2535; 469519 pts, 0 pairs < 1e-6, min sep 0.2535; 469493 pts, 0 pairs < 1e-6, min sep 0.2535  -> ok
+  S2g : 1007299 pts, 0 pairs < 1e-6, min sep 0.2503; 1007320 pts, 0 pairs < 1e-6, min sep 0.2503; 1007323 pts, 0 pairs < 1e-6, min sep 0.2503  -> ok
+
+== (d) tail bound T = sum_{s != 0} |c_s| exp(-pi W^2 |s|^2), W = 30 ==
+  Z   : kappa 1.000000, log10 T = -1227.3 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -9.00
+  Zs  : kappa 1.000000, log10 T = -1227.3 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -9.00
+  R0  : kappa 1.000000, log10 T = -1227.3 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -8.52
+  R1  : kappa 1.000000, log10 T = -1227.4 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -8.43
+  S1  : kappa 1.000000, log10 T = -1227.3 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -8.38
+  S2  : kappa 1.000000, log10 T = -1227.4 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -8.38
+  S6  : kappa 1.000000, log10 T = -1227.4 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -8.43
+  S2g : kappa 1.392606, log10 T = -2381.3 (terms |s| <= 10; the rest are smaller by > e^-(pi W^2 (100 - kappa^2))) vs log10(tolerance) = -8.10

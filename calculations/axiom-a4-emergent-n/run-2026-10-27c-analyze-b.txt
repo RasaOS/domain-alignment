@@ -1,0 +1,178 @@
+# calculations run capture - topic: axiom-a4-emergent-n (item #18 post-processing, with A2-effect section)
+# date: 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | mpmath 1.4.1
+# cmd: python3 calculations/axiom-a4-emergent-n/analyze_dv.py calculations/axiom-a4-emergent-n/families-2026-10-27b.json calculations/axiom-a4-emergent-n/families-2026-10-27c.json
+
+
+# (d) tau conjecture on families-2026-10-27b.json: family == {even N <= 400 : tau(N) >= 9} (71 N)
+  P9iso|E|Zf|A6|Dv_sub: 71 N; in conjecture but not family []; in family but not conjecture []; d* == {N/2} at every N: True
+  P9ind|E|Zf|A6|Dv_sub: 71 N; in conjecture but not family []; in family but not conjecture []; d* == {N/2} at every N: True
+
+# (d) tau conjecture on families-2026-10-27c.json: family == {even N <= 400 : tau(N) >= 9} (71 N)
+  P9iso|E|Zf|A6|Dv_sub: 71 N; in conjecture but not family []; in family but not conjecture []; d* == {N/2} at every N: True
+  P9iso|E|Zf|A6|Dv_sub_A2: 71 N; in conjecture but not family []; in family but not conjecture []; d* == {N/2} at every N: True
+  P9ind|E|Zf|A6|Dv_sub: 71 N; in conjecture but not family []; in family but not conjecture []; d* == {N/2} at every N: True
+  P9ind|E|Zf|A6|Dv_sub_A2: 71 N; in conjecture but not family []; in family but not conjecture []; d* == {N/2} at every N: True
+
+# threshold tables below use families-2026-10-27c.json
+
+# Dv: reading | Dv_sub == Dv_eq | threshold law: N in family <=> N in no-rule family and m(N) >= t
+I      E Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      E Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      E Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      E Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+I      O Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 6, exceptions 0: []
+I      O Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      O Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      O Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+M      O Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 6, exceptions 0: []
+M      O Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      O Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      O Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+P9ind  E Zf A6  | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9ind  E Zf A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9ind  E Zh A6  | sub==eq True | subset of no-rule family True | best t = 9, exceptions 1: [225]
+P9ind  E Zh A6p | sub==eq True | subset of no-rule family True | best t = 8, exceptions 1: [12]
+P9ind  O Zf A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9ind  O Zf A6p | sub==eq True | subset of no-rule family True | best t = 8, exceptions 2: [10, 15]
+P9ind  O Zh A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9ind  O Zh A6p | sub==eq True | subset of no-rule family True | best t = 8, exceptions 2: [10, 15]
+P9iso  E Zf A6  | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9iso  E Zf A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9iso  E Zh A6  | sub==eq True | subset of no-rule family True | best t = 9, exceptions 1: [225]
+P9iso  E Zh A6p | sub==eq True | subset of no-rule family True | best t = 8, exceptions 0: []
+P9iso  O Zf A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9iso  O Zf A6p | sub==eq True | subset of no-rule family True | best t = 8, exceptions 0: []
+P9iso  O Zh A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9iso  O Zh A6p | sub==eq True | subset of no-rule family True | best t = 8, exceptions 0: []
+R4     E Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     E Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     E Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     E Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+R4     O Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 6, exceptions 0: []
+R4     O Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     O Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     O Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+S      E Zf A6  | sub==eq True | subset of no-rule family True | best t = 9, exceptions 3: [162, 306, 342]
+S      E Zf A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 3: [162, 306, 342]
+S      E Zh A6  | sub==eq True | subset of no-rule family True | best t = 9, exceptions 3: [162, 306, 342]
+S      E Zh A6p | sub==eq True | subset of no-rule family True | best t = 6, exceptions 4: [153, 171, 243, 333]
+S      O Zf A6  | sub==eq True | subset of no-rule family True | best t = 6, exceptions 0: []
+S      O Zf A6p | sub==eq True | subset of no-rule family True | best t = 1, exceptions 0: []
+S      O Zh A6  | sub==eq True | subset of no-rule family True | best t = 1, exceptions 0: []
+S      O Zh A6p | sub==eq True | subset of no-rule family True | best t = 1, exceptions 0: []
+  Dv: non-trivial readings (family not inside {9}): 24; exact threshold fits among them: 15 (t refitted per reading); trivial readings: 24
+
+# DvC: reading | DvC_sub == DvC_eq | threshold law: N in family <=> N in no-rule family and m(N) >= t
+I      E Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      E Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      E Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      E Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 2, exceptions 0: []
+I      O Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+I      O Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+I      O Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+I      O Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+M      E Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      E Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 2, exceptions 0: []
+M      O Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+M      O Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+M      O Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+M      O Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+P9ind  E Zf A6  | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9ind  E Zf A6p | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9ind  E Zh A6  | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9ind  E Zh A6p | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9ind  O Zf A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9ind  O Zf A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9ind  O Zh A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9ind  O Zh A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9iso  E Zf A6  | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9iso  E Zf A6p | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9iso  E Zh A6  | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9iso  E Zh A6p | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+P9iso  O Zf A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9iso  O Zf A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+P9iso  O Zh A6  | sub==eq True | subset of no-rule family True | best t = 10, exceptions 0: []
+P9iso  O Zh A6p | sub==eq True | subset of no-rule family True | best t = 9, exceptions 0: []
+R4     E Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     E Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     E Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     E Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 2, exceptions 0: []
+R4     O Zf A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+R4     O Zf A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+R4     O Zh A6  | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 1, exceptions 0: []
+R4     O Zh A6p | sub==eq True | subset of no-rule family True | TRIVIAL (family inside {9}) best t = 4, exceptions 0: []
+S      E Zf A6  | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+S      E Zf A6p | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+S      E Zh A6  | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+S      E Zh A6p | sub==eq True | subset of no-rule family True | best t = 3, exceptions 0: []
+S      O Zf A6  | sub==eq True | subset of no-rule family True | best t = 6, exceptions 9: [63, 117, 171, 189, 243, 279, 333, 351, 387]
+S      O Zf A6p | sub==eq True | subset of no-rule family True | best t = 6, exceptions 9: [63, 117, 171, 189, 243, 279, 333, 351, 387]
+S      O Zh A6  | sub==eq True | subset of no-rule family True | best t = 6, exceptions 9: [63, 117, 171, 189, 243, 279, 333, 351, 387]
+S      O Zh A6p | sub==eq True | subset of no-rule family True | best t = 6, exceptions 9: [63, 117, 171, 189, 243, 279, 333, 351, 387]
+  DvC: non-trivial readings (family not inside {9}): 24; exact threshold fits among them: 20 (t refitted per reading); trivial readings: 24
+
+# m(N) at selected N (E, O), real Dv basis: {12: (6, 10), 16: (5, 8), 18: (6, 10), 24: (8, 14), 36: (9, 16), 60: (12, 22), 120: (16, 30), 180: (18, 34), 240: (20, 38), 360: (24, 46)}
+
+# R3 sec 3.2/3.4 predictions (Div = none), only at N where the reading has an embedding
+  I      E Zf A6 : predicted at 1 N, mismatches 0 []
+  I      E Zf A6p: predicted at 1 N, mismatches 0 []
+  I      E Zh A6 : predicted at 1 N, mismatches 0 []
+  I      E Zh A6p: predicted at 1 N, mismatches 0 []
+  I      O Zf A6 : predicted at 1 N, mismatches 0 []
+  I      O Zf A6p: predicted at 1 N, mismatches 0 []
+  I      O Zh A6 : predicted at 1 N, mismatches 0 []
+  I      O Zh A6p: predicted at 1 N, mismatches 0 []
+  M      E Zf A6 : predicted at 1 N, mismatches 0 []
+  M      E Zf A6p: predicted at 1 N, mismatches 0 []
+  M      E Zh A6 : predicted at 1 N, mismatches 0 []
+  M      E Zh A6p: predicted at 1 N, mismatches 0 []
+  M      O Zf A6 : predicted at 1 N, mismatches 0 []
+  M      O Zf A6p: predicted at 1 N, mismatches 0 []
+  M      O Zh A6 : predicted at 1 N, mismatches 0 []
+  M      O Zh A6p: predicted at 1 N, mismatches 0 []
+  P9ind  E Zf A6 : predicted at 391 N, mismatches 0 []
+  P9ind  E Zf A6p: predicted at 391 N, mismatches 0 []
+  P9ind  E Zh A6 : no prediction given
+  P9ind  E Zh A6p: no prediction given
+  P9ind  O Zf A6 : no prediction given
+  P9ind  O Zf A6p: no prediction given
+  P9ind  O Zh A6 : no prediction given
+  P9ind  O Zh A6p: no prediction given
+  P9iso  E Zf A6 : predicted at 385 N, mismatches 0 []
+  P9iso  E Zf A6p: predicted at 385 N, mismatches 0 []
+  P9iso  E Zh A6 : predicted at 385 N, mismatches 0 []
+  P9iso  E Zh A6p: predicted at 385 N, mismatches 0 []
+  P9iso  O Zf A6 : predicted at 385 N, mismatches 0 []
+  P9iso  O Zf A6p: no prediction given
+  P9iso  O Zh A6 : predicted at 385 N, mismatches 0 []
+  P9iso  O Zh A6p: predicted at 385 N, mismatches 0 []
+  R4     E Zf A6 : predicted at 1 N, mismatches 0 []
+  R4     E Zf A6p: predicted at 1 N, mismatches 0 []
+  R4     E Zh A6 : predicted at 1 N, mismatches 0 []
+  R4     E Zh A6p: predicted at 1 N, mismatches 0 []
+  R4     O Zf A6 : predicted at 1 N, mismatches 0 []
+  R4     O Zf A6p: predicted at 1 N, mismatches 0 []
+  R4     O Zh A6 : predicted at 1 N, mismatches 0 []
+  R4     O Zh A6p: predicted at 1 N, mismatches 0 []
+  S      E Zf A6 : predicted at 44 N, mismatches 0 []
+  S      E Zf A6p: no prediction given
+  S      E Zh A6 : predicted at 44 N, mismatches 0 []
+  S      E Zh A6p: no prediction given
+  S      O Zf A6 : predicted at 44 N, mismatches 0 []
+  S      O Zf A6p: no prediction given
+  S      O Zh A6 : predicted at 44 N, mismatches 0 []
+  S      O Zh A6p: no prediction given
+  readings with a prediction: 37; matching at every embedded N: 37; of these, single-N checks (N = 9): 24, multi-N: 13
+
+# A2 (K PSD) effect per reading and kind (sub families)
+  Dv P9ind|E|Zh|A6p: entries removed 212; N leaving the family [40, 56, 70, 88, 104, 105, 110, 128, 130, 135, 136, 152, 154, 165, 170, 182, 184, 189, 190, 195, 230, 231, 232, 238, 248, 250, 255, 266, 273, 285, 286, 290, 296, 297, 310, 322, 328, 344, 345, 351, 357, 370, 374, 375, 376, 385, 399]; min (N, d*) before 12:[2, 5] after 12:[5]; unique d* after A2 at {12: 5, 24: 5, 30: 5, 42: 5, 54: 5, 66: 5}; d* at N=360 before==after True; N where 7 is removed [24, 30, 40, 42, 54, 56, 66, 70, 78, 88, 102, 104, 110, 114, 128, 130, 136, 138, 152, 154]
+  Dv P9iso|E|Zh|A6p: entries removed 211; N leaving the family [40, 56, 70, 88, 104, 105, 110, 128, 130, 135, 136, 152, 154, 165, 170, 182, 184, 189, 190, 195, 230, 231, 232, 238, 248, 250, 255, 266, 273, 285, 286, 290, 296, 297, 310, 322, 328, 344, 345, 351, 357, 370, 374, 375, 376, 385, 399]; min (N, d*) before 24:[2, 5, 7] after 24:[5]; unique d* after A2 at {24: 5, 30: 5, 42: 5, 54: 5, 66: 5}; d* at N=360 before==after True; N where 7 is removed [24, 30, 40, 42, 54, 56, 66, 70, 78, 88, 102, 104, 110, 114, 128, 130, 136, 138, 152, 154]
+  Dv S|E|Zh|A6p: entries removed 11; N leaving the family []; min (N, d*) before 18:[4, 8] after 18:[4]; unique d* after A2 at {162: 36, 18: 4, 189: 42, 261: 58, 297: 66, 306: 68, 342: 76, 387: 86, 54: 12, 63: 14, 99: 22}; d* at N=360 before==after True; N where 7 is removed []
+  readings x kinds changed by A2 (sub): 3

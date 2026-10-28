@@ -1,0 +1,26 @@
+# calculations run capture - topic: fq-variance-constant (Amendment D: centre-conditional hull prediction, before any S2g/R1 hull number)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/hull_delta.py
+
+==== Z: 31416 spectrum points to Gamma 100, 2749 radii (145 coherent, <= 20); C_H(Gamma) 0.45446557, tail 3.183e-03
+  R=   128: Pred_H^(x) 0.44302768; same-method Pred_H 0.45762531; committed Pred_H 0.45762531; delta -0.03190 (vs committed -0.03190); predicted ratio Meas_H/Pred_H = 0.96810; per-centre sd/Pred_H 0.722; sd of 100-mean 0.0859  [37s]
+  R=   256: Pred_H^(x) 0.44320093; same-method Pred_H 0.45766599; committed Pred_H 0.45766599; delta -0.03161 (vs committed -0.03161); predicted ratio Meas_H/Pred_H = 0.96839; per-centre sd/Pred_H 0.720; sd of 100-mean 0.0857  [37s]
+  R=   512: Pred_H^(x) 0.44310625; same-method Pred_H 0.45763792; committed Pred_H 0.45763792; delta -0.03175 (vs committed -0.03175); predicted ratio Meas_H/Pred_H = 0.96825; per-centre sd/Pred_H 0.721; sd of 100-mean 0.0858  [37s]
+  R=  1024: Pred_H^(x) 0.44312216; same-method Pred_H 0.45763854; committed Pred_H 0.45763854; delta -0.03172 (vs committed -0.03172); predicted ratio Meas_H/Pred_H = 0.96828; per-centre sd/Pred_H 0.721; sd of 100-mean 0.0858  [37s]
+==== Zs: 31416 spectrum points to Gamma 100, 2749 radii (145 coherent, <= 20); C_H(Gamma) 0.45446557, tail 3.183e-03
+  R=   128: Pred_H^(x) 0.43219962; same-method Pred_H 0.45762531; committed Pred_H 0.45762531; delta -0.05556 (vs committed -0.05556); predicted ratio Meas_H/Pred_H = 0.94444; per-centre sd/Pred_H 0.580; sd of 100-mean 0.0601  [35s]
+  R=   256: Pred_H^(x) 0.43224471; same-method Pred_H 0.45766599; committed Pred_H 0.45766599; delta -0.05555 (vs committed -0.05555); predicted ratio Meas_H/Pred_H = 0.94445; per-centre sd/Pred_H 0.581; sd of 100-mean 0.0602  [35s]
+  R=   512: Pred_H^(x) 0.43225827; same-method Pred_H 0.45763792; committed Pred_H 0.45763792; delta -0.05546 (vs committed -0.05546); predicted ratio Meas_H/Pred_H = 0.94454; per-centre sd/Pred_H 0.581; sd of 100-mean 0.0602  [35s]
+  R=  1024: Pred_H^(x) 0.43225127; same-method Pred_H 0.45763854; committed Pred_H 0.45763854; delta -0.05547 (vs committed -0.05547); predicted ratio Meas_H/Pred_H = 0.94453; per-centre sd/Pred_H 0.581; sd of 100-mean 0.0602  [35s]
+==== R0: 31416 spectrum points to Gamma 100, 2749 radii (145 coherent, <= 20); C_H(Gamma) 0.99653492, tail 9.542e-03
+  R=   128: Pred_H^(x) 0.99532867; same-method Pred_H 1.00600632; committed Pred_H 1.00600632; delta -0.01061 (vs committed -0.01061); predicted ratio Meas_H/Pred_H = 0.98939; per-centre sd/Pred_H 0.373; sd of 100-mean 0.0231  [135s]
+  R=   256: Pred_H^(x) 0.99523280; same-method Pred_H 1.00614119; committed Pred_H 1.00614119; delta -0.01084 (vs committed -0.01084); predicted ratio Meas_H/Pred_H = 0.98916; per-centre sd/Pred_H 0.373; sd of 100-mean 0.0231  [135s]
+  R=   512: Pred_H^(x) 0.99530929; same-method Pred_H 1.00604058; committed Pred_H 1.00604058; delta -0.01067 (vs committed -0.01067); predicted ratio Meas_H/Pred_H = 0.98933; per-centre sd/Pred_H 0.373; sd of 100-mean 0.0231  [135s]
+  R=  1024: Pred_H^(x) 0.99523271; same-method Pred_H 1.00604088; committed Pred_H 1.00604088; delta -0.01074 (vs committed -0.01074); predicted ratio Meas_H/Pred_H = 0.98926; per-centre sd/Pred_H 0.373; sd of 100-mean 0.0232  [135s]
+==== R1: 1847162 spectrum points to Gamma 100, 693797 radii (5448 coherent, <= 20); C_H(Gamma) 1.19986468, tail 1.189e-02
+  R=   128: Pred_H^(x) 1.20714129; same-method Pred_H 1.21176356; committed Pred_H 1.21176356; delta -0.00381 (vs committed -0.00381); predicted ratio Meas_H/Pred_H = 0.99619; per-centre sd/Pred_H 0.263; sd of 100-mean 0.0233  [864s]
+  R=   256: Pred_H^(x) 1.20700500; same-method Pred_H 1.21175137; committed Pred_H 1.21175137; delta -0.00392 (vs committed -0.00392); predicted ratio Meas_H/Pred_H = 0.99608; per-centre sd/Pred_H 0.262; sd of 100-mean 0.0229  [864s]
+  R=   512: Pred_H^(x) 1.20665677; same-method Pred_H 1.21173693; committed Pred_H 1.21173693; delta -0.00419 (vs committed -0.00419); predicted ratio Meas_H/Pred_H = 0.99581; per-centre sd/Pred_H 0.263; sd of 100-mean 0.0234  [864s]
+  R=  1024: Pred_H^(x) 1.20655840; same-method Pred_H 1.21170852; committed Pred_H 1.21170852; delta -0.00425 (vs committed -0.00425); predicted ratio Meas_H/Pred_H = 0.99575; per-centre sd/Pred_H 0.263; sd of 100-mean 0.0232  [864s]
+==== S1: 1487950 spectrum points to Gamma 100, 726578 radii (5693 coherent, <= 20); C_H(Gamma) 1.31421395, tail 1.320e-02

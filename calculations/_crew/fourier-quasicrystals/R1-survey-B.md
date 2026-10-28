@@ -1,0 +1,71 @@
+# saved verbatim by lead from board notes
+
+R1-survey-B PART 1/3 (my role cannot Write: hook refused files/R1-survey-B.md. Please have a writer save parts 1-3 verbatim as files/R1-survey-B.md.)
+
+# R1 Survey B - Fourier quasicrystals: frontier and open problems (literature-2, 2026-10-26)
+Marks: OPENED = page read via fetch tool (arXiv abs, ar5iv/arXiv HTML full text, PMC). The tool returns a model summary, so quoted wording is as returned: recheck against the PDF before canon. ABSTRACT = abstract page only. SEARCH-ONLY = not opened.
+Convention: f^(xi) = integral f(x) e^(-2 pi i x.xi) dx. Read aloud: f-hat of xi (Fourier transform of f at frequency xi) equals the integral of f of x times e to the minus two pi i x dot xi, dx.
+
+## 1 TL;DR
+1. Not answered in repo: zero hits for Fourier quasicrystal / crystalline measure / Poisson summation anywhere in content/ or calculations/.
+2. Outside: the frontier moved 2024-2026. Higher-dim unit-mass FQ exist (Alon-Kummer-Kurasov-Vinzant, Invent. Math. 239 (2025)). An UNREFEREED preprint (Wei, arXiv:2610.10652, v2 2026-10-25) claims the full classification of integer-mass FQ in R^d as sections of Lee-Yang cycles, answering AKKV Q1, Q2, Q4. Q5 stays open.
+3. Closed 2026 (claimed): Meyer conjecture that crystalline measures are almost periodic is FALSE (Mazac-Richard-Strungaru arXiv:2605.23884, ABSTRACT).
+4. Still open, ranked in 5b: AKKV Q5; verification of Wei; sharp FQ Gauss-circle exponent; signed-measure Lagarias/Lev-Reti question in d>=2; uniqueness-pair threshold; Meyer model-set question; Dyson zeta route (least tractable).
+5. Verdict: NOT DONE in repo; PARTLY known outside, moving fast.
+
+## 2 Inside the repo
+- calculations/README.md:117 divisor-window-diffraction/: square-free (BMP) cut-and-project diffraction is pure point on a DENSE set of rationals, not D360; gates density 0.6079266 = 6/pi^2, A(1/2) = -0.2026398 = -2/pi^2. This is DIFFRACTION (gamma-hat), not the FQ question (mu-hat of the point measure itself).
+- calculations/README.md:116 window-amplitude-law/: Fibonacci model set, I(k) = dens^2 |W^(k_perp)|^2, corr 1.00000.
+- calculations/README.md:128 fourier-module-selection/ (run-2026-07-27.txt:28, Hof 1995 formula): bright peaks are Z[phi] units.
+- calculations/README.md:126,127,129 (crystallographic-restriction-quasicrystal, six-d-embedding-icosahedral, quasicrystal-recovery-and-contact): icosahedral cut-and-project; crystallographic-restriction-quasicrystal/README.md:102 raises lattice vs Delone.
+- content/vocabulary.md:302-303: only quasicrystal rows (Quasicrystal golden chamber; Post-Icosahedron harmonics = Quasicrystalline / aperiodic order). vocabulary.md:94 Alignment Formula = Fourier decomposition (divisor-restricted).
+- content/EQUATIONS.md: no FQ rows (only :317, the gravitational Poisson equation, unrelated).
+- SOURCES.md:552-571: quasicrystal-golden-2026-07-06 is a device protocol, not FQ math.
+Verdict: not done; the validated model-set diffraction code is reusable ground truth.
+
+R1-survey-B PART 2/3
+
+## 3 Outside the repo
+Definitions: crystalline measure (Meyer, PNAS 113(12) 3152-3158, 2016, OPENED https://pmc.ncbi.nlm.nih.gov/articles/PMC4812708/) = purely atomic tempered measure, locally finite support, FT also purely atomic on a locally finite set. FQ (Olevskii-Ulanovskii, C. R. Math. 358 (2020) 1207-1211, OPENED https://ar5iv.labs.arxiv.org/html/2009.12810) = crystalline with |mu| and |mu^| also tempered. FQ-set (AKKV Def 1.1, OPENED https://arxiv.org/html/2407.11184v1): sum_{x in Lambda} f^(x) = sum_{xi in Lambda prime} c_xi f(xi) for all Schwartz f, with |Lambda cap B_R| + sum_{xi in B_R} |c_xi| <= C R^m. Read aloud: the sum over x in Lambda of f-hat of x equals the sum over xi in Lambda-prime of c-sub-xi times f of xi; the count of Lambda in the ball of radius R plus the total |c| there is at most C times R to the m. Uniformly discrete: inf over distinct points of |lambda - lambda prime| > 0. Poisson: (sum_n delta_n)^ = sum_n delta_n.
+
+Higher dimensions and signed masses:
+- Lev-Olevskii, Invent. Math. 2015, arXiv:1312.6884 (OPENED ar5iv). Thm1 (R, any complex measure, support and spectrum uniformly discrete): support in finitely many translates of one lattice. Thm2: same in R^n, n>1, for POSITIVE measures. Thm3: then mu = sum_{j=1}^N P_j sum_{lambda in L+theta_j} delta_lambda (read: mu equals the sum over j of P-sub-j, a trigonometric polynomial, times the Dirac comb on the lattice L shifted by theta-sub-j). Stated open: we leave open the problem whether Theorem 2 holds for non-positive measures; also Lagarias Problem 4.1(b), removing uniformity.
+- Lev-Olevskii, Adv. Math. 315 (2017) 1-26, arXiv:1512.08735 (ABSTRACT): positive-definite, uniformly discrete support plus discrete closed spectrum gives a generalized Dirac comb; Hof quasicrystals with uniformly discrete diffraction spectra have periodic diffraction.
+- Lev-Olevskii, Rev. Mat. Iberoam. 32 (2016), arXiv:1501.00085 (OPENED): a signed measure with discrete (not uniformly) support and spectrum, meeting every arithmetic progression finitely.
+- Kolountzakis, JFAA 2016, arXiv:1502.06283 (OPENED): discrete Fourier pair not in finitely many APs. (arXiv:1502.06806 is an unrelated withdrawn paper: do not cite.)
+- Favorov, Proc. AMS 144(8) 2016, arXiv:1503.00172 (OPENED ar5iv; AMS page 403): states the Lagarias conjecture (complex measure on R^p, both supports uniformly discrete, implies support in finitely many shifts of ONE full-rank lattice) and gives an R^2 signed counterexample, a union of incommensurable lattice pairs (restated in arXiv:2203.06733, OPENED).
+- Favorov arXiv:2106.07073 (OPENED): yes, finitely many translated lattices, if c <= |coefficients| <= C. Favorov arXiv:2203.06733 (OPENED): representation for spectrum of bounded density.
+- Lev-Reti arXiv:2101.04092 (OPENED). R case: alpha = sum c(tau,omega,l,p) sum_{lambda in L} lambda^l e^(2 pi i lambda omega) delta^(p)_{lambda+tau}, finitely many terms (read: alpha is a finite sum of coefficients times lattice sums of lambda to the l, times a modulation e to the 2 pi i lambda omega, times the p-th derivative of delta at lambda plus tau). STATED OPEN: Lambda, S uniformly discrete in R^d, d>1, mu a measure with supp mu = Lambda and supp mu^ = S: does Lambda lie in finitely many lattice translates? Open for signed measures; extended search 2026-10-26 found no resolution.
+- AKKV, Invent. Math. 239 (2025) 321-376, arXiv:2407.11184 (OPENED). Thm2.3: strict Lee-Yang variety X plus L in R^{n x d} with positive d x d minors gives a Delone FQ in R^d with spectrum {L^t k : k in Z^n, var(k) < d} (I did not read the definition of var). Thm2.5: dim_Q = infinity. Thm2.6: Bohr almost periodic. Thm2.7: genuinely d-dimensional. Thm2.9: stealthy hyperuniform, diffraction gamma^ = sum |c_xi|^2 delta_xi. Open Qs section 2.4: (1) all Delone FQ by this construction? (2) X Lee-Yang but X(T) not smooth, still FQ? (3) every FQ by a modification? (4) all FQ = common zeros of real-rooted trig systems? (5) every real-rooted trig system zero set = Lambda(X,L)?
+- Lawton-Tsikh, J. Geom. Anal. 2025, arXiv:2403.08659 (OPENED): generic real-rooted trigonometric maps have FQ divisors; open (credited to the Olevskii-Ulanovskii n=1 result): all positive-integer FQ on R^n as such divisors.
+- Wei arXiv:2610.10652 (OPENED HTML; v1 2026-10-07, v2 2026-10-25, 68pp, UNREFEREED). Thm A: integer-mass FQ with Delone support iff section of an effective Lee-Yang cycle (positive maximal minors). Thm B: all integer-mass FQ; support = common zeros of finitely many real trig polynomials. Answers AKKV Q1, Q2, Q4; Q5 open.
+- Alon-Kummer arXiv:2507.16029 (ABSTRACT): periodic hypersurfaces with lighthouse measures come from Lee-Yang. Edwin-Lin arXiv:2412.05485 (ABSTRACT): FQ lattice-point error O(r^theta), (d-1)/2 < theta < d-1. Favorov-Deger arXiv:2605.10766 (ABSTRACT): strip versions.
+1D (Survey A covers detail): Kurasov-Sarnak arXiv:2004.05678 (OPENED): zeros of P(b_1^-s,...,b_n^-s), P stable, give a positive FQ. They state they answer Meyer 2016 (positive non-Dirac-comb), Lev-Olevskii 2017 Q11.2 (positive, meets every AP finitely = positive case of Lagarias 4.1(b)), Delone support with non-Delone spectrum, Lagarias 4.4. Example as returned: P(z1,z2) = 1 - z1/3 + z2^2/3 - z1 z2^2 (RECHECK vs PDF). OU 2020: unit-mass FQ = real simple zeros of an exponential polynomial sum b_k e^(i gamma_k x). Alon-Cohen-Vinzant arXiv:2303.03201 (ABSTRACT): every real-rooted exponential polynomial restricts from Lee-Yang, so KS gives all N-valued FQ on R. Goncalves-Vedana arXiv:2504.02741 (ABSTRACT): complete classification of 1D summation formulas under decay (covers Selberg trace formula). Vedana arXiv:2608.10121 (ABSTRACT): strip version, covers Guinand-Weil for the whole Selberg class.
+
+R1-survey-B PART 3/3
+
+Connections:
+- Zeta: Dyson, Birds and Frogs, Notices AMS 56(2) 2009 212-233. Primary SEARCH-ONLY (AMS 403); passage read on a secondary page (OPENED https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/dyson-quasicrystal.htm): If the Riemann hypothesis is true, then the zeros of the zeta-function form a one-dimensional quasi-crystal; his program: classify all, then find zeta. Meyer PNAS 2016 (OPENED): explicit-formula measures are NOT crystalline (integral term; they need exponentially decaying test functions). Guinand 1959 as Meyer states it: sigma = -2 delta_0 prime + sum_{n>=1} r_3(n) n^(-1/2) (delta_n - delta_{-n}), with sigma^ = -i sigma (read: sigma equals minus two times the derivative of delta at zero, plus the sum over n of r-three of n, the number of ways to write n as a sum of three squares, times n to the minus one half, times delta at n minus delta at minus n; sigma-hat equals minus i sigma). Not crystalline (the delta-prime term); Meyer builds crystalline measures from Guinand-type formulas. No source read links FQ to Hilbert-Polya beyond Dyson.
+- Model sets: Meyer 2016 lists as open whether crystalline measures can be supported by model sets (status NOT verified by me).
+- Bohr almost periodicity: KS and AKKV sets are Bohr almost periodic; Favorov arXiv:2311.02728 (OPENED) on almost periodic sets and Dirichlet-series zeros; MRS 2026 (above).
+- Diffraction: Baake-Grimm, Aperiodic Order Vol 1 (CUP 2013) SEARCH-ONLY; Hof 1995 SEARCH-ONLY; arXiv:1311.4373 NOT READ (PDF did not parse); Lagarias 2000, CRM Monogr. 13, 61-93, SEARCH-ONLY (his Problems 4.1(b) and 4.4 known only via LO and KS).
+- Interpolation: Radchenko-Viazovska, Publ. IHES, arXiv:1701.00265 (ABSTRACT): Schwartz f determined by f and f^ on {0, +-sqrt(n)} via weakly holomorphic modular forms (even/odd detail not read). CKMRV arXiv:1902.05438 (ABSTRACT): radial interpolation; E8 and Leech universally optimal. Kulikov-Nazarov-Sodin, JMPAG 21(1) 2025 84-130, arXiv:2306.14013 (ABSTRACT): near-matching uniqueness and non-uniqueness conditions; uniqueness upgrades to interpolation giving an abundance of discrete measures with discrete FT. Ramos-Sousa SEARCH-ONLY.
+
+## 4 Standard counterparts
+Every term in the ask is already mainstream. vocabulary.md maps only quasicrystal = aperiodic order (:303) and Fourier decomposition (:94). It lacks crystalline measure/FQ, Poisson/Dirac comb, uniformly discrete/Delone/Meyer set, spectrum-as-supp-mu^ (row :158 uses operator spectrum, a different sense), model set, diffraction, Bohr almost periodic, Lee-Yang/stable polynomial, uniqueness pair, explicit formula. Proposal (not added): rows only where Chazz names an Alignment term. Candidate: golden phi-orbit context = Bragg module Z[phi] of a Fibonacci model set (DIFFRACTION, not an FQ spectrum). The key trap for the calculator: FQ (mu^ atomic) is not model-set diffraction (gamma^ atomic).
+
+## 5a Ground truth for the calculator
+(1) Poisson with a Gaussian: sum f^(n) = sum f(n). (2) LO generalized Dirac comb form. (3) KS lasso FQ: zeros of F(i gamma); check sum f^(gamma) against the stated spectral sum (recheck coefficients first). (4) OU: support = real simple zeros of an exponential polynomial. (5) AKKV: gamma^ = sum |c|^2 delta; stealthy hyperuniform number variance. (6) Edwin-Lin: (d-1)/2 < theta < d-1. (7) Guinand: sigma^ = -i sigma, a check of normalization conventions. (8) Radchenko-Viazovska reconstruction of a Gaussian (basis from the paper; not transcribed). (9) In-repo: 6/pi^2 = 0.6079266, -2/pi^2 = -0.2026398 (divisor-window-diffraction/run-2026-07-30.txt); Fibonacci I = dens^2 |W^(k_perp)|^2, corr 1.00000. These are diffraction truths, not FQ truths.
+
+## 5b Open problems, ranked by tractability (computation + proof; my judgment)
+1. AKKV Q5 (every real-rooted trig system zero set = Lambda(X,L)?): open per Wei; algebraic, d=2 instances computable.
+2. Independent check of Wei Thms A/B: claimed and unrefereed; numerically testable on AKKV and Lawton-Tsikh examples.
+3. Sharp FQ Gauss-circle exponent (Edwin-Lin 2024): very computable on KS/AKKV sets.
+4. Signed d>=2 Lagarias / Lev-Reti / Favorov Problem 2 (several lattices allowed): open; proved under coefficient bounds; proof-hard, computation only as a counterexample search.
+5. KNS uniqueness/non-uniqueness gap: needs the full paper first.
+6. Meyer: crystalline measures on model sets?: status unverified; ties to repo model-set code.
+7. Dyson classification / zeta: least tractable; 1D integer-mass class now classified (KS+OU+ACV) and shows where the zeros are not.
+Closed, not targets: Meyer positive non-comb (KS); Lagarias 4.1(b) both signs (LO 2016, KS); Lagarias 4.4 (KS); single-lattice Lagarias in R^2 (false, Favorov); Meyer almost-periodicity (MRS 2026, claimed); 1D integer-mass classification (OU + ACV).
+
+## 6 Only Chazz can settle
+(1) Pure math, or framework-tied? If the latter, the projector-context rule needs the context named: is the FQ spectrum module L^t Z^n the context own cycle? That is a theory call. (2) Treat unrefereed Wei 2026 as settled, or verify first? (3) Which single target (rows 1-7); tractability favors 1 or 3. (4) Where third-party papers get recorded (SOURCES.md is first-party). (5) Whether any FQ notion gets an Alignment-term vocabulary row.

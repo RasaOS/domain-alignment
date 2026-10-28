@@ -1,0 +1,86 @@
+# calculations run capture - topic: crystal-stiffness-split
+# 2026-10-27T05:11:20Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ c01c526
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1 / sympy 1.12 / mpmath 1.3.0
+# cmd: /opt/homebrew/bin/python3.11 crystal_stiffness_split.py  (from calculations/crystal-stiffness-split/)
+
+== S0a: reproduce crystal-graviton-mass GWTC-3 v3 mu_max ==
+   mu_max(2.42e-23 eV) = 3.6213e+10 Pa  (crystal-graviton-mass: 3.6213e+10)
+[PASS] S0a matches to 5 s.f.
+
+== S0b: closed form for mu = rho_c c^2 (sympy) ==
+   (m_g c^2)^2 - 6 hbar^2 H^2 = 0
+[PASS] S0b-i m_g c^2 = sqrt(6) hbar H exactly
+   numeric 3.521686916166e-33 eV | closed 3.521686916166e-33 eV | rel +0.00e+00
+[PASS] S0b-ii numeric pipeline matches closed form
+
+== S0c: 400-digit Christoffel solver vs closed form ==
+   steel-like K=1.6e11, mu=7.93e10, rho=7850: rel err c_T^2 0.0, c_L^2 2.13e-401; |k.e| = 0.0, 5.33e-402, -1.07e-401 (+1)
+[PASS] S0c-i eigenvalues = (K+4mu/3)/rho, mu/rho (x2); helicity 0 + 2 transverse
+   K=K_P, mu=6.31e7, rho=rho_P: rel err c_T^2 5.2e-296, c_L^2 1.17e-400; |k.e| = 1.07e-401, 1.87e-401, -4.27e-401 (+1)
+[PASS] S0c-ii same at K/mu ~ 1e106
+
+== S0d: float64 control (expected to lose the transverse mode) ==
+   float64 eigenvalues -4.712e+96, 5.468e+97, 4.633e+113  (exact transverse = 6.310e+07)
+   transverse recovered: False  (control; not a gate)
+
+== S1 (a): mu = rho_c c^2 ==
+   H0 = 67.4 km/s/Mpc (Planck 2018 VI): rho_c = 8.5329e-27 kg/m^3, mu_c = 7.6689e-10 Pa
+      m_g = 3.5217e-33 eV, m_g c^2/(hbar H0) = 2.449490, lambda_bar = 5.6032e+25 m, lambda_bar/(c/H0) = 0.408248
+      m_g^2 c^4/(hbar H_Lambda)^2 = 8.7630  (Higuchi: >= 2 on exact de Sitter; indicative)
+      vs GWTC-3 v3 propagation (90%)   : m_g/bound = 1.4552e-10 (log10 -9.84), mu_c/mu_max = 2.1177e-20 -> SURVIVES
+      vs Bernus 2020 Yukawa (99.7%)    : m_g/bound = 9.7284e-11 (log10 -10.01), mu_c/mu_max = 9.4642e-21 -> SURVIVES
+      vs Mariani 2023 Yukawa (99.7%)   : m_g/bound = 3.4868e-09 (log10 -8.46), mu_c/mu_max = 1.2158e-17 -> SURVIVES
+   H0 = 73.04 km/s/Mpc (Riess 2022 SH0ES): rho_c = 1.0021e-26 kg/m^3, mu_c = 9.0061e-10 Pa
+      m_g = 3.8164e-33 eV, m_g c^2/(hbar H0) = 2.449490, lambda_bar = 5.1705e+25 m, lambda_bar/(c/H0) = 0.408248
+      m_g^2 c^4/(hbar H_Lambda)^2 = 8.7630  (Higuchi: >= 2 on exact de Sitter; indicative)
+      vs GWTC-3 v3 propagation (90%)   : m_g/bound = 1.5770e-10 (log10 -9.80), mu_c/mu_max = 2.4870e-20 -> SURVIVES
+      vs Bernus 2020 Yukawa (99.7%)    : m_g/bound = 1.0542e-10 (log10 -9.98), mu_c/mu_max = 1.1114e-20 -> SURVIVES
+      vs Mariani 2023 Yukawa (99.7%)   : m_g/bound = 3.7786e-09 (log10 -8.42), mu_c/mu_max = 1.4278e-17 -> SURVIVES
+
+== S2 (b): K = K_P, shear-soft ==
+   K_P = 4.6329e+113 Pa, rho_P = 5.1548e+96 kg/m^3, 2/sqrt3 = 1.1547005384
+   inertia rho_P = K_P/c^2 = 5.1548e+96 kg/m^3
+      mu_max GWTC-3 v3 propagation (90%)     mu = 3.6213e+10 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 1.0, c_L/c - 1 = 5.21094e-104  [(2/3) mu/K_P = 5.21094e-104]
+         c_T/c = 2.79579e-52, c_T = 8.38155e-44 m/s
+         c_L/c_T = 3.57681e+51 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 3.90821e-104
+      mu_max Bernus 2020 Yukawa (99.7%)      mu = 8.1031e+10 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 1.0, c_L/c - 1 = 1.16601e-103  [(2/3) mu/K_P = 1.16601e-103]
+         c_T/c = 4.18213e-52, c_T = 1.25377e-43 m/s
+         c_L/c_T = 2.39113e+51 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 8.74509e-104
+      mu_max Mariani 2023 Yukawa (99.7%)     mu = 6.3078e+07 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 1.0, c_L/c - 1 = 9.07671e-107  [(2/3) mu/K_P = 9.07671e-107]
+         c_T/c = 1.16684e-53, c_T = 3.49809e-45 m/s
+         c_L/c_T = 8.57018e+52 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 6.80753e-107
+      mu_c (H0=67.4)                         mu = 7.6689e-10 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 1.0, c_L/c - 1 = 1.10354e-123  [(2/3) mu/K_P = 1.10354e-123]
+         c_T/c = 4.06855e-62, c_T = 1.21972e-53 m/s
+         c_L/c_T = 2.45788e+61 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 8.27653e-124
+   inertia rho_c (secondary) = 8.532855163739318e-27 kg/m^3
+      mu_max GWTC-3 v3 propagation (90%)     mu = 3.6213e+10 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 2.45788051176e+61, c_L/c - 1 = 2.45788e+61  [(2/3) mu/K_P = 5.21094e-104]
+         c_T/c = 6.87171e+9, c_T = 2.06009e+18 m/s
+         c_L/c_T = 3.57681e+51 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 3.90821e-104
+      mu_max Bernus 2020 Yukawa (99.7%)      mu = 8.1031e+10 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 2.45788051176e+61, c_L/c - 1 = 2.45788e+61  [(2/3) mu/K_P = 1.16601e-103]
+         c_T/c = 1.02792e+10, c_T = 3.08162e+18 m/s
+         c_L/c_T = 2.39113e+51 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 8.74509e-104
+      mu_max Mariani 2023 Yukawa (99.7%)     mu = 6.3078e+07 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 2.45788051176e+61, c_L/c - 1 = 2.45788e+61  [(2/3) mu/K_P = 9.07671e-107]
+         c_T/c = 2.86794e+8, c_T = 8.59788e+16 m/s
+         c_L/c_T = 8.57018e+52 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 6.80753e-107
+      mu_c (H0=67.4)                         mu = 7.6689e-10 Pa
+         modes: 3; helicities (slow->fast) ['+-1', '+-1', '0']; c_T1 = c_T2: True
+         c_L/c = 2.45788051176e+61, c_L/c - 1 = 2.45788e+61  [(2/3) mu/K_P = 1.10354e-123]
+         c_T/c = 1.0, c_T = 2.99792e+8 m/s
+         c_L/c_T = 2.45788e+61 (> 2/sqrt3: True), nu = 0.5, 1/2 - nu = 8.27653e-124
+
+All S0 gates passed.
+# exit 0

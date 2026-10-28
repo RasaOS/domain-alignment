@@ -1,0 +1,52 @@
+# calculations run capture - topic: crystal-substrate-modes (Q-B addendum, item #12)
+# 2026-10-27T05:13:24Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ 65229f2
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1 / sympy 1.12
+# cmd: python3.11 kerr_river_twist.py  (from calculations/crystal-substrate-modes/; rng seed 20261027)
+
+grad r (implicit): [r**3*x*(a**2 + r**2)/(r**4*(x**2 + y**2) + z**2*(a**2 + r**2)**2), r**3*y*(a**2 + r**2)/(r**4*(x**2 + y**2) + z**2*(a**2 + r**2)**2), r*z*(a**2 + r**2)**2/(r**4*(x**2 + y**2) + z**2*(a**2 + r**2)**2)]
+[PASS] pre: implicit grad r matches central differences of explicit r(x,y,z)  max diff=1.9e-09
+
+== T1: velocity is a gradient ==
+   on-surface symbolic residuals: grad [0, 0, 0], curl [0, 0, 0];  numeric max rel (20 points) = 4.6e-16
+[PASS] T1a beta_i = -d psi/dx^i with d psi/dr = beta (eq 76), on the spheroid surface
+[PASS] T1b flat-background curl of beta is 0
+
+== T0: eq-36 vierbein metric = Doran metric ==
+[PASS] T0 vierbein metric pulled back to (t, r, theta, phi) equals the Doran metric  max diff=5.68e-14
+
+== T2: tetrad connection vs -d omega / dx ==
+[PASS] T2-pre tetrad connection antisymmetric in (k, m) (metric compatibility)  max=8.9e-16
+   max rel |Gamma_kmn - sign*(-d omega_km/dx^n)| over 12 points, by convention (eps_0123 sign, overall sign, derivative):
+     eps_0123=+1 sign=+1 d/dx^n along coord : 1.146e-15
+     eps_0123=-1 sign=+1 d/dx^n along coord : 4.841e-01
+     eps_0123=+1 sign=+1 d/dx^n along tetrad: 6.181e-01
+     eps_0123=-1 sign=+1 d/dx^n along tetrad: 6.181e-01
+     eps_0123=+1 sign=-1 d/dx^n along coord : 2.000e+00
+     eps_0123=-1 sign=-1 d/dx^n along coord : 2.000e+00
+     eps_0123=+1 sign=-1 d/dx^n along tetrad: 2.005e+00
+     eps_0123=-1 sign=-1 d/dx^n along tetrad: 2.005e+00
+[PASS] T2 eq 71-73 reproduced in at least one convention  matching conventions=[(1, 1, 'coord')]
+
+== T3: zeta far field ==
+   zeta(r) series = 15*sqrt(2)*sqrt(M_p)*a_p**5/(44*r_p**(11/2)) - 3*sqrt(2)*sqrt(M_p)*a_p**3/(7*r_p**(7/2)) + 2*sqrt(2)*sqrt(M_p)*a_p/(3*r_p**(3/2))
+[PASS] T3a leading term zeta ~ (2/3) a sqrt(2M) r^(-3/2)  lead coeff=2*sqrt(2)*sqrt(M_p)*a_p/3
+   r/M     zeta(quad)            series              (2/3)a sqrt(2M) r^-1.5   (M = 1, a = 0.7)
+        10  2.080448256005081e-02  2.080448362960385e-02  2.086996778999804e-02
+        30  4.015022032853573e-03  4.015022033137017e-03  4.016427173844729e-03
+       100  6.599455409783396e-04  6.599455409783736e-04  6.599663291074443e-04
+      1000  2.086996121596074e-05  2.086996121596074e-05  2.086996778999804e-05
+[PASS] T3b series matches quadrature of eq 73 at r >= 100 M (rel < 1e-9)
+
+== T4: I1 vs I2 ==
+   flat-background (1/2) curl v = 0 (T1b)  ->  I2: w - (1/2)curl v = w  ->  I1 and I2 coincide, w = zeta z-hat
+[PASS] T4 zeta != (1/2) curl v (= 0) at every sampled point with a != 0 (zeta > 0 there)
+
+== T5 (exploratory): steady micropolar spin balance, l = 0, w = zeta z-hat, flat derivatives ==
+   column-normalised singular values: [1.777 0.791 0.459 0.079]
+   least-singular direction (rho j, gamma_v, alpha_v+beta_v, kappa_v) [normalised columns]: [-0.7957 -0.5212 -0.0294  0.3072]
+   [INFO] T5: smallest singular value 7.926e-02; null space trivial: only all-zero coefficients
+   [INFO] laplacian of zeta at 3 points: ['-1.295e-02', '9.737e-04', '-7.171e-04']
+
+NOT RUN: H-L eq 77-79 frame dragging from gradients of omega (equation text not sourced).
+
+SUMMARY: all gates pass

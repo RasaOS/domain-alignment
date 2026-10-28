@@ -1,0 +1,69 @@
+# calculations run capture - topic: flavor-emergence-baseline (fix-forward, item #9)
+# date: 2026-10-24 | corpus: v0.27.1 | session branch: crew/flavor-fit-emergence-of-b5a3
+# python 3.13.7 | numpy 2.5.4 | scipy 1.18.1
+# cmd: python3 calculations/flavor-emergence-baseline/fixforward.py   (python3 = crew venv, files/venv)
+
+# flavor-emergence-baseline: fix-forward (item #9, adversary objections 1-5)
+
+V  GROUND TRUTH
+  [PASS] V1 imported emergence_baseline: all its checks pass again  (20 PASS, 0 FAIL)
+  [PASS] V2 mass ratios invariant under q -> q + (k,k,k), k in -3..3 (3 sectors, 2 alphas, chosen + 50 random q)  (max rel dev 5.6e-16)
+  [PASS] V3 vectorized angle extractor == em.mixing_angles_from_U (1000 random unitaries + captured U_PMNS)  (1.3e-15, 0.0e+00)
+  [PASS] V6 fast gen-vector builder == eb.build(third, signs) gen_vecs  (0.0e+00)
+  [PASS] V4 vectorized scan reproduces baseline L3 (chosen 3834.32, fraction 0.5587, best (18,8) 1883.89)  (3834.32, 0.5587, (18, 8) 1883.89)
+  [PASS] V5 code-score decomposition (u + d + e + CKM + perm-min PMNS) re-adds to captured 11.8969  (11.896897 = u 0.2642 + d 0.2603 + e 0.0647 + CKM 0.0425 + PMNS 11.2652)
+
+T  TALLY (objection 1)
+  shift classes in {0..8}^3: 217 of 729 (= 9^3 - 8^3, reps with min q = 0)
+  paper (alpha=3) u: distinct (m1/m3, m2/m3) pairs over 729 triples 217, over 217 classes 217
+  paper (alpha=3) d: distinct (m1/m3, m2/m3) pairs over 729 triples 217, over 217 classes 217
+  paper (alpha=3) e: distinct (m1/m3, m2/m3) pairs over 729 triples 217, over 217 classes 217
+  current (alpha=1/Var log lam) u: distinct (m1/m3, m2/m3) pairs over 729 triples 217, over 217 classes 217
+  current (alpha=1/Var log lam) d: distinct (m1/m3, m2/m3) pairs over 729 triples 217, over 217 classes 217
+  current (alpha=1/Var log lam) e: distinct (m1/m3, m2/m3) pairs over 729 triples 217, over 217 classes 217
+  independent charge parameters: 2 per sector (differences), 6 for u,d,e; q_nu inert (baseline stage D)
+  honest L1 recount (paper alpha=3, M_Z), ties at relative tolerance 1e-9:
+    u: chosen chi2 334.81; at least as good: 23/729 triples, 5/217 classes; class-grid best 209.511
+    d: chosen chi2 2.6293; at least as good: 4/729 triples, 1/217 classes; class-grid best 2.6293
+    e: chosen chi2 381597; at least as good: 5/729 triples, 1/217 classes; class-grid best 381597
+
+C  TUNING UNDER THE AUTHOR'S OWN OBJECTIVE (em.chi2: code TARGETS, sigma_log 0.3, sigma 0.2 rad); rule: best 5%
+  L1c paper (alpha=3): charges by shift class (217 per sector)
+     u: chosen q=(4, 8, 0) code chi2 0.264244; rank 1/217; fraction at least as good 0.004608 (1/217); class best q=(4, 8, 0) 0.264244; median 50.8939 -> SELECTED
+     d: chosen q=(5, 5, 0) code chi2 0.260257; rank 1/217; fraction at least as good 0.004608 (1/217); class best q=(5, 5, 0) 0.260257; median 58.9573 -> SELECTED
+     e: chosen q=(4, 0, 3) code chi2 0.0647088; rank 1/217; fraction at least as good 0.004608 (1/217); class best q=(4, 0, 3) 0.0647088; median 54.9445 -> SELECTED
+  L1c current (alpha=1/Var log lam): charges by shift class (217 per sector)
+     u: chosen q=(4, 8, 0) code chi2 1566.14; rank 110/217; fraction at least as good 0.5069 (110/217); class best q=(8, 0, 0) 524.968; median 1564.79 -> not selected
+     d: chosen q=(5, 5, 0) code chi2 1540.95; rank 61/217; fraction at least as good 0.2811 (61/217); class best q=(8, 0, 0) 800.433; median 2006.57 -> not selected
+     e: chosen q=(4, 0, 3) code chi2 1535.97; rank 67/217; fraction at least as good 0.3088 (67/217); class best q=(8, 0, 0) 766.547; median 1955.51 -> not selected
+  L2c cab_denom n in 2..60: code CKM chi2 at n=28 0.0425181; rank 1/59; fraction at least as good 0.01695; best n=28 0.0425181; next n=27 0.0431643 -> SELECTED
+  L3c (N_SOLAR, N_REACTOR) in [2..60]^2, perm-minimized code PMNS chi2 (captured basis): chosen (36,45) 11.2652; rank 2479/3481; fraction at least as good 0.7122; best (13, 13) 9.68893; median 10.7971 -> not selected
+  fair tally paper (alpha=3): 2 x 3 selected sectors + cab 1 + N pair 0 + perm pair 1 = 8 data-selected choices vs 12 scored observables -> refutation clause TRIPS (fewer than 12); ledger maximum 6 + 1 + 2 + 1 = 10
+  fair tally current (alpha=1/Var log lam): 2 x 0 selected sectors + cab 1 + N pair 0 + perm pair 1 = 2 data-selected choices vs 12 scored observables -> refutation clause TRIPS (fewer than 12); ledger maximum 6 + 1 + 2 + 1 = 10
+
+F  LOOK-ELSEWHERE (objection 3)
+  trial factor 217^3 classes x 59 denominators x 36 perms (N not counted): 10^10.337
+  trial factor 217^3 x 59 x 7 distinct perm outcomes (N not counted): 10^9.625
+  trial factor 217^3 x 59^3 x 36 (N counted): 10^13.878
+  trial factor record's original: 9^9 x 59^3 x 36: 10^15.457
+  configurations with code chi2 <= 11.8969 (paper alpha=3, captured basis, perm = code argmin):
+    full space 217^3 x 59 x 3481 = 2.0986e+12: 1388011 (6.614e-07)
+    N fixed at (36,45), 217^3 x 59 = 6.0288e+08: 1 (1.659e-09)
+    medians of the parts: u 50.89, d 58.96, e 54.94, CKM 0.2862, PMNS 10.8
+
+J  JOINT SCAN (objection 5): eigenspace x sign class x 36 perms x N in [2..60]^2, honest PMNS chi2 IC24 NO
+  sign class (1, 1): 300 random vectors; best honest PMNS chi2 1872.33 at pair ((1, 0, 2), (0, 2, 1)), N (7, 8); median of per-vector minima 1876.54
+  sign class (1, -1): 300 random vectors; best honest PMNS chi2 1872.33 at pair ((1, 0, 2), (0, 1, 2)), N (18, 8); median of per-vector minima 1876.17
+  sign class (-1, 1): 300 random vectors; best honest PMNS chi2 1872.33 at pair ((1, 0, 2), (0, 1, 2)), N (16, 8); median of per-vector minima 1876.33
+  sign class (-1, -1): 300 random vectors; best honest PMNS chi2 1872.33 at pair ((0, 2, 1), (1, 2, 0)), N (22, 8); median of per-vector minima 1876.24
+  refined (20 candidates x 3 rounds of least_squares at fixed perm/N + full rescan):
+    joint minimum honest PMNS chi2 1872.33 (3 dof) at sign (1, 1), pair ((0, 2, 1), (1, 2, 0)), N (15, 8); angles 14.90 / 77.23 / 8.68 deg (NuFIT IC24 NO 33.68 / 43.30 / 8.56)
+    pulls [-26.8308  33.9299   1.0958]; reaches chi2 <= 11.34 (p = 0.01, 3 dof): False
+    same point vs NuFIT 6.0 IC19 NO: chi2 2406.52
+    same point vs NuFIT 6.0 IC19 IO: chi2 2393.52
+    same point vs NuFIT 6.0 IC24 NO: chi2 1872.33
+    same point vs NuFIT 6.0 IC24 IO: chi2 2476.16
+  smallest theta13_l: sampled 0.0000 deg (1200 vectors x 36 perms x 3481 N; honest chi2 there 8738.32, pair ((0, 1, 2), (0, 2, 1)), N (4, 4)); after descent at that perm/N 1.942e-15 deg
+  smallest theta13_l at N = (36,45): any perm 0.5581 deg; code-selected perm (em.chi2 argmin) 16.7339 deg (stage B reported 16.4 deg for 2 sign classes x 400 vectors)
+
+DONE

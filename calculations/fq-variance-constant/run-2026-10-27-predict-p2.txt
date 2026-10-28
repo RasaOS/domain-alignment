@@ -1,0 +1,76 @@
+# calculations run capture - topic: fq-variance-constant (corrected-P2 prediction side, before any S-set counting)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/predict_p2.py
+
+==================== coincidence scans ====================
+  coincidence scan R0 (Gamma 100, exact integer key): 31416 spectrum points, radius groups {'single': 0, 'pm': 0, 'shell': 0, 'other': 2749}
+    'other' example (k vectors): [[-1, 0, 0], [-1, 0, -1], [0, 1, 0], [0, 1, -1]]
+    'other' example (k vectors): [[-2, 0, -1], [-1, 1, 0], [0, 0, -1], [0, 2, -1]]
+    'other' example (k vectors): [[-2, 0, 0], [-2, 0, -2], [0, 2, 0], [0, 2, -2]]
+    'other' example (k vectors): [[-3, 0, -1], [-2, 1, 0], [-3, 0, -2], [-1, 2, 0], [-1, 0, -2], [0, 3, -1]]
+    'other' example (k vectors): [[-4, 0, -2], [-2, 2, 0], [0, 0, -2], [0, 4, -2]]
+  coincidence scan R1 (Gamma 100, exact integer key): 1847162 spectrum points, radius groups {'single': 0, 'pm': 499360, 'shell': 2087, 'other': 192350}
+    'other' example (k vectors): [[-2, 0, -1], [0, 0, -1], [0, -2, 0], [-2, 0, 0], [2, 0, 0], [0, 2, 0]]
+    'other' example (k vectors): [[-2, -1, -1], [0, -1, -1], [0, 1, 1], [2, 1, 1]]
+    'other' example (k vectors): [[-3, 0, -1], [1, 0, -1], [-1, 0, 1], [3, 0, 1]]
+    'other' example (k vectors): [[-3, -1, -1], [1, -1, -1], [-1, 1, 1], [3, 1, 1]]
+    'other' example (k vectors): [[-2, -2, -1], [0, -2, -1], [0, 2, 1], [2, 2, 1]]
+  coincidence scan S1 (Gamma 100, exact integer key): 1487950 spectrum points, radius groups {'single': 0, 'pm': 719591, 'shell': 2749, 'other': 4316}
+    'other' example (k vectors): [[-2, -1, -2], [-4, -2, -1], [4, 2, 1], [2, 1, 2]]
+    'other' example (k vectors): [[-1, -2, -2], [-2, -4, -1], [2, 4, 1], [1, 2, 2]]
+    'other' example (k vectors): [[1, 2, -2], [2, 4, -1], [-2, -4, 1], [-1, -2, 2]]
+    'other' example (k vectors): [[1, -2, -2], [2, -4, -1], [-2, 4, 1], [-1, 2, 2]]
+    'other' example (k vectors): [[2, 1, -2], [4, 2, -1], [-4, -2, 1], [-2, -1, 2]]
+  coincidence scan S2 (Gamma 100, epsilon-scan, | |s|^2 - |s'|^2 | < 1e-9): 1489958 spectrum points, radius groups {'single': 0, 'pm': 729271, 'shell': 2749, 'other': 0}
+  [PASS] scan S2 only +- and Z^2 shells: {'single': 0, 'pm': 729271, 'shell': 2749, 'other': 0}
+  coincidence scan S6 (Gamma 100, exact integer key): 1842686 spectrum points, radius groups {'single': 0, 'pm': 905635, 'shell': 2749, 'other': 0}
+
+==================== P2a decomposition (S2) ====================
+  Gamma=50: C0^Z 1.09817008, C0^off 0.53890982, C_H^Z 0.79624585, C_H^off 0.47058031; C0 1.63707989 (= C0^Z + C0^off: 2.2e-16), C_H 1.26682616
+     off ratio C0^off/C_H^off = 1.145203 (P2a(i): <= 2); C0^Z <= CS bound 3.84949576: True; C0/C_H = 1.292269 <= (2 C_H^off + CS)/C_H = 3.781621: True
+  Gamma=100: C0^Z 1.09850926, C0^off 0.55243145, C_H^Z 0.79642888, C_H^off 0.48352846; C0 1.65094072 (= C0^Z + C0^off: 0.0e+00), C_H 1.27995735
+     off ratio C0^off/C_H^off = 1.142500 (P2a(i): <= 2); C0^Z <= CS bound 3.85216367: True; C0/C_H = 1.289840 <= (2 C_H^off + CS)/C_H = 3.765142: True
+  Gamma=200: C0^Z 1.09859874, C0^off 0.55915298, C_H^Z 0.79647447, C_H^off 0.49004667; C0 1.65775173 (= C0^Z + C0^off: 1.4e-08), C_H 1.28652114
+     off ratio C0^off/C_H^off = 1.141020 (P2a(i): <= 2); C0^Z <= CS bound 3.85289983: True; C0/C_H = 1.288554 <= (2 C_H^off + CS)/C_H = 3.756637: True
+  [PASS] P2a(i) S2 off-sublattice ratio <= 2: 1.141020 at Gamma 200
+  [PASS] P2a(ii) S2 Cauchy-Schwarz: C0^Z <= CS at every Gamma
+
+==================== S2g = A^{-1} Lambda(L_S2) ====================
+  alpha = 0.974186234516, beta = 1.943387600669 (seed 20261027); det A = 1.943387600669; sigma_min(A^t) = 0.872155; c0(S2g) = c0(S2) det A = 8.015957261319
+  minors of L A: [np.float64(1.9433876007), np.float64(2.8069100258), np.float64(3.2656596348)] (all > 0 required): True
+  Gamma'=43.608: 45764 spectrum points, 22882 radii, max multiplicity 2, kappa 1.392605934, C0 1.46679403, C_H 1.49078896, ratio 0.983905
+  Gamma'=87.216: 356896 spectrum points, 178441 radii, max multiplicity 4, kappa 1.392605934, C0 1.49753625, C_H 1.52004329, ratio 0.985193
+  Gamma'=174.431: 2817262 spectrum points, 1408331 radii, max multiplicity 4, kappa 1.392605934, C0 1.51267879, C_H 1.53467264, ratio 0.985669
+  [PASS] P-e S2g: C0(inf) 1.52804990 (gap 1.01%), C_H(inf) 1.54929980 (gap 0.94%)
+    S2g identity s=1.0: LHS 8.0218055542630, RHS 8.0218055542630+0.0e+00i
+    S2g identity s=1.5: LHS 8.0159600154267, RHS 8.0159600154267+0.0e+00i
+  [PASS] P-c S2g summation identity: rel err 2.22e-16
+  coincidence scan S2g (|s'| <= 87.22, epsilon-scan): radius groups {'single': 0, 'pm': 178448, 'shell': 0, 'other': 0}
+  [PASS] scan S2g only +-: {'single': 0, 'pm': 178448, 'shell': 0, 'other': 0}
+  max |Im c_s| = 4.858e+00 (equality C0/C_H = 2 needs every c_s real)
+  [PASS] P2b S2g ratio <= 2: C0/C_H = 0.986284 (extrapolated), 0.985669 at top Gamma'
+    R=    32: Pred0 1.43406010  (coherent 1.38070560, diagonal 0.03798338)
+    R=    64: Pred0 1.51000932  (coherent 1.45665486, diagonal 0.03798335)
+    R=   128: Pred0 1.57243595  (coherent 1.51908148, diagonal 0.03798337)
+    R=   256: Pred0 1.52986383  (coherent 1.47650935, diagonal 0.03798337)
+    R=   512: Pred0 1.53159853  (coherent 1.47824405, diagonal 0.03798337)
+    R=  1024: Pred0 1.52661032  (coherent 1.47325585, diagonal 0.03798337)
+    R=  2048: Pred0 1.52619546  (coherent 1.47284098, diagonal 0.03798337)
+    R=    32: Pred_H 1.54965898
+    R=    64: Pred_H 1.54964534
+    R=   128: Pred_H 1.54906804
+    R=   256: Pred_H 1.54942115
+    R=   512: Pred_H 1.54923301
+    R=  1024: Pred_H 1.54932474
+  Lemma 6.1 targets (gamma, l): [(1.392605934266, -0.388677520134), (1.396079804137, 3.066151610996), (1.849871437297, -0.653131926967)]
+
+== SUMMARY ==
+  PASS  scan S2 only +- and Z^2 shells
+  PASS  P2a(i) S2 off-sublattice ratio <= 2
+  PASS  P2a(ii) S2 Cauchy-Schwarz
+  PASS  P-e S2g
+  PASS  P-c S2g summation identity
+  PASS  scan S2g only +-
+  PASS  P2b S2g ratio <= 2
+  wall 1158s

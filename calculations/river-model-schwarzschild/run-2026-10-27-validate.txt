@@ -1,0 +1,73 @@
+# calculations run capture - topic: river-model-schwarzschild (validator, item #5)
+# 2026-10-27T05:05:54Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ 56ad81a
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1 / sympy 1.12 / mpmath 1.3.0
+# cmd: /opt/homebrew/bin/python3.11 validate_river.py  (from calculations/river-model-schwarzschild/)
+
+== V1: Cartesian PG is vacuum with Schwarzschild curvature (finite differences, 60 digits) ==
+   point (t,x,y,z)            GM    c     r       max|Ric|      K_FD                  48GM^2/(c^4 r^6)      rel
+   [0.0, 3.1, -1.7, 2.3]  1.0  1.0  4.2178     5.8e-27  0.00852537307654668785  0.00852537307654668785  5.02e-26
+[PASS] V1 GM=1.0 c=1.0 r=4.218: Ric=0 and K=48G^2M^2/(c^4r^6)
+   [0.4, 0.9, 1.3, -0.6]  1.0  1.0  1.6912    5.41e-25   2.05183832745082684   2.05183832745082684  2.91e-25
+[PASS] V1 GM=1.0 c=1.0 r=1.691: Ric=0 and K=48G^2M^2/(c^4r^6)
+   [0.0, -7.0, 2.0, 5.5]  1.0  1.0  9.1241    1.05e-28  0.0000831933304946859041  0.0000831933304946859041  6.82e-27
+[PASS] V1 GM=1.0 c=1.0 r=9.124: Ric=0 and K=48G^2M^2/(c^4r^6)
+   [0.0, 3.1, -1.7, 2.3]  1.3  1.7  4.2178    2.61e-27  0.00172506082295038403  0.00172506082295038403  4.75e-26
+[PASS] V1 GM=1.3 c=1.7 r=4.218: Ric=0 and K=48G^2M^2/(c^4r^6)
+   [0.4, 0.9, 1.3, -0.6]  1.3  1.7  1.6912    2.43e-25  0.415177832328623623  0.415177832328623623  2.55e-25
+[PASS] V1 GM=1.3 c=1.7 r=1.691: Ric=0 and K=48G^2M^2/(c^4r^6)
+   [0.0, -7.0, 2.0, 5.5]  1.3  1.7  9.1241    4.75e-29  0.0000168336979365691476  0.0000168336979365691476  5.55e-27
+[PASS] V1 GM=1.3 c=1.7 r=9.124: Ric=0 and K=48G^2M^2/(c^4r^6)
+   ds^2 equality, PG vs Schwarzschild, displacement mapped by dT = dt + v/(c^2-v^2) dr:
+   GM=1.0 c=1.0: max rel |ds2_PG - ds2_Schw| over samples = 7.62e-31
+[PASS] V1 ds^2 equality GM=1.0 c=1.0
+   GM=1.3 c=1.7: max rel |ds2_PG - ds2_Schw| over samples = 3.85e-31
+[PASS] V1 ds^2 equality GM=1.3 c=1.7
+
+== V2: continuity in Cartesian and the conformal (rho ~ r^-3/2) metric ==
+   rho = 1: div(rho v)/rho = -3*sqrt(2)*sqrt(G)*sqrt(M)/(2*(x**2 + y**2 + z**2)**(3/4))
+[PASS] V2a constant rho fails continuity (div != 0)
+   rho = r^(-3/2): div(rho v)/rho = 0
+[PASS] V2b rho = r^(-3/2) satisfies continuity (div = 0)
+[PASS] V2c0 ADM inverse and det = -c^2 verified  det=-c**2
+   Ricci scalar by conformal identity, on the x-axis: 9*(6*G*M + c**2*r)/(8*c**2*r**(3/2))
+   record's value: (54*G*M + 9*c**2*r)/(8*c**2*r**(3/2))
+[PASS] V2c conformal identity reproduces the record's Ricci scalar exactly
+[PASS] V2c' same value off-axis (x,y,z) = (1,2,2)  residual=0
+   FD Ricci scalar GM=1.0 c=1.0 r=4.2178: 1.327024011502011655 vs 1.327024011502011655  rel 7.94e-26
+[PASS] V2d FD Ricci scalar of r^-3/2 g_PG matches (GM=1.0, c=1.0), nonzero
+   FD Ricci scalar GM=1.3 c=1.7 r=4.2178: 0.89830662817391092498 vs 0.89830662817391092498  rel 1.85e-25
+[PASS] V2d FD Ricci scalar of r^-3/2 g_PG matches (GM=1.3, c=1.7), nonzero
+
+== V3: horizon by root-finding g_tt along a ray ==
+   GM=1.0 c=1.0: g_tt root r = 2.0  2GM/c^2 = 2.0  |v|/c there = 1.0
+[PASS] V3 GM=1.0 c=1.0 horizon at 2GM/c^2 where |v| = c
+   GM=1.3 c=1.7: g_tt root r = 0.8996539792387543252595156  2GM/c^2 = 0.8996539792387543252595156  |v|/c there = 1.0
+[PASS] V3 GM=1.3 c=1.7 horizon at 2GM/c^2 where |v| = c
+
+== V4: convective acceleration (vector form) and geodesic free fall ==
+[PASS] V4a (v.grad)v + GM x/r^3 = 0 componentwise  residual=[0, 0, 0]
+   GM = c = 1, r0 = 10, river initial velocity; closed form r(tau) = (r0^(3/2) - (3/2) sqrt(2) tau)^(2/3)
+   tau=  2.0  r_geo=9.08427765665360  r_closed=9.08427765665448  t-tau=+0.00e+00  radial dev=1.7e-16
+   tau=  7.0  r_geo=6.55264116200371  r_closed=6.55264116200251  t-tau=+0.00e+00  radial dev=1.6e-16
+   tau= 12.0  r_geo=3.36289103618827  r_closed=3.36289103618783  t-tau=+0.00e+00  radial dev=6.6e-16
+   tau= 14.0  r_geo=1.54708420273970  r_closed=1.54708420274074  t-tau=+0.00e+00  radial dev=1.0e-15
+[PASS] V4b geodesic from river data follows closed-form free fall, t = tau, stays radial  worst rel=6.69e-13
+[PASS] V4c closed-form r(tau) has d2r/dtau2 = -GM/r^2  residual=0
+
+== V5: radial null speeds as numerical roots of the null quadratic (GM = c = 1, r_s = 2) ==
+   r/r_s   w_out        w_in         v+c          v-c
+    0.25  -1.000000000  -3.000000000  -1.000000000  -3.000000000
+    0.50  -0.414213562  -2.414213562  -0.414213562  -2.414213562
+    1.00  +0.000000000  -2.000000000  +0.000000000  -2.000000000
+    2.00  +0.292893219  -1.707106781  +0.292893219  -1.707106781
+    4.00  +0.500000000  -1.500000000  +0.500000000  -1.500000000
+[PASS] V5 roots are v +/- c; outgoing > 0 outside, 0 at, < 0 inside r_s
+
+== V6: river metric v^i = H(t) x^i (Cartesian) vs flat-FRW invariants ==
+[PASS] V6 ADM inverse of the FRW river metric verified
+[PASS] V6a Ricci scalar = 6(H' + 2H^2)/c^2 (flat FRW: 6(a''/a + H^2)/c^2)  R=6*(2*H(t)**2 + Derivative(H(t), t))/c**2
+[PASS] V6b G_mn u^m u^n = 3H^2 along the flow (Friedmann)  G(u,u)=3*H(t)**2
+[PASS] V6c flow worldline u = (1, Hx) has g(u,u) = -c^2
+[PASS] V6d constant H (de Sitter): R_mn = (3H^2/c^2) g_mn  residual=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+
+SUMMARY: all checks pass

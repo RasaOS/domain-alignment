@@ -1,0 +1,11 @@
+# Cosmological upper bounds on the sum of neutrino masses. DATA, NOT CANON.
+# Entered 2026-10-24 by calculator-6 (crew flavor-fit-emergence-of-b5a3, item #24). Each value was read from the
+# arXiv abstract page (WebFetch, 2026-10-24); the full PDFs were not opened.
+# DESI: arXiv:2503.14744 (DESI Collaboration, submitted 2025-03-18), "Constraints on Neutrino Physics from DESI DR2
+#   BAO and DR1 Full Shape": Sigma m_nu < 0.0642 eV (95%), LCDM, three degenerate states, DESI DR2 BAO + DR1 FS + CMB.
+#   Same abstract: w0waCDM relaxes it to < 0.163 eV (95%).
+# Planck: arXiv:1807.06209 (Planck 2018 results VI): Sigma m_nu < 0.12 eV (95%), Planck + BAO.
+source,arxiv,model,datasets,cl,sum_mnu_max_eV
+DESI DR2,2503.14744,LCDM,DESI DR2 BAO + DR1 full shape + CMB,95,0.0642
+DESI DR2,2503.14744,w0waCDM,DESI DR2 BAO + DR1 full shape + CMB,95,0.163
+Planck 2018,1807.06209,LCDM,Planck + BAO,95,0.12

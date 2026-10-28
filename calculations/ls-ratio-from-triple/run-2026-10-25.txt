@@ -1,0 +1,133 @@
+# calculations run capture - topic: ls-ratio-from-triple
+# 2026-10-25 | corpus: v0.27.1 | crew/flavor-fit-emergence-of-b5a3 (calculator-9, item #30)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/ls-ratio-from-triple/ls_ratio.py
+# ls-ratio-from-triple: LS CSD(3) ratio m_b/m_a vs triple-fixed numbers (MODIFICATION, not canon)
+# python 3.13.7 | numpy 2.5.4 | scipy 1.18.1
+# kappa_def = sqrt(mmu/mtau) at M_Z = sqrt(0.101766/1.72856) = 0.24263817; canon kappa = 0.24 (sensitivity only)
+# cosmology bounds (95%): [('DESI DR2 LCDM', 0.0642), ('DESI DR2 w0waCDM', 0.163), ('Planck 2018 LCDM', 0.12)]
+
+PART 0  gates
+  GATE G1 analytic LS observables = numerical diagonalisation: PASS 2966 configurations, max dev 1.4e-11
+   benchmark: th12 34.318 th13 8.666 th23 45.773 delta 273.33 (numeric 273.33) m2 8.591 m3 49.807 meV
+  GATE G2 King Table 1 (34.3, 8.67, 45.8 deg; m2 8.59, m3 49.8 meV; |delta| 86.7 up to sign convention): PASS dev th12 +0.018 th13 -0.0041 th23 -0.027 m2 +0.0009 m3 +0.007 delta 0.032
+
+PART 1  n = 3 fits (theta23 removed, 2 nominal dof) and the r = m_b/m_a profile; 1-sigma = {Dchi2(r) <= 1}
+   norm eta+ NO IC19: chi2_min 3.6303 (#59 3.630) | r_best 0.09884 | 1-sigma r in [0.09705, 0.10068] | eta 2.1128 delta 271.7 th23 45.38 | profile min over interval grid +1.69e-06
+  GATE G3 norm eta+ NO IC19 chi2_min = #59 capture: PASS 3.6303 vs 3.63
+  GATE G5 norm eta+ NO IC19 profile >= 0 on the interval and ~1 at the edges: PASS min +1.7e-06, edges 1.000000 1.000000
+   norm eta+ NO IC24: chi2_min 3.1819 (#59 3.182) | r_best 0.09927 | 1-sigma r in [0.09748, 0.10111] | eta 2.1136 delta 271.8 th23 45.41 | profile min over interval grid +1.28e-06
+  GATE G3 norm eta+ NO IC24 chi2_min = #59 capture: PASS 3.1819 vs 3.182
+  GATE G5 norm eta+ NO IC24 profile >= 0 on the interval and ~1 at the edges: PASS min +1.3e-06, edges 1.000000 1.000000
+   norm eta- NO IC19: chi2_min 11.2854 (#59 11.285) | r_best 0.09899 | 1-sigma r in [0.09683, 0.10082] | eta 4.1729 delta 88.1 th23 45.43 | profile min over interval grid +9.69e-03
+  GATE G3 norm eta- NO IC19 chi2_min = #59 capture: PASS 11.2854 vs 11.285
+  GATE G5 norm eta- NO IC19 profile >= 0 on the interval and ~1 at the edges: PASS min +9.7e-03, edges 1.000000 1.000000
+   norm eta- NO IC24: chi2_min 19.5939 (#59 19.594) | r_best 0.09958 | 1-sigma r in [0.09778, 0.10141] | eta 4.1747 delta 87.8 th23 45.49 | profile min over interval grid +1.27e-06
+  GATE G3 norm eta- NO IC24 chi2_min = #59 capture: PASS 19.5939 vs 19.594
+  GATE G5 norm eta- NO IC24 profile >= 0 on the interval and ~1 at the edges: PASS min +1.3e-06, edges 1.000000 1.000000
+   flip eta+ NO IC19: chi2_min 10.6538 (#59 10.654) | r_best 0.09923 | 1-sigma r in [0.09744, 0.10107] | eta 2.1061 delta 92.2 th23 44.51 | profile min over interval grid +1.51e-06
+  GATE G3 flip eta+ NO IC19 chi2_min = #59 capture: PASS 10.6538 vs 10.654
+  GATE G5 flip eta+ NO IC19 profile >= 0 on the interval and ~1 at the edges: PASS min +1.5e-06, edges 1.000000 1.000000
+   flip eta+ NO IC24: chi2_min 19.7527 (#59 19.753) | r_best 0.09995 | 1-sigma r in [0.09769, 0.10179] | eta 2.1022 delta 92.6 th23 44.40 | profile min over interval grid +1.72e-02
+  GATE G3 flip eta+ NO IC24 chi2_min = #59 capture: PASS 19.7527 vs 19.753
+  GATE G5 flip eta+ NO IC24 profile >= 0 on the interval and ~1 at the edges: PASS min +1.7e-02, edges 1.000000 1.000000
+   flip eta- NO IC19: chi2_min 3.5277 (#59 3.528) | r_best 0.09894 | 1-sigma r in [0.09714, 0.10078] | eta 4.1721 delta 268.2 th23 44.59 | profile min over interval grid +1.79e-06
+  GATE G3 flip eta- NO IC19 chi2_min = #59 capture: PASS 3.5277 vs 3.528
+  GATE G5 flip eta- NO IC19 profile >= 0 on the interval and ~1 at the edges: PASS min +1.8e-06, edges 1.000000 1.000000
+   flip eta- NO IC24: chi2_min 3.0014 (#59 3.001) | r_best 0.09943 | 1-sigma r in [0.09763, 0.10126] | eta 4.1722 delta 268.0 th23 44.55 | profile min over interval grid +1.43e-06
+  GATE G3 flip eta- NO IC24 chi2_min = #59 capture: PASS 3.0014 vs 3.001
+  GATE G5 flip eta- NO IC24 profile >= 0 on the interval and ~1 at the edges: PASS min +1.4e-06, edges 1.000000 1.000000
+   [20 s]
+
+PART 2  candidate set C at kappa_def (|C| = 16); eig D_F(kappa_def) = [0.75712055 0.99959337 1.24328608]
+   0.00001201  kappa^8
+   0.00004951  kappa^7
+   0.00020406  kappa^6
+   0.00084100  kappa^5
+   0.00346606  kappa^4
+   0.01428491  kappa^3
+   0.05887328  kappa^2
+   0.13608276  det H* = 2/6^1.5
+   0.24263817  kappa^1
+   0.33333333  1/3
+   0.40824829  1/sqrt6
+   0.50000000  1/2
+   0.60896729  D_F lam1/lam3
+   0.75742854  D_F lam1/lam2
+   0.80399306  D_F lam2/lam3
+   0.81649658  2/sqrt6
+   null range: log10 x in [-4.9203, 0]
+
+PART 3  hits (member of C inside the 1-sigma r interval) and the null (200000 log-uniform sets of size |C|)
+   PRIMARY   norm eta+ NO IC19: interval [0.09705, 0.10068] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+37.68% of r_best) | P_null(>=1 hit) 0.05100 (analytic 0.05067)
+  GATE G6 null MC = analytic hit probability (norm eta+ NO IC19): PASS 0.05100 vs 0.05067
+   PRIMARY   norm eta+ NO IC24: interval [0.09748, 0.10111] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+37.08% of r_best) | P_null(>=1 hit) 0.05060 (analytic 0.05039)
+  GATE G6 null MC = analytic hit probability (norm eta+ NO IC24): PASS 0.05060 vs 0.05039
+   secondary norm eta- NO IC19: interval [0.09683, 0.10082] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+37.47% of r_best) | P_null(>=1 hit) 0.05555 (analytic 0.05553)
+  GATE G6 null MC = analytic hit probability (norm eta- NO IC19): PASS 0.05555 vs 0.05553
+   secondary norm eta- NO IC24: interval [0.09778, 0.10141] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+36.66% of r_best) | P_null(>=1 hit) 0.05035 (analytic 0.05028)
+  GATE G6 null MC = analytic hit probability (norm eta- NO IC24): PASS 0.05035 vs 0.05028
+   secondary flip eta+ NO IC19: interval [0.09744, 0.10107] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+37.14% of r_best) | P_null(>=1 hit) 0.05065 (analytic 0.05045)
+  GATE G6 null MC = analytic hit probability (flip eta+ NO IC19): PASS 0.05065 vs 0.05045
+   secondary flip eta+ NO IC24: interval [0.09769, 0.10179] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+36.15% of r_best) | P_null(>=1 hit) 0.05659 (analytic 0.05647)
+  GATE G6 null MC = analytic hit probability (flip eta+ NO IC24): PASS 0.05659 vs 0.05647
+   secondary flip eta- NO IC19: interval [0.09714, 0.10078] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+37.54% of r_best) | P_null(>=1 hit) 0.05092 (analytic 0.05063)
+  GATE G6 null MC = analytic hit probability (flip eta- NO IC19): PASS 0.05092 vs 0.05063
+   secondary flip eta- NO IC24: interval [0.09763, 0.10126] | hits none | at kappa=0.24: none | nearest member det H* = 2/6^1.5 = 0.13608 (+36.86% of r_best) | P_null(>=1 hit) 0.05044 (analytic 0.05033)
+  GATE G6 null MC = analytic hit probability (flip eta- NO IC24): PASS 0.05044 vs 0.05033
+
+PART 4  for each hit: LS with r fixed (free m_a, eta): (a) 5 obs, 3 dof; (b) + theta23, 4 dof; Sigma m = m2 + m3 (m1 = 0)
+   no hits: nothing to refit
+
+PART 5  flavor-sector-modifications survivors in LS form (kappa = 0.24, as in that record)
+   P4c-e1-T1: r 2.721747463, y 3.41070927, rows e, mu, tau on ['|5>', '|1>', '|2>']
+     m_D (points 1, 2, 5) =
+[[1.       1.351149 1.114467]
+ [1.351149 1.       1.124973]
+ [1.114467 1.124973 1.      ]]
+     column c1 in (e, mu, tau) order: [1.114467 1.       1.351149]  weight 1.000000
+     column c2 in (e, mu, tau) order: [1.124973 1.351149 1.      ]  weight 1.000000
+     column c5 in (e, mu, tau) order: [1.       1.114467 1.124973]  weight -2.410709
+     N in (e, mu, tau) order =
+[[ 0.09689  -0.052183 -0.081199]
+ [-0.052183 -0.168584 -0.320116]
+ [-0.081199 -0.320116 -0.225303]]
+     eig N = [-0.532696  0.10041   0.13529 ]
+  GATE G4 P4c-e1-T1 eig N = captured (6 printed digits): PASS max dev 4.0e-07
+  GATE G4b P4c-e1-T1 N = sum_k w_k c_k c_k^T: PASS 
+     |U| (rows e, mu, tau; columns eigvecs by eigenvalue ascending) =
+[[0.149496 0.820306 0.552041]
+ [0.664853 0.49665  0.557951]
+ [0.731861 0.283615 0.61963 ]]
+     distance of each column from TM1 magnitudes (2,1,1)/sqrt6 (max |entry diff|): [0.667001, 0.124633, 0.264455]
+     rank / det N = 3 / -7.236357e-03 (LS has det m_nu = 0)
+   P4c-e1-E2: r -0.1282618571, y 0.33566854, rows e, mu, tau on ['|5>', '|2>', '|1>']
+     m_D (points 1, 2, 5) =
+[[ 1.        0.187637 -0.049045]
+ [ 0.187637  1.       -0.038539]
+ [-0.049045 -0.038539  1.      ]]
+     column c1 in (e, mu, tau) order: [-0.049045  0.187637  1.      ]  weight 1.000000
+     column c2 in (e, mu, tau) order: [-0.038539  1.        0.187637]  weight 1.000000
+     column c5 in (e, mu, tau) order: [ 1.       -0.038539 -0.049045]  weight 0.664331
+     N in (e, mu, tau) order =
+[[ 0.668222 -0.073344 -0.088858]
+ [-0.073344  1.036194  0.37653 ]
+ [-0.088858  0.37653   1.036806]]
+     eig N = [0.643759 0.667166 1.430297]
+  GATE G4 P4c-e1-E2 eig N = captured (6 printed digits): PASS max dev 1.7e-07
+  GATE G4b P4c-e1-E2 N = sum_k w_k c_k c_k^T: PASS 
+     E2 reading: m_nu = N^(1/2) (PSD root) in (e, mu, tau) order =
+[[ 0.815412 -0.035729 -0.045262]
+ [-0.035729  0.999883  0.187486]
+ [-0.045262  0.187486  0.999803]]
+  GATE G4c P4c-e1-E2 (N^1/2)^2 = N: PASS 
+     |U| (rows e, mu, tau; columns eigvecs by eigenvalue ascending) =
+[[0.823014 0.548169 0.148861]
+ [0.305592 0.648211 0.69745 ]
+ [0.478814 0.52852  0.701002]]
+     distance of each column from TM1 magnitudes (2,1,1)/sqrt6 (max |entry diff|): [0.102657, 0.268328, 0.667635]
+     rank / det N = 3 / 6.143044e-01 (LS has det m_nu = 0)
+
+==============================================================================
+RUN COMPLETE (all gates passed). [20 s]
+# exit 0

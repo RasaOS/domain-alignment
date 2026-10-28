@@ -1,0 +1,1646 @@
+# calculations run capture - topic: axiom-a4-emergent-n (run 6, item #18: as run 4, plus A2 eigenvalues with double |eig| < 1e-8 evaluated in mp at 80 and 120 digits; classes zero / converged / undecided)
+# date: 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | mpmath 1.4.1
+# cmd: python3 calculations/axiom-a4-emergent-n/a4_families.py 400 --json calculations/axiom-a4-emergent-n/families-2026-10-27e.json --diff-json calculations/axiom-a4-emergent-n/families-2026-10-27b.json --cache ../files/a4-cache-run6   (python3 = crew venv; 9 worker processes; dps 120, zero 1e-60, ref 100 / 1e-45; detached via setsid + nohup + caffeinate)
+
+# python 3.11.9 | numpy 2.4.6 | NMAX = 400
+# Dv solver: 120 digits, zero threshold 1e-60; G-j reference: 100 digits, threshold 1e-45
+
+====================================================================================================
+GATES
+====================================================================================================
+     N= 9 image sets up to rotation (brute): {'I': 1, 'M': 1, 'R4': 1, 'P9iso': 0, 'P9ind': 0}
+     N=10 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=11 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=12 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=13 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=14 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=15 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=16 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=17 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=18 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=19 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=20 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+  [PASS] G-a fast enumerators == brute force (N <= 20), image sets up to rotation: all equal
+  [PASS] G-a induced C9 only at N=9: N with images: [9]
+  [PASS] G-a isometric C9 only at N=9: [9]
+  [PASS] G-a realized {0..4} only at N=9: [9]
+  [PASS] G-a isometric P9 first at N=16: first 16
+  [PASS] G-a induced P9 first at N=10: first 10
+  [PASS] G-b L5: random kt in constraint space has full Fourier support (N 9..40, O and E): min |khat(n)| = 5.504e-04, min |kt(d)| off imposed zeros = 2.000e-01, zero khat count = 0
+  [PASS] G-c known lcm(1..8)=840, lcm(1..9)=2520: 840, 2520
+  [PASS] G-c DivGap minimum (N, excluded) for M = 7..12 (lcm arithmetic): [(60, 7), (120, 7), (360, 7), (360, 7), (2520, 11), (2520, 11)]
+  [PASS] G-d utoy-2 ring kernel, forbidden_d=7 == plain kappa^d (zero never fires): max |diff| = 0.0; control forbidden_d=2 min max|diff| = 2.500e-03 (> 0)
+  [PASS] G-l A2 routine: 9-cycle K min eigenvalue == min_k [1 + 2 sum_d kappa^d cos(2 pi k d/9)]: max err 1.23e-15
+  [PASS] G-l A2 routine: Kac-Murdock-Szego kappa^|i-j| is positive definite for kappa in (0,1): min eigenvalue over kappa grid 0.01..0.99 = 5.181e-03
+  [PASS] G-l A2 routine: mp eigenvalue (used when |eig| < 1e-8) == double routine on the 9-cycle: max diff 1.11e-16
+  [PASS] G-e FFT == direct DFT sum: max err 8.41e-13
+  [PASS] G-e DFT of kappa^{d_N} == 1 + 2 Re[z(1-z^m)/(1-z)], z = kappa e^{i theta}, N odd: max err 6.22e-15
+  [PASS] G-f coordinate solver == spectral SVD solver with full support (N <= 60): 21740 cases compared, 0 disagreements
+
+ALL GATES: PASS
+  ... scanned N <= 20
+  ... scanned N <= 40
+  ... scanned N <= 60
+  ... scanned N <= 80
+  ... scanned N <= 100
+  ... scanned N <= 120
+  ... scanned N <= 140
+  ... scanned N <= 160
+  ... scanned N <= 180
+  ... scanned N <= 200
+  ... scanned N <= 220
+  ... scanned N <= 240
+  ... scanned N <= 260
+  ... scanned N <= 280
+  ... scanned N <= 300
+  ... scanned N <= 320
+  ... scanned N <= 340
+  ... scanned N <= 360
+  ... scanned N <= 380
+  ... scanned N <= 400
+
+====================================================================================================
+EMBEDDINGS (exhaustive, N = 9..400): N admitting an image
+====================================================================================================
+  I     : N in {9} (1 values); distinct realized-distance profiles per N: [1]
+  M     : N in {9} (1 values); distinct realized-distance profiles per N: [1]
+  R4    : N in {9} (1 values); distinct realized-distance profiles per N: [1]
+  S     : N in {9, 18, ..., 396} (step 9, 44 values); distinct realized-distance profiles per N: [1]
+  P9iso : N in {16..400} (385 values); distinct realized-distance profiles per N: [1]
+  P9ind : N in {10..400} (391 values); distinct realized-distance profiles per N: [1]
+
+====================================================================================================
+Dv SOLVER CHECKS (mpmath 120 digits, threshold 1e-60)
+====================================================================================================
+  [PASS] G-i real Dv == run-1 double solver, N <= 40: 5016 decisions, 0 disagreements
+  [PASS] G-j Dv: main (120 dig, 1e-60) == reference (100 dig, 1e-45): 4197 decisions (925 feasible) over all N <= 30 + 1000 random cases at N in 36..400; 0 disagreements
+  [PASS] G-j Dv mp witness kernels (constraints to threshold x solution scale, required nonzeros > 1e-12): 0 failures
+  [PASS] G-j DvC: main (120 dig, 1e-60) == reference (100 dig, 1e-45): 4214 decisions (227 feasible) over all N <= 30 + 1000 random cases at N in 32..400; 0 disagreements
+  [PASS] G-j DvC mp witness kernels (constraints to threshold x solution scale, required nonzeros > 1e-12): 0 failures
+  [PASS] G-k lemma L6 (E + Zf => d* = N/2) over every family entry: 0 violations
+  Dv checks: PASS
+
+====================================================================================================
+MARGINS per reading (Dv kinds): smallest |value| called nonzero / largest |value| called zero, threshold 1e-60; relative units as compared
+====================================================================================================
+  I      Dv  E A6 : min nonzero 6.946e-02 | max zero 4.330e-121
+  I      Dv  E A6p: min nonzero 6.946e-02 | max zero 4.330e-121
+  I      Dv  O A6 : min nonzero 1.779e-01 | max zero 8.605e-121
+  I      Dv  O A6p: min nonzero 1.769e-01 | max zero 8.605e-121
+  I      DvC E A6 : min nonzero 1.604e-01 | max zero 0.000e+00
+  I      DvC E A6p: min nonzero 1.604e-01 | max zero 0.000e+00
+  I      DvC O A6 : min nonzero 1.763e-01 | max zero 9.259e-121
+  I      DvC O A6p: min nonzero 1.423e-01 | max zero 9.259e-121
+  M      Dv  E A6 : min nonzero 6.946e-02 | max zero 4.330e-121
+  M      Dv  E A6p: min nonzero 6.946e-02 | max zero 4.330e-121
+  M      Dv  O A6 : min nonzero 1.779e-01 | max zero 8.605e-121
+  M      Dv  O A6p: min nonzero 1.769e-01 | max zero 8.605e-121
+  M      DvC E A6 : min nonzero 1.604e-01 | max zero 0.000e+00
+  M      DvC E A6p: min nonzero 1.604e-01 | max zero 0.000e+00
+  M      DvC O A6 : min nonzero 1.763e-01 | max zero 9.259e-121
+  M      DvC O A6p: min nonzero 1.423e-01 | max zero 9.259e-121
+  P9ind  Dv  E A6 : min nonzero 5.821e-26 | max zero 4.980e-108
+  P9ind  Dv  E A6p: min nonzero 5.821e-26 | max zero 4.980e-108
+  P9ind  Dv  O A6 : min nonzero 1.607e-11 | max zero 1.480e-111
+  P9ind  Dv  O A6p: min nonzero 1.006e-11 | max zero 1.480e-111
+  P9ind  DvC E A6 : min nonzero 4.503e-02 | max zero 2.165e-121
+  P9ind  DvC E A6p: min nonzero 4.503e-02 | max zero 2.165e-121
+  P9ind  DvC O A6 : min nonzero 5.635e-10 | max zero 2.305e-113
+  P9ind  DvC O A6p: min nonzero 5.635e-10 | max zero 2.305e-113
+  P9iso  Dv  E A6 : min nonzero 5.821e-26 | max zero 4.980e-108
+  P9iso  Dv  E A6p: min nonzero 5.821e-26 | max zero 4.980e-108
+  P9iso  Dv  O A6 : min nonzero 1.607e-11 | max zero 1.480e-111
+  P9iso  Dv  O A6p: min nonzero 1.006e-11 | max zero 1.480e-111
+  P9iso  DvC E A6 : min nonzero 4.503e-02 | max zero 1.369e-121
+  P9iso  DvC E A6p: min nonzero 4.503e-02 | max zero 1.369e-121
+  P9iso  DvC O A6 : min nonzero 5.635e-10 | max zero 2.305e-113
+  P9iso  DvC O A6p: min nonzero 5.635e-10 | max zero 2.305e-113
+  R4     Dv  E A6 : min nonzero 6.946e-02 | max zero 4.330e-121
+  R4     Dv  E A6p: min nonzero 6.946e-02 | max zero 4.330e-121
+  R4     Dv  O A6 : min nonzero 1.779e-01 | max zero 8.605e-121
+  R4     Dv  O A6p: min nonzero 1.769e-01 | max zero 8.605e-121
+  R4     DvC E A6 : min nonzero 1.604e-01 | max zero 0.000e+00
+  R4     DvC E A6p: min nonzero 1.604e-01 | max zero 0.000e+00
+  R4     DvC O A6 : min nonzero 1.763e-01 | max zero 9.259e-121
+  R4     DvC O A6p: min nonzero 1.423e-01 | max zero 9.259e-121
+  S      Dv  E A6 : min nonzero 2.176e-03 | max zero 1.548e-118
+  S      Dv  E A6p: min nonzero 2.176e-03 | max zero 1.548e-118
+  S      Dv  O A6 : min nonzero 4.837e-02 | max zero 8.076e-119
+  S      Dv  O A6p: min nonzero 4.837e-02 | max zero 8.076e-119
+  S      DvC E A6 : min nonzero 1.604e-01 | max zero 1.936e-121
+  S      DvC E A6p: min nonzero 1.604e-01 | max zero 1.936e-121
+  S      DvC O A6 : min nonzero 1.736e-02 | max zero 1.778e-118
+  S      DvC O A6p: min nonzero 1.692e-02 | max zero 1.778e-118
+  GLOBAL by category:
+    base_rank_sv                       min nonzero 5.736e-14 | max zero 6.256e-120
+    consistency_all_kappa              min nonzero 4.266e-01 | max zero 0.000e+00
+    coord_residual_double_prefilter    min nonzero 1.000e-06 | max zero 0.000e+00
+    coord_residual_mp                  min nonzero 8.126e-18 | max zero 1.901e-108
+    dstar_row_independent              min nonzero 4.265e-13 | max zero 9.145e-119
+    forced_value_rel                   min nonzero 5.821e-26 | max zero 1.510e-108
+    poly_coeff_trim                    min nonzero 9.002e-12 | max zero 1.364e-108
+    root_imag                          min nonzero 2.427e-06 | max zero 5.015e-120
+    root_verify                        min nonzero 1.054e-24 | max zero 8.252e-121
+    row_residual_double_prefilter      min nonzero 1.000e-06 | max zero 0.000e+00
+    row_residual_mp                    min nonzero 3.036e-14 | max zero 4.980e-108
+  GLOBAL (mp decisions): smallest value called nonzero 5.821e-26; largest value called zero 4.980e-108; threshold 1e-60
+
+====================================================================================================
+A2 (K positive semidefinite at a feasible kappa, any image) post-filter on the Dv families
+====================================================================================================
+  entries removed by A2: 868
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 18, 8)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 54, 24)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 63, 28)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 99, 44)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 162, 72)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 189, 84)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 261, 116)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 297, 132)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 306, 136)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 342, 152)
+     ('S', 'Dv', 'sub', 'E', 'Zh', 'A6p', 387, 172)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 18, 8)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 54, 24)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 63, 28)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 99, 44)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 162, 72)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 189, 84)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 261, 116)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 297, 132)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 306, 136)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 342, 152)
+     ('S', 'Dv', 'eq', 'E', 'Zh', 'A6p', 387, 172)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 24, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 24, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 30, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 30, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 40, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 40, 3)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 40, 5)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 40, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 42, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 42, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 54, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 54, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 56, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 56, 3)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 56, 5)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 56, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 66, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 66, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 70, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 70, 3)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 70, 5)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 70, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 78, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 88, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 88, 3)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 88, 5)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 88, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 102, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 104, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 104, 3)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 104, 5)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 104, 7)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 105, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 105, 4)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 105, 6)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 105, 8)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 110, 2)
+     ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p', 110, 3)
+  A2 eigenvalues re-decided in mp (double |eig| < 1e-8): 1706
+    class zero: 50
+    class converged: 1656
+    class undecided: 0
+    deciding eigenvalues with 1e-30 < |eig(120 digits)| < 1e-8: 1656
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=30: eig80 9.046948e-09 eig120 9.046948e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=30: eig80 9.046948e-09 eig120 9.046948e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=30: eig80 9.046948e-09 eig120 9.046948e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=30: eig80 9.046948e-09 eig120 9.046948e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=31: eig80 7.773345e-09 eig120 7.773345e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=31: eig80 7.773345e-09 eig120 7.773345e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=31: eig80 7.773345e-09 eig120 7.773345e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=31: eig80 7.773345e-09 eig120 7.773345e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=32: eig80 6.777387e-09 eig120 6.777387e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=32: eig80 6.777387e-09 eig120 6.777387e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=32: eig80 6.777387e-09 eig120 6.777387e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=32: eig80 6.777387e-09 eig120 6.777387e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=33: eig80 5.990802e-09 eig120 5.990802e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=33: eig80 5.990802e-09 eig120 5.990802e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=33: eig80 5.990802e-09 eig120 5.990802e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=33: eig80 5.990802e-09 eig120 5.990802e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=34: eig80 5.364394e-09 eig120 5.364394e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=34: eig80 5.364394e-09 eig120 5.364394e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=34: eig80 5.364394e-09 eig120 5.364394e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=34: eig80 5.364394e-09 eig120 5.364394e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=35: eig80 4.862174e-09 eig120 4.862174e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=35: eig80 4.862174e-09 eig120 4.862174e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=35: eig80 4.862174e-09 eig120 4.862174e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=35: eig80 4.862174e-09 eig120 4.862174e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=36: eig80 4.457443e-09 eig120 4.457443e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=36: eig80 4.457443e-09 eig120 4.457443e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=36: eig80 4.457443e-09 eig120 4.457443e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=36: eig80 4.457443e-09 eig120 4.457443e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=37: eig80 4.130131e-09 eig120 4.130131e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=37: eig80 4.130131e-09 eig120 4.130131e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=37: eig80 4.130131e-09 eig120 4.130131e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=37: eig80 4.130131e-09 eig120 4.130131e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=38: eig80 3.864956e-09 eig120 3.864956e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=38: eig80 3.864956e-09 eig120 3.864956e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=38: eig80 3.864956e-09 eig120 3.864956e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=38: eig80 3.864956e-09 eig120 3.864956e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6') N=100 d*=39: eig80 3.650131e-09 eig120 3.650131e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6') N=100 d*=39: eig80 3.650131e-09 eig120 3.650131e-09 -> converged
+      ('P9iso', 'Dv', 'sub', 'E', 'Zh', 'A6p') N=100 d*=39: eig80 3.650131e-09 eig120 3.650131e-09 -> converged
+      ('P9iso', 'Dv', 'eq', 'E', 'Zh', 'A6p') N=100 d*=39: eig80 3.650131e-09 eig120 3.650131e-09 -> converged
+    'zero' class: max |eig80| 7.542e-81, max |eig120| 5.047e-120
+  UNDECIDED A2 entries (listed, not forced into or out of the A2 family): 0
+  per reading: |best smallest eigenvalue| - passing entries (smallest) / failing entries (largest);
+  double decisions only when |eig| >= 1e-8; below that, two-precision mp classes as listed above
+  ('I', 'Dv', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('M', 'Dv', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('P9ind', 'Dv', 'E', 'A6') A2_best_min_eig_double: passing >= 1.069e-08 | failing <= 0.000e+00
+  ('P9ind', 'Dv', 'E', 'A6') A2_best_min_eig_mp_converged: passing >= 4.536e-13 | failing <= 0.000e+00
+  ('P9ind', 'Dv', 'E', 'A6p') A2_best_min_eig_double: passing >= 1.069e-08 | failing <= 1.497e+00
+  ('P9ind', 'Dv', 'E', 'A6p') A2_best_min_eig_mp_converged: passing >= 4.536e-13 | failing <= 0.000e+00
+  ('P9ind', 'Dv', 'O', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('P9ind', 'Dv', 'O', 'A6p') A2_best_min_eig_double: passing >= 1.818e-01 | failing <= 0.000e+00
+  ('P9ind', 'DvC', 'O', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('P9ind', 'DvC', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('P9iso', 'Dv', 'E', 'A6') A2_best_min_eig_double: passing >= 1.069e-08 | failing <= 0.000e+00
+  ('P9iso', 'Dv', 'E', 'A6') A2_best_min_eig_mp_converged: passing >= 4.536e-13 | failing <= 0.000e+00
+  ('P9iso', 'Dv', 'E', 'A6p') A2_best_min_eig_double: passing >= 1.069e-08 | failing <= 1.497e+00
+  ('P9iso', 'Dv', 'E', 'A6p') A2_best_min_eig_mp_converged: passing >= 4.536e-13 | failing <= 0.000e+00
+  ('P9iso', 'Dv', 'O', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('P9iso', 'Dv', 'O', 'A6p') A2_best_min_eig_double: passing >= 2.487e-01 | failing <= 0.000e+00
+  ('P9iso', 'DvC', 'O', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('P9iso', 'DvC', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('R4', 'Dv', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('S', 'Dv', 'E', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('S', 'Dv', 'E', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 3.191e-01
+  ('S', 'Dv', 'E', 'A6p') A2_best_min_eig_mp_zero: passing >= 2.205e-122 | failing <= 0.000e+00
+  ('S', 'Dv', 'O', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('S', 'Dv', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('S', 'DvC', 'O', 'A6') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+  ('S', 'DvC', 'O', 'A6p') A2_best_min_eig_double: passing >= 9.981e-01 | failing <= 0.000e+00
+
+====================================================================================================
+DIFF against families-2026-10-27b.json
+====================================================================================================
+  (reading, N) entries that differ from the old run, over the old run's 144 reading keys: 0
+
+====================================================================================================
+UNDECIDED (generic support not divisor-closed; smaller supports not searched)
+====================================================================================================
+  count = 0
+
+====================================================================================================
+DIVISOR-CLOSURE TEST: are the D0 / D+ / DZN families identical to the no-rule family?
+====================================================================================================
+  readings where a divisor-closure rule changes the family: 0 (of 144)
+
+====================================================================================================
+FAMILIES vs R3-derivation.md sec 3.2/3.4 predictions (Div = none; D0/D+/DZN shown above)
+====================================================================================================
+I      E Zf A6  none  | no model for any N <= 400  || pred MATCH all N
+I      E Zf A6  Dv_sub| no model for any N <= 400
+I      E Zf A6  Dv_sub_A2| no model for any N <= 400
+I      E Zf A6  Dv_eq | no model for any N <= 400
+I      E Zf A6  Dv_eq_A2| no model for any N <= 400
+I      E Zf A6  DvC_sub| no model for any N <= 400
+I      E Zf A6  DvC_sub_A2| no model for any N <= 400
+I      E Zf A6  DvC_eq| no model for any N <= 400
+I      E Zf A6  DvC_eq_A2| no model for any N <= 400
+I      E Zf A6p none  | no model for any N <= 400  || pred MATCH all N
+I      E Zf A6p Dv_sub| no model for any N <= 400
+I      E Zf A6p Dv_sub_A2| no model for any N <= 400
+I      E Zf A6p Dv_eq | no model for any N <= 400
+I      E Zf A6p Dv_eq_A2| no model for any N <= 400
+I      E Zf A6p DvC_sub| no model for any N <= 400
+I      E Zf A6p DvC_sub_A2| no model for any N <= 400
+I      E Zf A6p DvC_eq| no model for any N <= 400
+I      E Zf A6p DvC_eq_A2| no model for any N <= 400
+I      E Zh A6  none  | no model for any N <= 400  || pred MATCH all N
+I      E Zh A6  Dv_sub| no model for any N <= 400
+I      E Zh A6  Dv_sub_A2| no model for any N <= 400
+I      E Zh A6  Dv_eq | no model for any N <= 400
+I      E Zh A6  Dv_eq_A2| no model for any N <= 400
+I      E Zh A6  DvC_sub| no model for any N <= 400
+I      E Zh A6  DvC_sub_A2| no model for any N <= 400
+I      E Zh A6  DvC_eq| no model for any N <= 400
+I      E Zh A6  DvC_eq_A2| no model for any N <= 400
+I      E Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+I      E Zh A6p Dv_sub| no model for any N <= 400
+I      E Zh A6p Dv_sub_A2| no model for any N <= 400
+I      E Zh A6p Dv_eq | no model for any N <= 400
+I      E Zh A6p Dv_eq_A2| no model for any N <= 400
+I      E Zh A6p DvC_sub| no model for any N <= 400
+I      E Zh A6p DvC_sub_A2| no model for any N <= 400
+I      E Zh A6p DvC_eq| no model for any N <= 400
+I      E Zh A6p DvC_eq_A2| no model for any N <= 400
+I      O Zf A6  none  | min N = 9, d* at min = {5..8}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+I      O Zf A6  Dv_sub| no model for any N <= 400
+I      O Zf A6  Dv_sub_A2| no model for any N <= 400
+I      O Zf A6  Dv_eq | no model for any N <= 400
+I      O Zf A6  Dv_eq_A2| no model for any N <= 400
+I      O Zf A6  DvC_sub| no model for any N <= 400
+I      O Zf A6  DvC_sub_A2| no model for any N <= 400
+I      O Zf A6  DvC_eq| no model for any N <= 400
+I      O Zf A6  DvC_eq_A2| no model for any N <= 400
+I      O Zf A6p none  | min N = 9, d* at min = {1..8}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+I      O Zf A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zf A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zf A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zf A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zf A6p DvC_sub| no model for any N <= 400
+I      O Zf A6p DvC_sub_A2| no model for any N <= 400
+I      O Zf A6p DvC_eq| no model for any N <= 400
+I      O Zf A6p DvC_eq_A2| no model for any N <= 400
+I      O Zh A6  none  | no model for any N <= 400  || pred MATCH all N
+I      O Zh A6  Dv_sub| no model for any N <= 400
+I      O Zh A6  Dv_sub_A2| no model for any N <= 400
+I      O Zh A6  Dv_eq | no model for any N <= 400
+I      O Zh A6  Dv_eq_A2| no model for any N <= 400
+I      O Zh A6  DvC_sub| no model for any N <= 400
+I      O Zh A6  DvC_sub_A2| no model for any N <= 400
+I      O Zh A6  DvC_eq| no model for any N <= 400
+I      O Zh A6  DvC_eq_A2| no model for any N <= 400
+I      O Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+I      O Zh A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zh A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zh A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zh A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+I      O Zh A6p DvC_sub| no model for any N <= 400
+I      O Zh A6p DvC_sub_A2| no model for any N <= 400
+I      O Zh A6p DvC_eq| no model for any N <= 400
+I      O Zh A6p DvC_eq_A2| no model for any N <= 400
+M      E Zf A6  none  | no model for any N <= 400  || pred MATCH all N
+M      E Zf A6  Dv_sub| no model for any N <= 400
+M      E Zf A6  Dv_sub_A2| no model for any N <= 400
+M      E Zf A6  Dv_eq | no model for any N <= 400
+M      E Zf A6  Dv_eq_A2| no model for any N <= 400
+M      E Zf A6  DvC_sub| no model for any N <= 400
+M      E Zf A6  DvC_sub_A2| no model for any N <= 400
+M      E Zf A6  DvC_eq| no model for any N <= 400
+M      E Zf A6  DvC_eq_A2| no model for any N <= 400
+M      E Zf A6p none  | no model for any N <= 400  || pred MATCH all N
+M      E Zf A6p Dv_sub| no model for any N <= 400
+M      E Zf A6p Dv_sub_A2| no model for any N <= 400
+M      E Zf A6p Dv_eq | no model for any N <= 400
+M      E Zf A6p Dv_eq_A2| no model for any N <= 400
+M      E Zf A6p DvC_sub| no model for any N <= 400
+M      E Zf A6p DvC_sub_A2| no model for any N <= 400
+M      E Zf A6p DvC_eq| no model for any N <= 400
+M      E Zf A6p DvC_eq_A2| no model for any N <= 400
+M      E Zh A6  none  | no model for any N <= 400  || pred MATCH all N
+M      E Zh A6  Dv_sub| no model for any N <= 400
+M      E Zh A6  Dv_sub_A2| no model for any N <= 400
+M      E Zh A6  Dv_eq | no model for any N <= 400
+M      E Zh A6  Dv_eq_A2| no model for any N <= 400
+M      E Zh A6  DvC_sub| no model for any N <= 400
+M      E Zh A6  DvC_sub_A2| no model for any N <= 400
+M      E Zh A6  DvC_eq| no model for any N <= 400
+M      E Zh A6  DvC_eq_A2| no model for any N <= 400
+M      E Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+M      E Zh A6p Dv_sub| no model for any N <= 400
+M      E Zh A6p Dv_sub_A2| no model for any N <= 400
+M      E Zh A6p Dv_eq | no model for any N <= 400
+M      E Zh A6p Dv_eq_A2| no model for any N <= 400
+M      E Zh A6p DvC_sub| no model for any N <= 400
+M      E Zh A6p DvC_sub_A2| no model for any N <= 400
+M      E Zh A6p DvC_eq| no model for any N <= 400
+M      E Zh A6p DvC_eq_A2| no model for any N <= 400
+M      O Zf A6  none  | min N = 9, d* at min = {5..8}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+M      O Zf A6  Dv_sub| no model for any N <= 400
+M      O Zf A6  Dv_sub_A2| no model for any N <= 400
+M      O Zf A6  Dv_eq | no model for any N <= 400
+M      O Zf A6  Dv_eq_A2| no model for any N <= 400
+M      O Zf A6  DvC_sub| no model for any N <= 400
+M      O Zf A6  DvC_sub_A2| no model for any N <= 400
+M      O Zf A6  DvC_eq| no model for any N <= 400
+M      O Zf A6  DvC_eq_A2| no model for any N <= 400
+M      O Zf A6p none  | min N = 9, d* at min = {1..8}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+M      O Zf A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zf A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zf A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zf A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zf A6p DvC_sub| no model for any N <= 400
+M      O Zf A6p DvC_sub_A2| no model for any N <= 400
+M      O Zf A6p DvC_eq| no model for any N <= 400
+M      O Zf A6p DvC_eq_A2| no model for any N <= 400
+M      O Zh A6  none  | no model for any N <= 400  || pred MATCH all N
+M      O Zh A6  Dv_sub| no model for any N <= 400
+M      O Zh A6  Dv_sub_A2| no model for any N <= 400
+M      O Zh A6  Dv_eq | no model for any N <= 400
+M      O Zh A6  Dv_eq_A2| no model for any N <= 400
+M      O Zh A6  DvC_sub| no model for any N <= 400
+M      O Zh A6  DvC_sub_A2| no model for any N <= 400
+M      O Zh A6  DvC_eq| no model for any N <= 400
+M      O Zh A6  DvC_eq_A2| no model for any N <= 400
+M      O Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+M      O Zh A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zh A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zh A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zh A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+M      O Zh A6p DvC_sub| no model for any N <= 400
+M      O Zh A6p DvC_sub_A2| no model for any N <= 400
+M      O Zh A6p DvC_eq| no model for any N <= 400
+M      O Zh A6p DvC_eq_A2| no model for any N <= 400
+R4     E Zf A6  none  | no model for any N <= 400  || pred MATCH all N
+R4     E Zf A6  Dv_sub| no model for any N <= 400
+R4     E Zf A6  Dv_sub_A2| no model for any N <= 400
+R4     E Zf A6  Dv_eq | no model for any N <= 400
+R4     E Zf A6  Dv_eq_A2| no model for any N <= 400
+R4     E Zf A6  DvC_sub| no model for any N <= 400
+R4     E Zf A6  DvC_sub_A2| no model for any N <= 400
+R4     E Zf A6  DvC_eq| no model for any N <= 400
+R4     E Zf A6  DvC_eq_A2| no model for any N <= 400
+R4     E Zf A6p none  | no model for any N <= 400  || pred MATCH all N
+R4     E Zf A6p Dv_sub| no model for any N <= 400
+R4     E Zf A6p Dv_sub_A2| no model for any N <= 400
+R4     E Zf A6p Dv_eq | no model for any N <= 400
+R4     E Zf A6p Dv_eq_A2| no model for any N <= 400
+R4     E Zf A6p DvC_sub| no model for any N <= 400
+R4     E Zf A6p DvC_sub_A2| no model for any N <= 400
+R4     E Zf A6p DvC_eq| no model for any N <= 400
+R4     E Zf A6p DvC_eq_A2| no model for any N <= 400
+R4     E Zh A6  none  | no model for any N <= 400  || pred MATCH all N
+R4     E Zh A6  Dv_sub| no model for any N <= 400
+R4     E Zh A6  Dv_sub_A2| no model for any N <= 400
+R4     E Zh A6  Dv_eq | no model for any N <= 400
+R4     E Zh A6  Dv_eq_A2| no model for any N <= 400
+R4     E Zh A6  DvC_sub| no model for any N <= 400
+R4     E Zh A6  DvC_sub_A2| no model for any N <= 400
+R4     E Zh A6  DvC_eq| no model for any N <= 400
+R4     E Zh A6  DvC_eq_A2| no model for any N <= 400
+R4     E Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+R4     E Zh A6p Dv_sub| no model for any N <= 400
+R4     E Zh A6p Dv_sub_A2| no model for any N <= 400
+R4     E Zh A6p Dv_eq | no model for any N <= 400
+R4     E Zh A6p Dv_eq_A2| no model for any N <= 400
+R4     E Zh A6p DvC_sub| no model for any N <= 400
+R4     E Zh A6p DvC_sub_A2| no model for any N <= 400
+R4     E Zh A6p DvC_eq| no model for any N <= 400
+R4     E Zh A6p DvC_eq_A2| no model for any N <= 400
+R4     O Zf A6  none  | min N = 9, d* at min = {5..8}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+R4     O Zf A6  Dv_sub| no model for any N <= 400
+R4     O Zf A6  Dv_sub_A2| no model for any N <= 400
+R4     O Zf A6  Dv_eq | no model for any N <= 400
+R4     O Zf A6  Dv_eq_A2| no model for any N <= 400
+R4     O Zf A6  DvC_sub| no model for any N <= 400
+R4     O Zf A6  DvC_sub_A2| no model for any N <= 400
+R4     O Zf A6  DvC_eq| no model for any N <= 400
+R4     O Zf A6  DvC_eq_A2| no model for any N <= 400
+R4     O Zf A6p none  | min N = 9, d* at min = {1..8}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+R4     O Zf A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zf A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zf A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zf A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zf A6p DvC_sub| no model for any N <= 400
+R4     O Zf A6p DvC_sub_A2| no model for any N <= 400
+R4     O Zf A6p DvC_eq| no model for any N <= 400
+R4     O Zf A6p DvC_eq_A2| no model for any N <= 400
+R4     O Zh A6  none  | no model for any N <= 400  || pred MATCH all N
+R4     O Zh A6  Dv_sub| no model for any N <= 400
+R4     O Zh A6  Dv_sub_A2| no model for any N <= 400
+R4     O Zh A6  Dv_eq | no model for any N <= 400
+R4     O Zh A6  Dv_eq_A2| no model for any N <= 400
+R4     O Zh A6  DvC_sub| no model for any N <= 400
+R4     O Zh A6  DvC_sub_A2| no model for any N <= 400
+R4     O Zh A6  DvC_eq| no model for any N <= 400
+R4     O Zh A6  DvC_eq_A2| no model for any N <= 400
+R4     O Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family  || pred MATCH all N
+R4     O Zh A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zh A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zh A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zh A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9} (1 values); d* unique at 0 N; N=360: not in family
+        N=9: d* in {1..4}
+R4     O Zh A6p DvC_sub| no model for any N <= 400
+R4     O Zh A6p DvC_sub_A2| no model for any N <= 400
+R4     O Zh A6p DvC_eq| no model for any N <= 400
+R4     O Zh A6p DvC_eq_A2| no model for any N <= 400
+S      E Zf A6  none  | min N = 18, d* at min = {9}; feasible N: {18, 36, ..., 396} (step 18, 22 values); d* unique at 22 N (always N/2); N=360: {180}  || pred MATCH all N
+S      E Zf A6  Dv_sub| min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6  Dv_sub_A2| min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6  Dv_eq | min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6  Dv_eq_A2| min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6  DvC_sub| no model for any N <= 400
+S      E Zf A6  DvC_sub_A2| no model for any N <= 400
+S      E Zf A6  DvC_eq| no model for any N <= 400
+S      E Zf A6  DvC_eq_A2| no model for any N <= 400
+S      E Zf A6p none  | min N = 18, d* at min = {9}; feasible N: {18, 36, ..., 396} (step 18, 22 values); d* unique at 22 N (always N/2); N=360: {180}  || pred MATCH all N
+S      E Zf A6p Dv_sub| min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6p Dv_sub_A2| min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6p Dv_eq | min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6p Dv_eq_A2| min N = 36, d* at min = {18}; feasible N: {36,72,90,108,126,144,180,198,216,234,252,270,288,324,360,378,396} (17 values); d* unique at 17 N (always N/2); N=360: {180}
+        N=36: d* in {18}
+        N=72: d* in {36}
+        N=90: d* in {45}
+        N=108: d* in {54}
+        N=126: d* in {63}
+        N=144: d* in {72}
+        N=180: d* in {90}
+        N=198: d* in {99}
+        N=216: d* in {108}
+        N=234: d* in {117}
+        N=252: d* in {126}
+        N=270: d* in {135}
+        N=288: d* in {144}
+        N=324: d* in {162}
+        N=360: d* in {180}
+        N=378: d* in {189}
+        N=396: d* in {198}
+S      E Zf A6p DvC_sub| no model for any N <= 400
+S      E Zf A6p DvC_sub_A2| no model for any N <= 400
+S      E Zf A6p DvC_eq| no model for any N <= 400
+S      E Zf A6p DvC_eq_A2| no model for any N <= 400
+S      E Zh A6  none  | min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}  || pred MATCH all N
+S      E Zh A6  Dv_sub| min N = 36, d* at min = {1..3,5..7,9..11,13..15,17..18}; feasible N: {36,72,90,108,126,144,180,198,216,225,234,252,270,288,315,324,360,378,396} (19 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      E Zh A6  Dv_sub_A2| min N = 36, d* at min = {1..3,5..7,9..11,13..15,17..18}; feasible N: {36,72,90,108,126,144,180,198,216,225,234,252,270,288,315,324,360,378,396} (19 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      E Zh A6  Dv_eq | min N = 36, d* at min = {1..3,5..7,9..11,13..15,17..18}; feasible N: {36,72,90,108,126,144,180,198,216,225,234,252,270,288,315,324,360,378,396} (19 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      E Zh A6  Dv_eq_A2| min N = 36, d* at min = {1..3,5..7,9..11,13..15,17..18}; feasible N: {36,72,90,108,126,144,180,198,216,225,234,252,270,288,315,324,360,378,396} (19 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      E Zh A6  DvC_sub| no model for any N <= 400
+S      E Zh A6  DvC_sub_A2| no model for any N <= 400
+S      E Zh A6  DvC_eq| no model for any N <= 400
+S      E Zh A6  DvC_eq_A2| no model for any N <= 400
+S      E Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..180}  || pred MATCH all N
+S      E Zh A6p Dv_sub| min N = 18, d* at min = {4,8}; feasible N: {18,36,45,54,63,72,90,99,108,117,126,135,144,162,180,189,198,207,216,225,234,252,261,270,279,288,297,306,315,324,342,351,360,369,378,387,396} (37 values); d* unique at 0 N; N=360: {1..180}
+        N=18: d* in {4,8}
+        N=36: d* in {1..18}
+        N=45: d* in {5,20}
+        N=54: d* in {12,24}
+        N=63: d* in {14,28}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {22,44}
+        N=108: d* in {1..54}
+        N=117: d* in {13,52}
+        N=126: d* in {1..63}
+        N=135: d* in {15,60}
+        N=144: d* in {1..72}
+        N=162: d* in {36,72}
+        N=180: d* in {1..90}
+        N=189: d* in {42,84}
+        N=198: d* in {1..99}
+        N=207: d* in {23,92}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {58,116}
+        N=270: d* in {1..135}
+        N=279: d* in {31,124}
+        N=288: d* in {1..144}
+        N=297: d* in {66,132}
+        N=306: d* in {68,136}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {76,152}
+        N=351: d* in {39,156}
+        N=360: d* in {1..180}
+        N=369: d* in {41,164}
+        N=378: d* in {1..189}
+        N=387: d* in {86,172}
+        N=396: d* in {1..198}
+S      E Zh A6p Dv_sub_A2| min N = 18, d* at min = {4}; feasible N: {18,36,45,54,63,72,90,99,108,117,126,135,144,162,180,189,198,207,216,225,234,252,261,270,279,288,297,306,315,324,342,351,360,369,378,387,396} (37 values); d* unique at 11 N (NOT always N/2); N=360: {1..180}
+        N=18: d* in {4}
+        N=36: d* in {1..18}
+        N=45: d* in {5,20}
+        N=54: d* in {12}
+        N=63: d* in {14}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {22}
+        N=108: d* in {1..54}
+        N=117: d* in {13,52}
+        N=126: d* in {1..63}
+        N=135: d* in {15,60}
+        N=144: d* in {1..72}
+        N=162: d* in {36}
+        N=180: d* in {1..90}
+        N=189: d* in {42}
+        N=198: d* in {1..99}
+        N=207: d* in {23,92}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {58}
+        N=270: d* in {1..135}
+        N=279: d* in {31,124}
+        N=288: d* in {1..144}
+        N=297: d* in {66}
+        N=306: d* in {68}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {76}
+        N=351: d* in {39,156}
+        N=360: d* in {1..180}
+        N=369: d* in {41,164}
+        N=378: d* in {1..189}
+        N=387: d* in {86}
+        N=396: d* in {1..198}
+S      E Zh A6p Dv_eq | min N = 18, d* at min = {4,8}; feasible N: {18,36,45,54,63,72,90,99,108,117,126,135,144,162,180,189,198,207,216,225,234,252,261,270,279,288,297,306,315,324,342,351,360,369,378,387,396} (37 values); d* unique at 0 N; N=360: {1..180}
+        N=18: d* in {4,8}
+        N=36: d* in {1..18}
+        N=45: d* in {5,20}
+        N=54: d* in {12,24}
+        N=63: d* in {14,28}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {22,44}
+        N=108: d* in {1..54}
+        N=117: d* in {13,52}
+        N=126: d* in {1..63}
+        N=135: d* in {15,60}
+        N=144: d* in {1..72}
+        N=162: d* in {36,72}
+        N=180: d* in {1..90}
+        N=189: d* in {42,84}
+        N=198: d* in {1..99}
+        N=207: d* in {23,92}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {58,116}
+        N=270: d* in {1..135}
+        N=279: d* in {31,124}
+        N=288: d* in {1..144}
+        N=297: d* in {66,132}
+        N=306: d* in {68,136}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {76,152}
+        N=351: d* in {39,156}
+        N=360: d* in {1..180}
+        N=369: d* in {41,164}
+        N=378: d* in {1..189}
+        N=387: d* in {86,172}
+        N=396: d* in {1..198}
+S      E Zh A6p Dv_eq_A2| min N = 18, d* at min = {4}; feasible N: {18,36,45,54,63,72,90,99,108,117,126,135,144,162,180,189,198,207,216,225,234,252,261,270,279,288,297,306,315,324,342,351,360,369,378,387,396} (37 values); d* unique at 11 N (NOT always N/2); N=360: {1..180}
+        N=18: d* in {4}
+        N=36: d* in {1..18}
+        N=45: d* in {5,20}
+        N=54: d* in {12}
+        N=63: d* in {14}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {22}
+        N=108: d* in {1..54}
+        N=117: d* in {13,52}
+        N=126: d* in {1..63}
+        N=135: d* in {15,60}
+        N=144: d* in {1..72}
+        N=162: d* in {36}
+        N=180: d* in {1..90}
+        N=189: d* in {42}
+        N=198: d* in {1..99}
+        N=207: d* in {23,92}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {58}
+        N=270: d* in {1..135}
+        N=279: d* in {31,124}
+        N=288: d* in {1..144}
+        N=297: d* in {66}
+        N=306: d* in {68}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {76}
+        N=351: d* in {39,156}
+        N=360: d* in {1..180}
+        N=369: d* in {41,164}
+        N=378: d* in {1..189}
+        N=387: d* in {86}
+        N=396: d* in {1..198}
+S      E Zh A6p DvC_sub| no model for any N <= 400
+S      E Zh A6p DvC_sub_A2| no model for any N <= 400
+S      E Zh A6p DvC_eq| no model for any N <= 400
+S      E Zh A6p DvC_eq_A2| no model for any N <= 400
+S      O Zf A6  none  | min N = 9, d* at min = {5..8}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}  || pred MATCH all N
+S      O Zf A6  Dv_sub| min N = 18, d* at min = {1,3,5,7,9..17}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+S      O Zf A6  Dv_sub_A2| min N = 18, d* at min = {1,3,5,7,9..17}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+S      O Zf A6  Dv_eq | min N = 18, d* at min = {1,3,5,7,9..17}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+S      O Zf A6  Dv_eq_A2| min N = 18, d* at min = {1,3,5,7,9..17}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+S      O Zf A6  DvC_sub| min N = 18, d* at min = {1,3,5,7,9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+        N=18: d* in {1,3,5,7,9,11,13,15,17}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..35}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..71}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..89}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..107}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..125}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..143}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..179}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..197}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..215}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..224}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..233}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..251}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..269}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..287}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..305}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..314}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..323}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..359}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..377}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..395}
+S      O Zf A6  DvC_sub_A2| min N = 18, d* at min = {1,3,5,7,9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+        N=18: d* in {1,3,5,7,9,11,13,15,17}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..35}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..71}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..89}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..107}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..125}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..143}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..179}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..197}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..215}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..224}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..233}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..251}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..269}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..287}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..305}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..314}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..323}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..359}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..377}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..395}
+S      O Zf A6  DvC_eq| min N = 18, d* at min = {1,3,5,7,9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+        N=18: d* in {1,3,5,7,9,11,13,15,17}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..35}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..71}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..89}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..107}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..125}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..143}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..179}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..197}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..215}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..224}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..233}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..251}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..269}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..287}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..305}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..314}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..323}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..359}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..377}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..395}
+S      O Zf A6  DvC_eq_A2| min N = 18, d* at min = {1,3,5,7,9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..359}
+        N=18: d* in {1,3,5,7,9,11,13,15,17}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..35}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..71}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..89}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..107}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..125}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..143}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..179}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..197}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..215}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..224}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..233}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..251}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..269}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..287}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..305}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..314}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..323}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..359}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..377}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..395}
+S      O Zf A6p none  | min N = 9, d* at min = {1..8}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..359}  || pred MATCH all N
+S      O Zf A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..359}
+S      O Zf A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..359}
+S      O Zf A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..359}
+S      O Zf A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..359}
+S      O Zf A6p DvC_sub| min N = 18, d* at min = {1..9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..359}
+        N=18: d* in {1..9,11,13,15,17}
+        N=36: d* in {1..35}
+        N=45: d* in {1..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..71}
+        N=90: d* in {1..89}
+        N=99: d* in {1..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..107}
+        N=126: d* in {1..125}
+        N=135: d* in {1..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..143}
+        N=153: d* in {1..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..179}
+        N=198: d* in {1..197}
+        N=207: d* in {1..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..215}
+        N=225: d* in {1..224}
+        N=234: d* in {1..233}
+        N=252: d* in {1..251}
+        N=261: d* in {1..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..269}
+        N=288: d* in {1..287}
+        N=297: d* in {1..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..305}
+        N=315: d* in {1..314}
+        N=324: d* in {1..323}
+        N=342: d* in {1..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..359}
+        N=369: d* in {1..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..377}
+        N=396: d* in {1..395}
+S      O Zf A6p DvC_sub_A2| min N = 18, d* at min = {1..9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..359}
+        N=18: d* in {1..9,11,13,15,17}
+        N=36: d* in {1..35}
+        N=45: d* in {1..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..71}
+        N=90: d* in {1..89}
+        N=99: d* in {1..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..107}
+        N=126: d* in {1..125}
+        N=135: d* in {1..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..143}
+        N=153: d* in {1..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..179}
+        N=198: d* in {1..197}
+        N=207: d* in {1..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..215}
+        N=225: d* in {1..224}
+        N=234: d* in {1..233}
+        N=252: d* in {1..251}
+        N=261: d* in {1..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..269}
+        N=288: d* in {1..287}
+        N=297: d* in {1..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..305}
+        N=315: d* in {1..314}
+        N=324: d* in {1..323}
+        N=342: d* in {1..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..359}
+        N=369: d* in {1..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..377}
+        N=396: d* in {1..395}
+S      O Zf A6p DvC_eq| min N = 18, d* at min = {1..9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..359}
+        N=18: d* in {1..9,11,13,15,17}
+        N=36: d* in {1..35}
+        N=45: d* in {1..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..71}
+        N=90: d* in {1..89}
+        N=99: d* in {1..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..107}
+        N=126: d* in {1..125}
+        N=135: d* in {1..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..143}
+        N=153: d* in {1..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..179}
+        N=198: d* in {1..197}
+        N=207: d* in {1..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..215}
+        N=225: d* in {1..224}
+        N=234: d* in {1..233}
+        N=252: d* in {1..251}
+        N=261: d* in {1..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..269}
+        N=288: d* in {1..287}
+        N=297: d* in {1..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..305}
+        N=315: d* in {1..314}
+        N=324: d* in {1..323}
+        N=342: d* in {1..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..359}
+        N=369: d* in {1..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..377}
+        N=396: d* in {1..395}
+S      O Zf A6p DvC_eq_A2| min N = 18, d* at min = {1..9,11,13,15,17}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..359}
+        N=18: d* in {1..9,11,13,15,17}
+        N=36: d* in {1..35}
+        N=45: d* in {1..24,26..29,31..34,36..39,41..44}
+        N=54: d* in {1..29,31..35,37..41,43..47,49..53}
+        N=72: d* in {1..71}
+        N=90: d* in {1..89}
+        N=99: d* in {1..54,56..65,67..76,78..87,89..98}
+        N=108: d* in {1..107}
+        N=126: d* in {1..125}
+        N=135: d* in {1..74,76..89,91..104,106..119,121..134}
+        N=144: d* in {1..143}
+        N=153: d* in {1..84,86..101,103..118,120..135,137..152}
+        N=162: d* in {1..89,91..107,109..125,127..143,145..161}
+        N=180: d* in {1..179}
+        N=198: d* in {1..197}
+        N=207: d* in {1..114,116..137,139..160,162..183,185..206}
+        N=216: d* in {1..215}
+        N=225: d* in {1..224}
+        N=234: d* in {1..233}
+        N=252: d* in {1..251}
+        N=261: d* in {1..144,146..173,175..202,204..231,233..260}
+        N=270: d* in {1..269}
+        N=288: d* in {1..287}
+        N=297: d* in {1..164,166..197,199..230,232..263,265..296}
+        N=306: d* in {1..305}
+        N=315: d* in {1..314}
+        N=324: d* in {1..323}
+        N=342: d* in {1..189,191..227,229..265,267..303,305..341}
+        N=360: d* in {1..359}
+        N=369: d* in {1..204,206..245,247..286,288..327,329..368}
+        N=378: d* in {1..377}
+        N=396: d* in {1..395}
+S      O Zh A6  none  | min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}  || pred MATCH all N
+S      O Zh A6  Dv_sub| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+S      O Zh A6  Dv_sub_A2| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+S      O Zh A6  Dv_eq | min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+S      O Zh A6  Dv_eq_A2| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18, 27, ..., 396} (step 9, 43 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+S      O Zh A6  DvC_sub| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=18: d* in {1,3,5,7,9}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..22}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..27}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..49}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..67}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..76}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..81}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..103}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..130}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..148}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..153}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..171}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..184}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      O Zh A6  DvC_sub_A2| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=18: d* in {1,3,5,7,9}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..22}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..27}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..49}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..67}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..76}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..81}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..103}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..130}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..148}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..153}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..171}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..184}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      O Zh A6  DvC_eq| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=18: d* in {1,3,5,7,9}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..22}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..27}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..49}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..67}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..76}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..81}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..103}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..130}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..148}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..153}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..171}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..184}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      O Zh A6  DvC_eq_A2| min N = 18, d* at min = {1,3,5,7,9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..39,41..79,81..119,121..159,161..180}
+        N=18: d* in {1,3,5,7,9}
+        N=36: d* in {1..3,5..7,9..11,13..15,17..18}
+        N=45: d* in {1..4,6..9,11..14,16..19,21..22}
+        N=54: d* in {1..5,7..11,13..17,19..23,25..27}
+        N=72: d* in {1..7,9..15,17..23,25..31,33..36}
+        N=90: d* in {1..9,11..19,21..29,31..39,41..45}
+        N=99: d* in {1..10,12..21,23..32,34..43,45..49}
+        N=108: d* in {1..11,13..23,25..35,37..47,49..54}
+        N=126: d* in {1..13,15..27,29..41,43..55,57..63}
+        N=135: d* in {1..14,16..29,31..44,46..59,61..67}
+        N=144: d* in {1..15,17..31,33..47,49..63,65..72}
+        N=153: d* in {1..16,18..33,35..50,52..67,69..76}
+        N=162: d* in {1..17,19..35,37..53,55..71,73..81}
+        N=180: d* in {1..19,21..39,41..59,61..79,81..90}
+        N=198: d* in {1..21,23..43,45..65,67..87,89..99}
+        N=207: d* in {1..22,24..45,47..68,70..91,93..103}
+        N=216: d* in {1..23,25..47,49..71,73..95,97..108}
+        N=225: d* in {1..24,26..49,51..74,76..99,101..112}
+        N=234: d* in {1..25,27..51,53..77,79..103,105..117}
+        N=252: d* in {1..27,29..55,57..83,85..111,113..126}
+        N=261: d* in {1..28,30..57,59..86,88..115,117..130}
+        N=270: d* in {1..29,31..59,61..89,91..119,121..135}
+        N=288: d* in {1..31,33..63,65..95,97..127,129..144}
+        N=297: d* in {1..32,34..65,67..98,100..131,133..148}
+        N=306: d* in {1..33,35..67,69..101,103..135,137..153}
+        N=315: d* in {1..34,36..69,71..104,106..139,141..157}
+        N=324: d* in {1..35,37..71,73..107,109..143,145..162}
+        N=342: d* in {1..37,39..75,77..113,115..151,153..171}
+        N=360: d* in {1..39,41..79,81..119,121..159,161..180}
+        N=369: d* in {1..40,42..81,83..122,124..163,165..184}
+        N=378: d* in {1..41,43..83,85..125,127..167,169..189}
+        N=396: d* in {1..43,45..87,89..131,133..175,177..198}
+S      O Zh A6p none  | min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..180}  || pred MATCH all N
+S      O Zh A6p Dv_sub| min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..180}
+S      O Zh A6p Dv_sub_A2| min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..180}
+S      O Zh A6p Dv_eq | min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..180}
+S      O Zh A6p Dv_eq_A2| min N = 9, d* at min = {1..4}; feasible N: {9, 18, ..., 396} (step 9, 44 values); d* unique at 0 N; N=360: {1..180}
+S      O Zh A6p DvC_sub| min N = 18, d* at min = {1..9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..180}
+        N=18: d* in {1..9}
+        N=36: d* in {1..18}
+        N=45: d* in {1..22}
+        N=54: d* in {1..27}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {1..49}
+        N=108: d* in {1..54}
+        N=126: d* in {1..63}
+        N=135: d* in {1..67}
+        N=144: d* in {1..72}
+        N=153: d* in {1..76}
+        N=162: d* in {1..81}
+        N=180: d* in {1..90}
+        N=198: d* in {1..99}
+        N=207: d* in {1..103}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {1..130}
+        N=270: d* in {1..135}
+        N=288: d* in {1..144}
+        N=297: d* in {1..148}
+        N=306: d* in {1..153}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {1..171}
+        N=360: d* in {1..180}
+        N=369: d* in {1..184}
+        N=378: d* in {1..189}
+        N=396: d* in {1..198}
+S      O Zh A6p DvC_sub_A2| min N = 18, d* at min = {1..9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..180}
+        N=18: d* in {1..9}
+        N=36: d* in {1..18}
+        N=45: d* in {1..22}
+        N=54: d* in {1..27}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {1..49}
+        N=108: d* in {1..54}
+        N=126: d* in {1..63}
+        N=135: d* in {1..67}
+        N=144: d* in {1..72}
+        N=153: d* in {1..76}
+        N=162: d* in {1..81}
+        N=180: d* in {1..90}
+        N=198: d* in {1..99}
+        N=207: d* in {1..103}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {1..130}
+        N=270: d* in {1..135}
+        N=288: d* in {1..144}
+        N=297: d* in {1..148}
+        N=306: d* in {1..153}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {1..171}
+        N=360: d* in {1..180}
+        N=369: d* in {1..184}
+        N=378: d* in {1..189}
+        N=396: d* in {1..198}
+S      O Zh A6p DvC_eq| min N = 18, d* at min = {1..9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..180}
+        N=18: d* in {1..9}
+        N=36: d* in {1..18}
+        N=45: d* in {1..22}
+        N=54: d* in {1..27}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {1..49}
+        N=108: d* in {1..54}
+        N=126: d* in {1..63}
+        N=135: d* in {1..67}
+        N=144: d* in {1..72}
+        N=153: d* in {1..76}
+        N=162: d* in {1..81}
+        N=180: d* in {1..90}
+        N=198: d* in {1..99}
+        N=207: d* in {1..103}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {1..130}
+        N=270: d* in {1..135}
+        N=288: d* in {1..144}
+        N=297: d* in {1..148}
+        N=306: d* in {1..153}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {1..171}
+        N=360: d* in {1..180}
+        N=369: d* in {1..184}
+        N=378: d* in {1..189}
+        N=396: d* in {1..198}
+S      O Zh A6p DvC_eq_A2| min N = 18, d* at min = {1..9}; feasible N: {18,36,45,54,72,90,99,108,126,135,144,153,162,180,198,207,216,225,234,252,261,270,288,297,306,315,324,342,360,369,378,396} (32 values); d* unique at 0 N; N=360: {1..180}
+        N=18: d* in {1..9}
+        N=36: d* in {1..18}
+        N=45: d* in {1..22}
+        N=54: d* in {1..27}
+        N=72: d* in {1..36}
+        N=90: d* in {1..45}
+        N=99: d* in {1..49}
+        N=108: d* in {1..54}
+        N=126: d* in {1..63}
+        N=135: d* in {1..67}
+        N=144: d* in {1..72}
+        N=153: d* in {1..76}
+        N=162: d* in {1..81}
+        N=180: d* in {1..90}
+        N=198: d* in {1..99}
+        N=207: d* in {1..103}
+        N=216: d* in {1..108}
+        N=225: d* in {1..112}
+        N=234: d* in {1..117}
+        N=252: d* in {1..126}
+        N=261: d* in {1..130}
+        N=270: d* in {1..135}
+        N=288: d* in {1..144}
+        N=297: d* in {1..148}
+        N=306: d* in {1..153}
+        N=315: d* in {1..157}
+        N=324: d* in {1..162}
+        N=342: d* in {1..171}
+        N=360: d* in {1..180}
+        N=369: d* in {1..184}
+        N=378: d* in {1..189}
+        N=396: d* in {1..198}
+P9iso  E Zf A6  none  | min N = 18, d* at min = {9}; feasible N: {18, 20, ..., 400} (step 2, 192 values); d* unique at 192 N (always N/2); N=360: {180}  || pred MATCH all N
+P9iso  E Zf A6  Dv_sub| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6  Dv_sub_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6  Dv_eq | min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6  Dv_eq_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6  DvC_sub| no model for any N <= 400
+P9iso  E Zf A6  DvC_sub_A2| no model for any N <= 400
+P9iso  E Zf A6  DvC_eq| no model for any N <= 400
+P9iso  E Zf A6  DvC_eq_A2| no model for any N <= 400
+P9iso  E Zf A6p none  | min N = 16, d* at min = {8}; feasible N: {16, 18, ..., 400} (step 2, 193 values); d* unique at 193 N (always N/2); N=360: {180}  || pred MATCH all N
+P9iso  E Zf A6p Dv_sub| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6p Dv_sub_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6p Dv_eq | min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6p Dv_eq_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9iso  E Zf A6p DvC_sub| no model for any N <= 400
+P9iso  E Zf A6p DvC_sub_A2| no model for any N <= 400
+P9iso  E Zf A6p DvC_eq| no model for any N <= 400
+P9iso  E Zf A6p DvC_eq_A2| no model for any N <= 400
+P9iso  E Zh A6  none  | min N = 18, d* at min = {9}; feasible N: {18..400} (383 values); d* unique at 2 N (NOT always N/2); N=360: {9..180}  || pred MATCH all N
+P9iso  E Zh A6  Dv_sub| min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9iso  E Zh A6  Dv_sub_A2| min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9iso  E Zh A6  Dv_eq | min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9iso  E Zh A6  Dv_eq_A2| min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9iso  E Zh A6  DvC_sub| no model for any N <= 400
+P9iso  E Zh A6  DvC_sub_A2| no model for any N <= 400
+P9iso  E Zh A6  DvC_eq| no model for any N <= 400
+P9iso  E Zh A6  DvC_eq_A2| no model for any N <= 400
+P9iso  E Zh A6p none  | min N = 16, d* at min = {1..8}; feasible N: {16..400} (385 values); d* unique at 0 N; N=360: {1..180}  || pred MATCH all N
+P9iso  E Zh A6p Dv_sub| min N = 24, d* at min = {2,5,7}; feasible N: {24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,100,102,104..105,108,110,112,114,120,126,128,130,132,135..136,138,140,144,150,152,154,156,160,162,165,168,170,174,176,180,182,184,186,189..190,192,195..196,198,200,204,208,210,216,220,222,224..225,228,230..232,234,238,240,246,248,250,252,255..256,258,260,264,266,270,272..273,276,280,282,285..286,288,290,294,296..297,300,304,306,308,310,312,315,318,320,322,324,328,330,336,340,342,344..345,348,350..352,354,357,360,364,366,368,370,372,374..376,378,380,384..385,390,392,396,399..400} (138 values); d* unique at 0 N; N=360: {1..180}
+P9iso  E Zh A6p Dv_sub_A2| min N = 24, d* at min = {5}; feasible N: {24,30,36,42,48,54,60,66,72,78,80,84,90,96,100,102,108,112,114,120,126,132,138,140,144,150,156,160,162,168,174,176,180,186,192,196,198,200,204,208,210,216,220,222,224..225,228,234,240,246,252,256,258,260,264,270,272,276,280,282,288,294,300,304,306,308,312,315,318,320,324,330,336,340,342,348,350,352,354,360,364,366,368,372,378,380,384,390,392,396,400} (91 values); d* unique at 5 N (NOT always N/2); N=360: {1..180}
+P9iso  E Zh A6p Dv_eq | min N = 24, d* at min = {2,5,7}; feasible N: {24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,100,102,104..105,108,110,112,114,120,126,128,130,132,135..136,138,140,144,150,152,154,156,160,162,165,168,170,174,176,180,182,184,186,189..190,192,195..196,198,200,204,208,210,216,220,222,224..225,228,230..232,234,238,240,246,248,250,252,255..256,258,260,264,266,270,272..273,276,280,282,285..286,288,290,294,296..297,300,304,306,308,310,312,315,318,320,322,324,328,330,336,340,342,344..345,348,350..352,354,357,360,364,366,368,370,372,374..376,378,380,384..385,390,392,396,399..400} (138 values); d* unique at 0 N; N=360: {1..180}
+P9iso  E Zh A6p Dv_eq_A2| min N = 24, d* at min = {5}; feasible N: {24,30,36,42,48,54,60,66,72,78,80,84,90,96,100,102,108,112,114,120,126,132,138,140,144,150,156,160,162,168,174,176,180,186,192,196,198,200,204,208,210,216,220,222,224..225,228,234,240,246,252,256,258,260,264,270,272,276,280,282,288,294,300,304,306,308,312,315,318,320,324,330,336,340,342,348,350,352,354,360,364,366,368,372,378,380,384,390,392,396,400} (91 values); d* unique at 5 N (NOT always N/2); N=360: {1..180}
+P9iso  E Zh A6p DvC_sub| no model for any N <= 400
+P9iso  E Zh A6p DvC_sub_A2| no model for any N <= 400
+P9iso  E Zh A6p DvC_eq| no model for any N <= 400
+P9iso  E Zh A6p DvC_eq_A2| no model for any N <= 400
+P9iso  O Zf A6  none  | min N = 16, d* at min = {9..15}; feasible N: {16..400} (385 values); d* unique at 0 N; N=360: {9..359}  || pred MATCH all N
+P9iso  O Zf A6  Dv_sub| min N = 18, d* at min = {9..17}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  Dv_sub_A2| min N = 18, d* at min = {9..17}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  Dv_eq | min N = 18, d* at min = {9..17}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  Dv_eq_A2| min N = 18, d* at min = {9..17}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  DvC_sub| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  DvC_sub_A2| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  DvC_eq| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6  DvC_eq_A2| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9iso  O Zf A6p none  | min N = 16, d* at min = {1..15}; feasible N: {16..400} (385 values); d* unique at 0 N; N=360: {1..359}  || pred MATCH all N
+P9iso  O Zf A6p Dv_sub| min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p Dv_sub_A2| min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p Dv_eq | min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p Dv_eq_A2| min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p DvC_sub| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p DvC_sub_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p DvC_eq| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zf A6p DvC_eq_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9iso  O Zh A6  none  | min N = 18, d* at min = {9}; feasible N: {18..400} (383 values); d* unique at 2 N (NOT always N/2); N=360: {9..180}  || pred MATCH all N
+P9iso  O Zh A6  Dv_sub| min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9iso  O Zh A6  Dv_sub_A2| min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9iso  O Zh A6  Dv_eq | min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9iso  O Zh A6  Dv_eq_A2| min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9iso  O Zh A6  DvC_sub| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9iso  O Zh A6  DvC_sub_A2| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9iso  O Zh A6  DvC_eq| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9iso  O Zh A6  DvC_eq_A2| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9iso  O Zh A6p none  | min N = 16, d* at min = {1..8}; feasible N: {16..400} (385 values); d* unique at 0 N; N=360: {1..180}  || pred MATCH all N
+P9iso  O Zh A6p Dv_sub| min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p Dv_sub_A2| min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p Dv_eq | min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p Dv_eq_A2| min N = 16, d* at min = {2,5,7}; feasible N: {16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (190 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p DvC_sub| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p DvC_sub_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p DvC_eq| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9iso  O Zh A6p DvC_eq_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9ind  E Zf A6  none  | min N = 18, d* at min = {9}; feasible N: {18, 20, ..., 400} (step 2, 192 values); d* unique at 192 N (always N/2); N=360: {180}  || pred MATCH all N
+P9ind  E Zf A6  Dv_sub| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6  Dv_sub_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6  Dv_eq | min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6  Dv_eq_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6  DvC_sub| no model for any N <= 400
+P9ind  E Zf A6  DvC_sub_A2| no model for any N <= 400
+P9ind  E Zf A6  DvC_eq| no model for any N <= 400
+P9ind  E Zf A6  DvC_eq_A2| no model for any N <= 400
+P9ind  E Zf A6p none  | min N = 10, d* at min = {5}; feasible N: {10, 12, ..., 400} (step 2, 196 values); d* unique at 196 N (always N/2); N=360: {180}  || pred MATCH all N
+P9ind  E Zf A6p Dv_sub| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6p Dv_sub_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6p Dv_eq | min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6p Dv_eq_A2| min N = 36, d* at min = {18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (71 values); d* unique at 71 N (always N/2); N=360: {180}
+P9ind  E Zf A6p DvC_sub| no model for any N <= 400
+P9ind  E Zf A6p DvC_sub_A2| no model for any N <= 400
+P9ind  E Zf A6p DvC_eq| no model for any N <= 400
+P9ind  E Zf A6p DvC_eq_A2| no model for any N <= 400
+P9ind  E Zh A6  none  | min N = 18, d* at min = {9}; feasible N: {18..400} (383 values); d* unique at 2 N (NOT always N/2); N=360: {9..180}  || pred MATCH all N
+P9ind  E Zh A6  Dv_sub| min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9ind  E Zh A6  Dv_sub_A2| min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9ind  E Zh A6  Dv_eq | min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9ind  E Zh A6  Dv_eq_A2| min N = 36, d* at min = {9..18}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (72 values); d* unique at 0 N; N=360: {9..180}
+P9ind  E Zh A6  DvC_sub| no model for any N <= 400
+P9ind  E Zh A6  DvC_sub_A2| no model for any N <= 400
+P9ind  E Zh A6  DvC_eq| no model for any N <= 400
+P9ind  E Zh A6  DvC_eq_A2| no model for any N <= 400
+P9ind  E Zh A6p none  | min N = 10, d* at min = {1..5}; feasible N: {10..400} (391 values); d* unique at 0 N; N=360: {1..180}  || pred MATCH all N
+P9ind  E Zh A6p Dv_sub| min N = 12, d* at min = {2,5}; feasible N: {12,24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,100,102,104..105,108,110,112,114,120,126,128,130,132,135..136,138,140,144,150,152,154,156,160,162,165,168,170,174,176,180,182,184,186,189..190,192,195..196,198,200,204,208,210,216,220,222,224..225,228,230..232,234,238,240,246,248,250,252,255..256,258,260,264,266,270,272..273,276,280,282,285..286,288,290,294,296..297,300,304,306,308,310,312,315,318,320,322,324,328,330,336,340,342,344..345,348,350..352,354,357,360,364,366,368,370,372,374..376,378,380,384..385,390,392,396,399..400} (139 values); d* unique at 0 N; N=360: {1..180}
+P9ind  E Zh A6p Dv_sub_A2| min N = 12, d* at min = {5}; feasible N: {12,24,30,36,42,48,54,60,66,72,78,80,84,90,96,100,102,108,112,114,120,126,132,138,140,144,150,156,160,162,168,174,176,180,186,192,196,198,200,204,208,210,216,220,222,224..225,228,234,240,246,252,256,258,260,264,270,272,276,280,282,288,294,300,304,306,308,312,315,318,320,324,330,336,340,342,348,350,352,354,360,364,366,368,372,378,380,384,390,392,396,400} (92 values); d* unique at 6 N (NOT always N/2); N=360: {1..180}
+P9ind  E Zh A6p Dv_eq | min N = 12, d* at min = {2,5}; feasible N: {12,24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,100,102,104..105,108,110,112,114,120,126,128,130,132,135..136,138,140,144,150,152,154,156,160,162,165,168,170,174,176,180,182,184,186,189..190,192,195..196,198,200,204,208,210,216,220,222,224..225,228,230..232,234,238,240,246,248,250,252,255..256,258,260,264,266,270,272..273,276,280,282,285..286,288,290,294,296..297,300,304,306,308,310,312,315,318,320,322,324,328,330,336,340,342,344..345,348,350..352,354,357,360,364,366,368,370,372,374..376,378,380,384..385,390,392,396,399..400} (139 values); d* unique at 0 N; N=360: {1..180}
+P9ind  E Zh A6p Dv_eq_A2| min N = 12, d* at min = {5}; feasible N: {12,24,30,36,42,48,54,60,66,72,78,80,84,90,96,100,102,108,112,114,120,126,132,138,140,144,150,156,160,162,168,174,176,180,186,192,196,198,200,204,208,210,216,220,222,224..225,228,234,240,246,252,256,258,260,264,270,272,276,280,282,288,294,300,304,306,308,312,315,318,320,324,330,336,340,342,348,350,352,354,360,364,366,368,372,378,380,384,390,392,396,400} (92 values); d* unique at 6 N (NOT always N/2); N=360: {1..180}
+P9ind  E Zh A6p DvC_sub| no model for any N <= 400
+P9ind  E Zh A6p DvC_sub_A2| no model for any N <= 400
+P9ind  E Zh A6p DvC_eq| no model for any N <= 400
+P9ind  E Zh A6p DvC_eq_A2| no model for any N <= 400
+P9ind  O Zf A6  none  | min N = 10, d* at min = {6..9}; feasible N: {10..400} (391 values); d* unique at 0 N; N=360: {9..359}  || pred MATCH all N
+P9ind  O Zf A6  Dv_sub| min N = 12, d* at min = {7..11}; feasible N: {12,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (189 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  Dv_sub_A2| min N = 12, d* at min = {7..11}; feasible N: {12,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (189 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  Dv_eq | min N = 12, d* at min = {7..11}; feasible N: {12,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (189 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  Dv_eq_A2| min N = 12, d* at min = {7..11}; feasible N: {12,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (189 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  DvC_sub| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  DvC_sub_A2| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  DvC_eq| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6  DvC_eq_A2| min N = 48, d* at min = {9..47}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..359}
+P9ind  O Zf A6p none  | min N = 10, d* at min = {1..9}; feasible N: {10..400} (391 values); d* unique at 0 N; N=360: {1..359}  || pred MATCH all N
+P9ind  O Zf A6p Dv_sub| min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p Dv_sub_A2| min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p Dv_eq | min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p Dv_eq_A2| min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p DvC_sub| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p DvC_sub_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p DvC_eq| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zf A6p DvC_eq_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..359}
+P9ind  O Zh A6  none  | min N = 18, d* at min = {9}; feasible N: {18..400} (383 values); d* unique at 2 N (NOT always N/2); N=360: {9..180}  || pred MATCH all N
+P9ind  O Zh A6  Dv_sub| min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9ind  O Zh A6  Dv_sub_A2| min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9ind  O Zh A6  Dv_eq | min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9ind  O Zh A6  Dv_eq_A2| min N = 18, d* at min = {9}; feasible N: {18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (188 values); d* unique at 1 N (always N/2); N=360: {9..180}
+P9ind  O Zh A6  DvC_sub| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9ind  O Zh A6  DvC_sub_A2| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9ind  O Zh A6  DvC_eq| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9ind  O Zh A6  DvC_eq_A2| min N = 48, d* at min = {9..24}; feasible N: {48,60,72,80,84,90,96,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,198,200,204,208,210,216,220,224,228,234,240,252,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (68 values); d* unique at 0 N; N=360: {9..180}
+P9ind  O Zh A6p none  | min N = 10, d* at min = {1..5}; feasible N: {10..400} (391 values); d* unique at 0 N; N=360: {1..180}  || pred MATCH all N
+P9ind  O Zh A6p Dv_sub| min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p Dv_sub_A2| min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p Dv_eq | min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p Dv_eq_A2| min N = 10, d* at min = {1..5}; feasible N: {10,12,15..16,18,20,24,28,30,32,36,40,42,44..45,48,50,52,54,56,60,63..64,66,68,70,72,75..76,78,80..81,84,88,90,92,96,98..100,102,104..105,108,110,112,114,116..117,120,124,126,128,130,132,135..136,138,140,144,147..148,150,152..154,156,160,162,164..165,168,170..172,174..176,180,182,184,186,188..190,192,195..196,198,200,204,207..208,210,212,216,220,222,224..225,228,230..232,234,236,238,240,242..246,248,250,252,255..256,258,260..261,264,266,268,270,272..273,275..276,279..280,282,284..286,288,290,292,294,296..297,300,304,306,308,310,312,315..316,318,320,322,324..325,328,330,332..333,336,338,340,342,344..345,348,350..352,354,356..357,360,363..364,366,368..370,372,374..376,378,380,384..385,387..388,390,392,396,399..400} (193 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p DvC_sub| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p DvC_sub_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p DvC_eq| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+P9ind  O Zh A6p DvC_eq_A2| min N = 36, d* at min = {1..8}; feasible N: {36,48,60,72,80,84,90,96,100,108,112,120,126,132,140,144,150,156,160,162,168,176,180,192,196,198,200,204,208,210,216,220,224..225,228,234,240,252,256,260,264,270,272,276,280,288,294,300,304,306,308,312,315,320,324,330,336,340,342,348,350,352,360,364,368,372,378,380,384,390,392,396,400} (73 values); d* unique at 0 N; N=360: {1..180}
+
+====================================================================================================
+DivGap reading (R3-derivation.md sec 3.3; distance domain, not A4's Fourier text): N <= 400 whose divisors include all of 1..M but exactly one
+====================================================================================================
+  M= 7: 11 N; (60, 7), (84, 5), (120, 7), (168, 5), (180, 7), (210, 4), (240, 7), (252, 5), (300, 7), (336, 5), (360, 7)
+  M= 8: 5 N; (120, 7), (168, 5), (240, 7), (336, 5), (360, 7)
+  M= 9: 1 N; (360, 7)
+  M=10: 1 N; (360, 7)
+  M=11: 0 N; none
+  M=12: 0 N; none
+
+full families written to calculations/axiom-a4-emergent-n/families-2026-10-27e.json

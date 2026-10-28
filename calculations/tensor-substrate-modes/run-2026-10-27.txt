@@ -1,0 +1,95 @@
+# calculations run capture - topic: tensor-substrate-modes
+# 2026-10-27T05:06:16Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ 56ad81a
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1 / sympy 1.12
+# cmd: python3.11 tensor_substrate_modes.py  (from calculations/tensor-substrate-modes/; rng seed 20261027)
+
+== V0: validation ==
+   vector: (L1*k**2, 2, [1])
+   vector: (k**2*(L1 + L2), 1, [0])
+[PASS] V0a isotropic vector: L1 k^2 (x2, |h|=1), (L1+L2) k^2 (x1, h=0)  [LL s22: L1=mu, L2=lam+mu]
+[PASS] V0b Schur: commutant dim on traceless symmetric (l=2) = 1  got 1
+[PASS] V0b Schur: commutant dim on symmetric (l=0+2) = 2  got 2
+   Maxwell reduced det = k**2*(k - omega)**2*(k + omega)**2/8  roots w^2: {k**2: 2}
+[PASS] V0c Maxwell: symbol annihilates gauge p_mu; orbit rank 1; deg det = 4 (2 modes); w^2 = k^2
+   Fierz-Pauli reduced det = -k**8*(k - omega)**2*(k + omega)**2/4  roots w^2: {k**2: 2}
+[PASS] V0d linearized GR: 4 gauge directions annihilated, orbit rank 4; deg det = 4 (2 modes); w^2 = k^2
+
+== G3: Schur obstruction for a local isotropic Q-tensor theory ==
+[PASS] G3a third Landau-de Gennes term d_kQ_ij d_jQ_ik has the L2 Fourier symbol
+   I w^2 = L1*k**2 + a  mult 2  h^2 [4]
+   I w^2 = (2*L1*k**2 + L2*k**2 + 2*a)/2  mult 2  h^2 [1]
+   I w^2 = (3*L1*k**2 + 2*L2*k**2 + 3*a)/3  mult 1  h^2 [0]
+[PASS] G3a branches: L1k^2+a (x2,|h|=2), (L1+L2/2)k^2+a (x2,|h|=1), (L1+2L2/3)k^2+a (x1,h=0)
+[PASS] G3a k=0: all five eigenvalues = a
+   k^4 theory, h^2 = (4,) : L1*k**2 + M1*k**4 + a
+   k^4 theory, h^2 = (1,) : L1*k**2 + L2*k**2/2 + M1*k**4 + M2*k**4/2 + a
+   k^4 theory, h^2 = (0,) : L1*k**2 + 2*L2*k**2/3 + M1*k**4 + 2*M2*k**4/3 + 2*M3*k**4/3 + a
+[PASS] G3b with general k^4 terms every helicity branch has gap a at k=0  gaps {(4,): a, (1,): a, (0,): a}
+   scan: 20000 draws, 4710 stable on k in [0,3]; max h0/h1 gap when h2 gapless = 0.0
+[PASS] G3b no stable point with h=+-2 gapless and h=0 or +-1 gapped  violations 0
+   L2=-2L1: c0^2 = -L1/(3*I);  L2=-3L1/2: c1^2 = L1/(4*I)
+[PASS] G3b Step 24: L2=-2L1 -> c0^2=-L1/(3I); L2=-3L1/2 -> c1^2=L1/(4I)
+   6-component h, k=0 eigenvalues: {a + 3*b: 1, a: 5}
+[PASS] G3c trace mass: k=0 eigenvalues a (x5) and a+3b (x1) - only the trace gaps
+   6-comp branch: (L1*k**2 + a, 2, [4])
+   6-comp branch: ((2*L1*k**2 + L2*k**2 + 2*a)/2, 2, [1])
+   6-comp branch: ((2*L1*k**2 + L2*k**2 + 2*a + 3*b - sqrt(L2**2*k**4 - 2*L2*b*k**2 + 9*b**2))/2, 1, [0])
+   6-comp branch: ((2*L1*k**2 + L2*k**2 + 2*a + 3*b + sqrt(L2**2*k**4 - 2*L2*b*k**2 + 9*b**2))/2, 1, [0])
+
+== G4: gauge variants ==
+[PASS] G4a gauge orbit rank 3 at k != 0
+[PASS] G4a curl-curl annihilates the gauge orbit
+[PASS] G4a orbit rank 3 and invariance hold at 5 random k directions (numeric)
+   curl-curl on unit TT plus: -k**2, cross: -k**2, transverse trace: k**2
+   potential = -1 x 1/2 A.curlcurl.A ; reduced det = 16*k**6*(k - omega)**2*(k + omega)**2*(k**2 + omega**2) ; roots w^2: {-k**2: 1, k**2: 2}
+[PASS] G4a gauge fixing k_j A_ij = 0 is complete
+[PASS] G4a spatial gauge only: deg det = 6 (3 modes)  deg 6
+[PASS] G4a TT pair at w^2 = k^2 (w = ck)  roots {-k**2: 1, k**2: 2}
+   G4a scalar (transverse trace) w^2 = [-k**2]  (theorist: unstated; calculator hand check: -k^2)
+[PASS] G4a R3 = k_ik_jA_ij - k^2 A_kk is spatially gauge invariant
+   with R3 multiplier: reduced det = -32*k**10*(k - omega)**2*(k + omega)**2 ; roots w^2: {k**2: 2}
+[PASS] G4a + R3 constraint: deg det = 4 (2 modes), w^2 = k^2  deg 4
+[PASS] G4b traceless gauge orbit rank 3
+[PASS] G4b curl-curl (traceless-projected) is NOT invariant under the traceless gauge  |O5 G5| entries [[0, 0, 0], [0, 0, -2*sqrt(6)*k**3/9], [0, 0, 0], [0, 0, 0], [0, 0, 0]]
+   order k^0: 1 isotropic structures, gauge-invariant subspace dim = 0; solution (0,)
+   order k^2: 2 isotropic structures, gauge-invariant subspace dim = 0; solution (0, 0)
+   order k^4: 3 isotropic structures, gauge-invariant subspace dim = 1; solution (2*c4_2, -4*c4_2, c4_2)
+[PASS] G4b no gauge-invariant potential at k^0
+[PASS] G4b no gauge-invariant potential at k^2 (conjecture)  dim 0
+[PASS] G4b a gauge-invariant potential exists at k^4 (conjecture)  dim 1
+   k^4 invariant eigen: (0, 3, [0, 1])
+   k^4 invariant eigen: (2*k**4, 2, [4])
+   traceless gauge + k^4 invariant: reduced det = 32*k**6*(2*k**4 - omega**2)**2/3 ; roots w^2: {2*k**4: 2}
+[PASS] G4b gauge fixing complete
+[PASS] G4b 2 modes (deg det = 4), both at w^2 ~ k^4 (w ~ k^2)  deg 4, roots {2*k**4: 2}
+
+== summary ==
+   PASS  V0a isotropic vector: L1 k^2 (x2, |h|=1), (L1+L2) k^2 (x1, h=0)  [LL s22: L1=mu, L2=lam+mu]
+   PASS  V0b Schur: commutant dim on traceless symmetric (l=2) = 1
+   PASS  V0b Schur: commutant dim on symmetric (l=0+2) = 2
+   PASS  V0c Maxwell: symbol annihilates gauge p_mu; orbit rank 1; deg det = 4 (2 modes); w^2 = k^2
+   PASS  V0d linearized GR: 4 gauge directions annihilated, orbit rank 4; deg det = 4 (2 modes); w^2 = k^2
+   PASS  G3a third Landau-de Gennes term d_kQ_ij d_jQ_ik has the L2 Fourier symbol
+   PASS  G3a branches: L1k^2+a (x2,|h|=2), (L1+L2/2)k^2+a (x2,|h|=1), (L1+2L2/3)k^2+a (x1,h=0)
+   PASS  G3a k=0: all five eigenvalues = a
+   PASS  G3b with general k^4 terms every helicity branch has gap a at k=0
+   PASS  G3b no stable point with h=+-2 gapless and h=0 or +-1 gapped
+   PASS  G3b Step 24: L2=-2L1 -> c0^2=-L1/(3I); L2=-3L1/2 -> c1^2=L1/(4I)
+   PASS  G3c trace mass: k=0 eigenvalues a (x5) and a+3b (x1) - only the trace gaps
+   PASS  G4a gauge orbit rank 3 at k != 0
+   PASS  G4a curl-curl annihilates the gauge orbit
+   PASS  G4a orbit rank 3 and invariance hold at 5 random k directions (numeric)
+   PASS  G4a gauge fixing k_j A_ij = 0 is complete
+   PASS  G4a spatial gauge only: deg det = 6 (3 modes)
+   PASS  G4a TT pair at w^2 = k^2 (w = ck)
+   PASS  G4a scalar root recorded (exploratory, no theorist prediction)
+   PASS  G4a R3 = k_ik_jA_ij - k^2 A_kk is spatially gauge invariant
+   PASS  G4a + R3 constraint: deg det = 4 (2 modes), w^2 = k^2
+   PASS  G4b traceless gauge orbit rank 3
+   PASS  G4b curl-curl (traceless-projected) is NOT invariant under the traceless gauge
+   PASS  G4b no gauge-invariant potential at k^0
+   PASS  G4b no gauge-invariant potential at k^2 (conjecture)
+   PASS  G4b a gauge-invariant potential exists at k^4 (conjecture)
+   PASS  G4b gauge fixing complete
+   PASS  G4b 2 modes (deg det = 4), both at w^2 ~ k^4 (w ~ k^2)
+   28/28 gates pass

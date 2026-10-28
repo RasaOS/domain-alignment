@@ -42,6 +42,9 @@ rank-one heavy Majorana masses), rotations R(θ) within E:
 - act nontrivially on the PMNS matrix: θ₁₂ and θ₁₃ unchanged, **θ₂₃
   shifts by θ**.
 
+If neutrinos are Majorana, the same freedom acts on the mass matrix as
+m_ν → R m_ν Rᵀ; a supplied m_ν (not only H_ν) can fix the angle.
+
 So the finite spectral triple contains an unfixed SO(2) degree of
 freedom in the μ–τ plane — *the* structural reason θ₂₃ persists
 undetermined across operator-first constructions, seesaw deformations,
@@ -64,6 +67,9 @@ A = αH_e + βH_ν        (up to real scaling)
 
 Inside E, H_ν|_E ∝ 𝟙 (blind to orientation) while H_e|_E is
 nondegenerate (m_μ ≠ m_τ) — so A|_E selects a preferred μ–τ eigenbasis.
+At exact degeneracy (H_ν|_E ∝ 𝟙) β drops out and A's eigenbasis in E is that
+of H_e; that selection is parameter-free and is excluded by NuFIT 6.0
+(`calculations/flavor-sector-modifications/`).
 Status, per the paper: a **minimal relational postulate**, not a
 consequence of the spectral action — analogous to gauge fixing in an
 internal multiplicity space; diagnostic, not dynamical; no new degrees

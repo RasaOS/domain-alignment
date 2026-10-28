@@ -1,0 +1,175 @@
+# calculations run capture - topic: flavor-emergence-baseline
+# date: 2026-10-24 | corpus: v0.27.1 | session branch: crew/flavor-fit-emergence-of-b5a3
+# python 3.13.7 | numpy 2.5.4 | scipy 1.18.1
+# cmd: python3 calculations/flavor-emergence-baseline/emergence_baseline.py   (python3 = crew venv, files/venv)
+
+# flavor-emergence-baseline
+vendored main_emergance_2.py sha256 7f18d95e6fa86885c5ddbab842210df7ffd558b2e5050985ae14472dda439357
+
+G  GROUND TRUTH: the code reproduces its own captures
+  [PASS] G0 vendored file is byte-identical to Yukawa-Emergence main_emergance_2.py @25a59d3  (7f18d95e6fa86885)
+  paper (alpha=3): em.main() on this machine: total chi^2 = 11.48, pe=(2, 1, 0) pn=(1, 0, 2) (captured 11.9, pe=(1, 2, 0) pn=(2, 0, 1))
+  [PASS] G4 paper (alpha=3): reconstruction from module functions == em.main() stdout (chi^2, perms)  (11.4797, pe=(2, 1, 0), pn=(1, 0, 2))
+  [PASS] G1 paper (alpha=3): triad eigenvalues reproduce captured [0.98095129, 1.81564639, 2.0]  ([0.980951287 1.815646386 2.         ])
+  [PASS] G1 paper (alpha=3): six mass ratios reproduce the capture (4 sig. fig.)  (1.6653e-05, 6.0168e-03, 9.0922e-04, 1.6355e-02, 2.9956e-04, 4.9642e-02)
+  [PASS] G3 paper (alpha=3): CKM theta23_q, theta13_q are zero  (9.30e-17, 2.60e-16)
+  [PASS] G5 paper (alpha=3): general_chi2(code targets, 0.3, 0.2) == em.chi2
+     this machine's eigh pick: lepton angles 0.2125 rad = 12.18 deg / 1.2189 rad = 69.84 deg / 0.4780 rad = 27.39 deg  (captured 0.2427 / 1.204 / 0.5481 rad): NOT reproduced -> G8
+  current (alpha=1/Var log lam): em.main() on this machine: total chi^2 = 4653.95, pe=(2, 0, 1) pn=(1, 0, 2) (captured 4654.37, pe=(1, 0, 2) pn=(2, 0, 1))
+  [PASS] G4 current (alpha=1/Var log lam): reconstruction from module functions == em.main() stdout (chi^2, perms)  (4653.9539, pe=(2, 0, 1), pn=(1, 0, 2))
+  [PASS] G1 current (alpha=1/Var log lam): triad eigenvalues reproduce captured [0.98095129, 1.81564639, 2.0]  ([0.980951287 1.815646386 2.         ])
+  [PASS] G1 current (alpha=1/Var log lam): six mass ratios reproduce the capture (4 sig. fig.)  (1.1986e-12, 3.0485e-12, 8.2868e-12, 6.5440e-11, 1.5178e-13, 3.5729e-09)
+  [PASS] G3 current (alpha=1/Var log lam): CKM theta23_q, theta13_q are zero  (9.30e-17, 2.60e-16)
+  [PASS] G5 current (alpha=1/Var log lam): general_chi2(code targets, 0.3, 0.2) == em.chi2
+     this machine's eigh pick: lepton angles 0.2125 rad = 12.18 deg / 1.2189 rad = 69.84 deg / 0.4780 rad = 27.39 deg  (captured 0.2427 / 1.204 / 0.5481 rad): NOT reproduced -> G8
+  G8 multiplicity of the 3rd triad eigenvalue 2: 5 (eigenvalues [2. 2. 2. 2. 2.])
+  [PASS] G8a the 3rd triad eigenvalue is degenerate (multiplicity > 1)  (5)
+  G8 signs of triad vectors 1,2 = (1, 1): best max ||U| - |U_captured|| over 20 starts = 3.63e-01
+  G8 signs of triad vectors 1,2 = (1, -1): best max ||U| - |U_captured|| over 20 starts = 4.65e-09
+  G8 signs of triad vectors 1,2 = (-1, 1): best max ||U| - |U_captured|| over 20 starts = 4.65e-09
+  G8 signs of triad vectors 1,2 = (-1, -1): best max ||U| - |U_captured|| over 20 starts = 3.63e-01
+  G8 overall best: 4.65e-09 at signs (-1, 1); eigenspace coefficients [ 0.735949  0.224426  0.417966 -0.354922  0.327638]
+  [PASS] G8b captured |U_pmns| is reached by a sign/eigenspace choice of the triad eigenvectors (to 2e-8; printed 8 digits)  (4.65e-09)
+  paper (alpha=3), captured basis: code selection chi^2 11.8969, pe=(1, 0, 2), pn=(2, 1, 0); lepton angles 0.2427 rad = 13.90 deg / 1.2041 rad = 68.99 deg / 0.5481 rad = 31.40 deg
+  [PASS] G8c paper (alpha=3): with the captured basis, the code's own selection reproduces captured chi^2 11.9  (11.8969)
+  [PASS] G8c paper (alpha=3): lepton angles 0.2427/1.204/0.5481 rad
+     perms tied at the minimum: [((1, 0, 2), (2, 0, 1)), ((1, 0, 2), (2, 1, 0)), ((1, 2, 0), (2, 0, 1)), ((1, 2, 0), (2, 1, 0))] (captured pe=(1, 2, 0) pn=(2, 0, 1) is among them)
+  current (alpha=1/Var log lam), captured basis: code selection chi^2 4654.3711, pe=(1, 0, 2), pn=(2, 0, 1); lepton angles 0.2427 rad = 13.90 deg / 1.2041 rad = 68.99 deg / 0.5481 rad = 31.40 deg
+  [PASS] G8c current (alpha=1/Var log lam): with the captured basis, the code's own selection reproduces captured chi^2 4654.37  (4654.3711)
+  [PASS] G8c current (alpha=1/Var log lam): lepton angles 0.2427/1.204/0.5481 rad
+     perms tied at the minimum: [((1, 0, 2), (2, 0, 1)), ((1, 0, 2), (2, 1, 0)), ((1, 2, 0), (2, 0, 1)), ((1, 2, 0), (2, 1, 0))] (captured pe=(1, 0, 2) pn=(2, 0, 1) is among them)
+  [PASS] G6 em.mixing_angles_from_U returns the angles of a PDG-parametrized matrix (4 NuFIT centrals, delta=1.2)  (max dev 1.1e-16)
+  [PASS] G7 paper (alpha=3): V_ckm == rot12(2pi/28) (U_geom_u = U_geom_d, P_phi12 cancels)  (max |dV| 3.3e-16)
+  [PASS] G7 current (alpha=1/Var log lam): V_ckm == rot12(2pi/28) (U_geom_u = U_geom_d, P_phi12 cancels)  (max |dV| 3.3e-16)
+  all ground-truth checks pass; stages S-L use the captured basis (G8) unless marked
+
+B  BASIS AMBIGUITY: 400 random unit vectors in the degenerate eigenspace per sign class, code's perm selection each
+  sign class (1, 1) (this machine):
+    theta12_l: min 11.41  5% 12.10  median 14.05  95% 14.23  max 14.23 deg
+    theta23_l: min 68.82  5% 68.82  median 68.92  95% 69.87  max 70.18 deg
+    theta13_l: min 25.50  5% 27.21  median 31.71  95% 32.12  max 32.12 deg
+    code chi^2 (paper alpha=3): min 11.349 median 11.937 max 11.992
+  sign class (-1, 1) (captured):
+    theta12_l: min 8.02  5% 12.28  median 14.01  95% 14.23  max 14.23 deg
+    theta23_l: min 68.82  5% 68.82  median 68.93  95% 69.79  max 71.40 deg
+    theta13_l: min 16.40  5% 27.64  median 31.64  95% 32.12  max 32.12 deg
+    code chi^2 (paper alpha=3): min 11.342 median 11.927 max 11.992
+
+S  HONEST SCORE (12 observables, 0 continuous parameters fitted -> 12 dof)
+  targets: ratios = Huang-Zhou running masses (log10, sigma from mass errors in quadrature);
+           CKM = PDG 2024 sines -> angles (asymmetric sigma); PMNS = NuFIT 6.0 bfp, sigma on the model's side
+
+  ratio targets at mu = MZ: mu/mt=7.3101e-06 (sig_log10 0.0742), mc/mt=3.6848e-03 (sig_log10 0.0121), md/mb=9.4047e-04 (sig_log10 0.0312), ms/mb=1.8725e-02 (sig_log10 0.0379), me/mtau=2.7946e-04 (sig_log10 0.0004), mmu/mtau=5.8873e-02 (sig_log10 0.0001)
+
+  ratio targets at mu = 1e12: mu/mt=6.5828e-06 (sig_log10 0.0777), mc/mt=3.3267e-03 (sig_log10 0.0145), md/mb=1.0385e-03 (sig_log10 0.0320), ms/mb=2.0737e-02 (sig_log10 0.0385), me/mtau=2.7939e-04 (sig_log10 0.0017), mmu/mtau=5.8857e-02 (sig_log10 0.0017)
+  CKM targets: theta12_q=0.226953 rad (+0.000698/-0.000698), theta13_q=0.003732 rad (+0.000090/-0.000085), theta23_q=0.041842 rad (+0.000791/-0.000691)
+  NuFIT 6.0 IC19 NO: theta12_l=33.68 deg (+0.73/-0.70), theta13_l=8.52 deg (+0.11/-0.11), theta23_l=48.50 deg (+0.70/-0.90)
+  NuFIT 6.0 IC19 IO: theta12_l=33.68 deg (+0.73/-0.70), theta13_l=8.58 deg (+0.11/-0.11), theta23_l=48.60 deg (+0.70/-0.90)
+  NuFIT 6.0 IC24 NO: theta12_l=33.68 deg (+0.73/-0.70), theta13_l=8.56 deg (+0.11/-0.11), theta23_l=43.30 deg (+1.00/-0.80)
+  NuFIT 6.0 IC24 IO: theta12_l=33.68 deg (+0.73/-0.70), theta13_l=8.59 deg (+0.11/-0.11), theta23_l=47.90 deg (+0.70/-0.90)
+
+  code's own TARGETS against the data (pull of the code's target, M_Z, NuFIT IC24 NO):
+    mu/mt 2.2e-05 -> +6.5, mc/mt 0.0075 -> +25.6, md/mb 0.0011 -> +2.2, ms/mb 0.022 -> +1.8, me/mtau 0.00029 -> +39.1, mmu/mtau 0.059 -> +7.7, theta12_q 0.227 -> +0.1, theta23_q 0.041 -> -1.2, theta13_q 0.0036 -> -1.6, theta12_l 0.584 -> -0.3, theta23_l 0.785 -> +1.7, theta13_l 0.15 -> +0.3
+
+  --- paper (alpha=3), code-selected perms pe=(1, 0, 2) pn=(2, 1, 0) ---
+    mu=MZ   NuFIT IC19 NO: honest chi^2 = 432472 (12 dof), p = 0;  code chi^2 = 11.90
+    mu=MZ   NuFIT IC19 IO: honest chi^2 = 432237 (12 dof), p = 0;  code chi^2 = 11.90
+    per observable (mu = M_Z, NuFIT IC24 NO):
+      mu/mt      model 1.6653e-05  pull +4.821  chi2 23.24
+      mc/mt      model 6.0168e-03  pull +17.65  chi2 311.6
+      md/mb      model 9.0922e-04  pull -0.471  chi2 0.2218
+      ms/mb      model 1.6355e-02  pull -1.552  chi2 2.407
+      me/mtau    model 2.9956e-04  pull +73.43  chi2 5393
+      mmu/mtau   model 4.9642e-02  pull -613.4  chi2 3.762e+05
+      theta12_q  model 2.2440e-01  pull -3.66  chi2 13.39
+      theta23_q  model 1.2972e-16  pull -60.59  chi2 3671
+      theta13_q  model 9.2348e-17  pull -43.91  chi2 1928
+      theta12_l  model 2.4268e-01  pull -28.25  chi2 798.1
+      theta23_l  model 1.2041e+00  pull +25.69  chi2 660
+      theta13_l  model 5.4806e-01  pull +207.7  chi2 4.312e+04
+    blocks: masses 3.819e+05 | CKM 5612 | PMNS 4.458e+04
+    mu=MZ   NuFIT IC24 NO: honest chi^2 = 432124 (12 dof), p = 0;  code chi^2 = 11.90
+    mu=MZ   NuFIT IC24 IO: honest chi^2 = 432258 (12 dof), p = 0;  code chi^2 = 11.90
+    mu=1e12 NuFIT IC19 NO: honest chi^2 = 53184.3 (12 dof), p = 0;  code chi^2 = 11.90
+    mu=1e12 NuFIT IC19 IO: honest chi^2 = 52949.3 (12 dof), p = 0;  code chi^2 = 11.90
+    mu=1e12 NuFIT IC24 NO: honest chi^2 = 52836.2 (12 dof), p = 0;  code chi^2 = 11.90
+    mu=1e12 NuFIT IC24 IO: honest chi^2 = 52970.8 (12 dof), p = 0;  code chi^2 = 11.90
+
+  --- current (alpha=1/Var log lam), code-selected perms pe=(1, 0, 2) pn=(2, 0, 1) ---
+    mu=MZ   NuFIT IC19 NO: honest chi^2 = 4.08129e+09 (12 dof), p = 0;  code chi^2 = 4654.37
+    mu=MZ   NuFIT IC19 IO: honest chi^2 = 4.08129e+09 (12 dof), p = 0;  code chi^2 = 4654.37
+    per observable (mu = M_Z, NuFIT IC24 NO):
+      mu/mt      model 1.1986e-12  pull -91.48  chi2 8368
+      mc/mt      model 3.0485e-12  pull -752.8  chi2 5.667e+05
+      md/mb      model 8.2868e-12  pull -258.5  chi2 6.683e+04
+      ms/mb      model 6.5440e-11  pull -223.3  chi2 4.986e+04
+      me/mtau    model 1.5178e-13  pull -2.256e+04  chi2 5.091e+08
+      mmu/mtau   model 3.5729e-09  pull -5.976e+04  chi2 3.571e+09
+      theta12_q  model 2.2440e-01  pull -3.66  chi2 13.39
+      theta23_q  model 1.2972e-16  pull -60.59  chi2 3671
+      theta13_q  model 9.2348e-17  pull -43.91  chi2 1928
+      theta12_l  model 2.4268e-01  pull -28.25  chi2 798.1
+      theta23_l  model 1.2041e+00  pull +25.69  chi2 660
+      theta13_l  model 5.4806e-01  pull +207.7  chi2 4.312e+04
+    blocks: masses 4.081e+09 | CKM 5612 | PMNS 4.458e+04
+    mu=MZ   NuFIT IC24 NO: honest chi^2 = 4.08129e+09 (12 dof), p = 0;  code chi^2 = 4654.37
+    mu=MZ   NuFIT IC24 IO: honest chi^2 = 4.08129e+09 (12 dof), p = 0;  code chi^2 = 4654.37
+    mu=1e12 NuFIT IC19 NO: honest chi^2 = 4.88186e+07 (12 dof), p = 0;  code chi^2 = 4654.37
+    mu=1e12 NuFIT IC19 IO: honest chi^2 = 4.88184e+07 (12 dof), p = 0;  code chi^2 = 4654.37
+    mu=1e12 NuFIT IC24 NO: honest chi^2 = 4.88183e+07 (12 dof), p = 0;  code chi^2 = 4654.37
+    mu=1e12 NuFIT IC24 IO: honest chi^2 = 4.88184e+07 (12 dof), p = 0;  code chi^2 = 4654.37
+
+P  PERMUTATION SELECTION under the honest score (mu = M_Z; masses do not depend on the perm)
+  paper (alpha=3): 7 distinct PMNS angle triples over 36 perms
+    honest-best PMNS chi^2 (IC24 NO) 3834.32 at pe=(2, 0, 1) pn=(0, 1, 2) angles (4.11, 72.12, 4.72) deg
+    code-selected perm: PMNS chi^2 44577.3, rank 17/36, angles (13.9, 68.99, 31.4) deg
+    worst: 337368; all triples (deg): [(3.23, 71.29, 17.49), (4.11, 72.12, 4.72), (12.7, 66.69, 39.36), (13.9, 68.99, 31.4), (27.44, 59.76, 52.59), (37.46, 46.79, 63.45), (81.74, 10.32, 71.88)]
+  current (alpha=1/Var log lam): 7 distinct PMNS angle triples over 36 perms
+    honest-best PMNS chi^2 (IC24 NO) 3834.32 at pe=(2, 0, 1) pn=(0, 1, 2) angles (4.11, 72.12, 4.72) deg
+    code-selected perm: PMNS chi^2 44577.3, rank 19/36, angles (13.9, 68.99, 31.4) deg
+    worst: 337368; all triples (deg): [(3.23, 71.29, 17.49), (4.11, 72.12, 4.72), (12.7, 66.69, 39.36), (13.9, 68.99, 31.4), (27.44, 59.76, 52.59), (37.46, 46.79, 63.45), (81.74, 10.32, 71.88)]
+
+D  INERT INPUTS
+  paper (alpha=3): 20 random nu-charge triples in {0..8}^3 leave all 12 observables bit-identical: True
+  paper (alpha=3): V_ckm independent of phi_order 2..12 (max |V - rot12(2pi/28)| = 6.7e-16)
+  current (alpha=1/Var log lam): 20 random nu-charge triples in {0..8}^3 leave all 12 observables bit-identical: True
+  current (alpha=1/Var log lam): V_ckm independent of phi_order 2..12 (max |V - rot12(2pi/28)| = 6.7e-16)
+
+L  DISCRETE-CHOICE LEDGER AND LOOK-ELSEWHERE SCANS (mu = M_Z, NuFIT IC24 NO)
+  ledger (source lines in vendored/main_emergance_2.py):
+    q_u, q_d, q_e: 9 integers                                                      | selected against data  | docstring :346-348 'chosen so that ... approximate the observed SM hierarchies'
+    q_nu: 3 integers                                                               | inert                  | F_n enters no scored observable (stage D)
+    cab_denom = 28                                                                 | selected against data  | output theta12_q = 2pi/28 = input (G7)
+    N_SOLAR = 36, N_REACTOR = 45                                                   | selected against data  | named for the solar/reactor angles, :408-424
+    (pe, pn) region permutations: 36                                               | selected against data  | argmin chi2 in search_best_lepton_regions
+    phi_order = 5                                                                  | structural choice      | no effect on CKM (stage D); enters PMNS
+    harmonics (6,5), w6 = w5 = 1, beta = 1                                         | structural choice      | :149-169, :326-332
+    alpha = 3 (paper) or 1/Var(log lam) (current)                                  | structural choice      | paper :573 vs current :632-634
+    N = 200, seed 42, n_steps 600, eta 0.01, keep_fraction 0.05                    | structural choice      | main()
+    triad = 3 lowest nonzero eigenvalues; 3 phase-ordered regions; QR orthonormalization | structural choice      | 
+  L1 paper (alpha=3): charge triples q in {0..8}^3 per sector (729 each), honest mass chi^2 of that sector
+     u: chosen q=(4, 8, 0) chi2 334.81; fraction of grid at least as good 0.03155 (23/729); grid best q=(4, 3, 7) chi2 209.511; grid median 8418.51
+     d: chosen q=(5, 5, 0) chi2 2.6293; fraction of grid at least as good 0.005487 (4/729); grid best q=(7, 7, 2) chi2 2.6293; grid median 3336.16
+     e: chosen q=(4, 0, 3) chi2 381597; fraction of grid at least as good 0.001372 (1/729); grid best q=(4, 0, 3) chi2 381597; grid median 1.47293e+08
+  L1 current (alpha=1/Var log lam): charge triples q in {0..8}^3 per sector (729 each), honest mass chi^2 of that sector
+     u: chosen q=(4, 8, 0) chi2 575106; fraction of grid at least as good 0.7627 (556/729); grid best q=(8, 0, 0) chi2 129552; grid median 424696
+     d: chosen q=(5, 5, 0) chi2 116687; fraction of grid at least as good 0.1783 (130/729); grid best q=(8, 0, 0) chi2 64262.8; grid median 157573
+     e: chosen q=(4, 0, 3) chi2 4.08055e+09; fraction of grid at least as good 0.1646 (120/729); grid best q=(8, 0, 0) chi2 2.28884e+09; grid median 6.0557e+09
+  L2 cab_denom n in 2..60: honest theta12_q pull at n=28 -3.66; rank of 28 by |pull| 1/59; next best n=27 pull +8.249; code-sigma pull at n=28 -0.013
+  L3 paper (alpha=3): (N_SOLAR, N_REACTOR) in [2..60]^2 (3481), perm-minimized honest PMNS chi^2: chosen (36,45) 3834.32; fraction at least as good 0.5587; grid best (18, 8) chi2 1883.89; grid median 3548.33; cells with chi2 <= 11.34 (3 dof, p=0.01): 0
+  L3 current (alpha=1/Var log lam): (N_SOLAR, N_REACTOR) in [2..60]^2 (3481), perm-minimized honest PMNS chi^2: chosen (36,45) 3834.32; fraction at least as good 0.5587; grid best (18, 8) chi2 1883.89; grid median 3548.33; cells with chi2 <= 11.34 (3 dof, p=0.01): 0
+  L4 trial factor of data-selected choices (declared ranges; Bonferroni on the honest p):
+    narrow: q in 0..8, denominators 2..60: N_trials = 9^9 * 59^3 * 36 = 10^15.457
+    wide: q in 0..10, denominators 2..100: N_trials = 11^9 * 99^3 * 36 = 10^16.916
+    asymptotic log10 sf check at chi^2 300, 12 dof: scipy -56.328276, asymptotic -56.342897
+    asymptotic log10 sf check at chi^2 600, 12 dof: scipy -119.974645, asymptotic -119.981920
+    asymptotic log10 sf check at chi^2 1200, 12 dof: scipy -248.761486, asymptotic -248.765114
+    paper (alpha=3): honest chi^2 432124, log10 p = -93809.9; log10(N p) narrow -93794.4, wide -93793 (adjusted p = min(1, N p))
+      CKM only (3 dof): chi^2 5612.09, log10 p = -1216.87
+      PMNS only (3 dof): chi^2 44577.3, log10 p = -9677.62
+    current (alpha=1/Var log lam): honest chi^2 4.08129e+09, log10 p = -8.86242e+08; log10(N p) narrow -8.86242e+08, wide -8.86242e+08 (adjusted p = min(1, N p))
+      CKM only (3 dof): chi^2 5612.09, log10 p = -1216.87
+      PMNS only (3 dof): chi^2 44577.3, log10 p = -9677.62
+    data-selected discrete choices: 9 charges + 3 denominators + 1 perm pair = 13 vs 12 scored observables
+
+DONE

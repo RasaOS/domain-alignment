@@ -1,0 +1,254 @@
+# calculations run capture - topic: triangle-frustration-spectra
+# date 2026-10-24 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (calculator-2, item #6)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/triangle-frustration-spectra/frustration_spectra.py   (crew venv, run from repo root)
+# seed: numpy default_rng(20260719), the imported triadic_simplex module rng
+#------------------------------------------------------------------------------
+# triangle-frustration-spectra: gates 1-5, then the spectra-only flavor cases
+==============================================================================
+GATE 4b  rerun of triadic-simplex's frustration line (its own seed sequence)
+------------------------------------------------------------------------------
+  min E_tri (committed construction Q^T H0 Q', i<j edges) = 4.3908   (capture: 4.3908)
+  max ||H - H^T|| over the 3 inputs                       = 3.0018   (0 for Hermitian)
+  max |sorted Re eig(H) - eig(H0)|                        = 1.6588   (0 if isospectral)
+  singular values equal H0's: max dev = 1.11e-15
+  sum_edges B_ij (singular values)                        = 1.75e-30
+  [PASS] committed 4.3908 reproduced from the committed seed sequence  (4.390791)
+  [PASS] committed inputs are NOT symmetric (record defect, spec Step 8)  (3.002)
+
+==============================================================================
+GATE 1  pairwise min = Hoffman-Wielandt sum (lam_up - lam_up)^2, random symmetric pairs, d = 3
+------------------------------------------------------------------------------
+  20 pairs: max rel |E_direct(R*) - HW|                 = 2.06e-15
+            max |min_(R0,R1) E_01 - B_01|/scale         = 5.51e-12   (B_01 < HW in 17/20: indefinite H)
+            PSD pairs H^2: max |min E_01 - HW|/scale     = 9.15e-16   (B_01 = HW when H >= 0, the flavor case A4)
+  [PASS] analytic minimizer reaches HW (Hoffman-Wielandt)
+  [PASS] descent on the two-rotation edge reaches the von Neumann value B_01
+  [PASS] descent on PSD pairs reaches HW
+
+==============================================================================
+GATE 2  edge bound E_ij >= B_ij, random symmetric H_i, H_j and 10^4 random (R_i, R_j) in O(3)
+------------------------------------------------------------------------------
+  min over 10^4 draws of (E_ij - B_ij)/scale = 4.172e-02   (must be >= 0)
+  [PASS] E_ij >= B_ij in all 10^4 draws
+
+==============================================================================
+GATE 3  diagonal positive H_i, entries in one common (ascending) order => min E_tri = sum B_ij
+------------------------------------------------------------------------------
+  canon cycle (01)(12)(20)  : 5 random inputs, max |min - sum B|/scale = 2.71e-16
+  [PASS] commuting gate, canon cycle (01)(12)(20)
+  script i<j  (01)(02)(12)  : 5 random inputs, max |min - sum B|/scale = 4.10e-17
+  [PASS] commuting gate, script i<j  (01)(02)(12)
+  K4 i<j                    : 5 random inputs, max |min - sum B|/scale = 3.11e-16
+  [PASS] commuting gate, K4 i<j
+  observation, diagonal entries in independent random orders (permuted eigenbases):
+    canon cycle (01)(12)(20): (min - sum B)/scale = 8.228e-02  1.108e-01  8.636e-03  1.532e-05  1.154e-02
+    script i<j  (01)(02)(12): (min - sum B)/scale = 1.410e-01  5.727e-03  2.268e-01  6.203e-02  7.629e-02
+
+==============================================================================
+GATE 4a  Hermitian isospectral H_i = Q_i H0 Q_i^T (sum B_ij = 0 by construction)
+------------------------------------------------------------------------------
+  d=4 canon cycle (01)(12)(20): independent Q_i -> min = 5.062419 (rel 7.571e-02);  shared Q -> min = 2.06e-29
+  [PASS] d=4 canon cycle (01)(12)(20): independent eigenbases frustrated (min > 0)
+  [PASS] d=4 canon cycle (01)(12)(20): shared eigenbasis unfrustrated (min = 0)
+  d=4 script i<j  (01)(02)(12): independent Q_i -> min = 5.850716 (rel 8.750e-02);  shared Q -> min = 7.28e-30
+  [PASS] d=4 script i<j  (01)(02)(12): independent eigenbases frustrated (min > 0)
+  [PASS] d=4 script i<j  (01)(02)(12): shared eigenbasis unfrustrated (min = 0)
+  d=3 canon cycle (01)(12)(20): independent Q_i -> min = 3.824611 (rel 7.959e-02);  shared Q -> min = 6.93e-31
+  [PASS] d=3 canon cycle (01)(12)(20): independent eigenbases frustrated (min > 0)
+  [PASS] d=3 canon cycle (01)(12)(20): shared eigenbasis unfrustrated (min = 0)
+  d=3 script i<j  (01)(02)(12): independent Q_i -> min = 12.189677 (rel 2.537e-01);  shared Q -> min = 2.22e-30
+  [PASS] d=3 script i<j  (01)(02)(12): independent eigenbases frustrated (min > 0)
+  [PASS] d=3 script i<j  (01)(02)(12): shared eigenbasis unfrustrated (min = 0)
+
+==============================================================================
+GATE 5  same random symmetric inputs, cyclic vs i<j orientation
+------------------------------------------------------------------------------
+  input 0: cyclic min = 7.412486   i<j min = 7.436498   |diff|/scale = 6.35e-04
+  input 1: cyclic min = 4.111238   i<j min = 4.088722   |diff|/scale = 1.10e-03
+  input 2: cyclic min = 11.112046   i<j min = 12.201978   |diff|/scale = 2.22e-02
+  input 3: cyclic min = 3.537877   i<j min = 3.114411   |diff|/scale = 1.88e-02
+  input 4: cyclic min = 6.599754   i<j min = 6.562045   |diff|/scale = 1.01e-03
+  [PASS] orientation changes the minimum on generic inputs (>= 4 of 5)  (5/5)
+
+==============================================================================
+GATES: ALL PASS
+==============================================================================
+
+FLAVOR INPUTS (GeV; Huang-Zhou mu = M_Z; NuFIT 6.0 IC24 NO, m1 = 0)
+  u  : 1.230000e-03  6.200000e-01  1.682600e+02
+  d  : 2.670000e-03  5.316000e-02  2.839000e+00
+  e  : 4.830700e-04  1.017660e-01  1.728560e+00
+  nu : 0.000000e+00  8.654479e-12  5.012983e-11
+
+==============================================================================
+FLAVOR  H = diag(m^2)  [A4, primary]
+==============================================================================
+(a) canon cycle  sectors ['u', 'd', 'e']  edges [(0, 1), (1, 2), (2, 0)]
+    sum B_ij = 1.602448405118e+09   E_tri(R = I) = 1.602448405118e+09   scale = 1.603e+09
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 1.602448405118e+09   (min - sum B)/scale = -7.436e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_u: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    largest angle away from a signed permutation, any edge (raw)  = 3.401e-14 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(a) canon cycle  sectors ['e', 'nu', 'd']  edges [(0, 1), (1, 2), (2, 0)]
+    sum B_ij = 9.961535990268e+01   E_tri(R = I) = 9.961535990268e+01   scale = 1.478e+02
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 9.961535990268e+01   (min - sum B)/scale = -7.693e-16
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_nu^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    largest angle away from a signed permutation, any edge (raw)  = 7.761e-12 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(b) script i<j  sectors ['u', 'd', 'e']  edges [(0, 1), (0, 2), (1, 2)]
+    sum B_ij = 1.602448405118e+09   E_tri(R = I) = 1.602448405118e+09   scale = 1.603e+09
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 1.602448405118e+09   (min - sum B)/scale = -7.436e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    largest angle away from a signed permutation, any edge (raw)  = 2.407e-14 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(b) script i<j  sectors ['e', 'nu', 'd']  edges [(0, 1), (0, 2), (1, 2)]
+    sum B_ij = 9.961535990268e+01   E_tri(R = I) = 9.961535990268e+01   scale = 1.478e+02
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 9.961535990268e+01   (min - sum B)/scale = -2.885e-16
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_nu^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    largest angle away from a signed permutation, any edge (raw)  = 8.127e-11 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(c) K4 i<j  sectors ['u', 'd', 'e', 'nu']  edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    sum B_ij = 2.403985411906e+09   E_tri(R = I) = 2.403985411906e+09   scale = 2.405e+09
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 2.403985411906e+09   (min - sum B)/scale = -5.949e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    largest angle away from a signed permutation, any edge (raw)  = 2.119e-14 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(c) K4 4-cycle  sectors ['u', 'd', 'e', 'nu']  edges [(0, 1), (1, 2), (2, 3), (3, 0)]
+    sum B_ij = 1.602617589669e+09   E_tri(R = I) = 1.602617589669e+09   scale = 1.603e+09
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 1.602617589669e+09   (min - sum B)/scale = -7.436e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_nu^T R_u: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    largest angle away from a signed permutation, any edge (raw)  = 3.712e-09 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+
+==============================================================================
+FLAVOR  H = diag(m)    [secondary]
+==============================================================================
+(a) canon cycle  sectors ['u', 'd', 'e']  edges [(0, 1), (1, 2), (2, 0)]
+    sum B_ij = 5.509865307049e+04   E_tri(R = I) = 5.509865307049e+04   scale = 5.665e+04
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 5.509865307049e+04   (min - sum B)/scale = -5.138e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_u: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    largest angle away from a signed permutation, any edge (raw)  = 7.477e-14 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(a) canon cycle  sectors ['e', 'nu', 'd']  edges [(0, 1), (1, 2), (2, 0)]
+    sum B_ij = 1.229647465925e+01   E_tri(R = I) = 1.229647465925e+01   scale = 2.212e+01
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 1.229647465925e+01   (min - sum B)/scale = -3.212e-16
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_nu^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    largest angle away from a signed permutation, any edge (raw)  = 1.132e-14 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(b) script i<j  sectors ['u', 'd', 'e']  edges [(0, 1), (0, 2), (1, 2)]
+    sum B_ij = 5.509865307049e+04   E_tri(R = I) = 5.509865307049e+04   scale = 5.665e+04
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 5.509865307049e+04   (min - sum B)/scale = -6.422e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    largest angle away from a signed permutation, any edge (raw)  = 1.322e-13 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(b) script i<j  sectors ['e', 'nu', 'd']  edges [(0, 1), (0, 2), (1, 2)]
+    sum B_ij = 1.229647465925e+01   E_tri(R = I) = 1.229647465925e+01   scale = 2.212e+01
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 1.229647465925e+01   (min - sum B)/scale = -1.606e-16
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_nu^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=+1
+    largest angle away from a signed permutation, any edge (raw)  = 4.972e-13 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(c) K4 i<j  sectors ['u', 'd', 'e', 'nu']  edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    sum B_ij = 8.342152610232e+04   E_tri(R = I) = 8.342152610232e+04   scale = 8.497e+04
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 8.342152610232e+04   (min - sum B)/scale = -8.563e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    largest angle away from a signed permutation, any edge (raw)  = 3.188e-14 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+(c) K4 4-cycle  sectors ['u', 'd', 'e', 'nu']  edges [(0, 1), (1, 2), (2, 3), (3, 0)]
+    sum B_ij = 5.568047427270e+04   E_tri(R = I) = 5.568047427270e+04   scale = 5.665e+04
+    min E_tri (descent, 40 restarts x 2000 sweeps) = 5.568047427270e+04   (min - sum B)/scale = -5.138e-16
+    R_u^T R_d: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_d^T R_e: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_e^T R_nu: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_nu^T R_u: th12=   0.0000(unres)  th13=   0.0000(unres)  th23=   0.0000(unres)
+    R_u itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_d itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_e itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    R_nu itself:  th12=   0.0000  th13=   0.0000  th23=   0.0000  det=-1
+    largest angle away from a signed permutation, any edge (raw)  = 4.548e-13 deg
+    largest RESOLVED angle away from a signed permutation = 0.000e+00 deg
+
+==============================================================================
+SUMMARY  (prediction: no frustration, no resolved mixing angle, in every case)
+==============================================================================
+  H        case             sectors     (min-sumB)/scale  max resolved angle  frustrated  mixing
+  diag(m^2) (a) canon cycle  u/d/e             -7.436e-16        0.000e+00 deg  False       False
+  diag(m^2) (a) canon cycle  e/nu/d            -7.693e-16        0.000e+00 deg  False       False
+  diag(m^2) (b) script i<j   u/d/e             -7.436e-16        0.000e+00 deg  False       False
+  diag(m^2) (b) script i<j   e/nu/d            -2.885e-16        0.000e+00 deg  False       False
+  diag(m^2) (c) K4 i<j       u/d/e/nu          -5.949e-16        0.000e+00 deg  False       False
+  diag(m^2) (c) K4 4-cycle   u/d/e/nu          -7.436e-16        0.000e+00 deg  False       False
+  diag(m)  (a) canon cycle  u/d/e             -5.138e-16        0.000e+00 deg  False       False
+  diag(m)  (a) canon cycle  e/nu/d            -3.212e-16        0.000e+00 deg  False       False
+  diag(m)  (b) script i<j   u/d/e             -6.422e-16        0.000e+00 deg  False       False
+  diag(m)  (b) script i<j   e/nu/d            -1.606e-16        0.000e+00 deg  False       False
+  diag(m)  (c) K4 i<j       u/d/e/nu          -8.563e-16        0.000e+00 deg  False       False
+  diag(m)  (c) K4 4-cycle   u/d/e/nu          -5.138e-16        0.000e+00 deg  False       False
+
+PREDICTION HOLDS on all 12 spectra-only cases.
+# exit status: 0

@@ -4,6 +4,43 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.27.2 — 2026-10-25
+
+### Doc-sync — flavor-fit sweep (author-approved canon update)
+
+Patch (doc-sync; no new claim). Author ruling (CKR, 2026-10-25): "Update
+the canon accordingly" — applying the proposals of
+`calculations/_crew/flavor-fit/R1-derivation.md` Part 6 §6.1 (crew record:
+`calculations/_crew/flavor-fit/`). Motivating topics:
+`flavor-emergence-baseline`, `triangle-frustration-spectra`,
+`flavor-triple-candidates`, `flavor-sector-modifications`,
+`flavor-survivor-null`, `ls-ratio-from-triple`.
+
+- **A — triadic / isospectral wording.** `operator-system.md` §3: cyclic
+  frustration holds for isospectral sectors *with differing eigenbases*;
+  with a shared eigenbasis (or spectra-only input) min E_△ = ΣB_ij
+  (pairwise Hoffman–Wielandt bounds); E_ij ≠ E_ji and single-sector
+  relabelling moves the minimum. `EQUATIONS.md` triadic row and v0.20.4
+  Reconciliation qualified likewise (the 4.39 was on non-Hermitian inputs).
+  `calculations/triadic-simplex/README.md`: pointer note (capture unedited).
+- **B — the Higgs H (OPEN author question, Q7′/Q12; no reading chosen).**
+  `spectral-triple.md` §3 and the §5 note, `EQUATIONS.md` Reconciliation:
+  both readings stated with consequences — single commutator
+  (literal [D_F,A_F] is antisymmetric; i[D_F,A_F] gives det H ≡ 0, flat VEV
+  direction) vs general fluctuation (det H = 2Re(c₁₂c₂₃c₃₁)κ⁸, democratic
+  1/√6 extremum, κ-independent).
+- **C — stale "all Yukawa hierarchies" → ordering only (magnitudes fit):**
+  `spectral-triple.md` §1 and §7 table, `vocabulary.md`, `EQUATIONS.md`,
+  `SYMBOLS.md` (κ_A row).
+- **D — scope notes:** `flavor-alignment.md` Theorem 1 (Majorana
+  m_ν → R m_ν Rᵀ) and Theorem 2 (exact degeneracy: β drops out; excluded by
+  NuFIT 6.0).
+- **E — not canon:** no row for the commuting no-go (standard
+  Jarlskog-type statement); the survivor P4c-e1-T1 and the D₁₄ θ_C = π/14
+  result stay in the crew record only.
+
+---
+
 ## 0.27.1 — 2026-10-23
 
 ### Doc-sync — the θ₂₃ restatement reaches the vocabulary and the framework index

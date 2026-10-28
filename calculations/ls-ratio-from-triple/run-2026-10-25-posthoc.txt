@@ -1,0 +1,105 @@
+# calculations run capture - topic: ls-ratio-from-triple
+# 2026-10-25 | corpus: v0.27.1 | crew/flavor-fit-emergence-of-b5a3 (calculator-9, item #32, POST-HOC)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/ls-ratio-from-triple/ls_ratio_posthoc.py
+# ls-ratio-from-triple POST-HOC (#32): kappa_def/sqrt6 found after the fit was visible; MODIFICATION, not canon
+# python 3.13.7 | numpy 2.5.4 | scipy 1.18.1
+# kappa_def = 0.24263817; kappa_def/sqrt6 = 0.09905662
+
+PART 0  the 8 intervals (recomputed; must equal run-2026-10-25.txt Part 1)
+   norm eta+ NO IC19: r_best 0.09884 1-sigma [0.09705, 0.10068] chi2_min 3.6303
+  GATE P0 interval norm eta+ NO IC19 = run-2026-10-25: PASS 
+   norm eta+ NO IC24: r_best 0.09927 1-sigma [0.09748, 0.10111] chi2_min 3.1819
+  GATE P0 interval norm eta+ NO IC24 = run-2026-10-25: PASS 
+   norm eta- NO IC19: r_best 0.09899 1-sigma [0.09683, 0.10082] chi2_min 11.2854
+  GATE P0 interval norm eta- NO IC19 = run-2026-10-25: PASS 
+   norm eta- NO IC24: r_best 0.09958 1-sigma [0.09778, 0.10141] chi2_min 19.5939
+  GATE P0 interval norm eta- NO IC24 = run-2026-10-25: PASS 
+   flip eta+ NO IC19: r_best 0.09923 1-sigma [0.09744, 0.10107] chi2_min 10.6538
+  GATE P0 interval flip eta+ NO IC19 = run-2026-10-25: PASS 
+   flip eta+ NO IC24: r_best 0.09995 1-sigma [0.09769, 0.10179] chi2_min 19.7527
+  GATE P0 interval flip eta+ NO IC24 = run-2026-10-25: PASS 
+   flip eta- NO IC19: r_best 0.09894 1-sigma [0.09714, 0.10078] chi2_min 3.5277
+  GATE P0 interval flip eta- NO IC19 = run-2026-10-25: PASS 
+   flip eta- NO IC24: r_best 0.09943 1-sigma [0.09763, 0.10126] chi2_min 3.0014
+  GATE P0 interval flip eta- NO IC24 = run-2026-10-25: PASS 
+   [4 s]
+
+PART 1  grammar G(C): |C| = 16; raw 392 = 16 + 136 + 240; distinct after folding |G(C)| = 199
+   log10 range: C [-4.9203, 0]; G(C) [-9.8407, 0]; members of G(C) in [log10 min C, 0]: 182
+  GATE P1 kappa_def/sqrt6 is in G(C): PASS 
+   (1a) members of G(C) inside each 1-sigma interval:
+     PRIMARY        norm eta+ NO IC19 [0.09705, 0.10068]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+     look-elsewhere norm eta+ NO IC24 [0.09748, 0.10111]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+     look-elsewhere norm eta- NO IC19 [0.09683, 0.10082]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+     look-elsewhere norm eta- NO IC24 [0.09778, 0.10141]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+     look-elsewhere flip eta+ NO IC19 [0.09744, 0.10107]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+     look-elsewhere flip eta+ NO IC24 [0.09769, 0.10179]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 3 member(s) inside
+     look-elsewhere flip eta- NO IC19 [0.09714, 0.10078]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+     look-elsewhere flip eta- NO IC24 [0.09763, 0.10126]: 1 hit(s)
+        0.09905662  (kappa^1)*(1/sqrt6)
+        sensitivity G(C u C@0.24): 2 member(s) inside
+   (1b) random r_best with the primary interval's log-shape [-0.007971, +0.007992] decades, 10^6 positions:
+        range [log10 min C, 0]: P(>= 1 member of G(C) inside) = 0.45794 (exact measure 0.45757)
+  GATE P1b MC = exact cover on [log10 min C, 0]: PASS 0.45794 vs 0.45757
+        range [log10 min G(C), 0]: P(>= 1 member of G(C) inside) = 0.25471 (exact measure 0.25542)
+  GATE P1b MC = exact cover on [log10 min G(C), 0]: PASS 0.25471 vs 0.25542
+   (1c) random 16-sets log-uniform on [log10 min C, 0], closed under the same grammar, vs the primary interval (20000 sets):
+        P(>= 1 hit, primary) = 0.54435 (binomial se 0.00352); mean hits per set 1.4006
+        P(>= 1 hit in any of the 8 intervals) = 0.65345
+        observed hits on the primary: 1; P(>= 1 hits) under (1c) = 0.54435
+
+PART 2  LS CSD(3) normal, r fixed = kappa_def/sqrt6 = 0.09905662; all six observables (theta23 split-normal)
+   NO IC19 (2a) eta = 2pi/3 fixed, 1 param: chi2 14.8676 / 5 dof, p 0.0109 | m_a 26.9453 meV, r 0.099057, eta 2.0944 | th12 34.354 th13 8.501 th23 45.612 delta 272.70 | m1 0, m2 8.5584, m3 50.4207 meV | Sigma m 0.05898 eV (DESI DR2 LCDM < 0.0642: allowed; DESI DR2 w0waCDM < 0.163: allowed; Planck 2018 LCDM < 0.12: allowed) | m_bb 2.6691 meV
+  GATE P2 m_bb = m_b (NO IC19 (2a) eta = 2pi/3 fixed, 1 param): PASS 
+        chi2 terms: theta12 0.853, theta13 0.031, theta23 10.299, delta 2.818, dm21 0.758, dm3l 0.109
+   NO IC19 (2b) eta free, 2 params: chi2 14.7789 / 4 dof, p 0.0052 | m_a 26.9842 meV, r 0.099057, eta 2.0992 | th12 34.352 th13 8.511 th23 45.558 delta 272.46 | m1 0, m2 8.5872, m3 50.3967 meV | Sigma m 0.05898 eV (DESI DR2 LCDM < 0.0642: allowed; DESI DR2 w0waCDM < 0.163: allowed; Planck 2018 LCDM < 0.12: allowed) | m_bb 2.6730 meV
+  GATE P2 m_bb = m_b (NO IC19 (2b) eta free, 2 params): PASS 
+        chi2 terms: theta12 0.847, theta13 0.007, theta23 10.687, delta 2.811, dm21 0.373, dm3l 0.054
+   NO IC19 (2c) baseline eta = 2pi/3, r free, 2 params: chi2 13.8177 / 4 dof, p 0.0079 | m_a 26.8908 meV, r 0.100107, eta 2.0944 | th12 34.335 th13 8.589 th23 45.697 delta 273.04 | m1 0, m2 8.6235, m3 50.3658 meV | Sigma m 0.05899 eV (DESI DR2 LCDM < 0.0642: allowed; DESI DR2 w0waCDM < 0.163: allowed; Planck 2018 LCDM < 0.12: allowed) | m_bb 2.6919 meV
+  GATE P2 m_bb = m_b (NO IC19 (2c) baseline eta = 2pi/3, r free, 2 params): PASS 
+        chi2 terms: theta12 0.804, theta13 0.397, theta23 9.698, delta 2.828, dm21 0.079, dm3l 0.012
+  GATE P2 baseline (2c) <= (2a) (NO IC19): PASS 13.8177 vs 14.8676
+   NO IC24 (2a) eta = 2pi/3 fixed, 1 param: chi2 10.4606 / 5 dof, p 0.0632 | m_a 26.8323 meV, r 0.099057, eta 2.0944 | th12 34.354 th13 8.501 th23 45.612 delta 272.70 | m1 0, m2 8.5225, m3 50.2094 meV | Sigma m 0.05873 eV (DESI DR2 LCDM < 0.0642: allowed; DESI DR2 w0waCDM < 0.163: allowed; Planck 2018 LCDM < 0.12: allowed) | m_bb 2.6579 meV
+  GATE P2 m_bb = m_b (NO IC24 (2a) eta = 2pi/3 fixed, 1 param): PASS 
+        chi2 terms: theta12 0.853, theta13 0.291, theta23 5.344, delta 2.405, dm21 1.424, dm3l 0.144
+   NO IC24 (2b) eta free, 2 params: chi2 7.3060 / 4 dof, p 0.1206 | m_a 27.0787 meV, r 0.099057, eta 2.1220 | th12 34.341 th13 8.558 th23 45.295 delta 271.29 | m1 0, m2 8.6974, m3 50.1075 meV | Sigma m 0.05880 eV (DESI DR2 LCDM < 0.0642: allowed; DESI DR2 w0waCDM < 0.163: allowed; Planck 2018 LCDM < 0.12: allowed) | m_bb 2.6823 meV
+  GATE P2 m_bb = m_b (NO IC24 (2b) eta free, 2 params): PASS 
+        chi2 terms: theta12 0.821, theta13 0.000, theta23 3.981, delta 2.336, dm21 0.153, dm3l 0.014
+   NO IC24 (2c) baseline eta = 2pi/3, r free, 2 params: chi2 9.4223 / 4 dof, p 0.0514 | m_a 26.7867 meV, r 0.100092, eta 2.0944 | th12 34.335 th13 8.588 th23 45.696 delta 273.03 | m1 0, m2 8.5890, m3 50.1701 meV | Sigma m 0.05876 eV (DESI DR2 LCDM < 0.0642: allowed; DESI DR2 w0waCDM < 0.163: allowed; Planck 2018 LCDM < 0.12: allowed) | m_bb 2.6811 meV
+  GATE P2 m_bb = m_b (NO IC24 (2c) baseline eta = 2pi/3, r free, 2 params): PASS 
+        chi2 terms: theta12 0.805, theta13 0.065, theta23 5.741, delta 2.421, dm21 0.353, dm3l 0.037
+  GATE P2 baseline (2c) <= (2a) (NO IC24): PASS 9.4223 vs 10.4606
+
+PART 3  survivors: TM1 test and CSD-projection residual (kappa = 0.24, as in that record)
+  GATE P3 exact CSD(3) matrix projects to residual < 1e-8 with n = 3: PASS resid 5.1e-10, n 2.99999999, flipped False
+  GATE P3 P4c-e1-T1 angles = record: PASS [33.9394  8.5977 42.2533] vs (33.9394, 8.5977, 42.2533)
+   P4c-e1-T1 (T1): angles th12 33.9394 th13 8.5977 th23 42.2533; TM1 line th12^TM1 = arccos(sqrt(2/3)/cos th13) = 34.3327 -> th12 - th12^TM1 = -0.3933 deg
+      |U_e1|, |U_mu1|, |U_tau1| = 0.820306, 0.496650, 0.283615 vs TM1 0.816497, 0.408248, 0.408248
+      CSD projection (record labelling): residual 0.275640 at n = 0.00017 (flipped), m_a -0.29021+0.00000j, m_b 0.03169+0.00000j; rank-2 bound sigma3/||m|| = 0.179719
+  GATE P3 P4c-e1-T1 residual >= rank-2 bound: PASS 0.275640 >= 0.179719
+      min over all 6 row labellings (look-elsewhere): residual 0.275640, rows e, mu, tau on points ['|5>', '|2>', '|1>'], n = 0.00017 (normal)
+  GATE P3 P4c-e1-E2 angles = record: PASS [33.6656  8.5609 44.8544] vs (33.6656, 8.5609, 44.8544)
+   P4c-e1-E2 (E2): angles th12 33.6656 th13 8.5609 th23 44.8544; TM1 line th12^TM1 = arccos(sqrt(2/3)/cos th13) = 34.3408 -> th12 - th12^TM1 = -0.6752 deg
+      |U_e1|, |U_mu1|, |U_tau1| = 0.823014, 0.305592, 0.478814 vs TM1 0.816497, 0.408248, 0.408248
+      CSD projection (record labelling): residual 0.489688 at n = 0.95065 (normal), m_a 0.59300+0.00000j, m_b 0.27324-0.00000j; rank-2 bound sigma3/||m|| = 0.484607
+  GATE P3 P4c-e1-E2 residual >= rank-2 bound: PASS 0.489688 >= 0.484607
+      min over all 6 row labellings (look-elsewhere): residual 0.489688, rows e, mu, tau on points ['|5>', '|1>', '|2>'], n = 0.95065 (flipped)
+
+==============================================================================
+RUN COMPLETE (all gates passed). [6 s]
+# exit 0

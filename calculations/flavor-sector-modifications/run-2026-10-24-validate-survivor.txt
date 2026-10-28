@@ -1,0 +1,48 @@
+# calculations run capture - topic: flavor-sector-modifications (validator-2, item #26: survivor P4c-e1-T1)
+# 2026-10-24 | corpus: v0.27.1 | crew/flavor-fit-emergence-of-b5a3 (validator-2, item #26)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/flavor-sector-modifications/validate_survivor.py   (crew venv, run from repo root)
+# seeds: numpy default_rng(2626) gates; DE/multistart seeds 260-275 (T1), 360-375 (E2)
+# EVERY CONFIGURATION BELOW IS A MODIFICATION, NOT CANON (R1-derivation Part 3).
+validate P4c-e1-T1 (validator-2, item #26): own code, record-only; MODIFICATION, NOT CANON
+IC24 NO R target 0.029805 +- 0.000792
+  GATE S1 N(y) real symmetric, eigen-decomposition reconstructs it: PASS 2.8e-14
+  GATE S2 y = 0: N = m_D m_D^T (PSD): PASS min eig 5.250e-02
+  GATE S3 Sylvester: N(y) PSD <=> y <= 1 (congruent to 1 - y P_n): PASS 0 mismatches / 4000
+  GATE S4 row labelling round trip on NuFIT bfp U: PASS [33.68  8.56 43.3 ]
+
+[1] record point (r, t) = (2.7217475, 1.9408967), y = 1/M = sinh t = 3.410709; rows e,mu,tau on |5>,|1>,|2>; T1; NO
+    angles t12/t13/t23 = 33.9394/8.5977/42.2533 deg; R = 0.03004
+    m1:m2:m3 = 0.1004 : 0.1353 : 0.5327; m_lightest/m_heaviest = 0.18849; J = 0.0e+00
+    chi2_4 = 2.0429 (dof 2), log10 p_loc = -0.4436; D4 = 0.0000; IC19 NO chi2_4 = 49.1609
+    eig N(y) = [-0.532696  0.10041   0.13529 ]: E2 reading at this point is INDEFINITE (y = 3.4107 > 1: 1 - y P_5 has entry -2.4107)
+    type-I M_R^-1 = 1 - y P_5 = diag(np.float64(1.0), np.float64(1.0), np.float64(-2.410709))
+    E2 at this point: inadmissible (indefinite)
+    E2 with silent sqrt|eig| (not admissible, shown for the difference): angles [33.9394  8.5977 42.2533], masses [0.3169 0.3678 0.7299], R = 0.08069
+
+[2] island: 401 x 401 grid on r +- 0.02, t +- 0.02 (step 1e-4): 914 of 160801 points in the D4 box; grid min chi2_4 2.0429 at [2.721748, 1.940897]
+    local polish from the record point: chi2_4 2.0429 at (r, t) = [2.7217475, 1.9408967]; angles 33.9394/8.5977/42.2533, R 0.03004, m [0.1004, 0.1353, 0.5327]
+
+[3] fresh search, r in [-5, 5]: every e-row labelling x {NO, IO}; T1 over t in [-6, 6], E2 over t in [-6, asinh 1]
+    T1 rows |1>|2>|5> NO: min chi2_4 1983.0852 at (r, t) = [0.275976, -2.762215]; D4 39.075; angles 44.39/9.25/10.04 R 0.02985
+    T1 rows |1>|2>|5> IO: min chi2_4 2234.7385 at (r, t) = [-0.595811, 1.040978]; D4 36.575; angles 46.69/8.87/8.58 R 0.03127
+    T1 rows |1>|5>|2> NO: min chi2_4 405.9664 at (r, t) = [-4.358514, 1.397252]; D4 9.976; angles 43.23/8.70/58.56 R 0.02981
+    T1 rows |1>|5>|2> IO: min chi2_4 2614.2987 at (r, t) = [-0.59796, 1.03355]; D4 44.832; angles 46.93/9.10/81.18 R 0.03142
+    T1 rows |2>|1>|5> NO: min chi2_4 1686.0306 at (r, t) = [-4.954316, 0.10566]; D4 37.435; angles 29.48/9.29/11.35 R 0.03240
+    T1 rows |2>|1>|5> IO: min chi2_4 1459.8913 at (r, t) = [-4.217702, 1.404775]; D4 28.606; angles 43.05/8.10/15.75 R 0.03016
+    T1 rows |2>|5>|1> NO: min chi2_4 1301.0182 at (r, t) = [-4.931126, 0.112045]; D4 28.931; angles 31.36/9.09/78.83 R 0.03141
+    T1 rows |2>|5>|1> IO: min chi2_4 1598.5745 at (r, t) = [-4.222766, 1.404519]; D4 34.709; angles 43.03/7.95/74.10 R 0.03016
+    T1 rows |5>|1>|2> NO: min chi2_4 2.0429 at (r, t) = [2.721747, 1.940897]; D4 0.000; angles 33.94/8.60/42.25 R 0.03004
+    T1 rows |5>|1>|2> IO: min chi2_4 100.3757 at (r, t) = [-3.786763, 0.478421]; D4 5.943; angles 31.56/8.63/44.90 R 0.02298
+    T1 rows |5>|2>|1> NO: min chi2_4 20.1010 at (r, t) = [2.721795, 1.940914]; D4 0.000; angles 33.96/8.60/47.75 R 0.03000
+    T1 rows |5>|2>|1> IO: min chi2_4 98.9779 at (r, t) = [-3.786781, 0.478423]; D4 5.943; angles 31.56/8.63/45.10 R 0.02298
+    E2 rows |1>|2>|5> NO: min chi2_4 1989.3961 at (r, t) = [0.368284, -4.417086]; D4 39.140; angles 44.41/9.25/9.99 R 0.02982
+    E2 rows |1>|2>|5> IO: min chi2_4 4570.4166 at (r, t) = [-0.641226, 0.881374]; D4 49.299; angles 46.89/14.35/14.24 R 0.03815
+    E2 rows |1>|5>|2> NO: min chi2_4 1600.2250 at (r, t) = [0.360108, -4.417021]; D4 30.311; angles 44.44/9.06/80.21 R 0.02982
+    E2 rows |1>|5>|2> IO: min chi2_4 4755.7345 at (r, t) = [-0.64143, 0.881374]; D4 49.347; angles 46.91/14.36/75.76 R 0.03792
+    E2 rows |2>|1>|5> NO: min chi2_4 1664.2308 at (r, t) = [-4.928554, 0.110818]; D4 37.376; angles 30.58/9.31/11.40 R 0.03204
+    E2 rows |2>|1>|5> IO: min chi2_4 3731.5925 at (r, t) = [-0.643884, 0.881374]; D4 44.739; angles 39.17/13.85/14.86 R 0.03522
+    E2 rows |2>|5>|1> NO: min chi2_4 1317.5059 at (r, t) = [-4.931499, 0.111662]; D4 28.892; angles 30.40/9.13/78.79 R 0.03217
+    E2 rows |2>|5>|1> IO: min chi2_4 3898.0412 at (r, t) = [-0.644104, 0.881374]; D4 44.791; angles 39.13/13.86/75.13 R 0.03498
+    E2 rows |5>|1>|2> NO: min chi2_4 3.4099 at (r, t) = [-0.128253, 0.329673]; D4 0.000; angles 33.67/8.56/45.15 R 0.02976
+    E2 rows |5>|1>|2> IO: min chi2_4 297.9824 at (r, t) = [-3.78444, 0.478877]; D4 13.369; angles 30.66/8.65/44.90 R 0.01702

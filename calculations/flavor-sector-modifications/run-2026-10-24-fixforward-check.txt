@@ -1,0 +1,105 @@
+# calculations run capture - topic: flavor-sector-modifications (fix-forward #21, Addendum A post-hoc check)
+# 2026-10-24 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (calculator-6, item #21, R1)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 -u calculations/flavor-sector-modifications/fixforward_check.py
+# pre-registration: calculations/flavor-sector-modifications/FIXFORWARD.md Addendum A (commit c8e664e)
+# EVERY CONFIGURATION BELOW IS A MODIFICATION, NOT CANON. Fix-forward #21, Addendum A (post-hoc).
+=== GATE ===
+  GATE A1 scrambled NuFIT-bfp U + bfp spectrum (NO, IO): D4 = 0, chi2_4 = 0, right ordering: PASS
+
+=== (a) validator-2 minima re-scored under ruling C (angles only, IC24) ===
+  F-P7 at (-0.2746, 2.7843): ruling-C chi2_ang 117.261 (NO), angles [32.7387  8.5726 54.0443]; validator 117.26 (validator point printed to 4 digits; ruling-C ordering uses |eig| = monotone in sqrt|eig|)
+  F-P4a-eD-T1 at (-5.775, 1.3862917766780822): ruling-C chi2_ang 234.19 (NO), angles [44.8219  8.6126 44.304 ]; validator 234.2 (validator point printed to 4 digits; ruling-C ordering uses |eig| = monotone in sqrt|eig|)
+  F-P4c-eD-T1 at (2.593, 1.905938340542352): ruling-C chi2_ang 347.246 (NO), angles [25.1967  9.6126 53.731 ]; validator 269.65 (validator point printed to 4 digits; ruling-C ordering uses |eig| = monotone in sqrt|eig|)
+
+=== (A) spectrum-consistent labellings, 3 angles + R, 14 two-parameter configurations ===
+F-P4a-eD-E2 M5xC7 n=|1>, m_D = D_F + rH, e = m_D, E2 mass^2, PSD only, (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 31.6832 chi2_4 3055.17 at (5, -5.4565484); rows (1, 0, 2) cols (0, 1, 2) vs IC24 NO; angles [18.2264  7.0185 15.9535] R 0.0023219 (target 0.029805); dof 2 exact log10 p_loc -663.422
+    min chi2_4: D4 42.04 chi2_4 2058.3 at (-1.0295052, -4.5399675); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [ 2.202   8.8287 48.7872] R 0.029985 (target 0.029805); dof 2 exact log10 p_loc -446.954
+      outputs not fit: labelled nu masses (arb. units) [0.37480793 1.37192707 7.63055389]; m_lightest/m_heaviest 0.049119; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi); log10(me/mtau) -0.6698 (target -3.5537), log10(mmu/mtau) -0.1039 (target -1.2301)
+F-P4a-eD-T1 M5xC7 n=|1>, m_D = D_F + rH, e = m_D, type-I m_nu = N(y), (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 14.2397 chi2_4 592.671 at (-0.49991313, 1.3180328); rows (0, 1, 2) cols (1, 0, 2) vs IC24 NO; angles [31.2527  8.7574 29.9082] R 0.043466 (target 0.029805); dof 2 exact log10 p_loc -128.697
+    min chi2_4: D4 14.3655 chi2_4 295.006 at (-0.5061332, 1.3088343); rows (0, 1, 2) cols (1, 0, 2) vs IC24 NO; angles [31.406   8.5601 29.8076] R 0.029872 (target 0.029805); dof 2 exact log10 p_loc -64.0597
+      outputs not fit: labelled nu masses (arb. units) [0.64107439 0.67657693 1.40605004]; m_lightest/m_heaviest 0.45594; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi); log10(me/mtau) -0.2462 (target -3.5537), log10(mmu/mtau) -0.1278 (target -1.2301)
+F-P4a-e1-E2 M5xC7 n=|1>, m_D = D_F + rH, e = point-diag (U_e = 1), E2 mass^2, PSD only, (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 21.8699 chi2_4 2633.54 at (-0.85326464, -5.4962894); rows (1, 0, 2) cols (0, 1, 2) vs IC24 NO; angles [51.915   5.7843 70.765 ] R 0.010098 (target 0.029805); dof 2 exact log10 p_loc -571.866
+    min chi2_4: D4 23.0725 chi2_4 1269.32 at (-1.0032631, -4.5214284); rows (1, 0, 2) cols (0, 1, 2) vs IC24 NO; angles [52.7929  8.7296 67.4117] R 0.030007 (target 0.029805); dof 2 exact log10 p_loc -275.629
+      outputs not fit: labelled nu masses (arb. units) [0.39844561 1.36080408 7.52191215]; m_lightest/m_heaviest 0.052971; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+F-P4a-e1-T1 M5xC7 n=|1>, m_D = D_F + rH, e = point-diag (U_e = 1), type-I m_nu = N(y), (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 12.3928 chi2_4 726.733 at (-1.2536928, 0.9325789); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [44.9968  6.8268 44.397 ] R 0.042002 (target 0.029805); dof 2 exact log10 p_loc -157.808
+    min chi2_4: D4 15.514 chi2_4 350.219 at (-3.7893915, 1.3830253); rows (0, 2, 1) cols (1, 0, 2) vs IC24 NO; angles [20.7702  8.562  40.7589] R 0.029833 (target 0.029805); dof 2 exact log10 p_loc -76.049
+      outputs not fit: labelled nu masses (arb. units) [4.22240081 4.30585918 6.45651915]; m_lightest/m_heaviest 0.65397; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+F-P4b-eD-E2 M5xC7 n=|2>, m_D = D_F + rH, e = m_D, E2 mass^2, PSD only, (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 31.3434 chi2_4 3258.04 at (5, -5.3565508); rows (1, 0, 2) cols (0, 1, 2) vs IC24 NO; angles [16.7459  6.5081 16.2253] R 0.0025911 (target 0.029805); dof 2 exact log10 p_loc -707.475
+    min chi2_4: D4 33.1965 chi2_4 1332.16 at (-0.32057707, -3.250545); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [ 8.3925  9.1135 44.455 ] R 0.030359 (target 0.029805); dof 2 exact log10 p_loc -289.276
+      outputs not fit: labelled nu masses (arb. units) [0.87238506 1.08349099 3.78965624]; m_lightest/m_heaviest 0.2302; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi); log10(me/mtau) -0.1518 (target -3.5537), log10(mmu/mtau) -0.1413 (target -1.2301)
+F-P4b-eD-T1 M5xC7 n=|2>, m_D = D_F + rH, e = m_D, type-I m_nu = N(y), (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 14.0069 chi2_4 868.063 at (-0.35440389, 1.3436044); rows (0, 1, 2) cols (1, 0, 2) vs IC24 NO; angles [21.8252 10.4308 30.0945] R 0.033308 (target 0.029805); dof 2 exact log10 p_loc -188.498
+    min chi2_4: D4 15.8989 chi2_4 408.629 at (-0.45894015, 1.3126279); rows (0, 1, 2) cols (1, 0, 2) vs IC24 NO; angles [27.8478  8.4687 28.5809] R 0.029857 (target 0.029805); dof 2 exact log10 p_loc -88.7327
+      outputs not fit: labelled nu masses (arb. units) [0.66042096 0.69318493 1.38619714]; m_lightest/m_heaviest 0.47643; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi); log10(me/mtau) -0.2198 (target -3.5537), log10(mmu/mtau) -0.1309 (target -1.2301)
+F-P4b-e1-E2 M5xC7 n=|2>, m_D = D_F + rH, e = point-diag (U_e = 1), E2 mass^2, PSD only, (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 21.2362 chi2_4 2305.32 at (-0.85707732, -5.1097053); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [51.4524  5.854  71.1362] R 0.015354 (target 0.029805); dof 2 exact log10 p_loc -500.593
+    min chi2_4: D4 22.4239 chi2_4 1263.88 at (-1.0014646, -4.5498765); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [52.3194  8.7347 67.9847] R 0.030011 (target 0.029805); dof 2 exact log10 p_loc -274.449
+      outputs not fit: labelled nu masses (arb. units) [0.39783655 1.37290924 7.5954038 ]; m_lightest/m_heaviest 0.052379; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+F-P4b-e1-T1 M5xC7 n=|2>, m_D = D_F + rH, e = point-diag (U_e = 1), type-I m_nu = N(y), (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 13.9454 chi2_4 878.687 at (-1.2535239, 0.91429876); rows (1, 0, 2) cols (0, 1, 2) vs IC24 NO; angles [46.1301  6.656  44.3334] R 0.043233 (target 0.029805); dof 2 exact log10 p_loc -190.804
+    min chi2_4: D4 15.2008 chi2_4 338.683 at (-3.9025774, 1.3911059); rows (1, 2, 0) cols (1, 0, 2) vs IC24 NO; angles [20.9895  8.5555 40.7692] R 0.029826 (target 0.029805); dof 2 exact log10 p_loc -73.5442
+      outputs not fit: labelled nu masses (arb. units) [4.54135457 4.62242685 6.74779849]; m_lightest/m_heaviest 0.67301; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+F-P4c-eD-E2 M5xC7 n=|5>, m_D = D_F + rH, e = m_D, E2 mass^2, PSD only, (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 28.5506 chi2_4 2982.4 at (-0.28822267, -2.5838963); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [11.6446 12.0306 42.6839] R 0.054806 (target 0.029805); dof 2 exact log10 p_loc -647.621
+    min chi2_4: D4 33.8288 chi2_4 1398.4 at (-0.28068488, -3.2606678); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [ 7.9498  9.2679 45.5919] R 0.03043 (target 0.029805); dof 2 exact log10 p_loc -303.659
+      outputs not fit: labelled nu masses (arb. units) [0.8744897  1.08666053 3.79980601]; m_lightest/m_heaviest 0.23014; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi); log10(me/mtau) -0.1472 (target -3.5537), log10(mmu/mtau) -0.1332 (target -1.2301)
+F-P4c-eD-T1 M5xC7 n=|5>, m_D = D_F + rH, e = m_D, type-I m_nu = N(y), (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 18.4866 chi2_4 1602.1 at (-0.29242618, 1.3525431); rows (0, 1, 2) cols (1, 0, 2) vs IC24 NO; angles [18.6894 10.9235 31.43  ] R 0.012779 (target 0.029805); dof 2 exact log10 p_loc -347.893
+    min chi2_4: D4 31.9402 chi2_4 1269.02 at (-0.28295218, -2.0272459); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [ 9.2718  9.3071 41.5009] R 0.030929 (target 0.029805); dof 2 exact log10 p_loc -275.565
+      outputs not fit: labelled nu masses (arb. units) [0.76631434 1.15483545 4.9719677 ]; m_lightest/m_heaviest 0.15413; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi); log10(me/mtau) -0.1470 (target -3.5537), log10(mmu/mtau) -0.1341 (target -1.2301)
+F-P4c-e1-E2 M5xC7 n=|5>, m_D = D_F + rH, e = point-diag (U_e = 1), E2 mass^2, PSD only, (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 9.89815 chi2_4 510.62 at (-3.7207154, 0.47448147); rows (2, 0, 1) cols (1, 2, 0) vs IC24 IO; angles [24.7013 10.0188 44.9127] R 0.019802 (target 0.030153); dof 2 exact log10 p_loc -110.88
+    min chi2_4: D4 13.3701 chi2_4 296.589 at (-3.7844584, 0.4788785); rows (2, 1, 0) cols (1, 2, 0) vs IC24 IO; angles [30.6576  8.6468 45.0972] R 0.017016 (target 0.030153); dof 2 exact log10 p_loc -64.4035
+      outputs not fit: labelled nu masses (arb. units) [2.29700467 2.30781465 1.54939843]; m_lightest/m_heaviest 0.67137; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+F-P4c-e1-T1 M5xC7 n=|5>, m_D = D_F + rH, e = point-diag (U_e = 1), type-I m_nu = N(y), (r, t = asinh(1/M))
+    grid 501x301 = 150801; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 0 chi2_4 3.11188 at (2.7226185, 1.941072); rows (2, 0, 1) cols (1, 2, 0) vs IC24 NO; angles [34.5244  8.5743 42.2692] R 0.029559 (target 0.029805); dof 2 exact log10 p_loc -0.675735
+      outputs not fit: labelled nu masses (arb. units) [0.10115841 0.13578245 0.53644962]; m_lightest/m_heaviest 0.18857; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+    min chi2_4: D4 0 chi2_4 2.04288 at (2.7217475, 1.9408967); rows (2, 0, 1) cols (1, 2, 0) vs IC24 NO; angles [33.9394  8.5977 42.2533] R 0.030039 (target 0.029805); dof 2 exact log10 p_loc -0.443606
+      outputs not fit: labelled nu masses (arb. units) [0.10040962 0.13528977 0.53269635]; m_lightest/m_heaviest 0.18849; Jarlskog J 0.000e+00 (real matrices -> delta 0 or pi)
+F-P6 S2xS1 e = D_F + rH_phi, nu = conj, (r, phi)
+    grid 501x360 = 180360; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 17.7896 chi2_4 1529.85 at (3.4512672, 2.4902152); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [19.1773 10.8469 58.6688] R 0.046279 (target 0.029805); dof 2 exact log10 p_loc -332.203
+    min chi2_4: D4 21.8725 chi2_4 932.695 at (3.6548607, 2.5817872); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [16.3192  9.3732 59.5136] R 0.03001 (target 0.029805); dof 2 exact log10 p_loc -202.532
+      outputs not fit: labelled nu masses (arb. units) [1.79818396 1.8434812  2.95470276]; m_lightest/m_heaviest 0.60858; Jarlskog J 3.475e-04 (real matrices -> delta 0 or pi); log10(me/mtau) -0.2157 (target -3.5537), log10(mmu/mtau) -0.2049 (target -1.2301)
+F-P7 S2xM1 e = D_F + rH_phi, nu = D_F - rH_phi, (r, phi)
+    grid 501x360 = 180360; spectrum-consistent D4-in-box grid points 0
+    min D4: D4 32.2603 chi2_4 2904.45 at (-0.28659021, 3.323468); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [44.986   4.6414 55.6378] R 0.057745 (target 0.029805); dof 2 exact log10 p_loc -630.692
+    min chi2_4: D4 36.7435 chi2_4 2749.21 at (-0.28193898, 2.976934); rows (0, 1, 2) cols (0, 1, 2) vs IC24 NO; angles [39.869   4.1482 55.2204] R 0.053927 (target 0.029805); dof 2 exact log10 p_loc -596.984
+      outputs not fit: labelled nu masses (arb. units) [0.86244756 0.88766518 1.24988727]; m_lightest/m_heaviest 0.69002; Jarlskog J 6.822e-03 (real matrices -> delta 0 or pi); log10(me/mtau) -0.3390 (target -3.5537), log10(mmu/mtau) -0.1737 (target -1.2301)
+
+=== SUMMARY (A) ===
+  F-P4c-e1-T1    min D4 0  min chi2_4 2.04288 (dof 2, exact log10 p_loc -0.443606)  D4-in-box grid points 0
+  F-P4c-e1-E2    min D4 9.8982  min chi2_4 296.589 (dof 2, exact log10 p_loc -64.4035)  D4-in-box grid points 0
+  F-P4a-e1-T1    min D4 12.393  min chi2_4 350.219 (dof 2, exact log10 p_loc -76.049)  D4-in-box grid points 0
+  F-P4b-e1-T1    min D4 13.945  min chi2_4 338.683 (dof 2, exact log10 p_loc -73.5442)  D4-in-box grid points 0
+  F-P4b-eD-T1    min D4 14.007  min chi2_4 408.629 (dof 2, exact log10 p_loc -88.7327)  D4-in-box grid points 0
+  F-P4a-eD-T1    min D4 14.24  min chi2_4 295.006 (dof 2, exact log10 p_loc -64.0597)  D4-in-box grid points 0
+  F-P6           min D4 17.79  min chi2_4 932.695 (dof 2, exact log10 p_loc -202.532)  D4-in-box grid points 0
+  F-P4c-eD-T1    min D4 18.487  min chi2_4 1269.02 (dof 2, exact log10 p_loc -275.565)  D4-in-box grid points 0
+  F-P4b-e1-E2    min D4 21.236  min chi2_4 1263.88 (dof 2, exact log10 p_loc -274.449)  D4-in-box grid points 0
+  F-P4a-e1-E2    min D4 21.87  min chi2_4 1269.32 (dof 2, exact log10 p_loc -275.629)  D4-in-box grid points 0
+  F-P4c-eD-E2    min D4 28.551  min chi2_4 1398.4 (dof 2, exact log10 p_loc -303.659)  D4-in-box grid points 0
+  F-P4b-eD-E2    min D4 31.343  min chi2_4 1332.16 (dof 2, exact log10 p_loc -289.276)  D4-in-box grid points 0
+  F-P4a-eD-E2    min D4 31.683  min chi2_4 2058.3 (dof 2, exact log10 p_loc -446.954)  D4-in-box grid points 0
+  F-P7           min D4 32.26  min chi2_4 2749.21 (dof 2, exact log10 p_loc -596.984)  D4-in-box grid points 0
+survivors (D4 = 0, spectrum-consistent, physical): ['F-P4c-e1-T1']
+best exact log10 p_loc -0.443606 (F-P4c-e1-T1); family-wise bound <= 2.55985 (72 x 14)
+$PY -u calculations/flavor-sector-modifications/fixforward_check.py  1054.76s user 4.23s system 82% cpu 21:18.55 total

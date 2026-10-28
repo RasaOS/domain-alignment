@@ -1,0 +1,61 @@
+# calculations run capture - topic: tensor-substrate-modes (validator-2, item #16)
+# 2026-10-27T05:19:52Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ eda1533
+# python 3.11.10 / numpy 1.26.4
+# cmd: /opt/homebrew/bin/python3.11 validate_tensor_modes.py  (from calculations/tensor-substrate-modes/; rng seed 16016)
+
+== W0: validation of this route on known answers ==
+[PASS] W0a isotropic elastic vector: w^2 = mu k^2 (x2, |h|=1), (lam+2mu) k^2 (x1, h=0) [LL s22]  last dir [(3.757, 2, [1.0, 1.0]), (9.537, 1, [0.0])]
+[PASS] W0b Maxwell via orbit projection: curl annihilates orbit, 2 modes at w^2 = k^2
+[PASS] W0c helicity generator: e+e+ -> |h|=2, sym(e+ k) -> |h|=1, (3kk - 1) -> h=0  <iJ> = [2.0, 1.0, 0.0]
+[PASS] W0d Schur by exact icosahedral average: |group| = 60, commutant dim l=2 -> 1, l=0+2 -> 2  |group| 60, dims 1, 2
+
+== G3: local isotropic Q-tensor theory (traceless, 5 components) ==
+[PASS] G3a branches L1k^2+a (x2,|h|=2), (L1+L2/2)k^2+a (x2,|h|=1), (L1+2L2/3)k^2+a (x1,h=0), 20 random dirs/params  e.g. a,L1,L2,k=(0.1669, 0.1614, 1.2336, 0.8341) -> [(0.279191, 2, [2.0, 2.0]), (0.708355, 2, [1.0, 1.0]), (0.851409, 1, [0.0])]
+[PASS] G3a third LdG term has the L2 symbol (20 random symmetric traceless Q)
+[PASS] G3a k=0: all five eigenvalues = a
+[PASS] G3b Step 24: L2=-2L1 -> c0^2 = -L1/3; L2=-3L1/2 -> c1^2 = L1/4 (I=1, k=1)  c0^2 = -0.300000000000 (-L1/3 = -0.300000000000); c1^2 = 0.225000000000 (L1/4 = 0.225000000000)
+   scan through k^6: 4000 draws, 800 stable on k in [0,3]; max h0/h1 omega^2 at k=1e-4 when h2 gapless = 3.250e-08
+[PASS] G3b no stable point (general isotropic operator through k^6) with h=+-2 gapless and h=0/+-1 gapped  violations 0, stable 800
+[PASS] G3c 6-component h + trace mass b(h_kk)^2: k=0 eigenvalues a (x5), a+3b (x1)  last: a=0.1472, b=1.8621 -> [0.147196, 0.147196, 0.147196, 0.147196, 0.147196, 5.733616]
+
+== G4: gauge variants (shift multiplier integrated out; modes = spectrum on orbit complement) ==
+[PASS] G4a spatial gauge: orbit rank 3 (5 random k)
+[PASS] G4a curl-curl annihilates the orbit
+[PASS] G4a 3 modes: |h|=2 pair at w^2 = +k^2, h=0 scalar at w^2 = -k^2  last k=2.1098: (w^2/k^2, mult, |h|) [(-1.0, 1, (0.0,)), (1.0, 2, (2.0, 2.0))]
+[PASS] G4a R3 = k_ik_jA_ij - k^2 A_kk is gauge invariant
+[PASS] G4a + R3 = 0: 2 modes, |h|=2, w^2 = k^2  [(1.0, 2, [2.0, 2.0])]
+[PASS] G4b traceless gauge: orbit rank 3
+[PASS] G4b traceless-projected curl-curl is NOT invariant  |<e0|P_T S P_T|orbit(xi=k-hat)>|/k^3 = 0.544331053952, 2 sqrt6/9 = 0.544331053952
+[PASS] G4b orbit complement in traceless space = TT pair (|h|=2, k.A=0)
+   rel. residual of polynomial fit of k^(2n) P_TT (traceless): {'k^0': '7.74e-01', 'k^2': '1.62e-01', 'k^4': '1.08e-15', 'k^6': '9.36e-16'}
+[PASS] G4b no invariant at k^0: P_TT not polynomial
+[PASS] G4b no invariant at k^2: k^2 P_TT not polynomial
+[PASS] G4b invariant at k^4: k^4 P_TT polynomial (unique up to scale by Schur on the TT pair)
+[PASS] G4b calculator's V = 2k^4 Q.Q - 4k^2|kQ|^2 + (kQk)^2 equals 2 k^4 P_TT and annihilates the orbit
+[PASS] G4b 2 modes at w^2 = 2k^4 (w ~ k^2)
+
+== summary ==
+   PASS  W0a isotropic elastic vector: w^2 = mu k^2 (x2, |h|=1), (lam+2mu) k^2 (x1, h=0) [LL s22]
+   PASS  W0b Maxwell via orbit projection: curl annihilates orbit, 2 modes at w^2 = k^2
+   PASS  W0c helicity generator: e+e+ -> |h|=2, sym(e+ k) -> |h|=1, (3kk - 1) -> h=0
+   PASS  W0d Schur by exact icosahedral average: |group| = 60, commutant dim l=2 -> 1, l=0+2 -> 2
+   PASS  G3a branches L1k^2+a (x2,|h|=2), (L1+L2/2)k^2+a (x2,|h|=1), (L1+2L2/3)k^2+a (x1,h=0), 20 random dirs/params
+   PASS  G3a third LdG term has the L2 symbol (20 random symmetric traceless Q)
+   PASS  G3a k=0: all five eigenvalues = a
+   PASS  G3b Step 24: L2=-2L1 -> c0^2 = -L1/3; L2=-3L1/2 -> c1^2 = L1/4 (I=1, k=1)
+   PASS  G3b no stable point (general isotropic operator through k^6) with h=+-2 gapless and h=0/+-1 gapped
+   PASS  G3c 6-component h + trace mass b(h_kk)^2: k=0 eigenvalues a (x5), a+3b (x1)
+   PASS  G4a spatial gauge: orbit rank 3 (5 random k)
+   PASS  G4a curl-curl annihilates the orbit
+   PASS  G4a 3 modes: |h|=2 pair at w^2 = +k^2, h=0 scalar at w^2 = -k^2
+   PASS  G4a R3 = k_ik_jA_ij - k^2 A_kk is gauge invariant
+   PASS  G4a + R3 = 0: 2 modes, |h|=2, w^2 = k^2
+   PASS  G4b traceless gauge: orbit rank 3
+   PASS  G4b traceless-projected curl-curl is NOT invariant
+   PASS  G4b orbit complement in traceless space = TT pair (|h|=2, k.A=0)
+   PASS  G4b no invariant at k^0: P_TT not polynomial
+   PASS  G4b no invariant at k^2: k^2 P_TT not polynomial
+   PASS  G4b invariant at k^4: k^4 P_TT polynomial (unique up to scale by Schur on the TT pair)
+   PASS  G4b calculator's V = 2k^4 Q.Q - 4k^2|kQ|^2 + (kQk)^2 equals 2 k^4 P_TT and annihilates the orbit
+   PASS  G4b 2 modes at w^2 = 2k^4 (w ~ k^2)
+   23/23 gates pass

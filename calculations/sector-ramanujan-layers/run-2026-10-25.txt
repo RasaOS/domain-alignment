@@ -1,0 +1,81 @@
+# calculations run capture - topic: sector-ramanujan-layers
+# date 2026-10-25 | corpus: v0.27.1 | session branch: crew/scale-and-universality-bridge-d25f
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/sector-ramanujan-layers/sector_ramanujan_layers.py
+
+== G1: c_q(n) defining sum vs von Sterneck closed form ==
+max |c_q(n) - mu(q/g)phi(q)/phi(q/g)| over all N, q|N, n: 2.085e-12
+G1 PASS
+
+== G2: N=12, m=3: DFT support {0,3,6,9} <=> period 4 ==
+field with support [0, 3, 6, 9]: max |x(n+4) - x(n)| = 5.684e-15
+random 4-periodic field: max |Y_k| off {0,3,6,9} = 4.446e-16; min |Y_k| on it = 1.908e+00
+||P_span{0,3,6,9} - P_period4|| = 2.378e-15
+G2 PASS
+
+== N = 12 (cycle Z_12); divisors [1, 2, 3, 4, 6, 12] ==
+[1] dim S_q = phi(q) for all 6 divisors: yes
+    max_q ||P_q - P_span{k: gcd(k,N)=N/q}|| = 3.768e-15
+[2] max |<S_q, S_r>| over q != r: 3.010e-16
+[3] sum_q dim S_q = 12 (N = 12); rank of joint span = 12
+[4] 20 random real fields: max rel |‖x‖² - Σ‖P_q x‖²| = 6.477e-16; max |x - Σ P_q x| = 1.905e-15
+[5] max_m ||P_V_m - Σ_(q|N/m) P_q|| = 2.898e-15
+[6] max_m ||P_V_m - P_(period N/m)|| = 3.020e-15
+    control (wrong ladder Σ_(q|m) P_q): mismatch for 6/6 m; matches only at m in []
+    pre-v0.27.0 mask D_N: ||[P_D, shift]|| = 2.839e-15 (non-discriminating); layers cut partially: 4/6 [3, 4, 6, 12]
+N = 12: all claims HOLD
+
+== N = 30 (cycle Z_30); divisors [1, 2, 3, 5, 6, 10, 15, 30] ==
+[1] dim S_q = phi(q) for all 8 divisors: yes
+    max_q ||P_q - P_span{k: gcd(k,N)=N/q}|| = 8.632e-15
+[2] max |<S_q, S_r>| over q != r: 3.738e-16
+[3] sum_q dim S_q = 30 (N = 30); rank of joint span = 30
+[4] 20 random real fields: max rel |‖x‖² - Σ‖P_q x‖²| = 9.752e-16; max |x - Σ P_q x| = 2.296e-15
+[5] max_m ||P_V_m - Σ_(q|N/m) P_q|| = 8.204e-15
+[6] max_m ||P_V_m - P_(period N/m)|| = 8.382e-15
+    control (wrong ladder Σ_(q|m) P_q): mismatch for 8/8 m; matches only at m in []
+    pre-v0.27.0 mask D_N: ||[P_D, shift]|| = 1.202e-14 (non-discriminating); layers cut partially: 6/8 [3, 5, 6, 10, 15, 30]
+N = 30: all claims HOLD
+
+== N = 60 (cycle Z_60); divisors [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60] ==
+[1] dim S_q = phi(q) for all 12 divisors: yes
+    max_q ||P_q - P_span{k: gcd(k,N)=N/q}|| = 2.038e-14
+[2] max |<S_q, S_r>| over q != r: 4.146e-16
+[3] sum_q dim S_q = 60 (N = 60); rank of joint span = 60
+[4] 20 random real fields: max rel |‖x‖² - Σ‖P_q x‖²| = 1.202e-15; max |x - Σ P_q x| = 4.033e-15
+[5] max_m ||P_V_m - Σ_(q|N/m) P_q|| = 1.916e-14
+[6] max_m ||P_V_m - P_(period N/m)|| = 1.918e-14
+    control (wrong ladder Σ_(q|m) P_q): mismatch for 12/12 m; matches only at m in []
+    pre-v0.27.0 mask D_N: ||[P_D, shift]|| = 1.840e-14 (non-discriminating); layers cut partially: 10/12 [3, 4, 5, 6, 10, 12, 15, 20, 30, 60]
+N = 60: all claims HOLD
+
+== N = 360 (cycle Z_360); divisors [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360] ==
+[1] dim S_q = phi(q) for all 24 divisors: yes
+    max_q ||P_q - P_span{k: gcd(k,N)=N/q}|| = 1.033e-13
+[2] max |<S_q, S_r>| over q != r: 1.275e-15
+[3] sum_q dim S_q = 360 (N = 360); rank of joint span = 360
+[4] 20 random real fields: max rel |‖x‖² - Σ‖P_q x‖²| = 1.354e-15; max |x - Σ P_q x| = 1.594e-14
+[5] max_m ||P_V_m - Σ_(q|N/m) P_q|| = 1.019e-13
+[6] max_m ||P_V_m - P_(period N/m)|| = 2.437e-13
+    control (wrong ladder Σ_(q|m) P_q): mismatch for 24/24 m; matches only at m in []
+    pre-v0.27.0 mask D_N: ||[P_D, shift]|| = 1.363e-13 (non-discriminating); layers cut partially: 22/24 [3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360]
+N = 360: all claims HOLD
+
+== N = 64 (cycle Z_64); divisors [1, 2, 4, 8, 16, 32, 64] ==
+[1] dim S_q = phi(q) for all 7 divisors: yes
+    max_q ||P_q - P_span{k: gcd(k,N)=N/q}|| = 1.584e-14
+[2] max |<S_q, S_r>| over q != r: 3.508e-16
+[3] sum_q dim S_q = 64 (N = 64); rank of joint span = 64
+[4] 20 random real fields: max rel |‖x‖² - Σ‖P_q x‖²| = 1.141e-15; max |x - Σ P_q x| = 3.118e-15
+[5] max_m ||P_V_m - Σ_(q|N/m) P_q|| = 1.560e-14
+[6] max_m ||P_V_m - P_(period N/m)|| = 1.567e-14
+    control (wrong ladder Σ_(q|m) P_q): mismatch for 6/7 m; matches only at m in [8]
+    pre-v0.27.0 mask D_N: ||[P_D, shift]|| = 1.820e-14 (non-discriminating); layers cut partially: 5/7 [4, 8, 16, 32, 64]
+N = 64: all claims HOLD
+
+== summary ==
+N = 12: HOLD
+N = 30: HOLD
+N = 60: HOLD
+N = 360: HOLD
+N = 64: HOLD

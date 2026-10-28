@@ -1,0 +1,39 @@
+# calculations run capture - topic: dimension-scale-flow (run d: closed form of the 0.0796 crossover constant, item #9)
+# date: 2026-10-25 | corpus: v0.27.1 | session branch: crew/scale-and-universality-bridge-d25f
+# Python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 (venv files/.venv-calc)
+# cmd: python3 calculations/dimension-scale-flow/crossover_constant.py
+============================================================================
+ python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+============================================================================
+ two-mode root   x* = 3.1410672749   (π = 3.1415926536; x* − π = -5.254e-04)
+ two-mode check  d_s(π) = 0.499842
+ continuum root  y* = 3.1415926536   (y* − x* = 5.254e-04; k=±2 modes e^(-4y*) = 3.49e-06)
+ x*/(4π²) = 0.07956416
+ y*/(4π²) = 0.07957747
+ 1/(4π)   = 0.07957747   (y*/(4π²) − 1/(4π) = 0.000e+00)
+ y* − π = 0.000e+00
+
+ duality check: d_s(y) + d_s(π²/y) − 1 on the continuum ring
+   y in [0.05, 200], 41 points: max|dev| = 3.331e-16
+   d_s(π) − 1/2 = 0.000e+00
+
+ GATE: exact ring crossing σ(d_s=0.5)/N² vs run-c capture
+   N =     12: 0.08143648   (minus y*/(4π²): +1.859e-03)  run c 0.0814 -> MATCH
+   N =     60: 0.07965066   (minus y*/(4π²): +7.319e-05)  run c 0.0797 -> MATCH
+   N =    360: 0.07957950   (minus y*/(4π²): +2.032e-06)  run c 0.0796 -> MATCH
+   N =   2520: 0.07957751   (minus y*/(4π²): +4.146e-08)
+   N =  30030: 0.07957747   (minus y*/(4π²): +9.776e-11)
+   N = 200000: 0.07957747   (minus y*/(4π²): -5.894e-09)
+   -> PASS
+
+ ℤ_20000 × ℤ_b: σ(d_s=1.5)/b² from the exact product (d_a + d_b), vs the 0.5 crossing of ℤ_b alone
+   b =   20: product 0.080574   ring-b alone 0.080240
+   b =   80: product 0.079639   ring-b alone 0.079619
+   b =  320: product 0.079581   ring-b alone 0.079580
+
+ threshold scan (continuum ring): σ(d_s = θ)/N² on the late side
+   θ = 0.10: y = 5.358117   σ/N² = 0.135723
+   θ = 0.25: y = 4.170113   σ/N² = 0.105630
+   θ = 0.50: y = 3.141593   σ/N² = 0.079577
+   θ = 0.75: y = 2.366747   σ/N² = 0.059950
+   θ = 0.90: y = 1.841991   σ/N² = 0.046658

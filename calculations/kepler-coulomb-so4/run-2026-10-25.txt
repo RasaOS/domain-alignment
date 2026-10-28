@@ -1,0 +1,95 @@
+# calculations run capture - topic: kepler-coulomb-so4
+# date 2026-10-25 | corpus: v0.27.1 | session branch: crew/scale-and-universality-bridge-d25f
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/kepler-coulomb-so4/kepler_coulomb_so4.py
+
+== G1: eps = 0, LRL conservation and apsidal drift over 1000 orbits ==
+e=0.1 rtol=1e-09: max|A-A0|/|A0| = 1.955e-05, max|dE/E| = 8.058e-07, periapses = 1000, periapsis advance/orbit = 1.582e-08 rad
+e=0.1 rtol=1e-12: max|A-A0|/|A0| = 1.346e-08, max|dE/E| = 2.613e-10, periapses = 1000, periapsis advance/orbit = 1.299e-11 rad
+e=0.1: drift shrinks with tolerance: True; tight drift < 1e-6: True
+e=0.5 rtol=1e-09: max|A-A0|/|A0| = 2.844e-06, max|dE/E| = 2.765e-06, periapses = 1000, periapsis advance/orbit = 1.339e-09 rad
+e=0.5 rtol=1e-12: max|A-A0|/|A0| = 1.836e-09, max|dE/E| = 1.523e-09, periapses = 1000, periapsis advance/orbit = 2.216e-12 rad
+e=0.5: drift shrinks with tolerance: True; tight drift < 1e-6: True
+e=0.9 rtol=1e-09: max|A-A0|/|A0| = 8.347e-07, max|dE/E| = 6.845e-06, periapses = 1000, periapsis advance/orbit = 5.265e-10 rad
+e=0.9 rtol=1e-12: max|A-A0|/|A0| = 8.551e-10, max|dE/E| = 6.902e-09, periapses = 1000, periapsis advance/orbit = 6.676e-13 rad
+e=0.9: drift shrinks with tolerance: True; tight drift < 1e-6: True
+G1 PASS
+
+== G2: periapsis advance per radial period, ODE vs quadrature vs near-circular ==
+     eps     e              ODE       quadrature  |ODE-quad|  2pi(1/sqrt(1-eps)-1)  quad-formula
+  -1e-03  0.01 -3.1393168799e-03 -3.1393168992e-03    1.93e-11     -3.1392384209e-03    -7.848e-08
+  -1e-03   0.5 -3.3646046749e-03 -3.3646046772e-03    2.37e-12     -3.1392384209e-03    -2.254e-04
+   1e-03  0.01 3.1440294416e-03 3.1440294226e-03    1.90e-11      3.1439508133e-03     7.861e-08
+   1e-03   0.5 3.3696972100e-03 3.3696972077e-03    2.27e-12      3.1439508133e-03     2.257e-04
+  -1e-02  0.01 -3.1183032470e-02 -3.1183032489e-02    1.96e-11     -3.1182253555e-02    -7.789e-07
+  -1e-02   0.5 -3.3418928812e-02 -3.3418928814e-02    1.84e-12     -3.1182253555e-02    -2.237e-03
+   1e-02  0.01 3.1654318862e-02 3.1654318843e-02    1.87e-11      3.1653526817e-02     7.920e-07
+   1e-02   0.5 3.3928217817e-02 3.3928217816e-02    8.46e-13      3.1653526817e-02     2.275e-03
+   1e-01  0.01 3.3988209192e-01 3.3988209190e-01    1.86e-11      3.3987353668e-01     8.555e-06
+   1e-01   0.5 3.6446159951e-01 3.6446159951e-01    9.57e-13      3.3987353668e-01     2.459e-02
+G2 PASS
+
+== G3: Bertrand scan, apsidal angle psi(e) by quadrature ==
+    nu      psi(0.01)       psi(0.3)       psi(0.6)     spread  pi/sqrt(3+nu)
+ -2.75   6.2832589419   6.3526054692   6.6105808814   3.27e-01   6.2831853072
+  -2.5   4.4429153358   4.4734435650   4.5872427344   1.44e-01   4.4428829382
+  -2.0   3.1415926536   3.1415926536   3.1415926536   8.08e-14   3.1415926536
+  -1.0   2.2214229563   2.2041115403   2.1419450264   7.95e-02   2.2214414691
+   0.0   1.8137842489   1.7998691107   1.7534243431   6.04e-02   1.8137993642
+   1.0   1.5707963268   1.5707963268   1.5707963268   3.11e-15   1.5707963268
+   2.0   1.4049863614   1.4253893229   1.4793845193   7.44e-02   1.4049629462
+G3 PASS
+
+== G4: Fourier content of r(phi) over one revolution (Binet equation) ==
+Kepler nu=-2 e=0.3: closure |u(2pi)-u(0)|/u0 = 1.09e-15; |c_n|/|c_0| n=1..6 = [1.5354e-01 2.3573e-02 3.6194e-03 5.5570e-04 8.5320e-05 1.3100e-05]; beta = 0.1535359953; max|c_(n+1)/c_n - beta| n=1..9 = 1.36e-08
+Kepler nu=-2 e=0.6: closure |u(2pi)-u(0)|/u0 = 1.60e-15; |c_n|/|c_0| n=1..6 = [0.3333 0.1111 0.037  0.0123 0.0041 0.0014]; beta = 0.3333333333; max|c_(n+1)/c_n - beta| n=1..9 = 9.10e-12
+spring nu=+1 e=0.3: closure 2pi 1.02e-13, closure pi 4.66e-14; max odd |c_n|/|c_0| = 1.31e-14; even |c_n|/|c_0| n=2,4,6,8 = [0.1518 0.0343 0.0086 0.0023]
+spring nu=+1 e=0.6: closure 2pi 1.62e-14, closure pi 1.08e-14; max odd |c_n|/|c_0| = 7.64e-15; even |c_n|/|c_0| n=2,4,6,8 = [0.3167 0.1452 0.0733 0.0387]
+G4 PASS
+
+== G5: d-scan, Gauss-law force 1/r^(d-1): Omega/kappa = psi/pi vs 1/sqrt(4-d) ==
+d=2.5: Omega/kappa (quadrature, e=0.01) = 0.81649233; 1/sqrt(4-d) = 0.81649658; rel diff = 5.21e-06
+d=3.0: Omega/kappa (quadrature, e=0.01) = 1.00000000; 1/sqrt(4-d) = 1.00000000; rel diff = 2.58e-14
+d=3.5: Omega/kappa (quadrature, e=0.01) = 1.41422387; 1/sqrt(4-d) = 1.41421356; rel diff = 7.29e-06
+d=3.9: Omega/kappa (quadrature, e=0.01) = 3.16232391; 1/sqrt(4-d) = 3.16227766; rel diff = 1.46e-05
+G5 PASS
+
+== G6: stability of the circular orbit r=1 under a radial kick delta = 1e-3 ==
+d=3.9: 3+nu = +0.10; max|r-1|/delta over t<=125.7 = 3.174e+00; left [0.1,10]: False; 1/kappa = 3.1623
+d=4.0: 3+nu = +0.00; max|r-1|/delta over t<=125.7 = 1.257e+02; left [0.1,10]: False; 1/kappa = nan
+d=4.5: 3+nu = -0.50; max|r-1|/delta over t<=31.6 = 8.999e+03; left [0.1,10]: True; 1/kappa = nan
+G6 PASS
+
+== G7: so(4) = su(2)+su(2), L = J+K, A' = J-K on j = k ==
+j=0.0: n=1, dim = 1 (n^2 = 1), bracket residue = 0.0e+00, max|L.A'| = 0.0e+00, max|C-(n^2-1)| = 0.0e+00, Pauli E = -0.500000000000, -1/(2n^2) = -0.500000000000
+j=0.5: n=2, dim = 4 (n^2 = 4), bracket residue = 0.0e+00, max|L.A'| = 0.0e+00, max|C-(n^2-1)| = 0.0e+00, Pauli E = -0.125000000000, -1/(2n^2) = -0.125000000000
+j=1.0: n=3, dim = 9 (n^2 = 9), bracket residue = 4.4e-16, max|L.A'| = 2.2e-16, max|C-(n^2-1)| = 1.8e-15, Pauli E = -0.055555555556, -1/(2n^2) = -0.055555555556
+j=1.5: n=4, dim = 16 (n^2 = 16), bracket residue = 4.4e-16, max|L.A'| = 4.8e-17, max|C-(n^2-1)| = 0.0e+00, Pauli E = -0.031250000000, -1/(2n^2) = -0.031250000000
+j=2.0: n=5, dim = 25 (n^2 = 25), bracket residue = 1.0e-15, max|L.A'| = 8.9e-16, max|C-(n^2-1)| = 3.6e-15, Pauli E = -0.020000000000, -1/(2n^2) = -0.020000000000
+j=2.5: n=6, dim = 36 (n^2 = 36), bracket residue = 1.8e-15, max|L.A'| = 8.9e-16, max|C-(n^2-1)| = 0.0e+00, Pauli E = -0.013888888889, -1/(2n^2) = -0.013888888889
+j=3.0: n=7, dim = 49 (n^2 = 49), bracket residue = 3.6e-15, max|L.A'| = 2.2e-15, max|C-(n^2-1)| = 7.1e-15, Pauli E = -0.010204081633, -1/(2n^2) = -0.010204081633
+G7 PASS
+
+== G8: hydrogen radial Schrodinger (finite differences), l = 0..5 ==
+l=0: lowest 5 E = [-0.4999969 -0.1249998 -0.0555555 -0.03125   -0.02     ]
+l=1: lowest 5 E = [-0.1250001 -0.0555556 -0.03125   -0.02      -0.0138889]
+l=2: lowest 5 E = [-0.0555556 -0.03125   -0.02      -0.0138889 -0.0102036]
+l=3: lowest 5 E = [-0.03125   -0.02      -0.0138889 -0.0102038 -0.0077769]
+l=4: lowest 5 E = [-0.02      -0.0138889 -0.010204  -0.007791  -0.0058099]
+l=5: lowest 5 E = [-0.0138889 -0.010204  -0.0078021 -0.005929  -0.003769 ]
+n=1: E_n = -0.500000; levels within 1e-3: l = [0]; states = 1 (n^2 = 1); worst rel err = 6.25e-06
+n=2: E_n = -0.125000; levels within 1e-3: l = [0, 1]; states = 4 (n^2 = 4); worst rel err = 1.56e-06
+n=3: E_n = -0.055556; levels within 1e-3: l = [0, 1, 2]; states = 9 (n^2 = 9); worst rel err = 6.94e-07
+n=4: E_n = -0.031250; levels within 1e-3: l = [0, 1, 2, 3]; states = 16 (n^2 = 16); worst rel err = 4.95e-07
+G8 PASS
+
+== SUMMARY ==
+G1: PASS
+G2: PASS
+G3: PASS
+G4: PASS
+G5: PASS
+G6: PASS
+G7: PASS
+G8: PASS
+ALL GATES PASS

@@ -4,6 +4,27 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.28.0 — 2026-11-04
+
+**Consolidation: every unmerged branch folded into main.** No new theory; this is a
+merge release. Content that lived only on side branches is now in one line.
+
+- **Crew work (PR #8 branch `save/2026-10-27-all-crews`):** flavor-fit v0.27.2,
+  scale-and-universality bridge, crystal-spacetime, Fourier quasicrystals + A4.
+- **Flavor-obstruction records:** `flavor-extra-dimension` topic, the paper-crew run
+  records and the D1 RG-scale check.
+- **Visual Symbol Atlas (was v0.25.0):** `content/SYMBOLS-VISUAL.md` + `docs/atlas/`
+  + rendered HTML.
+- **Comparative traditions (was v0.21.0):** `comparative-traditions-2026-07-24` source.
+- **Lab topics from side branches:** gravity-4d-magnetism, planetary-orbital-plane
+  (vortex-scale-check), and the voyage/Voynich cipher-wheel series (35 commits).
+- **Merge resolutions:** VERSION / rasa.json kept at the main line; CHANGELOG,
+  SOURCES.md, `calculations/README.md` index and `requirements.txt` kept both sides.
+  The side-branch CHANGELOG entries keep their original numbers (0.25.0, and a second
+  0.21.0), which now sit out of order below; they are history, not new releases.
+
+---
+
 ## 0.27.2 — 2026-10-25
 
 ### Doc-sync — flavor-fit sweep (author-approved canon update)

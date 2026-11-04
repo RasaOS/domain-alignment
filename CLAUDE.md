@@ -230,7 +230,14 @@ exactly the divisors, mult. φ(d), and on the free ring [P,H]=0 is satisfied by
 *every* Fourier-diagonal mask; spectral-triple.md §1 clarified — `D_geom=Φ̂` is the
 number operator that *grades* the harmonics, the divisor selection is the projector
 algebra's imposed input, not Dirac-derived; selection-rule.md §13 corroborated; ten
-axioms untouched). Additive ingestions bump minor;
+axioms untouched); v0.21.0 = **the comparative-traditions lineage
+extension** (`resonance-alphabet.md` §1 — Vedic Nāda Brahma
+[OM/spanda/mantra] + Egyptian/Mesopotamian creative word added as
+conversational comparative strands beside the source-named Pythagorean/
+Daoist/Hermetic ones; a distinct gateway/crossing motif logged;
+Atla-Tane reframed as the claimed-root; comparative-only, no
+historical/physics claim; source `comparative-traditions-2026-07-24`).
+Additive ingestions bump minor;
 doc-sync fixes bump patch. Follows domain-core
 minors opportunistically.
 

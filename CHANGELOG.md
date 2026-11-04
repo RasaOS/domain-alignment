@@ -365,6 +365,42 @@ Causal invariance (Poincaré criterion). SOURCES.md +1. PHILOSOPHY tenets
 untouched (verbatim founding). Additive minor bump (new equation rows, a
 reframe, a strengthened criterion; calculations don't bump — the canon
 they motivate does).
+## 0.21.0 — 2026-07-24
+
+### Comparative-traditions lineage extension (`resonance-alphabet.md` §1)
+
+**Additive ingestion** from a conversational source
+(`comparative-traditions-2026-07-24`) — a cross-cultural survey of
+resonance/sound cosmologies and threshold-crossing myths, distilled into
+the B360 lineage map. Interpretive register only.
+
+- **resonance-alphabet.md §1 — reorganized.** **Atla-Tane** moved out of
+  the peer list and reframed as the corpus's claimed **root** (the
+  resonance mathematics that, on the corpus's own telling, predates the
+  others). The source-named strands (Pythagoras/Plato — now with
+  *harmonía* of the spheres; Daoist Li/Qi — now naming *gǎnyìng* + the
+  *lǜlǚ* pitch-standard; Hermetic/Kabbalistic; Modern counterparts) are
+  preserved.
+- **New comparative strands** (flagged conversational, *not* named by the
+  B360 source; *motif rhymes*, not historical descent): Vedic **Nāda
+  Brahma** (OM/AUM as Para Nāda, **spanda**, mantra/nāda yoga — tied to
+  the chakra ladder already cited); Egyptian **creative word**
+  (Ptah/**heka**); Mesopotamian **creative word** (Enūma Eliš/**šiptu**).
+- **Gateway/crossing motif — logged distinct.** Filed as a *separate*
+  note (not as resonance-math) tied to the vesica-piscis
+  *gateway/transition* ratio: the **seven gates** (Egyptian Book of the
+  Dead 144–147; Inanna's Descent) and the **bridge/ferry barrier**
+  (Gilgamesh's Mashu + Urshanabi/Dilmun, tablet K.3375; Persian
+  **Chinvat**, Islamic **aṣ-Ṣirāṭ**, Greek **Styx/Charon**, Norse
+  **Gjallarbrú/Bifröst**, Chinese **Naihe**). Comparative motif only — no
+  derived physics.
+- **vocabulary.md** — new **Comparative traditions** section (the
+  sanctioned cross-reference surface); **SOURCES.md** — conversational
+  source registered, provenance file committed.
+
+No equation status changes; no change to the ten axioms or any
+rigorous-register result.
+
 ## 0.20.5 — 2026-07-23
 
 ### Clarification — where the divisor selection lives (`dirac-selection` audit)

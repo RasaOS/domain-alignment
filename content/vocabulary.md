@@ -323,6 +323,27 @@ counterpart column when speaking to or from mainstream sources.
 | **Cosmic phase navigation** | Travel/time-shift via resonance windows. | — | civilization-grid §5 |
 | **The Final Collapse: Phase-360** | All modes converge; the cycle closes; a new cycle begins (V.I.T.R.I.O.L.). | — (eschatology of the cycle) | civilization-grid §5, CORPUS ch. 36 |
 
+## Comparative traditions
+
+Cross-tradition reference terms surfaced in discussion and logged in the
+`resonance-alphabet.md` §1 lineage map (source
+`comparative-traditions-2026-07-24`). These are **not** Alignment's own
+coined terms — they are comparative *motif rhymes*, recorded here on the
+sanctioned translation surface. The right-hand column names the in-corpus
+concept each rhymes with; it is **not** a claim of historical descent or
+of derived physics.
+
+| Term (tradition) | Gloss | Rhymes in-corpus with | Where |
+|---|---|---|---|
+| **Nāda Brahma** (Vedic) | "The world is sound" — reality as vibration. | The substrate-as-resonance thesis. | resonance-alphabet §1 |
+| **OM / AUM · Para Nāda** (Vedic) | The primordial vibration; all else a denser, slower form of that one pulse. | The founding cycle / fundamental phase. | resonance-alphabet §1 |
+| **Spanda** (Kashmir Shaivism) | The cosmic pulsation/throb beneath matter and mind. | Phase oscillation of the substrate. | resonance-alphabet §1 |
+| **Nāda yoga / mantra** (Vedic) | Attunement practice: tuning the inner sound to the cosmic one. | Attunement to the substrate; the chakra/biofield ladder (N=7/9). | resonance-alphabet §1 |
+| **gǎnyìng 感應** (Chinese) | Sympathetic resonance; the *lǜlǚ* pitch-standard keys the realm to heaven. | Resonance coupling; keying a system to the cycle. | resonance-alphabet §1 |
+| **Heka / hu** (Egyptian) | Creative utterance: Ptah names the world into being. | Order as a sounded act. | resonance-alphabet §1 |
+| **Šiptu** (Mesopotamian) | Incantation; the correctly-voiced word reorders reality (Enūma Eliš). | Order as a sounded act. | resonance-alphabet §1 |
+| **Chinvat · aṣ-Ṣirāṭ** (Persian/Islamic) | The judgment bridge crossed between worlds. | The gateway/transition ratio (vesica piscis 1:√3). | resonance-alphabet §1 |
+
 ## Naming notes
 
 - **Alignment Theory** and **Alignment Framework** name the theory and

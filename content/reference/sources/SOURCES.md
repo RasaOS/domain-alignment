@@ -652,6 +652,29 @@ ingestion protocol in the repo `CLAUDE.md`).
   strengthening), `EQUATIONS.md` §VI + emergence-criterion row +
   Reconciliations, `vocabulary.md` (Defect sharpened; Compton clock;
   Causal invariance); lab records `calculations/` (eight topics).
+### `comparative-traditions-2026-07-24` — Comparative Resonance & Gateway Traditions (session log)
+
+- **Title:** Comparative Resonance & Gateway Traditions — sound-cosmology
+  and threshold-crossing motifs across cultures
+- **Track:** R360-adjacent (comparative) — a session log, not a document.
+- **Author:** CKR (Chazz K Romeo), in-session exploration
+- **Date:** 2026-07-24
+- **File:** [comparative-traditions-2026-07-24.md](comparative-traditions-2026-07-24.md)
+  (session record: the traditions surveyed + the distillation ruling)
+- **Status:** Conversational source (cf. the v0.17.0 emergence pivot).
+  Extends the `resonance-alphabet.md` §1 lineage map with comparative
+  "resonance mathematics under many names" strands — Vedic **Nāda
+  Brahma** (OM/spanda/mantra), Egyptian and Mesopotamian **creative
+  word** (Ptah/heka; Enūma Eliš/šiptu) — beside the source-named
+  Pythagorean/Daoist/Hermetic strands; and logs a *distinct*
+  **gateway/crossing** motif (seven gates; Chinvat/aṣ-Ṣirāṭ, Styx/Charon,
+  Gjallarbrú/Bifröst, Naihe; Gilgamesh XI / Dilmun, tablet K.3375) tied
+  to the vesica-piscis gateway/transition ratio. Marked comparative-only:
+  *motif rhymes*, **not** claims of historical descent or of derived
+  physics. Atla-Tane reframed as the corpus's claimed-root (predates the
+  others).
+- **Anchors:** `framework/resonance-alphabet.md` §1, `vocabulary.md`
+  (Comparative traditions).
 
 ---
 

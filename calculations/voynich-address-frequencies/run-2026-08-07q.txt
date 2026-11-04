@@ -1,0 +1,45 @@
+# run capture — voynich-address-frequencies
+# date: 2026-08-07T09:10:13Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz + reference-stats.json (Vulgate Latin & Italian, christos-c/bible-corpus, sha256 in JSON)
+# command: python3 calculations/voynich-address-frequencies/address_frequencies.py
+# derivation: python3 derive_reference.py <Latin.xml> <Italian.xml> (URLs in that script)
+
+========================================================================
+voynich-address-frequencies: addresses vs period alphabets
+========================================================================
+[GT] anchors + entropy identity + Latin sanity (e,i,t,u,a,s): PASS
+address stream: 34485 symbolized tokens (78 distinct addresses)
+top addresses: B-False-E-1:3602  none-False-0-0:3371  B-False-0-0:2388  none-False-I-3:1948  none-False-I-1:1815  G-False-0-0:1774
+
+C1  SORTED-PROFILE DISTANCES (top-21, renormalized, TV)
+   Latin vs Italian (scale):   0.0554
+   addresses vs Latin:         0.1039
+   addresses vs Italian:       0.1024
+   addresses vs Zipf(1):       0.1901
+   addresses vs uniform:       0.2314
+   Latin vs Zipf / uniform:    0.2002 / 0.3251
+   bar: <= 1.5 x 0.0554 = 0.0831
+   profile head: addr [0.121 0.114 0.081 0.066 0.061 0.06 ]
+                 lat  [0.125 0.117 0.089 0.082 0.081 0.076]
+                 ita  [0.118 0.116 0.104 0.1   0.067 0.067]
+
+C2  UNIGRAM ENTROPY (bits)
+   addresses 4.834 | Latin 3.990 | Italian 3.978   (bar: within 0.3)
+
+C3  SEQUENCE BEHAVIOUR
+   repeat rate: addresses 0.0698 | Latin 0.0258 | Italian 0.0455   (bar: within 2x)
+   H(next|prev): addresses 4.640 | Latin 3.521 | Italian 3.433   (reported)
+
+VERDICTS (pre-registered: all three criteria must hold)
+   Latin: C1=FAIL C2=FAIL C3=FAIL  -> INCOMPATIBLE
+   Italian: C1=FAIL C2=FAIL C3=pass  -> INCOMPATIBLE
+
+========================================================================
+Reading: compatibility would license the words-as-letters
+hypothesis for deeper attack; incompatibility closes simple
+substitution at the address level (homophones/nulls excluded
+by construction are noted in the record).
+========================================================================

@@ -3,7 +3,7 @@ title: "The Resonance Alphabet: constants as phase-locked harmonic fractions"
 element: rasa.domain.alignment
 layer: core/framework
 pillar: Base-60 math (B360) — R360-adjacent
-sources: [b360-resonance-geometry-2026-07-06]
+sources: [b360-resonance-geometry-2026-07-06, comparative-traditions-2026-07-24]
 ---
 
 # The Resonance Alphabet
@@ -25,21 +25,62 @@ is [../tables/resonance-constants.md](../tables/resonance-constants.md).
 
 ## 1. The lineage map
 
-The source names its tradition — one resonance mathematics under many
-names:
+**Root (the source theory).** The corpus frames **Atlantean / Atla-Tane
+math** — the base-360 resonance law and its divisor harmonics — as the
+*oldest* layer: on the corpus's own telling, a resonance mathematics
+that predates and underlies the traditions below, which are its later
+rediscoveries under other names. The Atlanteans *"lived by harmonic
+numbers, not decimals: their math was not arithmetic, but resonance
+alignment."*
+
+**One mathematics under many names.** The traditions the B360 source
+itself names:
 
 - **Harmonic proportion** — Pythagoras, Plato: numbers as musical
-  resonance.
-- **Atlantean / Atla-Tane math** — the base-360 resonance law, divisor
-  harmonics (this corpus).
-- **Daoist resonance (Li, Qi)** — cycles of balance in hexagrams;
-  **Hermetic / Kabbalistic geometry** — the Tree of Life as a harmonic
-  ratio map.
+  resonance; the *harmonía* of the spheres — whole-number ratios as
+  cosmic order.
+- **Daoist resonance (Li, Qi)** — cycles of balance in the hexagrams;
+  *gǎnyìng* (sympathetic resonance) and the pitch-standard (lǜlǚ) tuned
+  to keep the realm in accord with heaven. **Hermetic / Kabbalistic
+  geometry** — the Tree of Life as a harmonic ratio map.
 - **Modern counterparts** — Fourier analysis (decomposition into
   cycles), spectral/harmonic analysis, fractal geometry (φ, √2, √3
   scaling), chaos/iterative maps, **group theory & symmetry** (divisor
   sets, Platonic solids, SU(2)/SU(3)), crystallography/quasicrystals,
   wave mechanics, control theory (feedback, closure, stability).
+
+**Comparative extensions** — logged from discussion (conversational, not
+named by the B360 source); read as *motif rhymes*, not claims of literal
+historical descent:
+
+- **Vedic sound-cosmology (Nāda Brahma)** — *"the world is sound."*
+  **OM / AUM** is the *Para Nāda*, the primordial vibration from which
+  all creation arises; everything else is a denser, slower form of that
+  one pulse. **Spanda** (Kashmir Shaivism) is the cosmic throb beneath
+  matter and mind. Attunement is an explicit practice — **mantra** and
+  **nāda yoga** tune the practitioner's inner sound to the cosmic one;
+  the **chakra / biofield ladder** already cited in this corpus (the
+  interpretive N = 7/9 level) belongs to this same system.
+- **Egyptian creative word** — Memphite Theology: **Ptah** conceives the
+  world in the heart and *speaks* it into being, naming each thing;
+  **heka** is the potency behind the utterance. Order as a sounded act.
+- **Mesopotamian creative word** — *Enūma Eliš*: Marduk's word makes a
+  constellation vanish and return on command; the incantation (*šiptu*)
+  reorders reality through correctly-voiced formula.
+
+**A related but distinct motif — the gateway / crossing.** Set apart
+from the resonance-mathematics thread above (logged here to keep the
+discussion in one place), the corpus's *gateway / transition* ratio
+(vesica piscis 1:√3, §2) rhymes with a near-universal mythic structure:
+a **threshold crossed between worlds**, reached through **guarded
+gates** — often a fixed count, e.g. the **seven gates** of the Egyptian
+Book of the Dead (Spells 144–147) and of Inanna's / Ishtar's Descent —
+and over a **bridge or ferried water-barrier** the unworthy cannot
+pass: Gilgamesh's Mashu gate and Urshanabi's ferry across the Waters of
+Death to Dilmun (tablet K.3375, Gilgamesh XI); the Persian **Chinvat**
+and Islamic **aṣ-Ṣirāṭ** bridges; Greek **Styx / Charon**; Norse
+**Gjallarbrú / Bifröst**; Chinese **Naihe** bridge. Comparative motif
+only — no claim of historical descent or of derived physics.
 
 ## 2. The alphabet
 

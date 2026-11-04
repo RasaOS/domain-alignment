@@ -1,0 +1,65 @@
+# run capture — voynich-zodiac-roster
+# date: 2026-08-07T06:29:28Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-zodiac-roster/zodiac_roster.py
+
+========================================================================
+voynich-zodiac-roster: cycle vs cast vs sequential naming
+========================================================================
+[GT] circular-distance + similarity identities + anchors: PASS
+
+Z1  LABELS PER ZODIAC PAGE
+   f71r      19 labels  (19 distinct)
+   f71v      22 labels  (21 distinct)
+   f73r      29 labels  (28 distinct)
+   f73v      31 labels  (28 distinct)
+   f70v1     26 labels  (26 distinct)
+   f70v2     37 labels  (33 distinct)
+   f72r1     24 labels  (23 distinct)
+   f72r2     32 labels  (30 distinct)
+   f72r3     47 labels  (45 distinct)
+   f72v1     31 labels  (31 distinct)
+   f72v2     32 labels  (32 distinct)
+   f72v3     34 labels  (33 distinct)
+   total 364 tokens on 12 pages
+
+------------------------------------------------------------------------
+Z2  POSITIONAL ALIGNMENT OF RECURRING NAMES
+recurring multi-page types (len>=2): 40  cross-page occurrence pairs: 100
+mean circular position distance: obs=0.2644  null=0.2494±0.0143  z=+1.1
+(uniform-random expectation 0.25; aligned roster -> obs << null)
+   daiin    f72r3@0.35  f72v3@0.34  f72v2@0.08
+   shor     f71v@0.93  f72r3@0.95
+   am       f70v2@0.34  f70v2@0.96  f70v1@0.10  f71v@0.57  f72r3@0.12
+   otal     f70v2@0.23  f70v2@0.42  f70v2@0.47  f70v1@0.83  f71r@0.92  f72r2@0.70  f73r@0.88
+   ar       f70v1@0.90  f71v@0.43  f71v@0.70  f72r1@0.15  f73r@0.95
+   dy       f70v2@0.50  f70v1@0.13  f72r2@0.45
+
+------------------------------------------------------------------------
+Z3  PAGE-PAIR POSITION AGREEMENT (pages sharing >=4 types)
+   f70v2 ~ f72r2: shared=4  mean cdist=0.247
+   f72v3 ~ f73r: shared=4  mean cdist=0.223
+
+------------------------------------------------------------------------
+Z4  RECURRING vs SINGLETON FORMAT; STEM FAMILIES
+   recurring (40): len=4.45 o-init=0.68 y-final=0.40
+   singleton (249): len=5.89 o-init=0.65 y-final=0.43
+   stem families (>=2 variants): 26; spanning >=2 pages: 24
+      ota-: ['otal', 'otam', 'otar'] on ['f70v1', 'f70v2', 'f71r', 'f71v', 'f72r2', 'f73r']
+      oka-: ['okal', 'okam', 'okar'] on ['f71v', 'f72r2', 'f72v3', 'f73v']
+      otal-: ['otald', 'otaly'] on ['f70v2', 'f72v3', 'f73r']
+      okee-: ['okees', 'okeey'] on ['f70v2', 'f72r1', 'f72r2', 'f72v1']
+      okala-: ['okalal', 'okalam', 'okalar'] on ['f70v1', 'f72r1', 'f72r2', 'f72r3']
+      okeo-: ['okeod', 'okeol', 'okeos'] on ['f72v1', 'f73r', 'f73v']
+
+------------------------------------------------------------------------
+Z5  ADJACENT-LABEL FORM SIMILARITY (sequential naming)
+   mean adjacent similarity: obs=0.2904  null=0.2739±0.0082  z=+2.0
+
+========================================================================
+PRE-REGISTERED READINGS: Z2/Z3 aligned -> ROSTER-CYCLE;
+recurrence w/o alignment -> CAST; Z5 above shuffle -> SEQUENTIAL.
+========================================================================

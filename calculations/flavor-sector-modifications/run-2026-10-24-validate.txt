@@ -1,0 +1,162 @@
+# calculations run capture - topic: flavor-sector-modifications (validator-2, item #18)
+# 2026-10-24 | corpus: v0.27.1 | crew/flavor-fit-emergence-of-b5a3 (validator-2, item #18)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/flavor-sector-modifications/validate_modifications.py   (crew venv, run from repo root)
+# seeds: numpy default_rng(1818) gates; differential_evolution seeds 18 (gate V4), 40-42/50-52 (P4), 60/61 (P6), 70/71 (P7)
+# EVERY CONFIGURATION BELOW IS A MODIFICATION, NOT CANON (R1-derivation Part 3).
+validate flavor-sector-modifications (validator-2, item #18): own code, record-only
+EVERY CONFIGURATION BELOW IS A MODIFICATION, NOT CANON (R1-derivation Part 3).
+  IC19 NO: t12 {'b': 33.68, 'up': 0.73, 'dn': 0.7, 'lo': 31.63, 'hi': 35.95} t13 {'b': 8.52, 'up': 0.11, 'dn': 0.11, 'lo': 8.18, 'hi': 8.87} t23 {'b': 48.5, 'up': 0.7, 'dn': 0.9, 'lo': 41.0, 'hi': 50.5} R 0.029558 +- 0.000800
+  IC19 IO: t12 {'b': 33.68, 'up': 0.73, 'dn': 0.7, 'lo': 31.63, 'hi': 35.95} t13 {'b': 8.58, 'up': 0.11, 'dn': 0.11, 'lo': 8.24, 'hi': 8.91} t23 {'b': 48.6, 'up': 0.7, 'dn': 0.9, 'lo': 41.4, 'hi': 50.6} R 0.029841 +- 0.000811
+  IC24 NO: t12 {'b': 33.68, 'up': 0.73, 'dn': 0.7, 'lo': 31.63, 'hi': 35.95} t13 {'b': 8.56, 'up': 0.11, 'dn': 0.11, 'lo': 8.19, 'hi': 8.89} t23 {'b': 43.3, 'up': 1.0, 'dn': 0.8, 'lo': 41.3, 'hi': 49.9} R 0.029805 +- 0.000792
+  IC24 IO: t12 {'b': 33.68, 'up': 0.73, 'dn': 0.7, 'lo': 31.63, 'hi': 35.95} t13 {'b': 8.59, 'up': 0.11, 'dn': 0.11, 'lo': 8.25, 'hi': 8.93} t23 {'b': 47.9, 'up': 0.7, 'dn': 0.9, 'lo': 41.5, 'hi': 49.8} R 0.030153 +- 0.000802
+  e ratios M_Z (log10, sigma): {'lme': (-3.55367439150397, 0.00041063444983473635), 'lmu': (-1.230081754388819, 0.00012076113773716532)}
+=== VALIDATOR GATES ===
+  GATE V1 TM2 = U_TBM R13: theta23 extracted == closed form, outside all four NuFIT 3sigma: PASS t13 8.1800: t23 39.1662 (closed form 39.1662), |U_i2| trimax True, outside all 3sigma True; t13 8.5200: t23 38.9192 (closed form 38.9192), |U_i2| trimax True, outside all 3sigma True
+  GATE V2 PDG round trip: PASS 1.6e-13 deg
+  GATE V3 det i[D_F, a] = 0; general fluctuation det = 2Re(c12 c23 c31) k^8 = Tr H^3/3: PASS 6.3e-18; rel 1.0e-12
+  GATE V4 C7 extremum == closed form (J-1)/sqrt6, C/Q^1.5 = 2/6^1.5 = 0.136082763488, kappa-independent: PASS k=0.24: max C/Q^1.5 0.136082763488, |H| [0.40824829 0.40824829 0.40824829]; k=0.5: max C/Q^1.5 0.136082763488, |H| [0.40824829 0.4082483  0.40824828]; k=1.0: max C/Q^1.5 0.136082763488, |H| [0.40824829 0.4082483  0.40824828]
+  GATE V5 S1 at (J-1)/sqrt6: U_e^T U_nu is a signed permutation for every r: PASS 1.6e-15
+  GATE V6 exact log10 chi2 sf (continued fraction) vs scipy logsf, chi2 50-1200, dof 1-6: PASS rel 2.2e-16
+
+=== ZERO-PARAMETER (MODIFICATION, NOT CANON) ===
+Z1 M2(C6): U_e = 1, M_nu = D_F(0.24)
+  Z1: ordering NO; t12=4.6529 t13=44.8829 t23=85.9262 R=0.43872 delta=0.00
+    IC24 NO: chi2 378872 (4 obs, 0 params, dof 4) log10 p_loc -82265.7 in-3sigma-all False
+    IC19 NO: chi2 375202 (4 obs, 0 params, dof 4) log10 p_loc -81468.9 in-3sigma-all False
+Z2 M3xC6: kappa_e = 0.242638, kappa_nu = 0.415501
+  Z2: ordering NO; t12=2.3339 t13=0.0805 t23=6.6056 delta=0.00
+    IC24 NO: chi2 10051.4 (3 obs, 0 params, dof 3) log10 p_loc -2180.74 in-3sigma-all False
+    IC19 NO: chi2 10058.5 (3 obs, 0 params, dof 3) log10 p_loc -2182.27 in-3sigma-all False
+Z3 S3 on point 1 (null plane basis from H_e|_E ascending)
+  Z3: ordering NO; t12=0.7700 t13=76.5030 t23=89.2080 delta=0.00
+    IC24 NO: chi2 385827 (3 obs, 0 params, dof 3) log10 p_loc -83778.5 in-3sigma-all False
+    IC19 NO: chi2 387550 (3 obs, 0 params, dof 3) log10 p_loc -84152.8 in-3sigma-all False
+Z4 S3 on point 2 (null plane basis from H_e|_E ascending)
+  Z4: ordering NO; t12=0.1842 t13=13.4945 t23=89.2080 delta=0.00
+    IC24 NO: chi2 6409.6 (3 obs, 0 params, dof 3) log10 p_loc -1390.02 in-3sigma-all False
+    IC19 NO: chi2 7716.74 (3 obs, 0 params, dof 3) log10 p_loc -1673.82 in-3sigma-all False
+Z5 S3 on point 5 (null plane basis from H_e|_E ascending)
+  Z5: ordering NO; t12=0.7180 t13=0.1901 t23=0.7920 delta=0.00
+    IC24 NO: chi2 10830.4 (3 obs, 0 params, dof 3) log10 p_loc -2349.87 in-3sigma-all False
+    IC19 NO: chi2 10761.8 (3 obs, 0 params, dof 3) log10 p_loc -2334.98 in-3sigma-all False
+  T0 = 5; IC24: best Z4 chi2 6409.6 log10 p_loc -1390.02; family-wise log10 [1-(1-p)^T] = -1389.32 (p tiny, so = log10 T p); any in 3sigma: False
+  T0 = 5; IC19: best Z4 chi2 7716.74 log10 p_loc -1673.82; family-wise log10 [1-(1-p)^T] = -1673.12 (p tiny, so = log10 T p); any in 3sigma: False
+
+=== ONE/TWO-PARAMETER (MODIFICATION, NOT CANON) ===
+P1a M1 e = D_F + rH: best x = [2.60663711] (grid in-3sigma 0/10001)
+  P1a: ordering IO; t12=89.9095 t13=3.9099 t23=0.2374 R=0.33996 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=0.00
+    IC24 IO: chi2 2.75143e+06 (6 obs, 1 params, dof 5) log10 p_loc -597457 in-3sigma-all False
+    IC19 IO: chi2 2.74867e+06 (6 obs, 1 params, dof 5) log10 p_loc -596857 in-3sigma-all False
+    cross-check: record best point [2.611178] re-scored here: IC24 IO chi2 2.80934e+06; t12=89.9097 t13=3.9032 t23=0.2369 R=0.3402 log10(me/mtau)=-3.5592 log10(mmu/mtau)=-1.0335
+P1a-ang angles only: best x = [-0.27758088] (grid in-3sigma 0/10001)
+  P1a-ang: ordering NO; t12=5.7606 t13=8.9631 t23=55.1091 delta=0.00
+    IC24 NO: chi2 1743.68 (3 obs, 1 params, dof 2) log10 p_loc -378.635 in-3sigma-all False
+    IC19 NO: chi2 1696.17 (3 obs, 1 params, dof 2) log10 p_loc -368.318 in-3sigma-all False
+    cross-check: record best point [-0.27758089] re-scored here: IC24 NO chi2 1743.68; t12=5.7606 t13=8.9631 t23=55.1091
+P1b M1 e = D_F - rH: best x = [-2.60663711] (grid in-3sigma 0/10001)
+  P1b: ordering IO; t12=89.9095 t13=3.9099 t23=0.2374 R=0.33996 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=0.00
+    IC24 IO: chi2 2.75143e+06 (6 obs, 1 params, dof 5) log10 p_loc -597457 in-3sigma-all False
+    IC19 IO: chi2 2.74867e+06 (6 obs, 1 params, dof 5) log10 p_loc -596857 in-3sigma-all False
+P1b-ang angles only: best x = [0.27758088] (grid in-3sigma 0/10001)
+  P1b-ang: ordering NO; t12=5.7606 t13=8.9631 t23=55.1091 delta=0.00
+    IC24 NO: chi2 1743.68 (3 obs, 1 params, dof 2) log10 p_loc -378.635 in-3sigma-all False
+    IC19 NO: chi2 1696.17 (3 obs, 1 params, dof 2) log10 p_loc -368.318 in-3sigma-all False
+P2 M3xC7 common r, both +(J-1)/sqrt6: best x = [-0.30224478] (grid in-3sigma 0/10001)
+  P2: ordering NO; t12=24.4988 t13=9.0818 t23=14.7667 delta=0.00
+    IC24 NO: chi2 1466.64 (3 obs, 1 params, dof 2) log10 p_loc -318.476 in-3sigma-all False
+    IC19 NO: chi2 1602.97 (3 obs, 1 params, dof 2) log10 p_loc -348.08 in-3sigma-all False
+    cross-check: record best point [-0.30224478] re-scored here: IC24 NO chi2 1466.64; t12=24.4988 t13=9.0818 t23=14.7667
+P3a M5xC6 n=1, log10 M: best x = [-0.29837772] (grid in-3sigma 0/10001)
+  P3a: ordering NO; t12=43.3703 t13=13.3583 t23=71.4556 R=0.029665 delta=180.00
+    IC24 NO: chi2 2871.74 (4 obs, 1 params, dof 3) log10 p_loc -621.96 in-3sigma-all False
+    IC19 NO: chi2 3186.28 (4 obs, 1 params, dof 3) log10 p_loc -690.238 in-3sigma-all False
+P3a-ang angles only: best x = [-0.30710447] 
+  P3a-ang: ordering NO; t12=46.2404 t13=13.0283 t23=71.9733 delta=0.00
+    IC24 NO: chi2 2768.29 (3 obs, 1 params, dof 2) log10 p_loc -601.127 in-3sigma-all False
+    IC19 NO: chi2 3100.29 (3 obs, 1 params, dof 2) log10 p_loc -673.22 in-3sigma-all False
+P3b M5xC6 n=2, log10 M: best x = [-0.30066703] (grid in-3sigma 0/10001)
+  P3b: ordering NO; t12=44.8214 t13=4.0908 t23=84.7496 R=0.029874 delta=180.00
+    IC24 NO: chi2 3601.73 (4 obs, 1 params, dof 3) log10 p_loc -780.424 in-3sigma-all False
+    IC19 NO: chi2 4536.09 (4 obs, 1 params, dof 3) log10 p_loc -983.269 in-3sigma-all False
+P3b-ang angles only: best x = [-0.28962552] 
+  P3b-ang: ordering NO; t12=44.4262 t13=4.3136 t23=84.4607 delta=180.00
+    IC24 NO: chi2 3401.14 (3 obs, 1 params, dof 2) log10 p_loc -738.549 in-3sigma-all False
+    IC19 NO: chi2 4318.13 (3 obs, 1 params, dof 2) log10 p_loc -937.669 in-3sigma-all False
+P3c M5xC6 n=5, log10 M: best x = [-1.52629262] (grid in-3sigma 0/10001)
+  P3c: ordering NO; t12=0.0465 t13=1.3645 t23=86.4755 R=0.029963 delta=0.00
+    IC24 NO: chi2 8451.74 (4 obs, 1 params, dof 3) log10 p_loc -1833.41 in-3sigma-all False
+    IC19 NO: chi2 9483.53 (4 obs, 1 params, dof 3) log10 p_loc -2057.43 in-3sigma-all False
+P3c-ang angles only: best x = [-0.54371494] 
+  P3c-ang: ordering NO; t12=0.0410 t13=1.5329 t23=86.8970 delta=0.00
+    IC24 NO: chi2 8291.12 (3 obs, 1 params, dof 2) log10 p_loc -1800.39 in-3sigma-all False
+    IC19 NO: chi2 9352.93 (3 obs, 1 params, dof 2) log10 p_loc -2030.96 in-3sigma-all False
+P5a S5 n=1, theta (own E basis): best x = [0.58782686] (grid in-3sigma 0/10001)
+  P5a: ordering NO; t12=33.6800 t13=76.5030 t23=89.2080 delta=0.00
+    IC24 NO: chi2 383616 (3 obs, 1 params, dof 2) log10 p_loc -83301.2 in-3sigma-all False
+    IC19 NO: chi2 385340 (3 obs, 1 params, dof 2) log10 p_loc -83675.5 in-3sigma-all False
+P5b S5 n=2, theta (own E basis): best x = [0.5878269] (grid in-3sigma 0/10001)
+  P5b: ordering NO; t12=33.6800 t13=13.4945 t23=89.2080 delta=0.00
+    IC24 NO: chi2 4119.87 (3 obs, 1 params, dof 2) log10 p_loc -894.619 in-3sigma-all False
+    IC19 NO: chi2 5427.01 (3 obs, 1 params, dof 2) log10 p_loc -1178.46 in-3sigma-all False
+P5c S5 n=5, theta (own E basis): best x = [0.5878269] (grid in-3sigma 0/10001)
+  P5c: ordering NO; t12=33.6800 t13=0.1901 t23=0.7920 delta=0.00
+    IC24 NO: chi2 8613.05 (3 obs, 1 params, dof 2) log10 p_loc -1870.3 in-3sigma-all False
+    IC19 NO: chi2 8544.46 (3 obs, 1 params, dof 2) log10 p_loc -1855.41 in-3sigma-all False
+P4a M5xC7 n=1 (r, log10 M): best x = [2.60663722, -0.07669502] (DE 2.60168e+06, grid best 1.83279e+07, grid in-3sigma 0/96641)
+  P4a: ordering NO; t12=33.6508 t13=0.0077 t23=4.4327 R=2.1451e-05 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=180.00
+    IC24 NO: chi2 2.60167e+06 (6 obs, 2 params, dof 4) log10 p_loc -564939 in-3sigma-all False
+    IC19 NO: chi2 2.6016e+06 (6 obs, 2 params, dof 4) log10 p_loc -564924 in-3sigma-all False
+    cross-check: record best point [2.6111781, -0.26659209] re-scored here: IC24 NO chi2 2.65953e+06; t12=0.1622 t13=0.0180 t23=10.7942 R=0.034065 log10(me/mtau)=-3.5592 log10(mmu/mtau)=-1.0335
+P4a-ang angles only: best x = [-5.77507362, -0.27303428] (DE 250.717, grid best 274.478, grid in-3sigma 0/96641)
+  P4a-ang: ordering NO; t12=44.8219 t13=8.6144 t23=44.3022 delta=180.00
+    IC24 NO: chi2 234.203 (3 obs, 2 params, dof 1) log10 p_loc -52.1412 in-3sigma-all False
+    IC19 NO: chi2 255.445 (3 obs, 2 params, dof 1) log10 p_loc -56.7725 in-3sigma-all False
+    cross-check: record best point [-0.51815324, -0.31374666] re-scored here: IC24 NO chi2 250.717; t12=29.5455 t13=8.5556 t23=31.5471
+P4b M5xC7 n=2 (r, log10 M): best x = [2.6066372, -0.73868775] (DE 2.60168e+06, grid best 1.83281e+07, grid in-3sigma 0/96641)
+  P4b: ordering NO; t12=0.0667 t13=0.0204 t23=12.6653 R=0.033901 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=0.00
+    IC24 NO: chi2 2.60168e+06 (6 obs, 2 params, dof 4) log10 p_loc -564941 in-3sigma-all False
+    IC19 NO: chi2 2.60174e+06 (6 obs, 2 params, dof 4) log10 p_loc -564955 in-3sigma-all False
+    cross-check: record best point [2.6111781, -0.26015972] re-scored here: IC24 NO chi2 2.65954e+06; t12=0.1467 t13=0.0163 t23=10.7074 R=0.034071 log10(me/mtau)=-3.5592 log10(mmu/mtau)=-1.0335
+P4b-ang angles only: best x = [-0.47286573, -0.31218047] (DE 762.802, grid best 412.688, grid in-3sigma 0/96641)
+  P4b-ang: ordering NO; t12=26.8165 t13=8.4738 t23=30.0685 delta=0.00
+    IC24 NO: chi2 370.303 (3 obs, 2 params, dof 1) log10 p_loc -81.7937 in-3sigma-all False
+    IC19 NO: chi2 515.721 (3 obs, 2 params, dof 1) log10 p_loc -113.443 in-3sigma-all False
+    cross-check: record best point [-0.47286574, -0.31218047] re-scored here: IC24 NO chi2 370.303; t12=26.8165 t13=8.4738 t23=30.0685
+P4c M5xC7 n=5 (r, log10 M): best x = [2.60663706, -0.62210271] (DE 2.60289e+06, grid best 1.83244e+07, grid in-3sigma 0/96641)
+  P4c: ordering NO; t12=0.0388 t13=0.1167 t23=0.7758 R=0.031873 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=0.00
+    IC24 NO: chi2 2.60289e+06 (6 obs, 2 params, dof 4) log10 p_loc -565203 in-3sigma-all False
+    IC19 NO: chi2 2.60282e+06 (6 obs, 2 params, dof 4) log10 p_loc -565189 in-3sigma-all False
+    cross-check: record best point [2.6111782, -0.62308012] re-scored here: IC24 NO chi2 2.66056e+06; t12=0.0373 t13=0.1127 t23=0.7725 R=0.031824 log10(me/mtau)=-3.5592 log10(mmu/mtau)=-1.0335
+P4c-ang angles only: best x = [2.59325272, -0.51739084] (DE 1971.03, grid best 2896.97, grid in-3sigma 0/96641)
+  P4c-ang: ordering NO; t12=28.3107 t13=8.8159 t23=57.6318 delta=180.00
+    IC24 NO: chi2 269.649 (3 obs, 2 params, dof 1) log10 p_loc -59.8685 in-3sigma-all False
+    IC19 NO: chi2 236.256 (3 obs, 2 params, dof 1) log10 p_loc -52.5888 in-3sigma-all False
+    cross-check: record best point [3.4037089, -1.2096416] re-scored here: IC24 NO chi2 2882.75; t12=33.6391 t13=8.6293 t23=0.3500
+P6 S2xS1 e = D_F + rH_phi, nu = conj: best x = [2.60663743, 0.00028469] (DE 2.60387e+06, grid best 1.31464e+07, grid in-3sigma 0/96641)
+  P6: ordering NO; t12=0.0626 t13=0.0002 t23=0.0080 R=0.008485 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=nan
+    IC24 NO: chi2 2.60387e+06 (6 obs, 2 params, dof 4) log10 p_loc -565417 in-3sigma-all False
+    IC19 NO: chi2 2.60376e+06 (6 obs, 2 params, dof 4) log10 p_loc -565393 in-3sigma-all False
+    cross-check: record best point [2.6066374, 0.00028468582] re-scored here: IC24 NO chi2 2.60387e+06; t12=0.0626 t13=0.0002 t23=0.0080 R=0.008485 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357
+P6-ang angles only: best x = [0.984347, 3.80646167] (DE 183.391, grid best 186.435, grid in-3sigma 0/96641)
+  P6-ang: ordering NO; t12=26.9066 t13=9.0418 t23=36.5792 delta=359.37
+    IC24 NO: chi2 183.391 (3 obs, 2 params, dof 1) log10 p_loc -41.055 in-3sigma-all False
+    IC19 NO: chi2 291.571 (3 obs, 2 params, dof 1) log10 p_loc -64.6458 in-3sigma-all False
+    cross-check: record best point [0.98434704, 2.4767236] re-scored here: IC24 NO chi2 183.391; t12=26.9066 t13=9.0418 t23=36.5792
+P7 S2xM1 e = D_F + rH_phi, nu = D_F - rH_phi: best x = [2.60663711, 6.28318531] (DE 5.54723e+06, grid best 1.33378e+07, grid in-3sigma 0/96641)
+  P7: ordering IO; t12=89.9095 t13=3.9099 t23=0.2374 R=0.33996 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357 delta=0.00
+    IC24 IO: chi2 2.75143e+06 (6 obs, 2 params, dof 4) log10 p_loc -597460 in-3sigma-all False
+    IC19 IO: chi2 2.74867e+06 (6 obs, 2 params, dof 4) log10 p_loc -596860 in-3sigma-all False
+    cross-check: record best point [2.6066371, 2.3124985e-09] re-scored here: IC24 IO chi2 2.75143e+06; t12=89.9095 t13=3.9099 t23=0.2374 R=0.33996 log10(me/mtau)=-3.5480 log10(mmu/mtau)=-1.0357
+P7-ang angles only: best x = [-0.2746341, 2.78432521] (DE 117.26, grid best 2177.32, grid in-3sigma 0/96641)
+  P7-ang: ordering NO; t12=32.7586 t13=8.5730 t23=54.0477 delta=167.90
+    IC24 NO: chi2 117.26 (3 obs, 2 params, dof 1) log10 p_loc -26.599 in-3sigma-all False
+    IC19 NO: chi2 64.7754 (3 obs, 2 params, dof 1) log10 p_loc -15.076 in-3sigma-all False
+    cross-check: record best point [0.92980261, 0.41357505] re-scored here: IC24 IO chi2 2109.51; t12=30.9372 t13=6.9388 t23=8.9930
+  T_P = 14 (pre-registered observables) IC24: best P2 chi2 1466.64 dof 2 log10 p_loc -318.476; family-wise log10 -317.33; inside 3sigma at best point: []
+  T_P = 14 (pre-registered observables) IC19: best P2 chi2 1602.97 dof 2 log10 p_loc -348.08; family-wise log10 -346.934; inside 3sigma at best point: []
+  T_P = 14 (angles only) IC24: best P7-ang chi2 117.26 dof 1 log10 p_loc -26.599; family-wise log10 -25.4529; inside 3sigma at best point: []
+  T_P = 14 (angles only) IC19: best P7-ang chi2 64.7754 dof 1 log10 p_loc -15.076; family-wise log10 -13.9299; inside 3sigma at best point: []
+
+VALIDATOR GATE SUMMARY: ALL PASS
+# exit code: 0

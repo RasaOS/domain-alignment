@@ -1,0 +1,77 @@
+# calculations run capture - topic: tau-law-quadrature (item #22: (1a)/(1c)/open shapes, rank margins, G-NV9)
+# date: 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | mpmath 1.4.1
+# cmd: python3 calculations/tau-law-quadrature/shapes_margins.py 400   (python3 = crew venv)
+
+# mpmath 1.4.1 | precisions (60, 120) | even N in 18..400, tau >= 10 for (1)-(2), tau = 9 for (3)
+
+GATES (hand-checked cases in R3-derivation.md sec 3.6 / R3-adversary-21.md)
+  [PASS] N=48 closed by (1c): ('1c', 4, 3, 8, 2, 1, 2)
+  [PASS] N=80 not closed by (1c) (even gap; mirror 2 odd gaps <= 6): ('open', 4, 5, 8, 2, 0, 2)
+  [PASS] after-(1a) list == adversary's list: computed 40 N, adversary 40 N; only computed []; only adversary []
+
+(1) CLASSIFICATION (tau >= 10)
+  1a: 27 N
+  1c: 30 N
+  open: 10 N
+    N= 48 = 2^4*3   tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> 1c
+    N= 60 = 2^2*15  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N= 80 = 2^4*5   tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> open
+    N= 84 = 2^2*21  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N= 90 = 2^1*45  tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 3 vs 8-|P|=2; plus-pairs 3 vs 8-|M|=2 -> 1c
+    N=108 = 2^2*27  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=112 = 2^4*7   tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> open
+    N=126 = 2^1*63  tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 3 vs 8-|P|=2; plus-pairs 3 vs 8-|M|=2 -> 1c
+    N=132 = 2^2*33  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=140 = 2^2*35  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=4 -> open
+    N=150 = 2^1*75  tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 1 vs 8-|P|=2; plus-pairs 1 vs 8-|M|=2 -> open
+    N=156 = 2^2*39  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=162 = 2^1*81  tau=10 |P|=5 |M|=5 odd gaps: minus-pairs 4 vs 8-|P|=3; plus-pairs 4 vs 8-|M|=3 -> 1c
+    N=176 = 2^4*11  tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> 1c
+    N=198 = 2^1*99  tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 3 vs 8-|P|=2; plus-pairs 3 vs 8-|M|=2 -> 1c
+    N=204 = 2^2*51  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=208 = 2^4*13  tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> 1c
+    N=210 = 2^1*105 tau=16 |P|=8 |M|=8 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 3 vs 8-|M|=0 -> 1c
+    N=220 = 2^2*55  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 2 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=228 = 2^2*57  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=234 = 2^1*117 tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 3 vs 8-|P|=2; plus-pairs 3 vs 8-|M|=2 -> 1c
+    N=260 = 2^2*65  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 2 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=270 = 2^1*135 tau=16 |P|=8 |M|=8 odd gaps: minus-pairs 5 vs 8-|P|=0; plus-pairs 5 vs 8-|M|=0 -> 1c
+    N=272 = 2^4*17  tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> open
+    N=276 = 2^2*69  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=294 = 2^1*147 tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 5 vs 8-|P|=2; plus-pairs 5 vs 8-|M|=2 -> 1c
+    N=304 = 2^4*19  tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> open
+    N=306 = 2^1*153 tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 3 vs 8-|P|=2; plus-pairs 3 vs 8-|M|=2 -> 1c
+    N=308 = 2^2*77  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=4 -> open
+    N=330 = 2^1*165 tau=16 |P|=8 |M|=8 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 1 vs 8-|M|=0 -> 1c
+    N=340 = 2^2*85  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 2 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=342 = 2^1*171 tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 5 vs 8-|P|=2; plus-pairs 5 vs 8-|M|=2 -> 1c
+    N=348 = 2^2*87  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=350 = 2^1*175 tau=12 |P|=6 |M|=6 odd gaps: minus-pairs 1 vs 8-|P|=2; plus-pairs 1 vs 8-|M|=2 -> open
+    N=364 = 2^2*91  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=4 -> open
+    N=368 = 2^4*23  tau=10 |P|=8 |M|=2 odd gaps: minus-pairs 0 vs 8-|P|=0; plus-pairs 2 vs 8-|M|=6 -> open
+    N=372 = 2^2*93  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=378 = 2^1*189 tau=16 |P|=8 |M|=8 odd gaps: minus-pairs 3 vs 8-|P|=0; plus-pairs 3 vs 8-|M|=0 -> 1c
+    N=380 = 2^2*95  tau=12 |P|=8 |M|=4 odd gaps: minus-pairs 2 vs 8-|P|=0; plus-pairs 4 vs 8-|M|=4 -> 1c
+    N=390 = 2^1*195 tau=16 |P|=8 |M|=8 odd gaps: minus-pairs 1 vs 8-|P|=0; plus-pairs 1 vs 8-|M|=0 -> 1c
+  open list: [80, 112, 140, 150, 272, 304, 308, 350, 364, 368]
+
+(2) RANK MARGIN: smallest / largest singular value of the 10 x tau matrix (relative sigma_min/sigma_max)
+    N= 80 (open) sigma_min/sigma_max = 1.72392663173e-7 (120 dig) | 1.72392663173e-7 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=112 (open) sigma_min/sigma_max = 1.28467606004e-8 (120 dig) | 1.28467606004e-8 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=140 (open) sigma_min/sigma_max = 3.5688892606e-7 (120 dig) | 3.5688892606e-7 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=150 (open) sigma_min/sigma_max = 8.04194040571e-7 (120 dig) | 8.04194040571e-7 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=272 (open) sigma_min/sigma_max = 8.7642178455e-12 (120 dig) | 8.7642178455e-12 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=304 (open) sigma_min/sigma_max = 3.51965324143e-12 (120 dig) | 3.51965324143e-12 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=308 (open) sigma_min/sigma_max = 2.08764640149e-9 (120 dig) | 2.08764640149e-9 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=350 (open) sigma_min/sigma_max = 4.59305823738e-10 (120 dig) | 4.59305823738e-10 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=364 (open) sigma_min/sigma_max = 3.62962159195e-10 (120 dig) | 3.62962159195e-10 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+    N=368 (open) sigma_min/sigma_max = 7.36352000543e-13 (120 dig) | 7.36352000543e-13 (60 dig) agree to 1e-40: True; rank tolerance 1e-60 (120 dig)
+  smallest relative sigma_min over all 67 tau >= 10 N: 7.36352000543e-13 at N=368 (open)
+  smallest relative sigma_min over open N: 7.36352000543e-13
+
+(3) G-NV9 at tau = 9: kappa*, min over d != 0, N/2 of |k(d)(kappa*)|, at 60 and 120 digits
+  N=36: kappa* = 0.999802913865760523591650577953 (1 - kappa* = 0.000197086); min|k(d)| = 0.040939552 at d=19 (120 dig) | 0.040939552 at d=19 (60 dig); sign-row residual 1.39e-117 / 3.9e-57; max|b_j| 0.774005; kappa* agree 6.28e-61
+  N=100: kappa* = 0.999999994353851711314547792577 (1 - kappa* = 5.64615e-9); min|k(d)| = 0.0012390417 at d=49 (120 dig) | 0.0012390417 at d=51 (60 dig); sign-row residual 4.5e-114 / 1.35e-54; max|b_j| 0.663459; kappa* agree 5.74e-62
+  N=196: kappa* = 0.999999999989732517415130583932 (1 - kappa* = 1.02675e-11); min|k(d)| = 0.00049068524 at d=97 (120 dig) | 0.00049068524 at d=99 (60 dig); sign-row residual 4.86e-111 / 3.14e-51; max|b_j| 0.658; kappa* agree 1.11e-61
+  N=256: kappa* = 0.999999999999120072607623062219 (1 - kappa* = 8.79927e-13); min|k(d)| = 0.0003011813 at d=127 (120 dig) | 0.0003011813 at d=129 (60 dig); sign-row residual 1.84e-109 / 1.39e-49; max|b_j| 0.655923; kappa* agree 6.0e-62

@@ -1,0 +1,27 @@
+# calculations run capture - topic: fq-variance-constant (measurement, set R1)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-variance-constant/measure.py R1
+
+==================== R1: c0 = 3.732050807568877 ====================
+  centre 0: 49176525 points with |x| <= 2048; count/(pi R^2) = 3.732055205 [449s]
+  Gaussian identity, 9 centres in the centre-0 disk: max |S - c0| / c0 = 2.38e-16 (ok), points checked 28095365
+  block R   Meas0(B)        Pred0(B)        ratio
+      32   1.45200767   1.45332903   0.99909
+      64   1.46359559   1.46415143   0.99962
+     128   1.48684581   1.48753079   0.99954
+     256   1.47327156   1.47359802   0.99978
+     512   1.47316390   1.47342931   0.99982
+    1024   1.47570924   1.47587865   0.99989
+    2048   1.47092695   1.47105459   0.99991
+  C0(inf) = 1.47426059; Meas0(1024)/C0(inf) = 1.00098; Meas0(2048)/C0(inf) = 0.99774
+  Lemma 6.1 gamma=1.000000000 l=+2.492820: measured -1.076695e-01-1.076833e-01i, predicted -1.076764e-01-1.076764e-01i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  Lemma 6.1 gamma=1.035276180 l=-0.280000: measured +1.148092e-02+1.148233e-02i, predicted +1.148162e-02+1.148162e-02i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  Lemma 6.1 gamma=1.239313675 l=-0.200000: measured +6.261313e-03+6.261958e-03i, predicted +6.261635e-03+6.261635e-03i, |ratio| 1.0000, phase diff +0.0001 rad ok
+  rho^(0) = 0.3838172640  [479s]
+    hull centres done: 10/100 [1131s]
+    hull centres done: 20/100 [1613s]
+    hull centres done: 30/100 [1950s]
+    hull centres done: 40/100 [2609s]
+    hull centres done: 50/100 [3303s]
+    hull centres done: 60/100 [4428s]

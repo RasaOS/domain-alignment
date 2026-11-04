@@ -4,6 +4,64 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.28.0 — 2026-11-04
+
+**Consolidation: every unmerged branch folded into main.** No new theory; this is a
+merge release. Content that lived only on side branches is now in one line.
+
+- **Crew work (PR #8 branch `save/2026-10-27-all-crews`):** flavor-fit v0.27.2,
+  scale-and-universality bridge, crystal-spacetime, Fourier quasicrystals + A4.
+- **Flavor-obstruction records:** `flavor-extra-dimension` topic, the paper-crew run
+  records and the D1 RG-scale check.
+- **Visual Symbol Atlas (was v0.25.0):** `content/SYMBOLS-VISUAL.md` + `docs/atlas/`
+  + rendered HTML.
+- **Comparative traditions (was v0.21.0):** `comparative-traditions-2026-07-24` source.
+- **Lab topics from side branches:** gravity-4d-magnetism, planetary-orbital-plane
+  (vortex-scale-check), and the voyage/Voynich cipher-wheel series (35 commits).
+- **Merge resolutions:** VERSION / rasa.json kept at the main line; CHANGELOG,
+  SOURCES.md, `calculations/README.md` index and `requirements.txt` kept both sides.
+  The side-branch CHANGELOG entries keep their original numbers (0.25.0, and a second
+  0.21.0), which now sit out of order below; they are history, not new releases.
+
+---
+
+## 0.27.2 — 2026-10-25
+
+### Doc-sync — flavor-fit sweep (author-approved canon update)
+
+Patch (doc-sync; no new claim). Author ruling (CKR, 2026-10-25): "Update
+the canon accordingly" — applying the proposals of
+`calculations/_crew/flavor-fit/R1-derivation.md` Part 6 §6.1 (crew record:
+`calculations/_crew/flavor-fit/`). Motivating topics:
+`flavor-emergence-baseline`, `triangle-frustration-spectra`,
+`flavor-triple-candidates`, `flavor-sector-modifications`,
+`flavor-survivor-null`, `ls-ratio-from-triple`.
+
+- **A — triadic / isospectral wording.** `operator-system.md` §3: cyclic
+  frustration holds for isospectral sectors *with differing eigenbases*;
+  with a shared eigenbasis (or spectra-only input) min E_△ = ΣB_ij
+  (pairwise Hoffman–Wielandt bounds); E_ij ≠ E_ji and single-sector
+  relabelling moves the minimum. `EQUATIONS.md` triadic row and v0.20.4
+  Reconciliation qualified likewise (the 4.39 was on non-Hermitian inputs).
+  `calculations/triadic-simplex/README.md`: pointer note (capture unedited).
+- **B — the Higgs H (OPEN author question, Q7′/Q12; no reading chosen).**
+  `spectral-triple.md` §3 and the §5 note, `EQUATIONS.md` Reconciliation:
+  both readings stated with consequences — single commutator
+  (literal [D_F,A_F] is antisymmetric; i[D_F,A_F] gives det H ≡ 0, flat VEV
+  direction) vs general fluctuation (det H = 2Re(c₁₂c₂₃c₃₁)κ⁸, democratic
+  1/√6 extremum, κ-independent).
+- **C — stale "all Yukawa hierarchies" → ordering only (magnitudes fit):**
+  `spectral-triple.md` §1 and §7 table, `vocabulary.md`, `EQUATIONS.md`,
+  `SYMBOLS.md` (κ_A row).
+- **D — scope notes:** `flavor-alignment.md` Theorem 1 (Majorana
+  m_ν → R m_ν Rᵀ) and Theorem 2 (exact degeneracy: β drops out; excluded by
+  NuFIT 6.0).
+- **E — not canon:** no row for the commuting no-go (standard
+  Jarlskog-type statement); the survivor P4c-e1-T1 and the D₁₄ θ_C = π/14
+  result stay in the crew record only.
+
+---
+
 ## 0.27.1 — 2026-10-23
 
 ### Doc-sync — the θ₂₃ restatement reaches the vocabulary and the framework index
@@ -134,6 +192,64 @@ quark masses + PMNS θ₂₃) and upgraded 2 for under-credit (g₃, Λ). Synthe
 of the already-corrected corpus + calc ledger; adds no new theory claim.
 Additive minor bump. (0.25.0 is authored on a divergent worktree — "notation
 demotion"; this line skips to 0.26.0 to avoid the collision.)
+## 0.25.0 — 2026-08-07
+
+### The visual symbol atlas — every glyph gets a picture
+
+New core index `content/SYMBOLS-VISUAL.md`, the **picture layer** of the
+notation and the visual sibling of `SYMBOLS.md`. Where the registry gives
+each glyph its meaning and canonical home, the atlas gives it a **one-word
+gesture** and a **one-sentence picture** — ∇ is *slope*, e is *growth*,
+i is *rotation*, π is *cycle*, ϕ is *proportion*.
+
+Four parts:
+
+- **I. The gestures** — operators as verbs, in eight families: slope
+  (Δ ∂ d ∇ ∇· ∇× ∇² □), accumulation (Σ Π ∫ ∮ ⟨·⟩), turn (i e^{iθ} π θ ω × ∧),
+  growth (e ln ϕ ∝ √), balance (= ≡ ≈ ∼ → lim ∞ ± ≪), combining
+  (· ⊗ ⊕ [,] {,} † ⟨|⟩), size (|x| ‖v‖ |ψ|² ‖·‖_F), sets/logic (∈ ∀ ∃ ⇒ ∂Ω).
+  Opens on **the two triangles** — Δ upright = *how much changed*,
+  ∇ inverted = *which way it changes fastest*.
+- **II. The quantities** — letters as roles: mechanics, energy/heat,
+  waves/fields, quantum, relativity/gravity.
+- **III. Constants that are pictures** — π e i ϕ √2 √3 √5, closing on
+  e^{iπ}+1 = 0 read as a picture rather than a curiosity.
+- **IV. The corpus's own marks** — the same treatment for the A-marked
+  symbols (Ψ, φ, ∇φ, c_φ, P_D, χ₃₆₀, D₃₆₀, D_{N(t)}, N(t), σ(H), [P,H]=0,
+  α_A, γ_A, Γ_A, S_A, η_A, κ_A, λ_A, Λ_A, E_A, ρ_A, R^(A)_μν, T^(A)_μν,
+  h^(A)_μν, q, Q_top, Lk, the six hatted operators, 𝓔, 𝓕), **meanings taken
+  from SYMBOLS.md** — the atlas adds the picture and nothing else.
+
+Closes with a four-step *read an unfamiliar formula* habit (find the verb →
+read the balance → name the nouns → say it aloud symbol-free), which hands
+off to EQUATIONS.md's Reads-as column.
+
+**Hard boundary, carried in the file's header:** this is notation literacy,
+not theory. Parts I–III are mainstream mathematics and physics read
+visually — unmarked glyphs in their mainstream senses, per the A-mark
+contract; Alignment ↔ mainstream *correspondences* stay in the one
+sanctioned place, `vocabulary.md`'s translation table.
+
+**The rendered edition.** `docs/visual-symbol-atlas.html` — a self-contained
+page carrying the same content with **seventeen drawn plates**: Δ against ∇ ·
+∂ into ∇ · divergence against curl · the Laplacian's neighbour gap · Σ becoming
+∫ · ∮ as a round trip with its winding unrolled · the unit circle holding
+i, π, θ and Euler · e's subtangent of exactly 1 · the golden spiral over its
+Fibonacci squares · dot against cross · ⊗ against ⊕ · the commutator's unclosed
+square · the metric's stretched grid · the selection sieve · 8-divides-360
+against 7-does-not · linked against unlinked rings · time's spiral. Hand-authored
+inline SVG throughout — no libraries, no external requests, fonts embedded.
+Build source and reproduction steps in `docs/atlas/` (generator, stylesheet,
+font conversion + subsetting). **Repo-side only** — deliberately not in the
+install manifest; consumers get the markdown.
+
+Wiring: cross-link from `SYMBOLS.md`, rows in `content/README.md` (which
+was also missing `SYMBOLS.md` itself), install entry in `rasa.json`
+(`.claude/alignment/SYMBOLS-VISUAL.md`, file-replace), and a pointer from
+`SYMBOLS-VISUAL.md` to the rendered page. Additive minor bump.
+
+**Doc-sync:** the `VERSION` file was stale at 0.18.0 while `rasa.json`
+carried 0.24.0 — both now read 0.25.0.
 
 ---
 
@@ -270,6 +386,42 @@ Causal invariance (Poincaré criterion). SOURCES.md +1. PHILOSOPHY tenets
 untouched (verbatim founding). Additive minor bump (new equation rows, a
 reframe, a strengthened criterion; calculations don't bump — the canon
 they motivate does).
+## 0.21.0 — 2026-07-24
+
+### Comparative-traditions lineage extension (`resonance-alphabet.md` §1)
+
+**Additive ingestion** from a conversational source
+(`comparative-traditions-2026-07-24`) — a cross-cultural survey of
+resonance/sound cosmologies and threshold-crossing myths, distilled into
+the B360 lineage map. Interpretive register only.
+
+- **resonance-alphabet.md §1 — reorganized.** **Atla-Tane** moved out of
+  the peer list and reframed as the corpus's claimed **root** (the
+  resonance mathematics that, on the corpus's own telling, predates the
+  others). The source-named strands (Pythagoras/Plato — now with
+  *harmonía* of the spheres; Daoist Li/Qi — now naming *gǎnyìng* + the
+  *lǜlǚ* pitch-standard; Hermetic/Kabbalistic; Modern counterparts) are
+  preserved.
+- **New comparative strands** (flagged conversational, *not* named by the
+  B360 source; *motif rhymes*, not historical descent): Vedic **Nāda
+  Brahma** (OM/AUM as Para Nāda, **spanda**, mantra/nāda yoga — tied to
+  the chakra ladder already cited); Egyptian **creative word**
+  (Ptah/**heka**); Mesopotamian **creative word** (Enūma Eliš/**šiptu**).
+- **Gateway/crossing motif — logged distinct.** Filed as a *separate*
+  note (not as resonance-math) tied to the vesica-piscis
+  *gateway/transition* ratio: the **seven gates** (Egyptian Book of the
+  Dead 144–147; Inanna's Descent) and the **bridge/ferry barrier**
+  (Gilgamesh's Mashu + Urshanabi/Dilmun, tablet K.3375; Persian
+  **Chinvat**, Islamic **aṣ-Ṣirāṭ**, Greek **Styx/Charon**, Norse
+  **Gjallarbrú/Bifröst**, Chinese **Naihe**). Comparative motif only — no
+  derived physics.
+- **vocabulary.md** — new **Comparative traditions** section (the
+  sanctioned cross-reference surface); **SOURCES.md** — conversational
+  source registered, provenance file committed.
+
+No equation status changes; no change to the ten axioms or any
+rigorous-register result.
+
 ## 0.20.5 — 2026-07-23
 
 ### Clarification — where the divisor selection lives (`dirac-selection` audit)

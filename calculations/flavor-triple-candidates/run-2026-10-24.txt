@@ -1,0 +1,94 @@
+# calculations run capture - topic: flavor-triple-candidates
+# 2026-10-24 | corpus: v0.27.1 | crew/flavor-fit-emergence-of-b5a3 (calculator-4, item #12)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/flavor-triple-candidates/triple_candidates.py
+flavor-triple-candidates  (files/R1-derivation.md Part 2: C1, C8, C6, C7)
+canon: points (1, 2, 5), kappa = 0.24; D_F(0.24) =
+[[1.         0.24       0.00331776]
+ [0.24       1.         0.013824  ]
+ [0.00331776 0.013824   1.        ]]
+
+=== C1: sub-cycle projectors P_m(Z_N1), P_m'(Z_N2) embedded in Z_lcm ===
+  P_m(Z_N) = projector onto modes m*Z_N = period-(N/m) functions; lifted to Z_L as period-(N/m).
+  GATE C1-g1 idempotent, rank N/m, Fourier image m*Z_N (N<=24): PASS max|P^2-P| = 2.8e-17
+  GATE C1-g2 dense ||[P,Q]||_2 and vector estimator (N<=12, L<=120): PASS dense 0.0e+00, vector 2.5e-16
+  GATE C1-g3 positive control [P, clock] != 0: PASS norms 1.000, 1.000, 1.000, 1.000
+  scanned 1830 context pairs (N1<=N2<=60), 34794 projector pairs, 3 random vectors each
+  RESULT C1: max ||[P_m(N1), P_m'(N2)] x|| / ||x|| = 1.259e-15  (prediction 0, refute > 1e-12)
+
+=== C8: Koide Q with sqrt(m) = eig(D_F(kappa))  [reading Q8, not canon] ===
+  GATE C8-g1 Q(1,1,1)=1/3, Q(1,0,0)=1: PASS 
+  GATE C8-g2 numerical Q = (3+2(k^2+k^6+k^8))/9 on k in [0.01,1.5]: PASS max dev 1.6e-14
+  data reference: Koide Q of Huang-Zhou charged leptons at MZ = 0.667824
+  data reference: Koide Q of Huang-Zhou charged leptons at 1e12 = 0.667852
+  RESULT C8: Q(kappa=0.24) = 0.346178; eig(D_F) = [0.75977  0.999619 1.240611]  (prediction 0.346 +- 0.005)
+  RESULT C8: Q = 2/3 at kappa = 0.867565 (prediction ~1.2 +- 0.05); eig(D_F) there = [0.124114 0.476373 2.399513], all positive: True
+  closed form check: k^2 + k^6 + k^8 at that kappa = 1.500000000000 (Q = 2/3 needs 1.5)
+  implied mass ratios there (m = eig^2): m1/m3 = 2.6754e-03, m2/m3 = 3.9414e-02; Huang-Zhou MZ m_e/m_tau = 2.7946e-04, m_mu/m_tau = 5.8873e-02
+
+=== C6: PMNS = eigvecs(D_F(kappa)) (other sector point-diagonal; Q5 open) ===
+  GATE C6-g1 D_F(0) = identity: PASS 
+  GATE C6-g2 2x2 [[1,k],[k,1]] mixing angle = 45 deg: PASS max dev 0.0e+00 deg
+  GATE C6-g3 angle extraction recovers PDG-built angles: PASS max dev 8.5e-14 deg
+  GATE C6-g4a kappa->0+ ascending order limit (0, 45, 90): PASS kappa=1e-6: (0.000000, 45.000000, 90.000000)
+  GATE C6-g4b kappa->0+ pair-first order limit (45, 0, 0): PASS kappa=1e-6: (45.000000, 0.000000, 0.000000)
+  RESULT C6 kappa=0.24, rows (e,mu,tau)=(1,2,5), columns ascending [0.75977  0.999619 1.240611]: th12 = 4.6529, th13 = 44.8829, th23 = 85.9262 deg
+  RESULT C6 kappa=0.24, rows (e,mu,tau)=(1,2,5), columns descending [1.240611 0.999619 0.75977 ]: th12 = 4.6566, th13 = 44.9278, th23 = 87.4946 deg
+  RESULT C6 kappa=0.24, rows (e,mu,tau)=(1,2,5), columns pair-first [0.75977  1.240611 0.999619]: th12 = 44.9775, th13 = 3.2950, th23 = 0.7868 deg
+  NuFIT 6.0 3-sigma ranges (th12, th13, th23):
+    IC19 w/o SK-atm NO     th12 (31.63, 35.95), th13 (8.18, 8.87), th23 (41.0, 50.5)
+    IC19 w/o SK-atm IO     th12 (31.63, 35.95), th13 (8.24, 8.91), th23 (41.4, 50.6)
+    IC24 with SK-atm NO    th12 (31.63, 35.95), th13 (8.19, 8.89), th23 (41.3, 49.9)
+    IC24 with SK-atm IO    th12 (31.63, 35.95), th13 (8.25, 8.93), th23 (41.5, 49.8)
+  scan kappa in (0,1), 1e5 pts, canonical ascending: th12 in [0.000, 39.553], th13 in [35.264, 45.000], th23 in [45.000, 90.000] deg; joint-3sigma hits: 0
+  scan kappa in (0,1), 1e5 pts, canonical descending: th12 in [0.000, 42.005], th13 in [39.017, 45.000], th23 in [79.773, 90.000] deg; joint-3sigma hits: 0
+  RESULT C6 look-elsewhere (36 row x column permutations x 1e5 kappa x 4 NuFIT rows): 0 hits
+
+=== C7: det H on Tr(H^2) = 1  [CONDITIONAL on the symmetric reading of H, Q7] ===
+  antisymmetric literal H_ij = (a_i - a_j) k^d: max |det H| over 1000 random (a, k) = 2.61e-15 (det of odd antisymmetric = 0)
+  GATE C7-g0 antisymmetric reading has det H = 0: PASS 
+  GATE C7-g1 det H = 2 D12 D13 D23 k^8 = Tr(H^3)/3 and Tr H^2 formula (symmetric build): PASS max dev 7.1e-15
+  kappa = 1: 6 critical points (d12, d23, C):
+    (-0.288675, +0.577350)  C = -0.096225
+    (+0.288675, +0.288675)  C = +0.096225
+    (+0.577350, -0.288675)  C = -0.096225
+    (+0.288675, -0.577350)  C = +0.096225
+    (-0.288675, -0.288675)  C = -0.096225
+    (-0.577350, +0.288675)  C = +0.096225
+  GATE C7-g2a kappa=1 critical set S3-invariant: PASS 
+  GATE C7-g2b kappa=1 max at D12 = D23 = 1/sqrt12, C = 4/12^1.5: PASS C_max = 0.0962250449 vs 0.0962250449; u = (0.28867513, 0.28867513)
+  GATE C7-g3 grid+brentq global max == SLSQP multistart max (kappa=0.24): PASS C grid 6.4087261614e-02 vs SLSQP 6.4087261614e-02; u grid (1.731858e+00, 4.014188e+01) vs SLSQP (1.731858e+00, 4.014188e+01)
+  RESULT C7 kappa = 0.24: 6 critical points of C on Q = 1 (d12, d23, d13 = d12 + d23, C):
+    D12 = +1.731858e+00, D23 = +4.014188e+01, D13 = +4.187374e+01, C = +6.408726e-02, D12/D23 = +4.314343e-02
+    D12 = +1.668414e+00, D23 = -4.108408e+01, D13 = -3.941566e+01, C = +5.947936e-02, D12/D23 = -4.060976e-02
+    D12 = -2.944990e+00, D23 = +1.470772e+00, D13 = -1.474217e+00, C = +1.405758e-04, D12/D23 = -2.002343e+00
+    D12 = +2.944990e+00, D23 = -1.470772e+00, D13 = +1.474217e+00, C = -1.405758e-04, D12/D23 = -2.002343e+00
+    D12 = -1.668414e+00, D23 = +4.108408e+01, D13 = +3.941566e+01, C = -5.947936e-02, D12/D23 = -4.060976e-02
+    D12 = -1.731858e+00, D23 = -4.014188e+01, D13 = -4.187374e+01, C = -6.408726e-02, D12/D23 = +4.314343e-02
+  u* (global max of C): D12 : D23 : D13 = 1 : 2.317850e+01 : 2.417850e+01
+  |a1-a2| vs |a1-a3|, |a2-a3| at u*: 1.7319e+00 vs 4.1874e+01, 4.0142e+01
+  masses: |eig(D_F + r H(u))| sorted, r in [-100, 100] (400001 pts), every critical direction u
+   MZ: target m_e/m_tau = 2.794638e-04, m_mu/m_tau = 5.887328e-02
+   1e12: target m_e/m_tau = 2.793861e-04, m_mu/m_tau = 5.885654e-02
+   dir 0: |r| -> inf limit ratios |eig H(u)|: m1/m3 = 1.7388e-01, m2/m3 = 8.2612e-01
+   dir 0 (C = +6.409e-02) MZ: best r = +1.3315: m1/m3 = 1.7025e-03, m2/m3 = 3.7047e-01, rel dev (5.092, 5.293); min over r of m1/m3 = 4.5789e-06; any r with both within 10%: False
+   dir 0 (C = +6.409e-02) 1e12: best r = +1.3315: m1/m3 = 1.7025e-03, m2/m3 = 3.7047e-01, rel dev (5.094, 5.294); min over r of m1/m3 = 4.5789e-06; any r with both within 10%: False
+   dir 1: |r| -> inf limit ratios |eig H(u)|: m1/m3 = 1.6129e-01, m2/m3 = 8.3871e-01
+   dir 1 (C = +5.948e-02) MZ: best r = +1.3540: m1/m3 = 1.7887e-03, m2/m3 = 3.7950e-01, rel dev (5.400, 5.446); min over r of m1/m3 = 1.0881e-06; any r with both within 10%: False
+   dir 1 (C = +5.948e-02) 1e12: best r = +1.3540: m1/m3 = 1.7887e-03, m2/m3 = 3.7950e-01, rel dev (5.402, 5.448); min over r of m1/m3 = 1.0881e-06; any r with both within 10%: False
+   dir 2: |r| -> inf limit ratios |eig H(u)|: m1/m3 = 3.9753e-04, m2/m3 = 9.9960e-01
+   dir 2 (C = +1.406e-04) MZ: best r = +1.7595: m1/m3 = 2.2882e-03, m2/m3 = 4.9847e-01, rel dev (7.188, 7.467); min over r of m1/m3 = 3.0103e-06; any r with both within 10%: False
+   dir 2 (C = +1.406e-04) 1e12: best r = +1.7595: m1/m3 = 2.2882e-03, m2/m3 = 4.9847e-01, rel dev (7.190, 7.469); min over r of m1/m3 = 3.0103e-06; any r with both within 10%: False
+   dir 3: |r| -> inf limit ratios |eig H(u)|: m1/m3 = 3.9753e-04, m2/m3 = 9.9960e-01
+   dir 3 (C = -1.406e-04) MZ: best r = -1.7595: m1/m3 = 2.2882e-03, m2/m3 = 4.9847e-01, rel dev (7.188, 7.467); min over r of m1/m3 = 3.0103e-06; any r with both within 10%: False
+   dir 3 (C = -1.406e-04) 1e12: best r = -1.7595: m1/m3 = 2.2882e-03, m2/m3 = 4.9847e-01, rel dev (7.190, 7.469); min over r of m1/m3 = 3.0103e-06; any r with both within 10%: False
+   dir 4: |r| -> inf limit ratios |eig H(u)|: m1/m3 = 1.6129e-01, m2/m3 = 8.3871e-01
+   dir 4 (C = -5.948e-02) MZ: best r = -1.3540: m1/m3 = 1.7887e-03, m2/m3 = 3.7950e-01, rel dev (5.400, 5.446); min over r of m1/m3 = 1.0881e-06; any r with both within 10%: False
+   dir 4 (C = -5.948e-02) 1e12: best r = -1.3540: m1/m3 = 1.7887e-03, m2/m3 = 3.7950e-01, rel dev (5.402, 5.448); min over r of m1/m3 = 1.0881e-06; any r with both within 10%: False
+   dir 5: |r| -> inf limit ratios |eig H(u)|: m1/m3 = 1.7388e-01, m2/m3 = 8.2612e-01
+   dir 5 (C = -6.409e-02) MZ: best r = -1.3315: m1/m3 = 1.7025e-03, m2/m3 = 3.7047e-01, rel dev (5.092, 5.293); min over r of m1/m3 = 4.5789e-06; any r with both within 10%: False
+   dir 5 (C = -6.409e-02) 1e12: best r = -1.3315: m1/m3 = 1.7025e-03, m2/m3 = 3.7047e-01, rel dev (5.094, 5.294); min over r of m1/m3 = 4.5789e-06; any r with both within 10%: False
+  RESULT C7: any direction/scale/r with both ratios within 10%: False  (prediction False)
+
+GATE SUMMARY: ALL PASS
+# exit code: 0

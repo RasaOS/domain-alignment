@@ -1,0 +1,195 @@
+# run capture — voynich-minim-contingency
+# date: 2026-08-06T18:15:44Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: LSI_ivtff_0d.txt.gz sha256(uncompressed)=ab6f89c1e33352c030e9c9a81ff494b1743e9af3a3a59b95e37c979e39267f21
+# command: python3 calculations/voynich-minim-contingency/contingency.py
+
+========================================================================
+voynich-minim-contingency: prefix x pillar-count test
+========================================================================
+[GT1] parser unit tests: PASS
+
+Loaded 37843 clean EVA tokens (183 fragments excluded) from transcriber H (Takahashi).
+
+[GT2] word-count anchors (published Takahashi frequencies):
+   daiin   expected  863  got  863  (+0.0%)  PASS
+   aiin    expected  469  got  469  (+0.0%)  PASS
+   dain    expected  211  got  211  (+0.0%)  PASS
+
+Pillar groups found: 12475 (33.0% of tokens)
+   emission n:   5994 groups
+   emission r:   5468 groups
+   emission m:   1013 groups
+   raw i-runs of count >=5: 1 (['oiiiin'])
+
+TABLE 0: emission x count (tokens)
+               1       2       3       4      5+   total
+n            125    1707    4018     143       1    5994
+r           4890     459     119       0       0    5468
+m            951      45      16       1       0    1013
+total       5966    2211    4153     144       1   12475
+
+TABLE 0b: emission x count (row %)
+               1       2       3       4      5+   total
+n           2.1%   28.5%   67.0%    2.4%    0.0%    5994
+r          89.4%    8.4%    2.2%    0.0%    0.0%    5468
+m          93.9%    4.4%    1.6%    0.1%    0.0%    1013
+total       5966    2211    4153     144       1   12475
+
+TABLE N: prefix x count, emission-n family (tokens)
+               1       2       3       4      5+   total
+d             20     214     882      20       0    1136
+(bare)         8      94     503      51       1     657
+qok            8     280     268       4       0     560
+ok             5     144     221       4       0     374
+ot             5      97     157       1       0     260
+s              3      72     165       7       0     247
+qot            2      64      82       2       0     150
+k              3      48      70       3       0     124
+r              0      26      79       1       0     106
+ch            12      18      58       1       0      89
+lk             1      35      49       1       0      86
+od             2      18      61       4       0      85
+OTHER         56     597    1423      44       0    2120
+total        125    1707    4018     143       1    5994
+
+TABLE Nb: row % (per-prefix count distribution)
+               1       2       3       4      5+   total
+d           1.8%   18.8%   77.6%    1.8%    0.0%    1136
+(bare)      1.2%   14.3%   76.6%    7.8%    0.2%     657
+qok         1.4%   50.0%   47.9%    0.7%    0.0%     560
+ok          1.3%   38.5%   59.1%    1.1%    0.0%     374
+ot          1.9%   37.3%   60.4%    0.4%    0.0%     260
+s           1.2%   29.1%   66.8%    2.8%    0.0%     247
+qot         1.3%   42.7%   54.7%    1.3%    0.0%     150
+k           2.4%   38.7%   56.5%    2.4%    0.0%     124
+r           0.0%   24.5%   74.5%    0.9%    0.0%     106
+ch         13.5%   20.2%   65.2%    1.1%    0.0%      89
+lk          1.2%   40.7%   57.0%    1.2%    0.0%      86
+od          2.4%   21.2%   71.8%    4.7%    0.0%      85
+OTHER       2.6%   28.2%   67.1%    2.1%    0.0%    2120
+total        125    1707    4018     143       1    5994
+[GT3] manual chi2 vs scipy (n-family): |delta| = 0.00e+00 PASS
+
+n-family: chi2=467.5 dof=48 p=4.00e-70  Cramer's V=0.1396
+permutation: V_obs=0.1396  null mean=0.0443 max=0.0735  p_perm=0.0000 (2000 shuffles)
+standardized residuals (|z|>3 marked *):
+               1       2       3       4      5+
+d          -0.9    -8.0*    8.4*   -1.5    -0.5 
+(bare)     -1.6    -8.5*    5.5*    9.6*    2.9 
+qok        -1.1    11.9*  -10.1*   -2.7    -0.3 
+ok         -1.0     4.4*   -3.4*   -1.7    -0.3 
+ot         -0.2     3.2*   -2.3    -2.2    -0.2 
+s          -1.0     0.2    -0.1     0.5    -0.2 
+qot        -0.7     3.9*   -3.3*   -0.9    -0.2 
+k           0.3     2.6    -2.5     0.0    -0.1 
+r          -1.5    -0.9     1.7    -1.0    -0.1 
+ch          7.6*   -1.7    -0.4    -0.8    -0.1 
+lk         -0.6     2.5    -2.0    -0.7    -0.1 
+od          0.2    -1.5     0.9     1.4    -0.1 
+OTHER       2.2    -0.4     0.1    -1.2    -0.7 
+per-prefix cap diagnostics (n-family):
+   d        n= 1136  max=4  P(count=3)=0.776  P(count=4)=0.0176
+   (bare)   n=  657  max=5  P(count=3)=0.766  P(count=4)=0.0776
+   qok      n=  560  max=4  P(count=3)=0.479  P(count=4)=0.0071
+   ok       n=  374  max=4  P(count=3)=0.591  P(count=4)=0.0107
+   ot       n=  260  max=4  P(count=3)=0.604  P(count=4)=0.0038
+   s        n=  247  max=4  P(count=3)=0.668  P(count=4)=0.0283
+   qot      n=  150  max=4  P(count=3)=0.547  P(count=4)=0.0133
+   k        n=  124  max=4  P(count=3)=0.565  P(count=4)=0.0242
+   r        n=  106  max=4  P(count=3)=0.745  P(count=4)=0.0094
+   ch       n=   89  max=4  P(count=3)=0.652  P(count=4)=0.0112
+   lk       n=   86  max=4  P(count=3)=0.570  P(count=4)=0.0116
+   od       n=   85  max=4  P(count=3)=0.718  P(count=4)=0.0471
+   OTHER    n= 2120  max=4  P(count=3)=0.671  P(count=4)=0.0208
+
+TABLE R: prefix x count, emission-r family (tokens)
+               1       2       3       4      5+   total
+(bare)       716      76      26       0       0     818
+d            392     106      31       0       0     529
+ch           291       1       1       0       0     293
+ot           187      21       4       0       0     212
+qok          188      17       4       0       0     209
+ok           163      22       6       0       0     191
+s            141      29       7       0       0     177
+che          151       0       0       0       0     151
+sh           131       1       0       0       0     132
+qot           92       6       1       0       0      99
+k             78      14       0       0       0      92
+t             66      13       0       0       0      79
+OTHER       2294     153      39       0       0    2486
+total       4890     459     119       0       0    5468
+
+TABLE Rb: row % (per-prefix count distribution)
+               1       2       3       4      5+   total
+(bare)     87.5%    9.3%    3.2%    0.0%    0.0%     818
+d          74.1%   20.0%    5.9%    0.0%    0.0%     529
+ch         99.3%    0.3%    0.3%    0.0%    0.0%     293
+ot         88.2%    9.9%    1.9%    0.0%    0.0%     212
+qok        90.0%    8.1%    1.9%    0.0%    0.0%     209
+ok         85.3%   11.5%    3.1%    0.0%    0.0%     191
+s          79.7%   16.4%    4.0%    0.0%    0.0%     177
+che       100.0%    0.0%    0.0%    0.0%    0.0%     151
+sh         99.2%    0.8%    0.0%    0.0%    0.0%     132
+qot        92.9%    6.1%    1.0%    0.0%    0.0%      99
+k          84.8%   15.2%    0.0%    0.0%    0.0%      92
+t          83.5%   16.5%    0.0%    0.0%    0.0%      79
+OTHER      92.3%    6.2%    1.6%    0.0%    0.0%    2486
+total       4890     459     119       0       0    5468
+[GT3] manual chi2 vs scipy (r-family): |delta| = 0.00e+00 PASS
+
+r-family: chi2=259.2 dof=24 p=2.48e-41  Cramer's V=0.1539
+permutation: V_obs=0.1539  null mean=0.0462 max=0.0711  p_perm=0.0000 (2000 shuffles)
+standardized residuals (|z|>3 marked *):
+               1       2       3       4      5+
+(bare)     -1.9     1.0     2.1     nan     nan 
+d         -12.1*   10.2*    6.1*    nan     nan 
+ch          5.7*   -5.1*   -2.2     nan     nan 
+ot         -0.6     0.8    -0.3     nan     nan 
+qok         0.3    -0.1    -0.3     nan     nan 
+ok         -1.9     1.6     0.9     nan     nan 
+s          -4.3*    3.9*    1.6     nan     nan 
+che         4.3*   -3.8*   -1.9     nan     nan 
+sh          3.7*   -3.2*   -1.7     nan     nan 
+qot         1.1    -0.8    -0.8     nan     nan 
+k          -1.5     2.4    -1.4     nan     nan 
+t          -1.7     2.6    -1.3     nan     nan 
+OTHER       6.3*   -5.5*   -2.8     nan     nan 
+per-prefix cap diagnostics (r-family):
+   (bare)   n=  818  max=3  P(count=3)=0.032  P(count=4)=0.0000
+   d        n=  529  max=3  P(count=3)=0.059  P(count=4)=0.0000
+   ch       n=  293  max=3  P(count=3)=0.003  P(count=4)=0.0000
+   ot       n=  212  max=3  P(count=3)=0.019  P(count=4)=0.0000
+   qok      n=  209  max=3  P(count=3)=0.019  P(count=4)=0.0000
+   ok       n=  191  max=3  P(count=3)=0.031  P(count=4)=0.0000
+   s        n=  177  max=3  P(count=3)=0.040  P(count=4)=0.0000
+   che      n=  151  max=1  P(count=3)=0.000  P(count=4)=0.0000
+   sh       n=  132  max=2  P(count=3)=0.000  P(count=4)=0.0000
+   qot      n=   99  max=3  P(count=3)=0.010  P(count=4)=0.0000
+   k        n=   92  max=2  P(count=3)=0.000  P(count=4)=0.0000
+   t        n=   79  max=2  P(count=3)=0.000  P(count=4)=0.0000
+   OTHER    n= 2486  max=3  P(count=3)=0.016  P(count=4)=0.0000
+
+n-family count marginal, Currier A (n=1759): 1:0.040  2:0.140  3:0.800  4:0.019  5:0.000
+   top prefixes A: [('d', 648), ('(bare)', 106), ('ch', 68), ('s', 64), ('ok', 51)]
+
+n-family count marginal, Currier B (n=3974): 1:0.012  2:0.361  3:0.600  4:0.027  5:0.000
+   top prefixes B: [('qok', 527), ('(bare)', 500), ('d', 445), ('ok', 312), ('ot', 207)]
+language x count (n-family): chi2=325.5 p=3.33e-69 V=0.2383
+
+mediation check - count distribution per (prefix, language), n-family:
+   d        A: n=648  [0.03/0.15/0.81/0.02]  B: n=445  [0.00/0.26/0.72/0.02]  chi2=28.5 p=2.8e-06
+   (bare)   A: n=106  [0.03/0.10/0.81/0.06]  B: n=500  [0.01/0.16/0.74/0.09]  chi2=7.0 p=7.2e-02
+   ok       A: n=51   [0.04/0.14/0.82/0.00]  B: n=312  [0.01/0.44/0.54/0.01]  chi2=19.4 p=2.3e-04
+   qok      A: n=33   [0.00/0.12/0.79/0.09]  B: n=527  [0.02/0.52/0.46/0.00]  chi2=52.0 p=3.0e-11
+   s        A: n=64   [0.02/0.11/0.81/0.06]  B: n=177  [0.01/0.36/0.61/0.02]  chi2=16.5 p=9.1e-04
+
+line-final rates: all tokens 0.137 | m-emission 0.698 | n-emission 0.114
+
+========================================================================
+PRE-REGISTERED READING:
+  n-family: V=0.1396, p_perm=0.0000 -> B or C (dependence - see caps/residuals)
+  r-family: V=0.1539, p_perm=0.0000 -> B or C (dependence - see caps/residuals)
+========================================================================

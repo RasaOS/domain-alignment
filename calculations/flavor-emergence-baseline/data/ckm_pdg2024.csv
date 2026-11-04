@@ -1,0 +1,8 @@
+# CKM standard-parametrization sines from the PDG 2024 global fit (unitarity imposed), Review of Particle Physics 2024,
+# ch. 12 "CKM Quark-Mixing Matrix", Eq. (12.28), https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf
+# (sha256 2e4dc8575ff12482a2b40c4f7ced7e4983a8d2f0748ca58d4809b088f3faf942), read from the pdftotext text layer
+# 2026-10-24 by calculator (crew flavor-fit-emergence-of-b5a3). Label: PDG-2024. delta = 1.147 +- 0.026 (not scored).
+name,value,sigma_plus,sigma_minus
+s12,0.22501,0.00068,0.00068
+s13,0.003732,0.000090,0.000085
+s23,0.04183,0.00079,0.00069

@@ -1,0 +1,61 @@
+# run capture — voynich-gallows-flow
+# date: 2026-08-09T18:43:52Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-gallows-flow/gallows_flow.py
+
+========================================================================
+voynich-gallows-flow: legs = scope, loops = flag?
+========================================================================
+[GT] anchors exact: PASS (772 paragraphs, 4117 lines, 34485 tokens)
+[GT] G2 detector (planted): loop=+2.88 p=0.003 leg=-0.06: PASS
+[GT] G2 detector (independent): loop=-0.01 p=0.844 leg=+0.02: PASS
+[GT] G4 detector (planted): diff=+0.150 p=0.003: PASS
+[GT] G4 detector (independent): diff=-0.014 p=0.349: PASS
+
+------------------------------------------------------------------------
+G1  LEG = SCOPE: position profiles (2x2 inventory first)
+   glyph  legs loops      n  P(para-L1) P(line-1st) P(word-init) P(word-mid)
+   k         2     1   9174       0.171       0.098        0.122       0.871
+   t         2     2   5161       0.241       0.157        0.181       0.808
+   p         1     2   1292       0.843       0.308        0.413       0.570
+   f         1     1    367       0.801       0.123        0.311       0.651
+   corpus base P(para-L1)=0.203   LEG-CLASS OR (1-leg vs 2-leg, para-L1 vs body) = 20.54  [bar: 3]
+
+------------------------------------------------------------------------
+G2  LOOP = FLAG: register choice, factorial decomposition
+   k: n=6630   E-share=0.631
+   t: n=3281   E-share=0.583
+   p: n=784    E-share=0.597
+   f: n=209    E-share=0.584
+   leg effect   +0.071 log-odds  p_perm=0.8422
+   loop effect  -0.072 log-odds  p_perm=0.3307
+   interaction  -0.254 log-odds  p_perm=0.4196
+   within-leg loop contrasts: 2-leg (t-k) = -0.200   1-leg (p-f) = +0.055
+   diagnostic (glyph x marker): E-share pure-G vs B+G
+     k:  G: n=5253 E=0.587   B+G: n=1377 E=0.797
+     t:  G: n=2449 E=0.527   B+G: n=832 E=0.749
+     p:  G: n=212 E=0.057   B+G: n=572 E=0.797
+     f:  G: n=56 E=0.089   B+G: n=153 E=0.765
+
+------------------------------------------------------------------------
+G3  FLAG -> HANDOFF: does the glyph steer the NEXT word?
+   glyph (4-way)  MI=0.0230 null=0.0115±0.0011  z=+10.8
+   leg factor     MI=0.0105 null=0.0040±0.0006  z=+10.4
+   loop factor    MI=0.0100 null=0.0038±0.0006  z=+9.8
+
+------------------------------------------------------------------------
+G4  FLAG AT BLOCK SCALE: does the header glyph set the body?
+   paragraphs >=3 lines with typed body: P=317  F=46  plain=127
+   body E-share diff P-header vs plain-header: -0.057 (null sd 0.034)  p_perm=0.0999
+   body E-share diff F-header vs plain-header: -0.029 (null sd 0.055)  p_perm=0.6044
+   body E-share diff P-header vs F-header: -0.028 (null sd 0.050)  p_perm=0.5894
+
+========================================================================
+PRE-REGISTERED READINGS: G1 SCOPE SPLIT if leg-class OR>=3;
+G2 FLAG if |loop|>=0.5, p<0.01, same sign both leg classes —
+GLYPH-SPECIFIC if interaction dominates; G4 BLOCK CONDITIONAL
+if p_perm<0.01.
+========================================================================

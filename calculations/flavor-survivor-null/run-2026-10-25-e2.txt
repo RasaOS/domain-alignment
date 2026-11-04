@@ -1,0 +1,12 @@
+# calculations run capture - topic: flavor-survivor-null (E2 extension, strong search; pre-registration README Addendum E2, commit 338cd70; gate enforcement fad70de)
+# 2026-10-25 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (calculator-8, item #25, R1)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 -u calculations/flavor-survivor-null/survivor_null_e2.py --n 200 --procs 9 --search strong
+# EVERY CONFIGURATION BELOW IS A MODIFICATION, NOT CANON. flavor-survivor-null E2 extension (#25).
+tau_E2 = 2.42008; grid 501 x 301; Nelder-Mead starts 64 + grid best; null seeds {'A': 20263525, 'B': 20263526} (same models as the type-I run); gate seeds {'G3': 20263529, 'G1': 20263530}
+search: strong (PSD domain t <= asinh 1, grid 501 x 301, NM from 64 lowest grid local minima + 64 random starts)
+=== GATES (E2) ===
+  GATE E0 scrambled NuFIT-bfp mass^2 matrix through the E2 scorer: chi2_4 ~ 0, D4 = 0 (NO, IO): PASS 
+  GATE E1 E2 scorer == fixforward_check.score4 (E2 output dict): chi2_4 min, D4 min, finiteness: PASS max rel dev 2.41e-14, finiteness mismatches 0, over 440 points (239 PSD)
+  GATE E2 E2 survivor (-0.1282618571, 0.3296647464): chi2_4 = 2.42008 (6 sig. printed), D4 = 0: PASS chi2_4 2.4200824, D4 0
+  GATE E4 PSD <=> y <= 1 (Sylvester) on random points of survivor + null models: PASS mismatches 0 of 2200

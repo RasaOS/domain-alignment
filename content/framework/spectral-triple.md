@@ -36,8 +36,8 @@ D₃₆₀ is load-bearing mathematics, not numerology.
 - Flavor points **n_i = {1, 2, 5}**; H_F = Span{|1⟩,|2⟩,|5⟩};
   A_F = ℂ³ acting diagonally.
 - Internal Dirac operator: **(D_F)_ij = κ^{|n_i − n_j|}** with
-  **κ ≈ 0.24** — one geometric coupling encoding all Yukawa
-  hierarchies.
+  **κ ≈ 0.24** — one geometric coupling setting the Yukawa
+  *ordering* (magnitudes are fit by the VEV terms; see the §5 note).
 
 **Product triple** (Connes product):
 
@@ -90,8 +90,15 @@ D_A = D + A + JAJ⁻¹ with A = Σaᵢ[D,bᵢ]:
   1-form; curvature F = [Φ̂,A] + A².
 - **Internal side** → the Higgs: [D_F, A_F]_ij = (a_i − a_j)(D_F)_ij —
   the exact Connes–Lott mechanism; the Higgs is the internal
-  fluctuation H = [D_F, A_F], a 3×3 off-diagonal Hermitian "alignment
-  misfit" operator.
+  fluctuation H, a 3×3 off-diagonal "alignment misfit" operator.
+  **Open author question (Q7′ / Q12) — which H is meant:** the literal
+  commutator [D_F, A_F] with real a_i is *antisymmetric*, not Hermitian.
+  (i) *Single commutator:* H = i[D_F, A_F] (real VEVs a_i), Hermitian,
+  off-diagonal; then **det H ≡ 0** (6e-18 numerically) and the cubic
+  invariant vanishes. (ii) *General fluctuation:* H = Σ_k a_k[D_F, b_k]
+  (self-adjoint), H_ij = c_ij(D_F)_ij with c Hermitian and zero diagonal;
+  then det H = 2Re(c₁₂c₂₃c₃₁)κ⁸. The canon has not chosen between them
+  (`calculations/flavor-sector-modifications/`).
 
 ## 4. Gauge group from the divisor lattice
 
@@ -174,10 +181,21 @@ Connes–Chamseddine form) expands by heat kernel into:
 - **Gauge:** −¼Σ g_j⁻² Tr(F_j²) for B_μ, W_μⁱ, G_μᵃ.
 - **Higgs:** 𝓛_H = |D_μH|² − μ²Tr(H²) − λTr(H⁴). For H a traceless 3×3
   (κ-power of each term = κ^{2|nᵢ−nⱼ|}; Δᵢⱼ = (aᵢ−aⱼ)_vev):
-  **Tr(H²) = 2[Δ₁₂²κ² + Δ₁₃²κ⁸ + Δ₂₃²κ⁶]** and
+  **Tr(H²) = 2[Δ₁₂²κ² + Δ₁₃²κ⁸ + Δ₂₃²κ⁶]** (reading (i), Δᵢⱼ = aᵢ−aⱼ; under
+  reading (ii), Tr(H²) = 2Σ|c_ij|²κ^{2d_ij} with d_ij = |nᵢ−nⱼ|) and
   **Tr(H⁴) = ½Tr(H²)²** (Cayley–Hamilton) — a pure function of Tr(H²),
   with **no independent triadic term** (corrected; see the §5 note). VEV
-  analysis → |a₁−a₂| ≪ |a₁−a₃|, |a₂−a₃|; v ≈ |a₁−a₂|·κ.
+  analysis → |a₁−a₂| ≪ |a₁−a₃|, |a₂−a₃|; v ≈ |a₁−a₂|·κ. **Reading-dependent
+  (open, Q7′ / Q12):** under (i), with Tr(H⁴) = ½Tr(H²)² and det H ≡ 0 the
+  potential depends on Tr(H²) alone, so the VEV direction is **flat** and the
+  hierarchy |a₁−a₂| ≪ … is an input, not an output of V. Under (ii) with a
+  cubic det-H term, the extremum is the **democratic** direction
+  |H₁₂| = |H₂₃| = |H₁₃| = 1/√6 (0.40824829), independent of κ. Keeping the
+  constrained symmetric reading Δᵢⱼ = aᵢ−aⱼ, the det-H extremum gives
+  |a₁−a₂| : |a₂−a₃| : |a₁−a₃| = 1 : 23.18 : 24.18 at κ = 0.24, which
+  reproduces the stated hierarchy, but the resulting masses miss both lepton
+  ratios (relative deviation 5.29) (`calculations/flavor-triple-candidates/`,
+  `calculations/flavor-sector-modifications/`).
 - **Fermion masses:** M_f = D_F + H_vev → eigenvalues
   m₃ ≈ 1+κ(1+α₁), m₂ ≈ 1−κ(1+α₁), m₁ ≈ 1−κ⁴(1+α₃)²−κ⁶(1+α₂)²
   (heavy/mid/ultra-light) — the *ordering* from κ, the *magnitudes* fit
@@ -201,7 +219,11 @@ Connes–Chamseddine form) expands by heat kernel into:
 > correction above removes a spurious triadic term — a triple product is
 > odd under H→−H and cannot sit in the even Tr(H⁴); the genuine triadic
 > invariant is **cubic**: det(H) = 2Δ₁₂Δ₁₃Δ₂₃κ⁸ = ⅓Tr(H³), a candidate
-> Tr(H³) coupling, not a Tr(H⁴) one. The §2 ten-axiom NCG pass is
+> Tr(H³) coupling, not a Tr(H⁴) one. On the single-commutator H of §3 this
+> invariant vanishes identically; it is non-zero only on the general
+> fluctuation, where its extremum is the democratic direction
+> (κ-independent) — which H is meant is an open author question (§3;
+> `calculations/flavor-sector-modifications/`). The §2 ten-axiom NCG pass is
 > **unaffected**. Provenance: `calculations/yukawa-hierarchy/` (+ its
 > `CODE-AUDIT.md`), `calculations/higgs-traces/`.
 
@@ -221,10 +243,10 @@ Connes–Chamseddine form) expands by heat kernel into:
 | Base manifold | 4D spin geometry | 1D harmonic geometry (S¹) |
 | Finite algebra | ℂ ⊕ ℍ ⊕ M₃(ℂ) | ℂ³ (abelian) — **the key structural difference** |
 | Higgs | inner fluctuation, SU(2) doublet | same mechanism; 3×3 Hermitian alignment matrix |
-| Fermion masses | free Yukawa inputs | geometric: κ^{\|nᵢ−nⱼ\|}, κ ≈ 0.24 |
+| Fermion masses | free Yukawa inputs | geometric *ordering* from κ^{\|nᵢ−nⱼ\|}, κ ≈ 0.24; magnitudes fit by the α VEV terms (§5 note) |
 | Gauge group | SU(3)×SU(2)×U(1) from the algebra | U(1)ᵏ algebraically; **U(1)_A (phase) + SU(2)_A (5-fiber) derived exactly**; **SU(3)_A aspirational, not derived** (2-3 lattice: [T₂,T₃]=0, closes to su(2)⊕sp(2) dim 13 — §4 corrected v0.20.2) |
 | Fermion content | 45/generation | 3 modes (one-generation prototype; 18 after chiral doubling) |
-| Predictivity | low (dozens of free parameters) | high (κ, nᵢ, μ, λ) |
+| Predictivity | low (dozens of free parameters) | κ, nᵢ, μ, λ **plus** the VEV terms (3 α + an overall scale; `calculations/yukawa-hierarchy/`) and the free VEV phases (§5) |
 
 **The chiral extension** closes the gap: promote A_F to the Connes
 algebra ℂ ⊕ ℍ ⊕ M₃(ℂ), double the Hilbert space to

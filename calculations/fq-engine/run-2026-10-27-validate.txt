@@ -1,0 +1,61 @@
+# calculations run capture - topic: fq-engine (validator: independent reproduction, item #14)
+# 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1
+# cmd: /opt/homebrew/bin/python3.11 calculations/fq-engine/validate_fq_engine.py
+
+
+== V1 AKKV Ex 1.3 point set by u1-scan of the Moebius form ==
+  grid h=1e-3: 415 points in [-5,5]^2 (max lift step 0.037 rad); h=5e-4: 415
+  Edwin-Lin residuals at these points: max |f| 7.3e-15, max |g| 4.8e-14
+  engine list in [-5,5]^2: 415; max match validator->engine 3.6e-15, engine->validator 3.6e-15
+[PASS] V1a count [-5,5]^2: validator 415 (h=1e-3), 415 (h=5e-4), engine 415, record 415
+[PASS] V1b same points: max match 3.6e-15 (tol 1e-8); EL residual 4.8e-14 (tol 1e-10)
+  [-100,100]^2: N = 165849; N/area = 4.14622500; 1+sqrt2+sqrt3 = 4.14626437; rel -9.50e-06
+[PASS] V1c density: rel diff -9.50e-06 (tol 1e-3, the record's A3 tolerance)
+
+== V2 KS lasso: zeros by Brent per bracket, log P by recurrence, eq 44 ==
+  1201 zeros (one per KS bracket, k = -600..600), span [-1304.473, 1304.473]; max |P(e^(i xi1 x), e^(i xi2 x))| = 1.2e-12
+  engine phase roots, same k range: max |diff| = 4.5e-13
+[PASS] V2a zeros: max |P|/(1+|x|) on line 1.0e-15 (tol 1e-14); vs engine 4.5e-13 (tol 1e-9)
+  N([-1000,1000]) = 921; rho*2X = 920.0339
+  recurrence vs eq 42 closed form, n1, n2 <= 8: max |diff| = 0.0e+00; odd z2 powers max 0.0e+00
+    c(1,0) = -1/3 = -0.333333333333333
+    c(0,2) = 1/3 = +0.333333333333333
+    c(1,2) = -8/9 = -0.888888888888889
+    c(2,2) = -8/27 = -0.296296296296296
+[PASS] V2b coefficients: recurrence = eq 42 exactly (rational), n1, n2 <= 8; odd z2 powers vanish
+  sech(t)     : LHS +3.751240444988491+0.0e+00i  RHS +3.751240444988490  rel 3.6e-16  (truncation n1<=60,m<=40 vs <=70,50: 0.0e+00)
+  sech(t-0.4) : LHS +3.563823502263770+0.0e+00i  RHS +3.563823502263769  rel 1.2e-16  (truncation n1<=60,m<=40 vs <=70,50: 0.0e+00)
+  gauss s=1.3 : LHS +3.529392938927808+0.0e+00i  RHS +3.529392938927808  rel 0.0e+00  (truncation n1<=60,m<=40 vs <=70,50: 0.0e+00)
+[PASS] V2c eq 44: max rel err 3.6e-16 (tol 1e-12)
+
+== V4 Poisson control: independent realisations, exact block integral of E^2 ==
+  R:             [8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0]
+  rms E:         [10.677, 21.248, 40.972, 83.573, 171.324, 353.987, 695.309]
+  sqrt(7pi/12)R: [10.83, 21.66, 43.319, 86.639, 173.278, 346.556, 693.112]
+  ratio:         [0.9858, 0.981, 0.9458, 0.9646, 0.9887, 1.0214, 1.0032]
+  bootstrap sd of ratio: [0.0294, 0.0286, 0.0272, 0.0274, 0.0309, 0.0344, 0.0328]
+  local slopes:  [0.9929, 0.9473, 1.0284, 1.0356, 1.047, 0.974]
+[PASS] V4 Poisson: max |rms/pred - 1| 0.054 (tol 0.1), max z 1.99 (tol 3), slopes R>=64 [1.0356, 1.047, 0.974] (1 +- 0.1)
+
+== V3 AKKV 2-D summation: V1 points, m^ by Gauss-Kronrod on t in R ==
+  m^_j(0) = [1.0, 1.0, 1.0]; max |m^_j(k)| over 432 k with var >= 2, |k_i| <= 6: 1.9e-16 (quad err est 2.9e-12)
+[PASS] V3a Lemma 7.2: var>=2 max 1.9e-16; |m^_j(0) - 1| 2.2e-16
+  ex1.3    s=1.0 x1=[0.3, -0.7]: LHS 3.986414143052 (1344 pts in box); RHS 3.986414143052+0.0e+00i (243 k); K=35 vs 50 diff 0.0e+00; quad err 2.0e-12; rel 8.9e-16
+  ex1.3    s=1.5 x1=[0.0, 0.0]: LHS 4.148530805927 (3023 pts in box); RHS 4.148530805927+0.0e+00i (81 k); K=35 vs 50 diff 0.0e+00; quad err 1.0e-12; rel 1.1e-15
+  EL-ex1   s=1.0 x1=[0.3, -0.7]: LHS 0.161827448681 (57 pts in box); RHS 0.161827448681-1.2e-17i (23129 k); K=35 vs 50 diff 0.0e+00; quad err 2.6e-11; rel 1.9e-16
+  EL-ex1   s=1.5 x1=[0.0, 0.0]: LHS 0.463368734653 (124 pts in box); RHS 0.463368734653+2.8e-17i (7085 k); K=35 vs 50 diff 0.0e+00; quad err 1.3e-11; rel 6.0e-17
+  generic  s=1.0 x1=[0.3, -0.7]: LHS 3.965949980415 (1336 pts in box); RHS 3.965949980415+6.9e-18i (241 k); K=35 vs 50 diff 0.0e+00; quad err 2.0e-12; rel 5.6e-16
+  generic  s=1.5 x1=[0.0, 0.0]: LHS 4.126993476078 (3006 pts in box); RHS 4.126993476078+0.0e+00i (79 k); K=35 vs 50 diff 0.0e+00; quad err 1.3e-12; rel 0.0e+00
+[PASS] V3b AKKV summation: max rel err 1.1e-15 (tol 1e-10)
+
+== summary ==
+  PASS  V1a count [-5,5]^2
+  PASS  V1b same points
+  PASS  V1c density
+  PASS  V2a zeros
+  PASS  V2b coefficients
+  PASS  V2c eq 44
+  PASS  V4 Poisson
+  PASS  V3a Lemma 7.2
+  PASS  V3b AKKV summation

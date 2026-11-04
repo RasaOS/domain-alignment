@@ -1,0 +1,57 @@
+# run capture — voynich-semantic-candidates
+# date: 2026-08-07T05:53:15Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-semantic-candidates/semantic_candidates.py
+
+========================================================================
+voynich-semantic-candidates: SC1 labels | SC2 rings | SC3 doses | SC4 names
+========================================================================
+[GT] parser/feature spot-checks + spearman identity + anchors: PASS
+tokens: text 34485 | labels 1024 | ring-loci 213 (2334 words)
+
+------------------------------------------------------------------------
+SC1  LABELS vs TEXT (designator candidate; q = link test)
+                  text    labels
+           q     0.155     0.011
+    gal_init     0.103     0.038
+           E     0.362     0.242
+           I     0.177     0.109
+        none     0.446     0.644
+         len     5.055     5.146
+q-rate: text 0.155 vs labels 0.011  (binomial z=-12.8 vs text rate)
+
+------------------------------------------------------------------------
+SC2  ZODIAC/ASTRO RING POSITION (degree / base-60 candidate)
+rings analysed (Z/A/C, >=8 words): 70
+position-value Spearman rho: mean -0.057  (combined z=-2.1 vs 0)
+around-ring lag-1 autocorr: obs -0.031  shuffled -0.066
+I-count distribution — text: 1:0.02  2:0.34  3:0.61  4:0.02
+I-count distribution — rings: 1:0.06  2:0.29  3:0.63  4:0.01 (n=248)
+
+------------------------------------------------------------------------
+SC3  I-COUNT x SECTION, conditioned on language (quantity candidate)
+   language A: sections ['T', 'H', 'P']  chi2=42.9 dof=6 p=1.2e-07  V=0.107
+      T: 1:0.04  2:0.37  3:0.59  4:0.01  (n=164)
+      H: 1:0.01  2:0.19  3:0.78  4:0.02  (n=1347)
+      P: 1:0.03  2:0.21  3:0.73  4:0.03  (n=363)
+   language B: sections ['H', 'B', 'C', 'S']  chi2=134.6 dof=9 p=1.3e-24  V=0.105
+      H: 1:0.02  2:0.29  3:0.68  4:0.01  (n=549)
+      B: 1:0.02  2:0.53  3:0.43  4:0.03  (n=958)
+      C: 1:0.02  2:0.25  3:0.67  4:0.05  (n=301)
+      S: 1:0.03  2:0.41  3:0.54  4:0.02  (n=2271)
+
+------------------------------------------------------------------------
+SC4  TYPE-TOKEN RATIO (name candidate)
+[GT] TTR subsampler on synthetic 50-type corpus: 0.050 (expect 0.050) PASS
+TTR at n=1024: labels 0.730±0.000  text 0.572±0.013  ratio 1.28
+labels occurring only once: 634/748 types; top repeated labels: [('o', 13), ('y', 12), ('s', 11), ('otal', 10), ('ar', 9)]
+
+========================================================================
+PRE-REGISTERED READINGS: SC1 q-starved labels -> q=link;
+SC2 positional structure -> degree candidate; SC3 section-
+dependent counts beyond dialect -> quantity-ish; SC4 high TTR ->
+name-like labels.
+========================================================================

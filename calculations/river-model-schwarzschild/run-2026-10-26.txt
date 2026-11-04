@@ -1,0 +1,60 @@
+# calculations run capture - topic: river-model-schwarzschild
+# 2026-10-27T04:35:14Z | corpus: v0.27.1 | crew/crystal-spacetime-elastic-substr-0b38 @ a5fb1b3
+# python 3.11.10 / numpy 1.26.4 / scipy 1.10.1 / sympy 1.12
+# cmd: python3.11 river_model.py  (from calculations/river-model-schwarzschild/)
+
+PG metric ds^2 = -c^2 dt^2 + (dr - v dt)^2 + r^2 dOmega^2, v = -sqrt(2GM/r)
+g_PG = [[2*G*M/r - c**2, sqrt(2)*sqrt(G)*sqrt(M)/sqrt(r), 0, 0], [sqrt(2)*sqrt(G)*sqrt(M)/sqrt(r), 1, 0, 0], [0, 0, r**2, 0], [0, 0, 0, r**2*sin(theta)**2]]
+
+== G1: PG = Schwarzschild ==
+[PASS] G1a Schwarzschild pulled back by T = t + int v/(c^2-v^2) dr equals g_PG  residual=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+[PASS] G1b closed-form shift F(r) has F' = v/(c^2-v^2) (r > r_s branch)  residual=0
+[PASS] G1c Ricci(g_PG) = 0 (vacuum)  Ric=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+[PASS] G1d Kretschmann(g_PG) = 48 G^2 M^2 / (c^4 r^6)  K=48*G**2*M**2/(c**4*r**6)
+
+== G2: acoustic (Unruh-Visser) form ==
+[PASS] G2a g_PG in Cartesian = acoustic metric with c_s = c, rho/c_s = 1  residual=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+   continuity with rho = const: div(rho v) / rho = -3*sqrt(2)*sqrt(G)*sqrt(M)/(2*r**(3/2))
+[INFO] G2b question: constant-rho PG flow satisfies continuity? False
+   continuity solution rho(r) = C1/r**(3/2)
+[PASS] G2c continuity requires rho proportional to r^(-3/2)  rho*r^(3/2)=C1
+   Ricci scalar of (r^-3/2) g_PG = 9*(6*G*M + c**2*r)/(8*c**2*r**(3/2))
+[INFO] G2d question: acoustic metric with continuity-consistent rho is Ricci-flat? False
+
+== G3: horizon ==
+   g_tt = -(c^2 - v^2) = 0 at r = [2*G*M/c**2] ; |v| = c at r = [2*G*M/c**2]
+[PASS] G3 g_tt = 0 exactly at r = 2GM/c^2, where |v| = c
+
+== G4: river acceleration and free fall ==
+[PASS] G4a Dv/Dt = d_t v + v d_r v = -GM/r^2 exactly  Dv/Dt=-G*M/r**2
+[PASS] G4b river worldline u = (1, v, 0, 0) has g(u,u) = -c^2 (t is proper time)  g(u,u)=-c**2
+[PASS] G4c river worldline is a geodesic of g_PG  residual=[0, 0, 0, 0]
+   free fall r0=10.0 (GM=c=1): closed(0) 14.907119849998596  quad(0) 14.907119849998594
+   to r_f=0.01: closed 14.906648445477805  solve_ivp 14.906648445477575
+[PASS] G4d free-fall time matches (2/3) r0^(3/2)/sqrt(2GM)  rel err quad=1.19e-16 ivp=1.54e-14
+
+== G5: radial light cones ==
+[PASS] G5a radial null speeds dr/dt = v +/- c  roots=[-sqrt(2)*sqrt(G)*sqrt(M)/sqrt(r) - c, -sqrt(2)*sqrt(G)*sqrt(M)/sqrt(r) + c]
+   r/r_s   dr/dt_out/c   dr/dt_in/c   (GM = c = 1, r_s = 2)
+    0.25   -1.000000000000   -3.000000000000
+    0.50   -0.414213562373   -2.414213562373
+    1.00   -0.000000000000   -2.000000000000
+    2.00   +0.292893218813   -1.707106781187
+    4.00   +0.500000000000   -1.500000000000
+[PASS] G5b outgoing speed > 0 outside, = 0 at, < 0 inside r_s
+   ingoing ray from r = 2 r_s to r = r_s(1+eps), GM = c = 1:
+   eps=1e-02  T_Schw closed=11.190340371976 quad=11.190340371976 (rel 1.1e-15)   t_PG=1.086038917818
+   eps=1e-04  T_Schw closed=20.420480743953 quad=20.420480743954 (rel 7.3e-14)   t_PG=1.095951375096
+   eps=1e-06  T_Schw closed=29.631019116093 quad=29.631019116258 (rel 5.5e-12)   t_PG=1.096050376346
+   PG coordinate time for ingoing light 2 r_s -> r_s/2: quad 1.557867236374  sympy 1.557867236374
+[PASS] G5c Schwarzschild T matches closed log form; PG crossing of r_s finite and matches exact integral
+
+== G6: flat FRW as Hubble flow ==
+[PASS] G6a flat FRW in proper radius R = a r_c equals -c^2dt^2 + (dR - H R dt)^2 + R^2 dOmega^2  residual=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+[PASS] G6b river acceleration D(HR)/Dt = (a''/a) R  Dv/Dt=R*Derivative(a(t), (t, 2))/a(t)
+[PASS] G6c g_tt = 0 where |v| = c, i.e. R = c/H (Hubble sphere)
+   G^t_t = -3*H(t)**2/c**2    G^R_R = -(3*H(t)**2 + 2*Derivative(H(t), t))/c**2
+[PASS] G6d Friedmann: G^t_t = -3H^2/c^2, G^R_R = -(2H' + 3H^2)/c^2 in river coordinates
+[PASS] G6e constant H (de Sitter): R_mn = Lambda g_mn, Lambda = 3H^2/c^2  residual=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+
+SUMMARY: all gates pass

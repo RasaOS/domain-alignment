@@ -1,0 +1,177 @@
+# calculations run capture - topic: tau-law-quadrature
+# date: 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | mpmath 1.4.1
+# cmd: python3 calculations/tau-law-quadrature/quadrature.py 400 --families calculations/axiom-a4-emergent-n/families-2026-10-27e.json   (python3 = crew venv)
+
+# mpmath 1.4.1 | precisions 60 / 120 digits | even N in 18..400
+
+GATES
+  [PASS] G1 T_d(cos t) == cos(d t), d <= 8: max err 1.45e-120
+  [PASS] G1 Poisson moments int cos(d t) P_kappa = kappa^d (kappa 0.3, 0.8): max err 1.79e-43
+  [PASS] G3 tau <= 5 certificate: min over even N in 18..78 and kappa in (0.05, 0.5, 0.95) of int q P_kappa = 0.033375 (> 0)
+  [PASS] G2 recast == run 6 at N = 24, 36, 48: N=24 recast False run6 False, N=36 recast True run6 True, N=48 recast True run6 True
+
+ALL GATES: PASS
+decisions that differ between 60 and 120 digits (undecided): []
+
+PER-N FACTS (120 digits)
+N= 18 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.748221917417]; max residual of the others there [0.2269]; Res(Q1,Q2) 5.432718e-06
+N= 20 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 5.510856e-03
+N= 24 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 5.948979e-07
+N= 28 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.27833629591]; max residual of the others there [0.3695]; Res(Q1,Q2) -4.711123e-10
+N= 30 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.995110283486]; max residual of the others there [0.005422]; Res(Q1,Q2) -5.019811e-11
+N= 32 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.909796102788]; max residual of the others there [0.06218]; Res(Q1,Q2) 1.399116e-10
+N= 36 tau= 9 rank= 9 feasible=True | c0 = -9.425338e+03; roots of Q in (0,1) [0.999802913866]; Q(1) = +1.000
+N= 40 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 4.215042e-16
+N= 42 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.904243e-14
+N= 44 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.995045416073]; max residual of the others there [0.004423]; Res(Q1,Q2) 1.712537e-09
+N= 48 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N= 50 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.469952550622, 0.957701842691]; max residual of the others there [0.456, 0.0283]; Res(Q1,Q2) -8.225636e-13
+N= 52 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.059090125438, 0.995042045794]; max residual of the others there [0.8915, 0.004231]; Res(Q1,Q2) 7.680237e-11
+N= 54 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -2.770859e-17
+N= 56 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 5.713133e-20
+N= 60 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N= 64 tau= 7 rank= 7 feasible=False | roots of Q1 in (0,1) [0.07283138895]; max residual of the others there [0.529]; Res(Q1,Q2) -4.078620e-15
+N= 66 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -4.243393e-19
+N= 68 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999331979221]; max residual of the others there [0.0006013]; Res(Q1,Q2) 7.427076e-14
+N= 70 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -3.879660e-24
+N= 72 tau=12 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N= 76 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999729373027]; max residual of the others there [0.0002173]; Res(Q1,Q2) -6.551064e-15
+N= 78 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.155694e-20
+N= 80 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N= 84 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N= 88 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 2.007263e-24
+N= 90 tau=12 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N= 92 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999934174439]; max residual of the others there [4.411e-05]; Res(Q1,Q2) -4.822580e-15
+N= 96 tau=12 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N= 98 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -5.684555e-15
+N=100 tau= 9 rank= 9 feasible=True | c0 = -3.058745e+08; roots of Q in (0,1) [0.999999994354]; Q(1) = +1.000
+N=102 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.999999878815]; max residual of the others there [1.53e-07]; Res(Q1,Q2) -1.074035e-23
+N=104 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 7.188055e-26
+N=108 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=110 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -4.792277e-28
+N=112 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=114 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.999999993742]; max residual of the others there [9.946e-08]; Res(Q1,Q2) -5.786465e-24
+N=116 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.076177494998, 0.999971397966]; max residual of the others there [0.9358, 2.808e-05]; Res(Q1,Q2) 2.457199e-15
+N=120 tau=16 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=124 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999987056385]; max residual of the others there [1.047e-05]; Res(Q1,Q2) 4.387000e-15
+N=126 tau=12 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=128 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.999999990943]; max residual of the others there [2.407e-08]; Res(Q1,Q2) 1.176754e-27
+N=130 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.58643897641]; max residual of the others there [0.2822]; Res(Q1,Q2) -7.219828e-29
+N=132 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=136 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 1.692163e-27
+N=138 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.999999962968]; max residual of the others there [8.194e-09]; Res(Q1,Q2) -1.627216e-26
+N=140 tau=12 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=144 tau=15 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=148 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.317756376319, 0.999996634045]; max residual of the others there [0.921, 2.596e-06]; Res(Q1,Q2) 5.785019e-20
+N=150 tau=12 rank=10 feasible=True | sign changes 7 (>= 9: False); kappa set all
+N=152 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 2.591288e-28
+N=154 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.291774e-31
+N=156 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=160 tau=12 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=162 tau=10 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=164 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.413404948006, 0.999998015711]; max residual of the others there [0.8762, 1.512e-06]; Res(Q1,Q2) 1.764011e-20
+N=168 tau=16 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=170 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -2.323654e-31
+N=172 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999999512541]; max residual of the others there [1.683e-06]; Res(Q1,Q2) 7.948823e-22
+N=174 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.407892e-26
+N=176 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=180 tau=18 rank=10 feasible=True | sign changes 12 (>= 9: True); kappa set all
+N=182 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.214910e-33
+N=184 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.999999999376]; max residual of the others there [1.298e-09]; Res(Q1,Q2) 2.416292e-30
+N=186 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -4.998401e-27
+N=188 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999999773125]; max residual of the others there [1.098e-06]; Res(Q1,Q2) 2.785147e-22
+N=190 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -4.300586e-32
+N=192 tau=14 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=196 tau= 9 rank= 9 feasible=True | c0 = -1.676451e+11; roots of Q in (0,1) [0.99999999999]; Q(1) = +1.000
+N=198 tau=12 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=200 tau=12 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=204 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=208 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=210 tau=16 rank=10 feasible=True | sign changes 11 (>= 9: True); kappa set all
+N=212 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999999943561]; max residual of the others there [6.023e-07]; Res(Q1,Q2) 5.484280e-24
+N=216 tau=16 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=220 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=222 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.940100e-28
+N=224 tau=12 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=228 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=230 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.438778109341]; max residual of the others there [0.4155]; Res(Q1,Q2) -4.184063e-33
+N=232 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 4.095545e-31
+N=234 tau=12 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=236 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 4.643256e-26
+N=238 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.999999999964]; max residual of the others there [8.566e-11]; Res(Q1,Q2) -1.090821e-35
+N=240 tau=20 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=242 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.999999673821]; max residual of the others there [4.874e-07]; Res(Q1,Q2) -9.352704e-21
+N=244 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 7.410808e-25
+N=246 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -2.624450e-29
+N=248 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 1.345717e-31
+N=250 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.433541444526]; max residual of the others there [0.4206]; Res(Q1,Q2) -1.053190e-33
+N=252 tau=18 rank=10 feasible=True | sign changes 10 (>= 9: True); kappa set all
+N=256 tau= 9 rank= 9 feasible=True | c0 = -1.955222e+12; roots of Q in (0,1) [0.999999999999]; Q(1) = +1.000
+N=258 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.065934e-29
+N=260 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=264 tau=16 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=266 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.158601e-35
+N=268 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 9.770699e-24
+N=270 tau=16 rank=10 feasible=True | sign changes 13 (>= 9: True); kappa set all
+N=272 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=276 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=280 tau=16 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=282 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -2.058849e-30
+N=284 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 1.660293e-23
+N=286 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.815841e-37
+N=288 tau=18 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=290 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.232036527501]; max residual of the others there [0.6067]; Res(Q1,Q2) -6.732170e-35
+N=292 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 1.884338e-23
+N=294 tau=12 rank=10 feasible=True | sign changes 11 (>= 9: True); kappa set all
+N=296 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 3.634591e-33
+N=300 tau=18 rank=10 feasible=True | sign changes 12 (>= 9: True); kappa set all
+N=304 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=306 tau=12 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=308 tau=12 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=310 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.145152385335]; max residual of the others there [0.6862]; Res(Q1,Q2) -1.872141e-35
+N=312 tau=16 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=316 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 2.029644e-23
+N=318 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.527293426563, 0.999999999572]; max residual of the others there [0.4462, 3e-10]; Res(Q1,Q2) -2.387454e-31
+N=320 tau=14 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=322 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -4.344104e-37
+N=324 tau=15 rank=10 feasible=True | sign changes 10 (>= 9: True); kappa set all
+N=328 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 1.236418e-33
+N=330 tau=16 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=332 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.758142999166, 0.999999831173]; max residual of the others there [0.4465, 2.606e-07]; Res(Q1,Q2) 1.827287e-23
+N=336 tau=20 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=338 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 6.963151e-24
+N=340 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=342 tau=12 rank=10 feasible=True | sign changes 11 (>= 9: True); kappa set all
+N=344 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 6.461767e-34
+N=348 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=350 tau=12 rank=10 feasible=True | sign changes 7 (>= 9: False); kappa set all
+N=352 tau=12 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=354 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.412032683735, 0.999999999893]; max residual of the others there [0.5726, 7.023e-11]; Res(Q1,Q2) -3.677067e-32
+N=356 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.602376346826, 0.999999955638]; max residual of the others there [0.6804, 5.203e-08]; Res(Q1,Q2) 1.375287e-23
+N=360 tau=24 rank=10 feasible=True | sign changes 12 (>= 9: True); kappa set all
+N=364 tau=12 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=366 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) [0.387881409771, 0.999999999926]; max residual of the others there [0.5991, 4.806e-11]; Res(Q1,Q2) -2.073466e-32
+N=368 tau=10 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=370 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -6.571837e-37
+N=372 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=374 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) -1.027131e-39
+N=376 tau= 8 rank= 8 feasible=False | roots of Q1 in (0,1) []; max residual of the others there []; Res(Q1,Q2) 2.268997e-34
+N=378 tau=16 rank=10 feasible=True | sign changes 11 (>= 9: True); kappa set all
+N=380 tau=12 rank=10 feasible=True | sign changes 8 (>= 9: False); kappa set all
+N=384 tau=16 rank=10 feasible=True | sign changes 4 (>= 9: False); kappa set all
+N=388 tau= 6 rank= 6 feasible=False | roots of Q1 in (0,1) [0.481951425768, 0.999999982769]; max residual of the others there [0.8055, 1.474e-08]; Res(Q1,Q2) 7.526021e-24
+N=390 tau=16 rank=10 feasible=True | sign changes 9 (>= 9: True); kappa set all
+N=392 tau=12 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+N=396 tau=18 rank=10 feasible=True | sign changes 10 (>= 9: True); kappa set all
+N=400 tau=15 rank=10 feasible=True | sign changes 6 (>= 9: False); kappa set all
+
+SUMMARY
+  feasible (recast, nonvanishing tested) == {tau(N) >= 9}: True; feasible but tau < 9: []; tau >= 9 but infeasible: []
+  recast == run 6 family on even N in 18..400: True; only recast []; only run 6 []
+  tau=6: 29 N; common root in (0,1) at []; rank values [6]; min |Res(Q1,Q2)| (normalised) 4.643e-26
+  tau=7: 1 N; common root in (0,1) at []; rank values [7]; min |Res(Q1,Q2)| (normalised) 4.079e-15
+  tau=8: 49 N; common root in (0,1) at []; rank values [8]; min |Res(Q1,Q2)| (normalised) 1.027e-39
+  tau=9: 4 N [36, 100, 196, 256]; c0 < 0 at 4; c0 values [-9425.3, -305870000.0, -167650000000.0, -1955200000000.0]; roots of Q in (0,1) per N [1, 1, 1, 1]
+  tau>=10: 67 N; >= 9 sign changes at 19; fewer: [(48, 4), (60, 8), (72, 6), (80, 4), (84, 8), (96, 4), (108, 8), (112, 4), (120, 8), (132, 8), (140, 6), (144, 6), (150, 7), (156, 8), (160, 4), (168, 8), (176, 4), (192, 4), (200, 6), (204, 8), (208, 4), (216, 8), (220, 8), (224, 4), (228, 8), (240, 8), (260, 8), (264, 8), (272, 4), (276, 8), (280, 6), (288, 6), (304, 4), (308, 6), (312, 8), (320, 4), (336, 8), (340, 8), (348, 8), (350, 7), (352, 4), (364, 6), (368, 4), (372, 8), (380, 8), (384, 4), (392, 6), (400, 6)]; rank 10 (all kappa) at 67; not rank 10: []
+  tau<=5: 42 N, feasible at []

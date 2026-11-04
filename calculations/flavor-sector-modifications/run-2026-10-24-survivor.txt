@@ -1,0 +1,58 @@
+# calculations run capture - topic: flavor-sector-modifications (survivor P4c-e1-T1, #24)
+# 2026-10-24 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (calculator-6, item #24, R1)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 -u calculations/flavor-sector-modifications/survivor_island.py
+# pre-registration: calculations/flavor-sector-modifications/SURVIVOR.md (commit 6405964)
+# MODIFICATION, NOT CANON: survivor P4c-e1-T1 (M5xC7, pin |5>, U_e = 1, type-I reading). #24.
+cosmology bounds (data, not canon):
+  DESI DR2 arXiv:2503.14744 LCDM (DESI DR2 BAO + DR1 full shape + CMB), 95%: Sigma m_nu < 0.0642 eV
+  DESI DR2 arXiv:2503.14744 w0waCDM (DESI DR2 BAO + DR1 full shape + CMB), 95%: Sigma m_nu < 0.163 eV
+  Planck 2018 arXiv:1807.06209 LCDM (Planck + BAO), 95%: Sigma m_nu < 0.12 eV
+  NuFIT 6.0 IC24 NO delta (bfp, +1s, -1s, 3s lo, 3s hi) = (212.0, 26.0, -41.0, 124.0, 364.0)  [Table 1 ranges, NOT the profile]
+  NuFIT 6.0 IC24 IO delta (bfp, +1s, -1s, 3s lo, 3s hi) = (274.0, 22.0, -25.0, 201.0, 335.0)  [Table 1 ranges, NOT the profile]
+=== GATES ===
+  GATE S1 captured survivor reproduced: PASS chi2_4 2.04288, angles [33.9394  8.5977 42.2533], R 0.0300392, rows (2, 0, 1) cols (1, 2, 0) vs IC24 NO
+  GATE S2 m_bb, m_beta, scale on hand-built NO case: PASS m_bb 1.491929e-03 vs 1.491929e-03; m_beta 8.843009e-03 vs 8.843009e-03; s 1.0
+  GATE S3 area estimator on a known ellipse (chi2 <= 4): PASS grid area 0.0855014 vs 4pi/sqrt(det A) 0.0855033 (4 doublings)
+  GATE S4 delta reader: real PDG U at delta 0 and pi: PASS delta 0, 180
+  GATE S5 m_bb = s|sum U_ei^2 lambda_i| = s|(m_nu)_ee| (U_e = 1): PASS 9.284347541162e-03 vs 9.284347541162e-03
+
+=== BEST POINT (kappa = 0.24) ===
+refined best (r, t) = (2.721747463, 1.940896701); 1/M = y = 3.4107093, M = 0.29319415; chi2_4 2.04288 (dof 2, exact log10 p_loc -0.443606); D4 at this labelling 0; rows (2, 0, 1) cols (1, 2, 0) vs IC24 NO; angles [33.9394  8.5977 42.2533]; R 0.0300392
+  predictions: masses [0.009622 0.012964 0.051045] eV (signs [ 1  1 -1]); Sigma m 0.073630 eV; m_beta 0.013105 eV; m_bb 0.009284 eV (= s|m_ee| 0.009284); dm21 7.54885e-05 eV^2; theta23 42.2533 deg; delta 0.00 deg; ordering IC24 NO
+  delta 0.00 vs NuFIT 6.0 IC24 NO Table 1: inside 1sigma False, inside 3sigma True, asymmetric-Gaussian pull 5.692 (NOT the Dchi2 profile)
+  theta23 octant: lower (42.2533 deg); NuFIT IC24 NO bfp 43.3 (lower)
+  Sigma m 0.073630 eV vs DESI DR2 LCDM < 0.0642 eV: EXCLUDED
+  Sigma m 0.073630 eV vs DESI DR2 w0waCDM < 0.163 eV: allowed
+  Sigma m 0.073630 eV vs Planck 2018 LCDM < 0.12 eV: allowed
+  |dlnO/dlnp| rows p = (r, y), cols O = (t12, t13, t23, R):
+[[79.8389 34.4975  0.8353 30.0394]
+ [46.2244 45.4281  0.6053 36.777 ]]
+  Delta_BG = 79.8389
+
+=== ISLAND MAP (kappa = 0.24) ===
+grid 401x401, half-widths [0.05 0.05], doublings 0, region touches edge False; threshold chi2_4 <= 6.04288
+  A (chi2_4 <= min + 4): cells 41, components 1, area (r,t) 2.5625e-06, area (r,1/M) 9.10785e-06, r in [2.72, 2.7235], t in [1.9404, 1.9414] (1/M in [3.40893, 3.41249]); area fraction of #21 domain 1.6857e-08
+    over A (chi2_4 <= min + 4): Sigma m [0.073298, 0.073971] eV; m_beta [0.013046, 0.013171]; m_bb [0.009055, 0.009519]; theta23 [42.2168, 42.2889]; delta values [np.float64(0.0)]; orderings ['IC24 NO']
+    vs DESI DR2 LCDM < 0.0642: fraction of A (chi2_4 <= min + 4) cells allowed 0
+    vs DESI DR2 w0waCDM < 0.163: fraction of A (chi2_4 <= min + 4) cells allowed 1
+    vs Planck 2018 LCDM < 0.12: fraction of A (chi2_4 <= min + 4) cells allowed 1
+  B (D4 = 0): cells 144, components 1, area (r,t) 9e-06, area (r,1/M) 3.19895e-05, r in [2.7185, 2.72575], t in [1.93965, 1.9424] (1/M in [3.40627, 3.41604]); area fraction of #21 domain 5.9203e-08
+    over B (D4 = 0): Sigma m [0.072880, 0.074435] eV; m_beta [0.013003, 0.013257]; m_bb [0.008908, 0.009793]; theta23 [42.1897, 42.3359]; delta values [np.float64(0.0)]; orderings ['IC24 NO']
+    vs DESI DR2 LCDM < 0.0642: fraction of B (D4 = 0) cells allowed 0
+    vs DESI DR2 w0waCDM < 0.163: fraction of B (D4 = 0) cells allowed 1
+    vs Planck 2018 LCDM < 0.12: fraction of B (D4 = 0) cells allowed 1
+
+=== KAPPA STABILITY ===
+kappa_def = sqrt(mmu/mtau) at M_Z = 0.24263817, sigma_kappa = 3.373e-05 (sigma_rel(mmu/mtau) 2.781e-04); survivor found at kappa = 0.24 ((0.24 - kappa_def)/sigma_kappa = -78.2)
+  kappa 0.24 = 0.24000000: fixed best point chi2_4 2.04298 D4 0; re-optimised chi2_4 2.04298 at (2.7217475, 1.9408967) [IC24 NO], angles [33.939  8.598 42.253] R 0.030039; min D4 0 at (2.7217475, 1.9408967)
+  kappa kappa_def - sigma = 0.24260444: fixed best point chi2_4 24.2092 D4 1.24; re-optimised chi2_4 2.32526 at (2.7251753, 1.942438) [IC24 NO], angles [34.01   8.608 42.232] R 0.030109; min D4 0 at (2.7251753, 1.942438)
+  kappa kappa_def = 0.24263817: fixed best point chi2_4 24.8042 D4 1.294; re-optimised chi2_4 2.32919 at (2.7252197, 1.942458) [IC24 NO], angles [34.011  8.608 42.231] R 0.03011; min D4 0 at (2.7252197, 1.942458)
+  kappa kappa_def + sigma = 0.24267190: fixed best point chi2_4 25.4078 D4 1.348; re-optimised chi2_4 2.33316 at (2.7252641, 1.942478) [IC24 NO], angles [34.012  8.608 42.231] R 0.030111; min D4 0 at (2.7252641, 1.942478)
+  kappa 0.24-0.010 (sensitivity) = 0.23000000: fixed best point chi2_4 243.94 D4 8.708; re-optimised chi2_4 1.45435 at (2.7085727, 1.9350055) [IC24 NO], angles [33.661  8.557 42.337] R 0.029755; min D4 0 at (2.7085727, 1.9350055)
+  kappa 0.24-0.005 (sensitivity) = 0.23500000: fixed best point chi2_4 68.606 D4 3.291; re-optimised chi2_4 1.6457 at (2.7151613, 1.9379456) [IC24 NO], angles [33.801  8.578 42.295] R 0.029901; min D4 0 at (2.7151613, 1.9379456)
+  kappa 0.24-0.001 (sensitivity) = 0.23900000: fixed best point chi2_4 4.88597 D4 0; re-optimised chi2_4 1.9479 at (2.7204308, 1.9403057) [IC24 NO], angles [33.912  8.594 42.262] R 0.030012; min D4 0 at (2.7204308, 1.9403057)
+  kappa 0.24+0.001 (sensitivity) = 0.24100000: fixed best point chi2_4 5.23479 D4 0; re-optimised chi2_4 2.14543 at (2.7230639, 1.9414882) [IC24 NO], angles [33.967  8.602 42.245] R 0.030066; min D4 0 at (2.7230639, 1.9414882)
+  kappa 0.24+0.005 (sensitivity) = 0.24500000: fixed best point chi2_4 88.6926 D4 5.209; re-optimised chi2_4 2.62762 at (2.7283259, 1.9438581) [IC24 NO], angles [34.075  8.617 42.212] R 0.030172; min D4 0 at (2.7283259, 1.9438581)
+  kappa 0.24+0.010 (sensitivity) = 0.25000000: fixed best point chi2_4 400.187 D4 14.65; re-optimised chi2_4 3.38305 at (2.7348923, 1.9468288) [IC24 NO], angles [34.207  8.636 42.171] R 0.030298; min D4 0 at (2.7348923, 1.9468288)
+$PY -u calculations/flavor-sector-modifications/survivor_island.py  657.94s user 2.96s system 71% cpu 15:23.48 total

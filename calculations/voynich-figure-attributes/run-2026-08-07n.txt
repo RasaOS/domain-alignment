@@ -1,0 +1,17 @@
+# run capture — voynich-figure-attributes (stage 1: pipeline self-test)
+# date: 2026-08-07T06:55:39Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | pillow 12.3.0
+12.3.0
+# data: ../voynich-ring-geometry/coords/ + ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz
+# command: python3 make_cropsheets.py --selftest
+
+/home/user/domain-alignment/calculations/voynich-figure-attributes/make_cropsheets.py:181: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  if min(centre.getdata()) < 100:
+[GT] selftest f72v1: 29 crops, blob found at crop centre in 29/29  PASS
+
+# image-access feasibility (this session):
+#   voynich.nu / Beinecke / Wikimedia / archive.org: blocked by egress policy (CONNECT 403)
+#   GitHub mirrors: none found (ls-remote + search sweep); HF MCP: text-only, no binary transfer
+#   -> scans must be supplied user-side into scans/

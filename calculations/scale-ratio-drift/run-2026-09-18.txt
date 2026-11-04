@@ -1,0 +1,69 @@
+# calculations run capture — topic: scale-ratio-drift
+# date: 2026-09-18 | corpus: v0.24.0 | session branch: claude/gravity-4d-magnetism-wlhkos
+# python 3.11.15 | numpy not installed (not required — stdlib only) | scipy not installed (not required — stdlib only)
+# cmd: python3 scale_ratio_drift.py
+
+==========================================================================
+ PART 0 — GROUND TRUTH (three known anchors, reproduced first)
+==========================================================================
+  (a) 1/(1 km/s/Mpc) = 977.79 Gyr   [textbook 977.8]  rel.err = 8.0e-06
+  (b) flat LCDM age (H0=67.36, Om=0.3153) = 13.801 Gyr   [Planck 2018: 13.797 ± 0.023]  rel.err = 2.7e-04
+  (c) r_e = e^2/(4 pi eps0 m_e c^2) = 2.8179403262e-15 m   [CODATA 2.8179403262e-15]  rel.err = 1.7e-12
+  all three anchors reproduced -> novel numbers below are trustworthy
+==========================================================================
+ PART 1 — THE RATE: H0 as the fractional drift of the cosmic/atomic ratio
+==========================================================================
+  d ln R / dt = H0 today, where R = L_cosmic / l_atomic (frame-independent, see Part 3)
+
+  source                  H0 [km/s/Mpc]     H0 [1/s]   H0 [1/yr]  1/H0 [Gyr]    c/H0 [m]  c/H0 [Gly]
+  Planck 2018 (CMB)               67.36    2.183e-18   6.889e-11       14.52   1.373e+26       14.52
+  SH0ES 2022 (SN Ia)              73.04    2.367e-18   7.470e-11       13.39   1.267e+26       13.39
+  round 70                        70.00    2.269e-18   7.159e-11       13.97   1.322e+26       13.97
+
+  per-year drift of the ratio: 1 part in 1.452e+10 (Planck)  ..  1 part in 1.339e+10 (SH0ES)
+  Hubble tension: +8.4% between the two measured H0 values
+==========================================================================
+ PART 2 — H(t) IS NOT CONSTANT: history and the de Sitter floor (flat LCDM, Planck 2018)
+==========================================================================
+  Omega_m = 0.3153, Omega_L = 0.6847, Omega_r = 9.21e-05
+  epoch                                z        H/H0   H [km/s/Mpc]   1/H [Gyr]
+  recombination                     1090   2.324e+04      1.565e+06   0.0006247
+  z = 10                              10       20.54           1383      0.7069
+  z = 1                                1       1.791          120.7       8.104
+  today                                0           1          67.36       14.52
+  t -> infinity (de Sitter)            -      0.8275          55.74       17.54
+
+  H_inf / H0 = sqrt(Omega_L) = 0.8275  ->  the floor is 82.7% of today's rate
+  q0 = Omega_m/2 - Omega_L + Omega_r = -0.527  (negative: expansion accelerating today)
+  Hdot/H^2 today = -(1+q0) = -0.473  (H still falling, toward the floor)
+==========================================================================
+ PART 3 — FRAME EQUIVALENCE: d ln R/dt in the expanding vs the shrinking frame
+==========================================================================
+    t [Gyr]      a(t)       expanding       shrinking   H(t) analytic  max rel.err
+       1.00    0.1500    2.117686e-17    2.117686e-17    2.117685e-17      3.3e-07
+       5.00    0.4472    4.479418e-18    4.479418e-18    4.479418e-18      1.3e-08
+      13.80    1.0000    2.182989e-18    2.182989e-18    2.182989e-18      1.1e-09
+      20.00    1.4878    1.928495e-18    1.928495e-18    1.928495e-18      3.4e-10
+      50.00    8.4106    1.807048e-18    1.807048e-18    1.807048e-18      1.1e-12
+  both frames give d ln R/dt = H(t) to 3.3e-07 (finite-difference floor) -> the RATE is frame-independent
+
+  photon emitted at t = 5 Gyr: z (metric stretched) = 1.236216 | z (emitter atoms bigger) = 1.236216 | diff = 0.0e+00
+==========================================================================
+ PART 4 — THE DIRAC LARGE-NUMBER COINCIDENCE, recomputed (CODATA 2018 + Planck 2018)
+==========================================================================
+  N1  F_EM/F_grav (proton–electron)        = 2.269e+39
+      F_EM/F_grav (proton–proton)          = 1.236e+36
+  N2  Hubble radius / classical e radius   = 4.873e+40   (c/H0 = 1.373e+26 m, r_e = 2.818e-15 m)
+      Hubble radius / proton charge radius = 1.632e+41
+      age of universe / (r_e/c)            = 4.633e+40   (t0 = 13.801 Gyr, r_e/c = 9.400e-24 s)
+  N1 / N2 = 0.047   (Dirac 1937 noted both ~1e39–1e40; they agree to ~1.3 decades, NOT to order unity)
+  log10 N1 = 39.36, log10 N2 = 40.69
+  if N1 were tied to N2 (Dirac's hypothesis), G would drift at |Gdot/G| = H0 = 6.9e-11 /yr
+  lunar-laser-ranging bound (Hofmann & Müller 2018): |Gdot/G| < 7.1e-14 /yr  ->  Dirac's drift is excluded by a factor 970
+
+==========================================================================
+ VERDICT: yes — the ratio drifts at H(t); today 1 part in ~1.4e10 per year;
+          the rate is frame-independent (expanding = shrinking), falling toward
+          a floor of sqrt(Omega_L) ~ 0.83 H0; the Dirac coincidence survives
+          recomputation (N1/N2 ~ 0.05, both ~1e40) but its drift mechanism is dead.
+==========================================================================

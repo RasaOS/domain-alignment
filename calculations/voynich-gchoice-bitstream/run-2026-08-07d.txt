@@ -1,0 +1,58 @@
+# run capture — voynich-gchoice-bitstream
+# date: 2026-08-07T05:11:56Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-gchoice-bitstream/gchoice_bitstream.py
+
+========================================================================
+voynich-gchoice-bitstream: the E/I choice in plain-gallows words
+========================================================================
+[GT] entropy identities PASS; iid synthetic: runs z=-2.47, lag-1 phi=+0.0175 (in-band) PASS
+[GT] anchors exact: PASS
+
+bitstream: 6783 plain-gallows typed words (E=1 share 0.6563)
+
+------------------------------------------------------------------------
+B1  ENTROPY
+H(bit)=0.9283 bits   H(bit|prev)=0.8705  null 0.9282±0.0002  info in prev bit: 0.0577 bits (null 0.0001)
+
+B2  RUNS: observed 2188, expected 3061, z=-23.5
+
+B3  AUTOCORRELATION (phi), 95%% permutation band
+   iid band approx [-0.0225, +0.0255]
+   lag  1: phi=+0.2851 *
+   lag  2: phi=+0.2546 *
+   lag  3: phi=+0.2197 *
+   lag  5: phi=+0.2085 *
+   lag  8: phi=+0.1911 *
+   lag 15: phi=+0.1741 *
+   within-line consecutive G-words only (n=3945): phi=+0.3094
+
+B4  PAGE STRUCTURE
+   per-page p(E) overdispersion: chi2=1010 df=75 z=+76.3
+   Currier A: n=1129 p(E)=0.6758
+   Currier B: n=5587 p(E)=0.6506
+   extreme pages: low f95r1 p=0.29 (n=21), f105v p=0.30 | high f41r p=1.00 (n=30), f102r2 p=1.00
+
+B5  CONTEXT PREDICTABILITY: MI(bit; feature)
+   gallows letter   MI=0.0223 bits (null 0.0003)
+   q-flag           MI=0.0016 bits (null 0.0001)
+   prev word type   MI=0.0195 bits (null 0.0004)
+   line position    MI=0.0025 bits (null 0.0005)
+   closer unit      MI=0.7470 bits (null 0.0025)
+   page             MI=0.1729 bits (null 0.0235)
+   NOTE: closer-unit MI is CIRCULAR (the closer IS the type tag, y-family=E / n-family=I) - excluded from the verdict.
+   combo incl. closer (circular, for reference): H(bit|.)=0.1555
+   LEGITIMATE local combo (gallows,q,prev,pos): H(bit|combo)=0.8770 -> residual 94% of H(bit)=0.928
+   H(bit|page)=0.7553 (page absorbs 0.173 bits, perm-null bias ~0.02)
+   lag-1 phi AFTER removing page bias (n=6579): +0.1013
+   gallows k: n=4603 p(E)=0.6752
+   gallows t: n=1987 p(E)=0.6608
+   gallows p: n=159 p(E)=0.1635
+
+========================================================================
+PRE-REGISTERED READINGS: random-like / patterned / grammar-
+determined per header; numbers above decide.
+========================================================================

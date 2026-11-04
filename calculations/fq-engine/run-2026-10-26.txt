@@ -1,0 +1,214 @@
+# calculations run capture - topic: fq-engine
+# 2026-10-26 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/fq-engine/run_gates.py
+# cmd: python3 calculations/fq-engine/run_curves.py
+
+########## run_gates.py
+
+== G1 Poisson summation on Z and Z^2 (Gaussian) ==
+  t=0.5: Z rel err 1.56e-16, Z^2 rel err 4.41e-16
+  t=1.0: Z rel err 0.00e+00, Z^2 rel err 0.00e+00
+  t=2.0: Z rel err 0.00e+00, Z^2 rel err 0.00e+00
+[PASS] G1: max rel err 4.41e-16 (tol 1e-13)
+
+== KS lasso, b = (2, 3) ==
+  xi = (0.693147180559945, 1.098612288668110); a = 1.445185878948082, c = -0.752038698388137
+  Theta'(x) range [0.895880, 2.543798] (strictly increasing if min > 0)
+[PASS] Theta monotone: min Theta' = 0.895880
+  Q3: min |P| on a 2001^2 torus grid = 0.000e+00 (the FQ support is where the line meets {P = 0} on the torus)
+[PASS] G2a: 1839 phase roots vs 1839 bracket roots, max diff 9.09e-13
+[PASS] G2b: max |3 sin(ax) + sin(cx)| = 2.73e-12
+[PASS] G2c: root at 0: -1.9e-25; max |x_-k + x_k| = 9.09e-13
+[PASS] G2d: 1837 KS brackets, zeros per bracket min 1 max 1
+[PASS] G2e: min |g'(root)| = 3.5835
+  window x0=         0 [-16.4673, 16.4673]: real 15, argument principle 15, max dphase 0.004
+  window x0=         7 [-9.7011, 22.8439]: real 15, argument principle 15, max dphase 0.004
+  window x0=        -7 [-22.8439, 9.7011]: real 15, argument principle 15, max dphase 0.004
+  window x0=        50 [33.8611, 66.1462]: real 15, argument principle 15, max dphase 0.004
+  window x0=       -50 [-66.1462, -33.8611]: real 15, argument principle 15, max dphase 0.004
+  window x0=       300 [283.5222, 316.3992]: real 15, argument principle 15, max dphase 0.004
+  window x0=      -300 [-316.3992, -283.5222]: real 15, argument principle 15, max dphase 0.004
+  window x0=      2000 [1983.7733, 2016.1559]: real 15, argument principle 15, max dphase 0.004
+  window x0=     -2000 [-2016.1559, -1983.7733]: real 15, argument principle 15, max dphase 0.004
+  window x0=     10000 [9983.1848, 10016.0018]: real 15, argument principle 15, max dphase 0.004
+  window x0=    -10000 [-10016.0018, -9983.1848]: real 15, argument principle 15, max dphase 0.004
+  window x0=     50000 [49983.9044, 50016.8034]: real 15, argument principle 15, max dphase 0.004
+  window x0=    -50000 [-50016.8034, -49983.9044]: real 15, argument principle 15, max dphase 0.004
+  window x0=    200000 [199982.9940, 200015.2848]: real 15, argument principle 15, max dphase 0.004
+  window x0=   -200000 [-200015.2848, -199982.9940]: real 15, argument principle 15, max dphase 0.004
+  window x0=    330000 [329984.4265, 330017.3555]: real 15, argument principle 15, max dphase 0.004
+  window x0=   -610000 [-610015.6372, -609982.9785]: real 15, argument principle 15, max dphase 0.004
+  window x0=    770000 [769983.6847, 770016.1789]: real 15, argument principle 15, max dphase 0.004
+  window x0=     1e+06 [999983.7855, 1000016.5129]: real 15, argument principle 15, max dphase 0.004
+  window x0=    -1e+06 [-1000016.5129, -999983.7855]: real 15, argument principle 15, max dphase 0.004
+[PASS] G2f: 20 windows, all counts equal = True, max phase step 0.004
+[PASS] G3: N([-1e5,1e5]) = 92003, N/2X = 0.4600150000, rho = (xi1+2xi2)/2pi = 0.4600169526, diff -1.95e-06
+  block R      max sup|E|   rms E
+         1   1.161178   0.437968
+         2   1.206510   0.422198
+         4   1.195274   0.429287
+         8   1.208592   0.415219
+        16   1.212200   0.424049
+        32   1.211041   0.419108
+        64   1.212265   0.421767
+       128   1.212135   0.420997
+       256   1.212029   0.421005
+       512   1.212266   0.421080
+      1024   1.212263   0.420991
+      2048   1.212267   0.421110
+      4096   1.212268   0.421142
+      8192   1.212267   0.421053
+     16384   1.212268   0.421126
+[PASS] G4: max |E| over all blocks 1.212268 < bound 1 + 2 arcsin(1/3)/pi = 1.216347
+
+== G5 KS coefficients (eq 42) and summation formula (eq 44) ==
+  c(0,2): eq42 +0.333333333333   FFT +0.333333333333
+  c(0,4): eq42 -0.055555555556   FFT -0.055555555556
+  c(1,0): eq42 -0.333333333333   FFT -0.333333333333
+  c(1,2): eq42 -0.888888888889   FFT -0.888888888889
+  c(2,0): eq42 -0.055555555556   FFT -0.055555555556
+  max |FFT coeff at odd z2 power| = 5.45e-18 (P depends on z2^2 only)
+[PASS] G5a: max |eq42 - FFT| over n1,n2 <= 6: 4.60e-13
+  sigma=0.7, t0=0.0: LHS +3.186095769940934+0.0e+00i  RHS +3.186095769940934  rel err 1.39e-16
+  sigma=1.0, t0=0.0: LHS +3.270360827819514+0.0e+00i  RHS +3.270360827819514  rel err 1.36e-16
+  sigma=2.0, t0=0.0: LHS +5.018644649462181+0.0e+00i  RHS +5.018644649462180  rel err 1.77e-16
+  sigma=1.0, t0=0.3: LHS +3.144349635141050+1.9e-16i  RHS +3.144349635141050  rel err 1.54e-16
+[PASS] G5b: max rel err 1.77e-16 (tol 1e-9)
+
+== G6 rational case b = (2, 4) ==
+[PASS] G6: min Theta' 1.0397; max |x_(k+5) - x_k - 2pi/ln2| = 1.92e-13
+
+== Estimator gates ==
+  Z^2 exact N(10), N(100), N(1000) = [317, 31417, 3141549]; recalled [317, 31417, 3141549]
+[PASS] G7: exact counts [317, 31417, 3141549]; recall agrees
+  Z^2   R: [8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0]
+        rms E: [1.6207, 2.287, 3.2351, 4.5715, 6.4623, 9.1335, 12.927]
+        local RMS slopes: [0.4968, 0.5004, 0.4989, 0.4994, 0.4991, 0.5011]
+        local max-sup slopes: [0.6488, 0.5392, 0.7434, 0.5808, 0.5046, 0.6135]
+[PASS] G8: RMS slopes over R=64..512: [0.4994, 0.4991, 0.5011] (want 0.5 +- 0.1)
+  Poisson rms E: [9.869, 21.343, 47.029, 91.454, 225.411, 529.398, 1075.098]
+          local RMS slopes: [1.1128, 1.1398, 0.9595, 1.3014, 1.2318, 1.022]
+[FAIL] G9: RMS slopes over R=64..512: [1.3014, 1.2318, 1.022] (want 1 +- 0.1)
+  Poisson (independent realisations) rms E: [11.039, 22.616, 43.765, 85.527, 175.356, 365.062, 755.763]
+          predicted sqrt(7 pi/12) R:       [10.83, 21.66, 43.319, 86.639, 173.278, 346.556, 693.112]
+          local RMS slopes: [1.0347, 0.9525, 0.9666, 1.0358, 1.0579, 1.0498]
+[PASS] G9b (post hoc): RMS slopes over R=64..512: [1.0358, 1.0579, 1.0498] (want 1 +- 0.1); max |rms/pred - 1| = 0.090 (want <= 0.1)
+  Sturmian max sup|E| per block: [1.2747, 1.3737, 1.3972, 1.4152, 1.4229, 1.4225, 1.4149, 1.4273, 1.4256, 1.4291, 1.4295, 1.4297, 1.43, 1.43, 1.4301]
+[PASS] G10: max |E| over blocks R=1..16384: 1.4301 (want < 3)
+
+== AKKV d = 2 ==
+  ex1.3: L rows [[1.0, 0.0], [0.0, 1.0], [-1.414214, 1.732051]], minors M12 1.0000000000 M13 1.7320508076 M23 1.4142135624, c0 = sum = 4.1462643699
+  EL-ex1: L rows [[-0.0924, -0.186062], [0.122112, -0.3], [0.248452, 0.069282]], minors M12 0.0504402898 M13 0.0398258843 M23 0.0829957390, c0 = sum = 0.1732619132
+  generic: L rows [[1.0, 0.0], [0.0, 1.0], [-1.680395, 1.444339]], minors M12 1.0000000000 M13 1.4443387541 M23 1.6803954259, c0 = sum = 4.1247341799
+  generic L draw (seed 20261026): p = 1.680395425858, q = 1.444338754065
+[PASS] A1: 32554 points |x|<=50; max |f| 5.41e-14, max |g| 3.15e-13
+  A2 Jacobian vs finite differences: max err 1.07e-09
+[PASS] A2: engine 415 points in [-5,5]^2, Newton 415 distinct roots from 1256641 seeds; max match dist engine->Newton 7.00e-09, Newton->engine 7.00e-09
+  ex1.3: N(B_400) = 2084148, N/(pi R^2) = 4.14628070, c0 = 4.14626437, rel diff 3.94e-06, min spacing (|x|<=60) 0.2408  [14.4s]
+[PASS] A3: density rel diff 3.94e-06
+[PASS] Q4 ex1.3: c0 = M12 + M13 + M23 = 1 + sqrt2 + sqrt3
+  EL-ex1: N(B_1500) = 1224712, N/(pi R^2) = 0.17326131, c0 = 0.17326191, rel diff 3.51e-06, min spacing (|x|<=60) 1.5406  [8.7s]
+[PASS] Q4 EL-ex1: density rel diff 3.51e-06
+  generic: N(B_400) = 2073346, N/(pi R^2) = 4.12479081, c0 = 4.12473418, rel diff 1.37e-05, min spacing (|x|<=60) 0.2508  [16.1s]
+[PASS] Q4 generic: density rel diff 1.37e-05
+  A4 fit int_0^R |Err| dr = C R^s on ln R in [4.6, 6.0] (141 log-spaced R): s = 1.50692, C = 0.69427
+[PASS] A4: s = 1.50692 vs 1.52889, C = 0.69427 vs 0.73382
+  A5 m^_j(0) = [[1.0, 1.0, 1.0]] (Lemma 7.2: = d_[n]minus{j} = 1)
+[PASS] A5: max |m^_j(k)| over 432 k with var(k) >= 2, |k_i| <= 6: 4.03e-16
+  A6 ex1.3 s=1.0: LHS sum_lambda fhat = 4.268375237192; RHS sum_k c f = 4.268375237192+0.0e+00i (183 k); K=30 vs 40 diff 0.0e+00; rel err 2.08e-16
+  A6 ex1.3 s=1.5: LHS sum_lambda fhat = 4.148530805927; RHS sum_k c f = 4.148530805927-5.3e-20i (61 k); K=30 vs 40 diff 0.0e+00; rel err 4.28e-16
+  A6 EL-ex1 s=1.0: LHS sum_lambda fhat = 1.000588020635; RHS sum_k c f = 1.000588020635+2.8e-17i (16967 k); K=30 vs 40 diff 0.0e+00; rel err 2.77e-17
+  A6 EL-ex1 s=1.5: LHS sum_lambda fhat = 0.463368734653; RHS sum_k c f = 0.463368734653+3.5e-18i (5217 k); K=30 vs 40 diff 0.0e+00; rel err 2.40e-16
+  A6 generic s=1.0: LHS sum_lambda fhat = 4.247348292516; RHS sum_k c f = 4.247348292516-6.9e-18i (187 k); K=30 vs 40 diff 0.0e+00; rel err 1.63e-18
+  A6 generic s=1.5: LHS sum_lambda fhat = 4.126993476078; RHS sum_k c f = 4.126993476078+1.2e-29i (61 k); K=30 vs 40 diff 0.0e+00; rel err 2.15e-16
+[PASS] A6: max rel err 4.28e-16 (tol 1e-6)
+
+== SUMMARY ==
+  PASS  G1
+  PASS  Theta monotone
+  PASS  G2a
+  PASS  G2b
+  PASS  G2c
+  PASS  G2d
+  PASS  G2e
+  PASS  G2f
+  PASS  G3
+  PASS  G4
+  PASS  G5a
+  PASS  G5b
+  PASS  G6
+  PASS  G7
+  PASS  G8
+  FAIL  G9
+  PASS  G9b (post hoc)
+  PASS  G10
+  PASS  A1
+  PASS  A2
+  PASS  A3
+  PASS  Q4 ex1.3
+  PASS  Q4 EL-ex1
+  PASS  Q4 generic
+  PASS  A4
+  PASS  A5
+  PASS  A6
+  26/27 pass; wall 209s
+
+########## run_curves.py
+
+   fast-path check at centre 0: 213408 vs 213408 points, max displacement 3.64e-11
+
+== ex1.3: L rows [[1.0, 0.0], [0.0, 1.0], [-1.414214, 1.732051]], density c0 = 4.1462643699, mean 3414658 points per ball of radius 512, 100 centres uniform in disk 100000 [1634s]
+   R(block [R/2,R])   max_c sup|E|   mean_c sup|E|   rms E      E-scale c0*pi*R^2
+          8             12.4587         8.5995       2.8217   833.7
+         16             19.5357        13.3498       4.0354   3335
+         32             29.9090        19.4512       5.6457   1.334e+04
+         64             47.0160        29.4347       8.0196   5.335e+04
+        128             61.3004        43.7468      11.3143   2.134e+05
+        256             82.8673        63.0045      16.0145   8.537e+05
+        512            136.5890        93.3108      22.6635   3.415e+06
+   local slopes between adjacent blocks (bootstrap sd over centres, 1000 resamples):
+        8->16      max +0.6490 (+-0.0411)   mean-sup +0.6345   rms +0.5161 (+-0.0131)
+       16->32      max +0.6145 (+-0.0570)   mean-sup +0.5430   rms +0.4844 (+-0.0074)
+       32->64      max +0.6526 (+-0.0300)   mean-sup +0.5977   rms +0.5064 (+-0.0040)
+       64->128     max +0.3827 (+-0.0677)   mean-sup +0.5717   rms +0.4965 (+-0.0018)
+      128->256     max +0.4349 (+-0.0335)   mean-sup +0.5263   rms +0.5012 (+-0.0016)
+      256->512     max +0.7210 (+-0.0605)   mean-sup +0.5666   rms +0.5010 (+-0.0027)
+
+   fast-path check at centre 0: 212297 vs 212297 points, max displacement 3.64e-11
+
+== generic: L rows [[1.0, 0.0], [0.0, 1.0], [-1.680395, 1.444339]], density c0 = 4.1247341799, mean 3396922 points per ball of radius 512, 100 centres uniform in disk 100000 [995s]
+   R(block [R/2,R])   max_c sup|E|   mean_c sup|E|   rms E      E-scale c0*pi*R^2
+          8             13.3345         8.4350       2.7677   829.3
+         16             18.3471        12.9396       3.9257   3317
+         32             27.9441        19.5834       5.5408   1.327e+04
+         64             38.8269        29.0417       7.8695   5.308e+04
+        128             57.2296        42.9135      11.1128   2.123e+05
+        256             87.9843        63.6355      15.7178   8.492e+05
+        512            130.2567        93.5523      22.2417   3.397e+06
+   local slopes between adjacent blocks (bootstrap sd over centres, 1000 resamples):
+        8->16      max +0.4604 (+-0.0646)   mean-sup +0.6173   rms +0.5043 (+-0.0119)
+       16->32      max +0.6070 (+-0.0267)   mean-sup +0.5978   rms +0.4971 (+-0.0085)
+       32->64      max +0.4745 (+-0.0277)   mean-sup +0.5685   rms +0.5062 (+-0.0093)
+       64->128     max +0.5597 (+-0.0273)   mean-sup +0.5633   rms +0.4979 (+-0.0042)
+      128->256     max +0.6205 (+-0.0430)   mean-sup +0.5684   rms +0.5002 (+-0.0024)
+      256->512     max +0.5660 (+-0.0273)   mean-sup +0.5559   rms +0.5009 (+-0.0016)
+
+   fast-path check at centre 0: 142702 vs 142702 points, max displacement 3.25e-11
+
+== EL-ex1: L rows [[-0.0924, -0.186062], [0.122112, -0.3], [0.248452, 0.069282]], density c0 = 0.1732619132, mean 2283035 points per ball of radius 2048, 100 centres uniform in disk 100000 [1196s]
+   R(block [R/2,R])   max_c sup|E|   mean_c sup|E|   rms E      E-scale c0*pi*R^2
+         32             11.1125         7.3272       2.3556   557.4
+         64             15.1359        11.1195       3.3539   2230
+        128             21.8543        16.8606       4.7174   8918
+        256             37.6740        25.5000       6.6961   3.567e+04
+        512             45.9131        37.4127       9.4655   1.427e+05
+       1024             75.3728        55.9048      13.3888   5.708e+05
+       2048            105.5308        83.1124      18.9356   2.283e+06
+   local slopes between adjacent blocks (bootstrap sd over centres, 1000 resamples):
+       32->64      max +0.4458 (+-0.0946)   mean-sup +0.6018   rms +0.5097 (+-0.0153)
+       64->128     max +0.5299 (+-0.0564)   mean-sup +0.6006   rms +0.4921 (+-0.0133)
+      128->256     max +0.7857 (+-0.0686)   mean-sup +0.5968   rms +0.5053 (+-0.0074)
+      256->512     max +0.2853 (+-0.0599)   mean-sup +0.5530   rms +0.4994 (+-0.0051)
+      512->1024    max +0.7151 (+-0.0628)   mean-sup +0.5794   rms +0.5003 (+-0.0022)
+     1024->2048    max +0.4855 (+-0.0826)   mean-sup +0.5721   rms +0.5001 (+-0.0021)

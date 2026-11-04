@@ -1,0 +1,25 @@
+# calculations run capture - topic: dimension-scale-flow (run a: gate run, G4+G6 FAIL; script as committed with this file)
+# date: 2026-10-25 | corpus: v0.27.1 | session branch: crew/scale-and-universality-bridge-d25f
+# Python 3.13.7 | numpy 2.4.4 | scipy not used
+# cmd: python3 calculations/dimension-scale-flow/dimension_scale_flow.py
+============================================================================
+ GATES (ground truth before any novel number)
+============================================================================
+ G1 reused spectral_dim: ring360 = 1.0772 (capture 1.08), 4-torus = 4.0155 (capture 4.02)  -> PASS
+ G2 ring4000 vs e^(-2σ)I0(2σ), σ <= N²/400: max rel err = 4.27e-13; ring360 eigensolve vs 2-2cos: 3.6e-15  -> PASS
+ G3 torus20x18: max|lnP - (lnP20+lnP18)| = 1.2e-14, max|d_s - (d_s20+d_s18)| = 2.4e-14  -> PASS
+ G4 ring 20000    : peak d_s = 1.2178 (expect 1); within 2% of peak for σ in [0.67, 1.12]
+ G4 2-torus 2000² : peak d_s = 2.4356 (expect 2); within 2% of peak for σ in [0.67, 1.12]
+ G4 3-torus 2000³ : peak d_s = 3.6533 (expect 3); within 2% of peak for σ in [0.67, 1.12]
+    -> FAIL
+ G5 Hasse(30030) = Q6: max|lnP - 6 ln((1+e^(-2σ))/2)| = 1.8e-15  -> PASS
+ G6 Sierpinski level 7 (V=3282): 4-period slope d_s from σ0=2,5,10: 1.3290, 1.2890, 1.2454; exact 2ln3/ln5 = 1.3652  -> FAIL (gate on σ0=5)
+ G7 Hasse(64 = 2^6) vs ∏P_(a+1) (7,): max eig diff = 8.9e-16
+ G7 Hasse(360 = 2^3·3^2·5) vs ∏P_(a+1) (4, 3, 2): max eig diff = 6.2e-15
+ G7 Hasse(2520 = 2^3·3^2·5·7) vs ∏P_(a+1) (4, 3, 2, 2): max eig diff = 9.8e-15
+ G7 Hasse(30030 = 2·3·5·7·11·13) vs ∏P_(a+1) (2, 2, 2, 2, 2, 2): max eig diff = 1.2e-14
+    -> PASS
+
+ ALL GATES: FAIL ['G4', 'G6']
+ stopping: no novel numbers are read until every gate passes.
+# exit code: 1

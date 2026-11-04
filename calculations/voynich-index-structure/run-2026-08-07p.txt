@@ -1,0 +1,52 @@
+# run capture — voynich-index-structure
+# date: 2026-08-07T09:05:06Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-index-structure/index_structure.py
+
+========================================================================
+voynich-index-structure: X1 invariance | X2 ordinality | X3 map
+========================================================================
+[GT] anchors + JSD identities: PASS
+[GT] detectors: robinson ordered=+0.95 unordered=-0.01; dial P(|d|=1)=1.00 categorical=0.51 PASS
+
+------------------------------------------------------------------------
+X1  REGISTER-SIZE INVARIANCE (overflow = I>=5 or E>=4)
+   section   A:I 0.00%(78) E 0.00%(411) | B:I 0.11%(951) E 0.00%(3338) | C:I 0.00%(351) E 0.24%(842) | H:I 0.00%(1810) E 0.21%(2814) | P:I 0.00%(337) E 0.18%(1118) | S:I 0.00%(2140) E 0.06%(5173) | T:I 0.00%(193) E 0.00%(504) | Z:I 0.00%(134) E 0.15%(666)
+   language  ?:I 0.00%(261) E 0.14%(1468) | A:I 0.00%(1759) E 0.28%(2834) | B:I 0.03%(3974) E 0.04%(10564)
+   hand      1:I 0.00%(1269) E 0.34%(1173) | 2:I 0.08%(1329) E 0.00%(4446) | 3:I 0.00%(353) E 0.17%(606) | 4:I 0.00%(84) E 0.56%(359) | 5:I 0.00%(125) E 0.00%(137) | ?:I 0.00%(2192) E 0.11%(6539) | X:I 0.00%(495) E 0.00%(1287) | Y:I 0.00%(147) E 0.00%(319)
+   kind      label:I 0.00%(72) E 0.00%(267) | para:I 0.02%(5740) E 0.09%(13451) | ring:I 0.00%(182) E 0.17%(1148)
+   half      early:I 0.00%(1654) E 0.17%(2303) | late:I 0.02%(4340) E 0.08%(12563)
+   worst overflow rate in any cell: 0.557% (bar: <=0.5%) -> BROKEN
+
+------------------------------------------------------------------------
+X2  ORDINALITY
+   (a) moves: n=1061  P(|d|=1)=0.920 P(2)=0.077 P(3)=0.003
+       null P(|d|=1)=0.909±0.006  z=+1.8  (dial -> strongly positive)
+   (b) context Robinson score: obs=+0.772  null=+0.602±0.146  z=+1.2
+       (ordered scale -> strongly positive; detector: ordered +0.95, unordered -0.01)
+       pairwise context JSD: 1-2:0.064  1-3:0.057  1-4:0.124  2-3:0.023  2-4:0.099  3-4:0.053
+
+------------------------------------------------------------------------
+X3  ADDRESS MAP (mode x q x register/slot, all tokens)
+   addressed tokens: 24570/37843 (65%)
+   mode      I 1   I 2   I 3   I 4   E 1   E 2   E 3   
+   none        2032   800  2072   104    94   158    87
+   q+none        68    40    79     7    21    73    20
+   B            734    82   238     3  3807   919    31
+   q+B            4     1     3     ·    47    12     ·
+   G           1084   594   891    13  1612  1543   155
+   q+G          367   387   381     7   794   899    53
+   GB           155    11    41     ·   624    60     4
+   q+GB           5     ·     ·     ·    51     8     ·
+   B+G          380    71   147     2  1888   370    23
+   q+B+G         43     4     9     ·   311    32     1
+   addresses with >=10 tokens: 49; addresses covering 95% of traffic: 26
+
+========================================================================
+PRE-REGISTERED READINGS: X1 invariant -> register hardware;
+X2 either probe z>=3 positive -> ORDERED dial, both null ->
+UNORDERED keys; X3 is the reconstructed memory map.
+========================================================================

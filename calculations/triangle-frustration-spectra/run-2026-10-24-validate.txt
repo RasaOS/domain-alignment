@@ -1,0 +1,104 @@
+# calculations run capture - topic: triangle-frustration-spectra (validator, item #10)
+# date 2026-10-24 | corpus: v0.27.1 | session branch crew/flavor-fit-emergence-of-b5a3 (validator, item #10)
+# python 3.13.7 / numpy 2.5.4 / scipy 1.18.1
+# cmd: python3 calculations/triangle-frustration-spectra/validate_frustration.py   (crew venv, run from repo root)
+# seed: numpy default_rng(1010) (own); calculator inputs replayed from default_rng(20260719) via stub
+#------------------------------------------------------------------------------
+# validate triangle-frustration-spectra (validator, item #10)
+# minimizer: L-BFGS-B over so(d) with expm_frechet gradient, ortho_group Haar starts, own seed 1010
+
+V0  MINIMIZER GROUND TRUTH (Hoffman-Wielandt / von Neumann)
+  [PASS] V0 two-rotation edge min = B on singular values (10 indefinite pairs)  max rel 1.5e-15
+  [PASS] V0 PSD pairs: min = Hoffman-Wielandt (10 pairs)  max rel 4.8e-15
+
+F  SPECTRA-ONLY FLAVOR CASES
+  u  : 1.230000e-03  6.200000e-01  1.682600e+02 GeV
+  d  : 2.670000e-03  5.316000e-02  2.839000e+00 GeV
+  e  : 4.830700e-04  1.017660e-01  1.728560e+00 GeV
+  nu : 0.000000e+00  8.654479e-12  5.012983e-11 GeV
+
+  H = diag(m^2)
+  (a) canon cycle u/d/e     sumB 1.602448405118e+09 (capture 1.602448405118e+09)  E(I) 1.602448405118e+09
+      L-BFGS min 1.602448405118e+09  (min-sumB)/scale +3.39e-14  E(snapped) - sumB +0.0e+00  raw max angle 1.35e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 0.0e+00 of scale
+  [PASS] p=2 (a) canon cycle u/d/e: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (a) canon cycle e/nu/d    sumB 9.961535990268e+01 (capture 9.961535990268e+01)  E(I) 9.961535990268e+01
+      L-BFGS min 9.961535990268e+01  (min-sumB)/scale -9.62e-17  E(snapped) - sumB +0.0e+00  raw max angle 2.30e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 9.6e-17 of scale
+  [PASS] p=2 (a) canon cycle e/nu/d: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (b) script i<j  u/d/e     sumB 1.602448405118e+09 (capture 1.602448405118e+09)  E(I) 1.602448405118e+09
+      L-BFGS min 1.602448405121e+09  (min-sumB)/scale +1.70e-12  E(snapped) - sumB +0.0e+00  raw max angle 4.32e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 0.0e+00 of scale
+  [PASS] p=2 (b) script i<j u/d/e: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (b) script i<j  e/nu/d    sumB 9.961535990268e+01 (capture 9.961535990268e+01)  E(I) 9.961535990268e+01
+      L-BFGS min 9.961535990268e+01  (min-sumB)/scale -8.65e-16  E(snapped) - sumB +0.0e+00  raw max angle 5.78e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 9.6e-17 of scale
+  [PASS] p=2 (b) script i<j e/nu/d: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (c) K4 i<j      u/d/e/nu  sumB 2.403985411906e+09 (capture 2.403985411906e+09)  E(I) 2.403985411906e+09
+      L-BFGS min 2.403985411909e+09  (min-sumB)/scale +1.11e-12  E(snapped) - sumB +9.3e-13  raw max angle 5.44e+01 deg  resolved max angle 4.11e+01 deg
+      diagnostics: snapped non-nu relative frames diagonal False; nu frame energy span (random R_nu, rest I) 0.0e+00 of scale; resolved-angle point lies +1.1e-12 of scale ABOVE zero mixing
+  [PASS] p=2 (c) K4 i<j u/d/e/nu: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (c) K4 4-cycle  u/d/e/nu  sumB 1.602617589669e+09 (capture 1.602617589669e+09)  E(I) 1.602617589669e+09
+      L-BFGS min 1.602617589670e+09  (min-sumB)/scale +5.07e-13  E(snapped) - sumB +1.4e-12  raw max angle 3.38e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal False; nu frame energy span (random R_nu, rest I) 0.0e+00 of scale
+  [PASS] p=2 (c) K4 4-cycle u/d/e/nu: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+
+  H = diag(m^1)
+  (a) canon cycle u/d/e     sumB 5.509865307049e+04 (capture 5.509865307049e+04)  E(I) 5.509865307049e+04
+      L-BFGS min 5.509865307049e+04  (min-sumB)/scale -2.57e-15  E(snapped) - sumB +0.0e+00  raw max angle 1.32e-03 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 0.0e+00 of scale
+  [PASS] p=1 (a) canon cycle u/d/e: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (a) canon cycle e/nu/d    sumB 1.229647465925e+01 (capture 1.229647465925e+01)  E(I) 1.229647465925e+01
+      L-BFGS min 1.229647465948e+01  (min-sumB)/scale +1.01e-11  E(snapped) - sumB +2.1e-11  raw max angle 5.54e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 3.7e-11 of scale
+  [PASS] p=1 (a) canon cycle e/nu/d: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (b) script i<j  u/d/e     sumB 5.509865307049e+04 (capture 5.509865307049e+04)  E(I) 5.509865307049e+04
+      L-BFGS min 5.509865307049e+04  (min-sumB)/scale -2.18e-15  E(snapped) - sumB +0.0e+00  raw max angle 1.48e-05 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 0.0e+00 of scale
+  [PASS] p=1 (b) script i<j u/d/e: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (b) script i<j  e/nu/d    sumB 1.229647465925e+01 (capture 1.229647465925e+01)  E(I) 1.229647465925e+01
+      L-BFGS min 1.229647465936e+01  (min-sumB)/scale +4.89e-12  E(snapped) - sumB +0.0e+00  raw max angle 5.65e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 4.1e-11 of scale
+  [PASS] p=1 (b) script i<j e/nu/d: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (c) K4 i<j      u/d/e/nu  sumB 8.342152610232e+04 (capture 8.342152610232e+04)  E(I) 8.342152610232e+04
+      L-BFGS min 8.342152610233e+04  (min-sumB)/scale +1.17e-13  E(snapped) - sumB +2.0e-13  raw max angle 3.17e+01 deg  resolved max angle 0.00e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 3.6e-13 of scale
+  [PASS] p=1 (c) K4 i<j u/d/e/nu: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+  (c) K4 4-cycle  u/d/e/nu  sumB 5.568047427270e+04 (capture 5.568047427270e+04)  E(I) 5.568047427270e+04
+      L-BFGS min 5.568047427272e+04  (min-sumB)/scale +3.44e-13  E(snapped) - sumB +3.0e-13  raw max angle 2.37e+01 deg  resolved max angle 9.11e+00 deg
+      diagnostics: snapped non-nu relative frames diagonal True; nu frame energy span (random R_nu, rest I) 5.7e-13 of scale; resolved-angle point lies +3.4e-13 of scale ABOVE zero mixing
+  [PASS] p=1 (c) K4 4-cycle u/d/e/nu: sumB = capture (13 digits); zero mixing E(I) = sumB = proven bound; nothing found below it  
+
+R  RECOVER CALCULATOR'S RANDOM INPUTS (stub replays rng draws; its minimizer is not run)
+  descent calls recorded: 84
+  4b inputs: edges [(0, 1), (0, 2), (1, 2)], max ||H - H^T|| = 3.0018 (capture 3.0018)
+  [PASS] R 4b inputs recovered (asymmetry matches capture to 4 dp)  
+  4a independent-Q inputs found: 4 (expected 4: d=4 cyclic, d=4 i<j, d=3 cyclic, d=3 i<j)
+
+G4  FRUSTRATION NUMBERS WITH OWN MINIMIZER (60 restarts)
+  [PASS] 4b committed non-symmetric inputs: min E_tri = 4.3908  4.390791 (capture 4.390791)
+  d=4 canon cycle edges [(0, 1), (1, 2), (2, 0)]: own min 5.062419  capture 5.062419  diff +4.54e-07  rel/scale 7.571e-02
+  [PASS] 4a d=4 canon cycle: own min agrees with capture (|diff| < 1e-5, or lower)  
+  [PASS] 4a d=4 canon cycle: shared eigenbasis -> min 0  1.7e-18
+  d=4 i<j         edges [(0, 1), (0, 2), (1, 2)]: own min 5.850716  capture 5.850716  diff -1.08e-07  rel/scale 8.750e-02
+  [PASS] 4a d=4 i<j: own min agrees with capture (|diff| < 1e-5, or lower)  
+  [PASS] 4a d=4 i<j: shared eigenbasis -> min 0  8.0e-18
+  d=3 canon cycle edges [(0, 1), (1, 2), (2, 0)]: own min 3.824611  capture 3.824611  diff +4.15e-07  rel/scale 7.959e-02
+  [PASS] 4a d=3 canon cycle: own min agrees with capture (|diff| < 1e-5, or lower)  
+  [PASS] 4a d=3 canon cycle: shared eigenbasis -> min 0  7.9e-20
+  d=3 i<j         edges [(0, 1), (0, 2), (1, 2)]: own min 12.189677  capture 12.189677  diff -8.61e-08  rel/scale 2.537e-01
+  [PASS] 4a d=3 i<j: own min agrees with capture (|diff| < 1e-5, or lower)  
+  [PASS] 4a d=3 i<j: shared eigenbasis -> min 0  3.5e-20
+
+O  OWN DRAWS: Hermitian isospectral, independent eigenbases (qualitative claim)
+  d=3 canon cycle: min/scale over 5 draws = 1.30e-01  1.07e-01  1.29e-01  9.56e-02  6.50e-02
+  [PASS] O d=3 canon cycle: all 5 frustrated (min/scale > 1e-6)  
+  d=3 i<j        : min/scale over 5 draws = 9.88e-02  9.67e-02  1.85e-01  8.33e-03  1.05e-01
+  [PASS] O d=3 i<j: all 5 frustrated (min/scale > 1e-6)  
+  d=4 canon cycle: min/scale over 5 draws = 1.17e-01  1.10e-01  5.31e-02  9.72e-02  8.69e-02
+  [PASS] O d=4 canon cycle: all 5 frustrated (min/scale > 1e-6)  
+  d=4 i<j        : min/scale over 5 draws = 2.17e-01  1.53e-01  1.08e-01  6.66e-02  4.89e-02
+  [PASS] O d=4 i<j: all 5 frustrated (min/scale > 1e-6)  
+
+ALL PASS
+python 3.13.7 | numpy 2.5.4 | scipy 1.18.1

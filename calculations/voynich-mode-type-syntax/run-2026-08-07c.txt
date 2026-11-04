@@ -1,0 +1,65 @@
+# run capture — voynich-mode-type-syntax
+# date: 2026-08-07T05:05:59Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-mode-type-syntax/mode_type_syntax.py
+
+========================================================================
+voynich-mode-type-syntax: M1 mode x type | M2 type x dialect | M3 order
+========================================================================
+[GT] feature spot-checks + anchors exact: PASS (37843 tokens)
+
+------------------------------------------------------------------------
+M1  MODE x TYPE (all tokens)
+marker         I       E    both    none   total   %E-of-typed
+none        3213     345      32    5715    9305          9.7%
+q+none       129     116      12     333     590         47.3%
+B            349    4757     190    3090    8386         93.2%
+q+B            4      59       1      24      88         93.7%
+G           1649    3313     141    2976    8079         66.8%
+q+G          795    1747      40    1214    3796         68.7%
+GB            62     688       5    1239    1994         91.7%
+q+GB           0      59       0      74     133        100.0%
+B+G          254    2282     140    1991    4667         90.0%
+q+B+G         16     344       6     439     805         95.6%
+chi2=8772 dof=27 p=0.0e+00  Cramer's V=0.278
+
+------------------------------------------------------------------------
+M2  TYPE x DIALECT (typed words only: E-only vs I-only)
+Currier A: E=2627 I=1899  E-share=58.0%
+Currier B: E=9818 I=4202  E-share=70.0%
+language x type: chi2=223 p=2.4e-50 V=0.110
+
+by section ($I):
+   H: E-share=57.6%  (E=2578 I=1899)
+   S: E-share=67.5%  (E=4716 I=2271)
+   B: E-share=76.9%  (E=3232 I=970)
+   P: E-share=72.9%  (E=1046 I=388)
+   C: E-share=64.2%  (E=763 I=425)
+   T: E-share=64.4%  (E=454 I=251)
+   Z: E-share=78.0%  (E=574 I=162)
+   A: E-share=76.8%  (E=347 I=105)
+
+WITHIN-MARKER type migration (E-share A -> B):
+marker          A: E/I   A %E        B: E/I   B %E    chi2         p
+none          114/1129   9.2%      163/1845   8.1%       1   3.0e-01
+q+none           22/38  36.7%         91/91  50.0%       3   7.3e-02
+B              892/201  81.6%      3594/132  96.5%     290   6.1e-65
+G              542/304  64.1%     2204/1248  63.8%       0   9.1e-01
+q+G             240/73  76.7%      1478/716  67.4%      11   9.0e-04
+GB              256/48  84.2%        400/14  96.6%      34   5.0e-09
+B+G             482/95  83.5%      1515/147  91.2%      26   3.8e-07
+q+B+G            52/10  83.9%         285/6  97.9%      23   1.3e-06
+
+------------------------------------------------------------------------
+M3  ORDERING (syntax check)
+words with marker AND value: 16901  value AFTER marker: 16618 (98.3%)
+E-words ending in E-closer-or-bare-run: 97.7% (bare unclosed e-run final: 0.7%)
+I-words ending in I-closer-or-bare-run: 96.2% (bare unclosed i-run final: 0.1%)
+value IMMEDIATELY after marker (offset 1): 68.3% of marker+value words
+
+========================================================================
+PRE-REGISTERED READINGS (header): M1 syntax if V>=0.3; M2 migration if within-marker shifts; M3 syntactic if >=90/95%
+========================================================================

@@ -1,0 +1,66 @@
+# calculations run capture — topic: vortex-scale-check
+# date: 2026-08-03 | corpus: v0.24.0 | session branch: claude/planetary-orbital-plane-wscuga
+# python 3.11.15 | numpy not installed (not required) | scipy not installed (not required)
+# cmd: python3 vortex_scale_check.py
+
+==========================================================================
+ GROUND TRUTH 1 — Planck density vs published
+==========================================================================
+  m_P        = 2.176434e-08 kg
+  l_P        = 1.616255e-35 m
+  rho_P      = m_P/l_P^3 = 5.1548e+96 kg/m^3
+  published  = 5.1550e+96 kg/m^3   rel.err = 2.94e-05
+  -> PASS (gate < 1e-2)
+
+==========================================================================
+ GROUND TRUTH 2 — circulation quantum + Feynman rule for helium-4
+==========================================================================
+  kappa_He   = h/m(He4) = 9.9693e-08 m^2/s
+  published  = 9.9700e-08 m^2/s     rel.err = 7.05e-05
+  Feynman n_v at Omega=1 rad/s = 2.006e+07 /m^2 = 2006 /cm^2
+           (He-II textbook value ~2000 /cm^2 per rad/s)
+  -> PASS (kappa gate <1e-2; density ~2000/cm^2)
+
+==========================================================================
+ RESULT — Planck-dense substrate: kappa = h/m_P, vortex spacing
+==========================================================================
+  substrate circulation quantum kappa = h/m_P = 3.0445e-26 m^2/s
+    (vs helium 9.969e-08: 3.27e+18x smaller)
+
+  system (Omega source)      Omega [rad/s]      a_v [m]         a_v
+  ----------------------------------------------------------------------
+  Sun spin      (25.38 d)        2.865e-06    7.289e-11      0.73 A
+  Earth orbit   (1 yr)           1.991e-07    2.765e-10      2.77 A
+  Jupiter orbit (11.86 yr)       1.678e-08    9.523e-10      9.52 A
+  Neptune orbit (164.8 yr)       1.208e-09    3.550e-09     3.55 nm
+
+  scale comparison (Earth-orbit vortex spacing a_v vs the world):
+    a_v                = 2.765e-10 m   (~2.8 angstrom)
+    atomic spacing     ~ 1e-10 m        a_v / atomic  = 2.77
+    planet spacing 1AU = 1.496e+11 m   AU  / a_v     = 5.41e+20
+
+==========================================================================
+ ROBUSTNESS — can ANY Planck-dense assignment put vortices at 1 AU?
+==========================================================================
+  demand a_v = 1 AU at Earth-orbit Omega = 1.991e-07 rad/s:
+    required kappa = 2*Omega*AU^2 = 8.911e+15 m^2/s
+    -> constituent mass m = h/kappa = 7.435e-50 kg  (3.42e-42 m_P)
+    -> to hold Planck density, constituent spacing s = (m/rho_P)^(1/3)
+       s = 2.434e-49 m   vs Planck length l_P = 1.616e-35 m
+       s / l_P = 1.51e-14   (sub-Planck -> UNPHYSICAL)
+
+==========================================================================
+ VERDICT
+==========================================================================
+  Planck-dense substrate => vortex spacing is angstrom-to-nanometer,
+  ~5e+20x smaller than planetary spacing.
+  STRONG reading (planets pin to discrete vortex cores => planetary
+    spacing / Titius-Bode): FAILS by ~20 orders of magnitude, and
+    robustly — no Planck-dense assignment reaches AU-scale vortices
+    without sub-Planck constituents.
+  WEAK reading (coherent planar flow pins matter into a plane): SURVIVES
+    — sub-atomic vortex spacing means the array is an effectively
+    CONTINUOUS coherent plane at macroscopic scales. Coplanarity yes;
+    planetary spacing must come from elsewhere (disk dynamics), not vortex sites.
+
+done.

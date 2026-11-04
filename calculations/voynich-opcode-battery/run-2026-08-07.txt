@@ -1,0 +1,61 @@
+# run capture — voynich-opcode-battery
+# date: 2026-08-07T03:25:12Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-opcode-battery/opcode_battery.py
+
+========================================================================
+voynich-opcode-battery: instruction-format tests T1-T4
+========================================================================
+[GT] levenshtein + segmentation unit tests: PASS
+[GT] word anchors exact: PASS   (37843 tokens, 5193 lines)
+
+------------------------------------------------------------------------
+T1  TEMPLATE INVENTORY (shapes = class sequences)
+distinct shapes: 2755  | shapes for 50/90/95% coverage: 29/443/1012
+top 10 shapes:
+   V-F                  1569 ( 4.1%)  e.g. ar
+   M-V-I-T              1512 ( 4.0%)  e.g. daiin
+   M-V-F                1235 ( 3.3%)  e.g. dor
+   B-V-F                1137 ( 3.0%)  e.g. shol
+   B-E-V                1099 ( 2.9%)  e.g. shey
+   B-E-M-V              1083 ( 2.9%)  e.g. chedy
+   V-G-V-F              1035 ( 2.7%)  e.g. ykal
+   V-G-V-I-T             783 ( 2.1%)  e.g. ataiin
+   Q-V-G-E-M-V           755 ( 2.0%)  e.g. qokedy
+   Q-V-G-V-F             723 ( 1.9%)  e.g. qopal
+NULL (within-word unit shuffle): distinct 5756, 90% coverage needs 2031 shapes
+T1 metric: real 90%-inventory / null = 443/2031 = 0.22
+class entropy: first-slot 2.41 bits | mid 2.52 | last-slot 1.62
+
+------------------------------------------------------------------------
+T2  COUNTER STEPPING (n-family, within-line consecutive groups)
+consecutive n-group pairs in-line: 2900
+observed  P(delta=0)=0.6279  P(|delta|=1)=0.3421  P(same-prefix)=0.1134
+null       P(delta=0)=0.5235+-0.0080  P(|delta|=1)=0.4336+-0.0084
+z-scores:  repeat z=+13.0   step z=-10.9   (p_perm repeat=0.0000, step=1.0000)
+same-prefix pairs only (n=329): P(0)=0.678 P(|1|)=0.295
+identical consecutive groups (prefix+count): 223 (7.7% of pairs)
+
+------------------------------------------------------------------------
+T3  VERTICAL vs HORIZONTAL DEPENDENCE (paragraph text)
+mean similarity: word-above 0.4024 (n=30777) | 4-lines-above 0.3929 (n=25387) | left-neighbour 0.2368 (n=28764) | random same-page 0.2195+-0.0016
+excess over baseline: adjacent-vertical +0.1829 | distant-vertical +0.1734 | horizontal +0.0173
+P(identical word): above 0.0257 | left 0.0099 | random 0.0077
+
+------------------------------------------------------------------------
+T4  MODEL BAKE-OFF (held-out bits/char; 80/20 split by page)
+[GT] bigram on uniform synthetic: 3.133 b/ch (analytic 3.129) PASS
+real corpus:           bigram 2.206 b/ch (576 par) | slot 2.213 b/ch (2402 par, OOV 5.6%) | slot advantage -0.007
+unit-shuffled null:    bigram 3.311 b/ch (576 par) | slot 2.910 b/ch (7619 par, OOV 18.8%) | slot advantage +0.401
+T4 metric: slot-model advantage real -0.007 vs shuffled +0.401 b/ch
+
+========================================================================
+PRE-REGISTERED READINGS:
+  T1 format-like if 90%-inventory << null: 443 vs 2031
+  T2 counter-like if repeat/step z >> 0:   z0=+13.0 z1=-10.9
+  T3 trace-like if vertical >> baseline:   +0.1829 (horizontal +0.0173)
+  T4 format-like if slot wins on real, not on shuffled: -0.007 vs +0.401
+========================================================================

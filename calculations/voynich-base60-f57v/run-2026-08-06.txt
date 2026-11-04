@@ -1,0 +1,74 @@
+# env stamp
+date:        2026-08-06
+corpus:      v0.20.5
+branch:      claude/voyage-cipher-wheel-9j46zh
+python:      Python 3.11.15
+numpy:       2.4.6
+pillow:      12.3.0
+source:      f57v-source.png (Beinecke MS 408 f57v, public domain; grayscale, 1100px wide)
+commands:    python3 ring_graduation.py ; python3 ring_radii.py
+
+===================== ring_graduation.py =====================
+detected glyph-mark clusters: 53
+angular gap  mean=6.41°  median=5.00°   (5.00° <=> 72 marks; 5.29° <=> 68)
+
+comb-fit score (mean ink under best-phase N-tooth comb):
+  N= 36  score=  1129.9  ########################################  <- 36 decans (10°)
+  N= 60  score=  1057.7  ################
+  N= 66  score=  1072.9  #####################
+  N= 68  score=  1089.2  ##########################
+  N= 70  score=  1102.7  ###############################
+  N= 71  score=  1049.7  #############
+  N= 72  score=  1113.0  ##################################  <- divides 360 at exactly 5°
+  N= 73  score=  1029.6  ######
+  N= 74  score=  1043.6  ###########
+  N= 84  score=  1056.4  ###############
+  N= 90  score=  1031.1  #######
+
+circular autocorrelation at key lags (90° = the 4-fold repeat):
+    5°: +0.307
+   10°: +0.316
+   30°: +0.030
+   36°: +0.071
+   45°: +0.034
+   60°: +0.049
+   72°: -0.108
+   90°: -0.101
+  120°: -0.081
+  180°: +0.047
+
+divisibility (the base-60 argument for 72 over 68):
+  N=68: 360/68 = 5.294°   exact 5°? no
+  N=70: 360/70 = 5.143°   exact 5°? no
+  N=72: 360/72 = 5.000°   exact 5°? YES
+
+===================== ring_radii.py =====================
+detected ring radii (px): [39, 102, 156, 218, 269, 331, 359]
+as fraction of W: [0.035, 0.093, 0.142, 0.198, 0.245, 0.301, 0.326]
+
+adjacent-ring ratios (outer/inner):
+  r2/r1 = 2.615
+  r3/r2 = 1.529
+  r4/r3 = 1.397
+  r5/r4 = 1.234
+  r6/r5 = 1.230
+  r7/r6 = 1.085
+
+ratio matches within 2% (EXPLORATORY):
+  r3/r2 = 1.529 ~ 3/2 (1.500)
+  r4/r3 = 1.397 ~ sqrt2 (1.414)
+  r5/r3 = 1.724 ~ sqrt3 (1.732)
+  r7/r3 = 2.301 ~ obliquity tropic ratio tan(45+e/2)/tan(45-e/2) (2.326)
+  r5/r4 = 1.234 ~ 5/4 (1.250)
+  r6/r4 = 1.518 ~ 3/2 (1.500)
+  r7/r4 = 1.647 ~ golden phi (1.618)
+  r7/r4 = 1.647 ~ 5/3 (1.667)
+  r6/r5 = 1.230 ~ 5/4 (1.250)
+  r7/r5 = 1.335 ~ 4/3 (1.333)
+  r7/r6 = 1.085 ~ 1/cos(obliquity) (1.090)
+  observed hits: 11   across 21 ratios x 11 constants = 231 comparisons
+
+Monte-Carlo null (4000 trials, 7 random rings each):
+  expected hits by chance: 6.8 +/- 2.8
+  observed 11  ->  z = +1.51   P(random >= observed) = 0.10
+  VERDICT: possible signal -- needs a pre-registered single constant to confirm

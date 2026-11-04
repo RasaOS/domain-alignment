@@ -1,0 +1,56 @@
+# run capture — voynich-sign-structure
+# date: 2026-08-07T06:38:00Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-sign-structure/sign_structure.py
+
+========================================================================
+voynich-sign-structure: ZS1 decans | ZS2 7-cycle | ZS3 terms
+========================================================================
+[GT] anchors exact: PASS; 12 rings, 364 labels
+[GT] detectors: planted 7-cycle lag7=1.00/lag6=0.00; planted decans ZS1=+1.00; iid ZS1=-0.009 lag7=0.138 PASS
+
+suffix inventory: [('y', 158), ('l', 48), ('r', 47), ('n', 32), ('m', 27), ('s', 25), ('d', 11), ('o', 6), ('g', 4), ('f', 3)]
+
+------------------------------------------------------------------------
+ZS1  DECAN BLOCKS (same-third vs cross-third suffix agreement)
+   obs=-0.0002  null=-0.0006±0.0105  z=+0.0
+
+------------------------------------------------------------------------
+ZS2  SUFFIX AGREEMENT BY LAG (planetary 7-cycle predicts lag-7 peak)
+   lag  1: obs=0.2898  null=0.2597±0.0175  z=+1.7
+   lag  2: obs=0.2382  null=0.2619±0.0185  z=-1.3
+   lag  3: obs=0.2774  null=0.2597±0.0176  z=+1.0
+   lag  4: obs=0.2500  null=0.2617±0.0209  z=-0.6
+   lag  5: obs=0.2664  null=0.2609±0.0196  z=+0.3
+   lag  6: obs=0.2637  null=0.2598±0.0200  z=+0.2
+   lag  7: obs=0.2714  null=0.2586±0.0222  z=+0.6  <- pre-registered lag
+   lag  8: obs=0.2761  null=0.2598±0.0232  z=+0.7
+   lag  9: obs=0.2422  null=0.2579±0.0219  z=-0.7
+   lag 10: obs=0.2705  null=0.2565±0.0227  z=+0.6
+
+------------------------------------------------------------------------
+ZS3  CONSTANT-SUFFIX RUNS (terms predict fewer/longer runs)
+   total runs: obs=262  null=272.6±6.3  z=-1.7  (negative = blockier than chance)
+   per-ring run counts (n labels / n runs / longest run):
+      f70v2     37 /  28 / 4
+      f70v1     26 /  21 / 2
+      f71r      19 /  15 / 4
+      f71v      22 /  17 / 2
+      f72r1     24 /  20 / 3
+      f72r2     32 /  26 / 3
+      f72r3     47 /  37 / 3
+      f72v3     34 /  20 / 9
+      f72v2     32 /  23 / 5
+      f72v1     31 /  19 / 9
+      f73r      29 /  13 / 7
+      f73v      31 /  23 / 4
+
+========================================================================
+PRE-REGISTERED READINGS: any |z|>3 positive (with validated
+detectors) -> positional astrology (decans / planets / terms).
+All null -> suffix morphology is not positional; caveat: order
+proxy + ring concatenation blur real structure (nulls are weak).
+========================================================================

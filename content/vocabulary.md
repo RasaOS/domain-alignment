@@ -158,7 +158,7 @@ counterpart column when speaking to or from mainstream sources.
 | **Spectral selection σ(H)** | The v2 generalization of D₃₆₀: allowed modes are the eigen-spectrum of the relevant Hermitian ("the correct mathematical analog of your 360-divisors"). | Spectral decomposition | operator-system §5–6 |
 | **Alignment Spectral Triple** | (A_geom⊗ℂ³, H_geom⊗ℂ³, Φ̂⊗1 + γ⊗D_F) — divisor-projected circle ⊗ finite flavor geometry; satisfies all ten Connes axioms; KO-dimension 1. | Real even spectral triple (Connes) | spectral-triple §1–2 |
 | **Divisor projectors Ĉ₃₆₀, B̂_N, P̂_φ** | The harmonic filter, boundary projector, and phase-coherence projector generating A_geom; 𝒜̂ = Ĉ₃₆₀B̂_NP̂_φ. | Spectral projections | spectral-triple §1 |
-| **Flavor points {1, 2, 5}** | The three internal sites; (D_F)_ij = κ^{\|nᵢ−nⱼ\|} with **κ ≈ 0.24** encodes all Yukawa hierarchies from one geometric coupling. | Yukawa texture (geometrized) | spectral-triple §1, §5 |
+| **Flavor points {1, 2, 5}** | The three internal sites; (D_F)_ij = κ^{\|nᵢ−nⱼ\|} with **κ ≈ 0.24** sets the Yukawa ordering from one geometric coupling (magnitudes fit; spectral-triple §5). | Yukawa texture (geometrized) | spectral-triple §1, §5 |
 | **A-SM (Alignment Standard Model)** | The complete Lagrangian from the spectral action: 𝓛_geom + 𝓛_gauge + 𝓛_H + 𝓛_f + 𝓛_Y. Gauge structure: **SU(2)_A from the 5-fiber (exact) and U(1)_A from phase (derived); SU(3)_A from the 2–3 lattice is aspirational — NOT derived** ([T₂,T₃]=0; the 2-3 lattice closes to su(2)⊕sp(2) dim 13 — §4 correction, v0.20.2). | SM spectral action (Connes–Chamseddine analogue) | spectral-triple §4–5 |
 | **Divisor-class unification** | g_i⁻² ∝ divisor-class multiplicities (12:1:6) — a proposed replacement for SM-style gauge unification, **conditional on the (not-derived) SU(3)_A color factor** (§4 correction, v0.20.2). | Coupling unification (reinterpreted) | spectral-triple §4, §6 |
 | **Residual orientation obstruction** | Theorem 1: a 2D degenerate eigenspace of H_ν leaves an SO(2) freedom invisible to the spectral action — the geometric origin of the undetermined θ₂₃. | Degenerate-eigenspace gauge freedom | flavor-alignment §2 |
@@ -322,6 +322,27 @@ counterpart column when speaking to or from mainstream sources.
 | **Universal coherence** | Consciousness field aligned across humanity → new abilities; all harmonic domains synchronized. | — | civilization-grid §5 |
 | **Cosmic phase navigation** | Travel/time-shift via resonance windows. | — | civilization-grid §5 |
 | **The Final Collapse: Phase-360** | All modes converge; the cycle closes; a new cycle begins (V.I.T.R.I.O.L.). | — (eschatology of the cycle) | civilization-grid §5, CORPUS ch. 36 |
+
+## Comparative traditions
+
+Cross-tradition reference terms surfaced in discussion and logged in the
+`resonance-alphabet.md` §1 lineage map (source
+`comparative-traditions-2026-07-24`). These are **not** Alignment's own
+coined terms — they are comparative *motif rhymes*, recorded here on the
+sanctioned translation surface. The right-hand column names the in-corpus
+concept each rhymes with; it is **not** a claim of historical descent or
+of derived physics.
+
+| Term (tradition) | Gloss | Rhymes in-corpus with | Where |
+|---|---|---|---|
+| **Nāda Brahma** (Vedic) | "The world is sound" — reality as vibration. | The substrate-as-resonance thesis. | resonance-alphabet §1 |
+| **OM / AUM · Para Nāda** (Vedic) | The primordial vibration; all else a denser, slower form of that one pulse. | The founding cycle / fundamental phase. | resonance-alphabet §1 |
+| **Spanda** (Kashmir Shaivism) | The cosmic pulsation/throb beneath matter and mind. | Phase oscillation of the substrate. | resonance-alphabet §1 |
+| **Nāda yoga / mantra** (Vedic) | Attunement practice: tuning the inner sound to the cosmic one. | Attunement to the substrate; the chakra/biofield ladder (N=7/9). | resonance-alphabet §1 |
+| **gǎnyìng 感應** (Chinese) | Sympathetic resonance; the *lǜlǚ* pitch-standard keys the realm to heaven. | Resonance coupling; keying a system to the cycle. | resonance-alphabet §1 |
+| **Heka / hu** (Egyptian) | Creative utterance: Ptah names the world into being. | Order as a sounded act. | resonance-alphabet §1 |
+| **Šiptu** (Mesopotamian) | Incantation; the correctly-voiced word reorders reality (Enūma Eliš). | Order as a sounded act. | resonance-alphabet §1 |
+| **Chinvat · aṣ-Ṣirāṭ** (Persian/Islamic) | The judgment bridge crossed between worlds. | The gateway/transition ratio (vesica piscis 1:√3). | resonance-alphabet §1 |
 
 ## Naming notes
 

@@ -1,0 +1,54 @@
+# calculations run capture - topic: axiom-a4-emergent-n (run 5, item #18: as run 4, plus A2 eigenvalues with |eig| < 1e-8 re-decided in mp at the mp kappa root)
+# date: 2026-10-27 | corpus: v0.27.1 | session branch: crew/fourier-quasicrystals-survey-ope-8b1e
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | mpmath 1.4.1
+# cmd: python3 calculations/axiom-a4-emergent-n/a4_families.py 400 --json calculations/axiom-a4-emergent-n/families-2026-10-27d.json --diff-json calculations/axiom-a4-emergent-n/families-2026-10-27b.json   (python3 = crew venv; 9 worker processes; dps 120, zero 1e-60, ref 100 / 1e-45)
+
+# python 3.11.9 | numpy 2.4.6 | NMAX = 400
+# Dv solver: 120 digits, zero threshold 1e-60; G-j reference: 100 digits, threshold 1e-45
+
+====================================================================================================
+GATES
+====================================================================================================
+     N= 9 image sets up to rotation (brute): {'I': 1, 'M': 1, 'R4': 1, 'P9iso': 0, 'P9ind': 0}
+     N=10 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=11 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=12 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=13 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=14 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=15 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 0, 'P9ind': 1}
+     N=16 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=17 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=18 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=19 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+     N=20 image sets up to rotation (brute): {'I': 0, 'M': 0, 'R4': 0, 'P9iso': 1, 'P9ind': 1}
+  [PASS] G-a fast enumerators == brute force (N <= 20), image sets up to rotation: all equal
+  [PASS] G-a induced C9 only at N=9: N with images: [9]
+  [PASS] G-a isometric C9 only at N=9: [9]
+  [PASS] G-a realized {0..4} only at N=9: [9]
+  [PASS] G-a isometric P9 first at N=16: first 16
+  [PASS] G-a induced P9 first at N=10: first 10
+  [PASS] G-b L5: random kt in constraint space has full Fourier support (N 9..40, O and E): min |khat(n)| = 5.504e-04, min |kt(d)| off imposed zeros = 2.000e-01, zero khat count = 0
+  [PASS] G-c known lcm(1..8)=840, lcm(1..9)=2520: 840, 2520
+  [PASS] G-c DivGap minimum (N, excluded) for M = 7..12 (lcm arithmetic): [(60, 7), (120, 7), (360, 7), (360, 7), (2520, 11), (2520, 11)]
+  [PASS] G-d utoy-2 ring kernel, forbidden_d=7 == plain kappa^d (zero never fires): max |diff| = 0.0; control forbidden_d=2 min max|diff| = 2.500e-03 (> 0)
+  [PASS] G-l A2 routine: 9-cycle K min eigenvalue == min_k [1 + 2 sum_d kappa^d cos(2 pi k d/9)]: max err 1.23e-15
+  [PASS] G-l A2 routine: Kac-Murdock-Szego kappa^|i-j| is positive definite for kappa in (0,1): min eigenvalue over kappa grid 0.01..0.99 = 5.181e-03
+  [PASS] G-l A2 routine: mp eigenvalue (used when |eig| < 1e-8) == double routine on the 9-cycle: max diff 1.11e-16
+  [PASS] G-e FFT == direct DFT sum: max err 8.41e-13
+  [PASS] G-e DFT of kappa^{d_N} == 1 + 2 Re[z(1-z^m)/(1-z)], z = kappa e^{i theta}, N odd: max err 6.22e-15
+  [PASS] G-f coordinate solver == spectral SVD solver with full support (N <= 60): 21740 cases compared, 0 disagreements
+
+ALL GATES: PASS
+  ... scanned N <= 20
+  ... scanned N <= 40
+  ... scanned N <= 60
+  ... scanned N <= 80
+  ... scanned N <= 100
+  ... scanned N <= 120
+  ... scanned N <= 140
+  ... scanned N <= 160
+  ... scanned N <= 180
+  ... scanned N <= 200
+  ... scanned N <= 220
+  ... scanned N <= 240
+  ... scanned N <= 260

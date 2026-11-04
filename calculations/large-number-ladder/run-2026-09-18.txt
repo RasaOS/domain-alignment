@@ -1,0 +1,103 @@
+# calculations run capture — topic: large-number-ladder
+# date: 2026-09-18 | corpus: v0.24.0 | session branch: claude/gravity-4d-magnetism-wlhkos
+# python 3.11.15 | numpy not installed (not required — stdlib only) | scipy not installed (not required — stdlib only)
+# cmd: python3 large_number_ladder.py
+
+============================================================================
+ PART 0 — GROUND TRUTH
+============================================================================
+  l_P = sqrt(hbar G/c^3) = 1.616255e-35 m   [CODATA 1.616255e-35]  rel.err = 1.5e-08
+  m_P = sqrt(hbar c/G)   = 2.176434e-08 kg  [CODATA 2.176434e-08]  rel.err = 1.6e-07
+  rho_crit = 3H0^2/8piG  = 8.5227e-27 kg/m^3 [PDG 8.5233e-27]  rel.err = 6.8e-05
+  Lambda = 3 Om_L H0^2/c^2 = 1.0891e-52 1/m^2 [PDG 1.088e-52]  rel.err = 1.0e-03
+  a_0 = 4pi eps0 hbar^2/(m_e e^2) = 5.291772e-11 m [CODATA 5.291772e-11]  rel.err = 5.8e-12
+  five anchors reproduced
+============================================================================
+ PART 1 — THE LENGTH LADDER (decades above the Planck length)
+============================================================================
+  full span log10(R_H/l_P) = 60.929 decades
+  rung                              length [m]   decades above l_P  fraction of span
+  Planck length l_P                 1.6163e-35               0.000            0.0000
+  proton charge radius r_p          8.4140e-16              19.716            0.3236
+  electron reduced Compton          3.8616e-13              22.378            0.3673
+  Bohr radius a_0                   5.2918e-11              24.515            0.4024
+  dark-energy length l_Lambda       8.8114e-05              30.737            0.5045
+  Hubble radius c/H0                1.3733e+26              60.929            1.0000
+============================================================================
+ PART 2 — WEINBERG'S MASS RELATION  m^3 = hbar^2 H0/(G c)
+============================================================================
+  m_W = 1.0666e-28 kg = 59.83 MeV     'Hubble mass' m_H = hbar H0/c^2 = 2.5615e-69 kg
+  identity check: m_W^3 / (m_P^2 m_H) = 1.000000000000  (Weinberg mass = 2:1 log-mean of m_P and m_H)
+  particle             m [MeV]   m / m_W   |log10|
+  pi+-                 139.570     2.333     0.368
+  pi0                  134.977     2.256     0.353
+  proton               938.272    15.682     1.195
+  electron               0.511     0.009     2.069
+
+  ladder exponent: solve m = m_P^(1-x) m_H^x  ->  x = log(m_P/m)/log(m_P/m_H); Weinberg <=> x = 1/3
+  mass span log10(m_P/m_H) = 60.929 decades
+  particle                   x     x - 1/3       1/x
+  pi+-                  0.3273     -0.0060     3.055
+  pi0                   0.3275     -0.0058     3.053
+  proton                0.3137     -0.0196     3.188
+  electron              0.3673     +0.0339     2.723
+============================================================================
+ PART 3 — DARK-ENERGY LENGTH vs GEOMETRIC MEAN sqrt(l_P R_H): identity, not coincidence
+============================================================================
+  l_Lambda = (hbar c / rho_L c^2)^(1/4) = 8.8114e-05 m = 88.1 um
+  sqrt(l_P R_H)                        = 4.7113e-05 m = 47.1 um
+  ratio l_Lambda / sqrt(l_P R_H)        = 1.870271
+  (8 pi / 3 Omega_L)^(1/4)              = 1.870271   <- exact algebraic prefactor
+  => l_Lambda = (8pi/3 Om_L)^(1/4) * sqrt(l_P R_H) EXACTLY, because rho_L = Om_L * 3H0^2/8piG.
+     The 'coincidence' is Omega_Lambda ~ O(1) (the why-now problem), nothing about scales.
+============================================================================
+ PART 4 — ARE THE DIRAC NUMBERS INDEPENDENT OF PART 2?
+============================================================================
+  N1 = F_EM/F_grav(p,e) = 2.269e+39;  identity N1 = alpha m_P^2/(m_p m_e): 1.000000000000
+  N2 = R_H / r_e        = 4.873e+40;  identity N2 = (m_P/m_H)(m_e/m_P)/alpha: 1.000000000000
+  N_P = R_H / l_P       = 8.497e+60 = m_P/m_H (identity: 1.000000000000)
+  N_P^(2/3) = 4.164e+40  vs N2 = 4.873e+40  -> ratio 1.17
+  N_P^(2/3) = 4.164e+40  vs N1 = 2.269e+39  -> ratio 0.054
+     N2 = N_P^(2/3) would mean m_e = alpha * m_W:  alpha m_W = 0.437 MeV vs m_e = 0.511 MeV  (ratio 1.17)
+  Weinberg x=1/3 for the proton <=> m_P/m_p = N_P^(1/3) <=> N1 = alpha (m_p/m_e) N_P^(2/3):
+     alpha (m_p/m_e) N_P^(2/3) = 5.579e+41  vs N1 = 2.269e+39  -> ratio 0.0041
+     that ratio is exactly (m_W/m_p)^2 = 0.0041: the proton's factor-15.7 miss of m_W enters N1 squared
+  => N1, N2, N_P are algebraic identities in (alpha, m_e, m_p, m_P, m_H). Their 'largeness' is ONE fact,
+     m_P/m_H ~ 1e61, and their mutual near-agreement is ONE coincidence: the hadron at x~1/3 (Part 2).
+============================================================================
+ PART 5 — NUMEROLOGY GUARD: nearest p/q (q <= 12) to each ladder fraction
+============================================================================
+  Farey sequence F_12 has 45 interior fractions in (0,1); for a uniformly random x the
+  probability of landing within |r| of SOME fraction is ~ min(1, 2|r|*45).  That is the p-value.
+  quantity                                    value  nearest p/q  residual  p-value  verdict
+  length ladder: proton charge radius r_p    0.3236          1/3   -0.0097     0.88  chance
+  length ladder: electron reduced Compton    0.3673         4/11   +0.0036     0.33  chance
+  length ladder: Bohr radius a_0             0.4024          2/5   +0.0024     0.21  chance
+  length ladder: dark-energy length l_Lambda   0.5045          1/2   +0.0045     0.40  chance
+  mass exponent x: pi+-                      0.3273          1/3   -0.0060     0.54  chance
+  mass exponent x: pi0                       0.3275          1/3   -0.0058     0.52  chance
+  mass exponent x: proton                    0.3137         3/10   +0.0137     1.00  chance
+  mass exponent x: electron                  0.3673         4/11   +0.0036     0.33  chance
+  smallest p-value in the table: 0.21  -> nothing below the 0.05 line
+============================================================================
+ PART 6 — TIME DEPENDENCE: the Weinberg exponent is not a constant of nature
+============================================================================
+  epoch                           H/H0   m_W [MeV]  x_proton    x_pion
+  recombination z=1090       2.324e+04     1707.33    0.3379    0.3526
+  z = 1                          1.791       72.66    0.3150    0.3287
+  today                              1       59.83    0.3137    0.3273
+  de Sitter floor               0.8275       56.17    0.3133    0.3269
+  => x_pion drifts with H: 0.353 at recombination -> 0.327 now -> 0.327 at the floor.
+     m_W was ~1.7 GeV at recombination (above the proton), is 60 MeV now, and freezes at 56 MeV.
+     Weinberg's relation is an accident of the present epoch that the de Sitter floor will freeze in.
+
+============================================================================
+ VERDICT: no structured divisor relation found in the 61 decades. The two
+          'unifying' coincidences reduce to ONE: the hadron sits at x~1/3 on the
+          log ladder from the Planck mass to the Hubble mass (Weinberg): x = 0.327
+          (pion) / 0.314 (proton) vs 1/3, i.e. m_W misses the pion by x2.3 and the
+          proton by x15.7. The geometric-mean 'coincidence' is an exact identity
+          given Omega_L~1. The one coincidence is epoch-dependent (x was 0.35 at
+          recombination) and is being frozen by the de Sitter floor. Every p/q hit
+          on the ladder is at chance level (smallest p-value ~0.2).
+============================================================================

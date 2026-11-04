@@ -263,6 +263,12 @@
         "note": "Symbol registry (v0.19.0) — the A-mark designated-notation contract (unmarked glyph = mainstream meaning; subscript-A scalars/operators + superscript-(A) tensors = Alignment quantities; hatted G/M/A/L/D/B operators) + the collisions log. Element-owned; refreshed on upgrade."
       },
       {
+        "from": "content/SYMBOLS-VISUAL.md",
+        "to": ".claude/alignment/SYMBOLS-VISUAL.md",
+        "policy": "file-replace",
+        "note": "Visual symbol atlas (v0.25.0) — the picture layer of the notation: one visual reading per glyph across four parts (the gestures/operators, the quantities, the constants, the corpus's A-marked symbols), plus the four-step read-an-unfamiliar-formula habit. Notation literacy only; makes no theory claims. Element-owned; refreshed on upgrade."
+      },
+      {
         "from": "content/vocabulary.md",
         "to": ".claude/alignment/vocabulary.md",
         "policy": "file-replace",

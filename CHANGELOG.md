@@ -171,6 +171,64 @@ quark masses + PMNS θ₂₃) and upgraded 2 for under-credit (g₃, Λ). Synthe
 of the already-corrected corpus + calc ledger; adds no new theory claim.
 Additive minor bump. (0.25.0 is authored on a divergent worktree — "notation
 demotion"; this line skips to 0.26.0 to avoid the collision.)
+## 0.25.0 — 2026-08-07
+
+### The visual symbol atlas — every glyph gets a picture
+
+New core index `content/SYMBOLS-VISUAL.md`, the **picture layer** of the
+notation and the visual sibling of `SYMBOLS.md`. Where the registry gives
+each glyph its meaning and canonical home, the atlas gives it a **one-word
+gesture** and a **one-sentence picture** — ∇ is *slope*, e is *growth*,
+i is *rotation*, π is *cycle*, ϕ is *proportion*.
+
+Four parts:
+
+- **I. The gestures** — operators as verbs, in eight families: slope
+  (Δ ∂ d ∇ ∇· ∇× ∇² □), accumulation (Σ Π ∫ ∮ ⟨·⟩), turn (i e^{iθ} π θ ω × ∧),
+  growth (e ln ϕ ∝ √), balance (= ≡ ≈ ∼ → lim ∞ ± ≪), combining
+  (· ⊗ ⊕ [,] {,} † ⟨|⟩), size (|x| ‖v‖ |ψ|² ‖·‖_F), sets/logic (∈ ∀ ∃ ⇒ ∂Ω).
+  Opens on **the two triangles** — Δ upright = *how much changed*,
+  ∇ inverted = *which way it changes fastest*.
+- **II. The quantities** — letters as roles: mechanics, energy/heat,
+  waves/fields, quantum, relativity/gravity.
+- **III. Constants that are pictures** — π e i ϕ √2 √3 √5, closing on
+  e^{iπ}+1 = 0 read as a picture rather than a curiosity.
+- **IV. The corpus's own marks** — the same treatment for the A-marked
+  symbols (Ψ, φ, ∇φ, c_φ, P_D, χ₃₆₀, D₃₆₀, D_{N(t)}, N(t), σ(H), [P,H]=0,
+  α_A, γ_A, Γ_A, S_A, η_A, κ_A, λ_A, Λ_A, E_A, ρ_A, R^(A)_μν, T^(A)_μν,
+  h^(A)_μν, q, Q_top, Lk, the six hatted operators, 𝓔, 𝓕), **meanings taken
+  from SYMBOLS.md** — the atlas adds the picture and nothing else.
+
+Closes with a four-step *read an unfamiliar formula* habit (find the verb →
+read the balance → name the nouns → say it aloud symbol-free), which hands
+off to EQUATIONS.md's Reads-as column.
+
+**Hard boundary, carried in the file's header:** this is notation literacy,
+not theory. Parts I–III are mainstream mathematics and physics read
+visually — unmarked glyphs in their mainstream senses, per the A-mark
+contract; Alignment ↔ mainstream *correspondences* stay in the one
+sanctioned place, `vocabulary.md`'s translation table.
+
+**The rendered edition.** `docs/visual-symbol-atlas.html` — a self-contained
+page carrying the same content with **seventeen drawn plates**: Δ against ∇ ·
+∂ into ∇ · divergence against curl · the Laplacian's neighbour gap · Σ becoming
+∫ · ∮ as a round trip with its winding unrolled · the unit circle holding
+i, π, θ and Euler · e's subtangent of exactly 1 · the golden spiral over its
+Fibonacci squares · dot against cross · ⊗ against ⊕ · the commutator's unclosed
+square · the metric's stretched grid · the selection sieve · 8-divides-360
+against 7-does-not · linked against unlinked rings · time's spiral. Hand-authored
+inline SVG throughout — no libraries, no external requests, fonts embedded.
+Build source and reproduction steps in `docs/atlas/` (generator, stylesheet,
+font conversion + subsetting). **Repo-side only** — deliberately not in the
+install manifest; consumers get the markdown.
+
+Wiring: cross-link from `SYMBOLS.md`, rows in `content/README.md` (which
+was also missing `SYMBOLS.md` itself), install entry in `rasa.json`
+(`.claude/alignment/SYMBOLS-VISUAL.md`, file-replace), and a pointer from
+`SYMBOLS-VISUAL.md` to the rendered page. Additive minor bump.
+
+**Doc-sync:** the `VERSION` file was stale at 0.18.0 while `rasa.json`
+carried 0.24.0 — both now read 0.25.0.
 
 ---
 

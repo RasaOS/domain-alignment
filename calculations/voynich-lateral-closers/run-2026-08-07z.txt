@@ -1,0 +1,70 @@
+# run capture — voynich-lateral-closers
+# date: 2026-08-07T22:13:11Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-lateral-closers/lateral_closers.py
+
+========================================================================
+voynich-lateral-closers: is {y,l,s,r} a second closure system?
+========================================================================
+[GT] anchors exact: PASS (34485 paragraph tokens)
+[GT] L4 detector (planted): MI=0.1477 null=0.0010 z=+250.8: PASS
+[GT] L4 detector (independent): MI=0.0007 null=0.0011 z=-0.6: PASS
+[GT] L5 detector (planted): MI=0.2145 null=0.0072 z=+44.5: PASS
+[GT] L5 detector (independent): MI=0.0023 null=0.0072 z=-1.0: PASS
+
+------------------------------------------------------------------------
+L1  TYPING: final unit x register (words ending y/l/s/r)
+   25715 lateral-final tokens (74.6% of corpus)   Cramér's V=0.650
+   final        n    P(E)    P(I)  P(none)   fixity   top words
+   y        14137   0.639   0.012    0.349    0.931   chedy, shedy, chey
+   l         5395   0.211   0.012    0.778    0.600   ol, chol, dal
+   s         1071   0.419   0.040    0.541    0.470   s, chos, ches
+   r         5112   0.165   0.805    0.031    0.808   or, ar, dar
+
+------------------------------------------------------------------------
+L2  COUNT CO-SELECTION: max e-run length x final (E-words)
+   11457 typed E-words   V=0.128 vs null 0.015±0.005  z=+24.1
+   y: n=9031   e1:0.64  e2:0.33  e3:0.03
+   l: n=1136   e1:0.83  e2:0.16  e3:0.01
+   s: n=449    e1:0.50  e2:0.39  e3:0.11
+   r: n=841    e1:0.79  e2:0.20  e3:0.01
+
+------------------------------------------------------------------------
+L3  LAYOUT DUTY: line-final / line-initial enrichment
+   y: line-final 0.114 (1.0x)   line-initial 0.093 (0.8x)
+   l: line-final 0.085 (0.7x)   line-initial 0.115 (1.0x)
+   s: line-final 0.136 (1.1x)   line-initial 0.138 (1.2x)
+   r: line-final 0.068 (0.6x)   line-initial 0.163 (1.4x)
+
+------------------------------------------------------------------------
+L4  HANDOFF: MI(prev final; next feature | position x register)
+   pairs: 23156  finals: y=12526  l=4939  s=925  r=4766
+   first-unit (primary)   MI=0.0966 null=0.0130±0.0008  z=+101.0
+   marker class           MI=0.0328 null=0.0048±0.0005  z=+55.1
+   register type          MI=0.0076 null=0.0024±0.0004  z=+14.1
+   q-start                MI=0.0269 null=0.0011±0.0002  z=+104.1
+
+------------------------------------------------------------------------
+L5  MINIMAL PAIRS: same word, different lateral final
+   families kept (>=2 variants x >=8 pairs): 71   pooled pairs: 8256
+     o-  ol:474  or:329  os:25  oy:5
+     cho-  chol:378  chor:212  chos:30  choy:11
+     a-  al:179  ar:270  as:4  ay:1
+     da-  dal:173  dar:239  das:4
+     che-  cher:3  ches:30  chey:312
+     qoka-  qokal:176  qokar:147  qokas:3  qokay:1
+     qokee-  qokeel:1  qokees:8  qokeey:293
+     sho-  shol:176  shor:93  shos:9  shoy:2
+     cheo-  cheol:156  cheor:90  cheos:29  cheoy:3
+     ota-  otal:117  otar:118  otas:1
+   pooled MI(final; next-first-unit | family x position) = 0.2462  null=0.1613±0.0039  z=+21.7  p_perm=0.0010
+
+========================================================================
+PRE-REGISTERED READINGS: PARALLEL SYSTEM if L1 V>=0.15 AND L4
+z>=3; +LETTER-LEVEL SYNTAX if L5 z>=2; TRAILING LETTERS if
+L1 V<0.15 and L4 z<3.
+   L1 V=0.650   L2 z=+24.1   L4 primary z=+101.0   L5 z=+21.7
+========================================================================

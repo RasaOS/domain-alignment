@@ -1,0 +1,73 @@
+# run capture — voynich-label-lexicon
+# date: 2026-08-07T06:00:33Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-label-lexicon/label_lexicon.py
+
+========================================================================
+voynich-label-lexicon: the label lexicon vs drawn-object classes
+========================================================================
+[GT] parse spot-checks + anchors exact: PASS
+label tokens: 1024  types: 748
+
+locus-subtype x section (label tokens):
+   L0: {'H': 20, 'C': 56, 'T': 47, 'A': 56, 'B': 15}
+   La: {'C': 6, 'A': 1}
+   Lc: {'P': 36}
+   Lf: {'P': 211}
+   Ln: {'B': 68}
+   Lp: {'H': 4}
+   Ls: {'A': 82}
+   Lt: {'B': 55}
+   Lx: {'T': 3}
+   Lz: {'Z': 364}
+
+------------------------------------------------------------------------
+L1  CLASS PROFILES (classes with >=40 tokens)
+class                 n  types  o-init      q  gallows     E     I
+zodiac:figure       364    294    0.66  0.003     0.66  0.35  0.14
+pharma:jar/flask    211    193    0.49  0.005     0.55  0.19  0.11
+astro:star           82     81    0.59  0.012     0.66  0.24  0.07
+nymph:nymph          68     63    0.54  0.029     0.60  0.19  0.06
+cosmo:item           56     49    0.29  0.000     0.39  0.16  0.16
+astro:item           56     53    0.30  0.000     0.64  0.25  0.11
+nymph:tube           55     52    0.69  0.018     0.67  0.25  0.15
+text:item            47     28    0.11  0.085     0.28  0.02  0.04
+(running-text o-initial rate: 0.21)
+
+------------------------------------------------------------------------
+L2  CROSS-CLASS REPEATED LABELS
+label types in >1 object class: 89 of 748
+   o          n=13  classes: ['astro:star', 'cosmo:item', 'nymph:item', 'plant:item', 'text:item', 'zodiac:figure']
+   y          n=12  classes: ['cosmo:item', 'pharma:container', 'plant:item', 'text:item', 'zodiac:figure']
+   s          n=11  classes: ['astro:item', 'cosmo:item', 'nymph:item', 'plant:item', 'text:item']
+   otal       n=10  classes: ['nymph:tube', 'pharma:jar/flask', 'zodiac:figure']
+   ar         n=9   classes: ['cosmo:item', 'zodiac:figure']
+   am         n=8   classes: ['astro:item', 'pharma:jar/flask', 'zodiac:figure']
+   d          n=7   classes: ['cosmo:item', 'nymph:item', 'plant:item', 'text:item']
+   daiin      n=7   classes: ['astro:star', 'cosmo:item', 'nymph:tube', 'pharma:jar/flask', 'zodiac:figure']
+   dy         n=7   classes: ['cosmo:item', 'nymph:nymph', 'pharma:container', 'pharma:jar/flask', 'zodiac:figure']
+   r          n=6   classes: ['nymph:item', 'plant:item', 'text:item']
+
+------------------------------------------------------------------------
+L3  SELF-REFERENCE: does the page text mention its own labels?
+labels with same-page text: 622
+P(label word occurs in OWN page text) = 0.109
+null (random page)        = 0.098±0.010  z=+1.2
+null (random same-section)= 0.104±0.009  z=+0.6
+
+------------------------------------------------------------------------
+L4  ZODIAC LABEL UNIQUENESS
+zodiac pages: 12  label tokens: 364
+duplicates WITHIN a page: 15 (4.1%)
+labels repeated ACROSS zodiac pages: 40 types; top: [('otal', 5), ('oky', 4), ('am', 4), ('ar', 4), ('otaly', 3), ('okaly', 3)]
+
+lexicon written: label-lexicon.tsv (748 entries)
+
+========================================================================
+PRE-REGISTERED READINGS: L1 class-specific profiles; L2 shared
+referents; L3 text-discusses-labels vs disjunction; L4 distinct
+naming of zodiac figures.
+========================================================================

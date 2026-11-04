@@ -1,0 +1,34 @@
+# run capture — voynich-page-residue
+# date: 2026-08-07T10:08:51Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-page-residue/page_residue.py
+
+========================================================================
+voynich-page-residue: copying vs page-level source
+========================================================================
+[GT] anchors exact: PASS
+[GT] detectors: planted-copying z=-2.7 (must be <-2), planted-config z=-1.2 (must be within +-2): PASS
+
+------------------------------------------------------------------------
+R1  REPEAT-DISTANCE within pages (top-20 global words excluded)
+   pages tested: 177  mean z (pair-weighted): -1.21  Stouffer combined z: -10.1
+   pages with z<0 (repeats closer than chance): 130/177
+
+------------------------------------------------------------------------
+R2  DEDUP COLLAPSE of the page-vocabulary effect
+   page-vocab effect: full=+0.0681  dedup=+0.0647  (mechanical level ~+0.02)
+   -> TYPE-CHOICE survives dedup
+
+------------------------------------------------------------------------
+R3  BLEED onto neighbouring pages (same language only)
+   adjacent-minus-far distinctive overlap: obs=+0.0369  null=-0.0001±0.0054  z=+6.8
+   (adjacent Jaccard 0.0645, n=155; far 0.0276, n=7625)
+
+========================================================================
+PRE-REGISTERED READINGS: COPYING = R1 z<<0 and/or R3 z>3;
+PAGE-LEVEL SOURCE = R1 ~0 and R3 ~0. R2 tells whether the
+residue is token repetition or page-level type choice.
+========================================================================

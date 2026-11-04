@@ -1,0 +1,67 @@
+# run capture — voynich-role-tests
+# date: 2026-08-07T04:40:20Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-role-tests/role_tests.py
+
+========================================================================
+voynich-role-tests: R1 shift | R2 null | R3 typing | R4 header
+========================================================================
+[GT] jsd/lev/segmentation tests + anchors exact: PASS (37843 tokens)
+
+------------------------------------------------------------------------
+R1  MODE-SHIFT: downstream divergence, gallows vs bench
+offset 1: JSD(gallows||bench)=0.2667  floors: k||t=0.0209 ch||sh=0.0132  (n=13965/10530)
+offset 2: JSD(gallows||bench)=0.1396  floors: k||t=0.0128 ch||sh=0.0102  (n=13238/9781)
+offset 3: JSD(gallows||bench)=0.1005  floors: k||t=0.0136 ch||sh=0.0119  (n=8780/5949)
+next-word first-class: JSD(G-word||B-word)=0.0146  floor ch-word||sh-word=0.0283
+
+------------------------------------------------------------------------
+R2  NULL/PADDING: contextual information per glyph
+mean contextual info across glyph types: 2.648 bits
+glyph  freq   bits   (sorted ascending - null candidates on top)
+   i    11016   0.122
+   h    16635   0.295
+   n     5841   0.321
+   q     5347   0.536
+   y    16084   0.631
+   a    12725   0.670
+   c    12325   0.817
+   e    18109   0.839
+
+baseline: 90%-shape-inventory=1733  top-100-word concentration=0.424
+delete 'i' (candidate): inventory 1733->1579  concentration 0.424->0.452
+delete 'h' (candidate): inventory 1733->1911  concentration 0.424->0.432
+delete 'd' (control): inventory 1733->1022  concentration 0.424->0.486
+
+------------------------------------------------------------------------
+R3  TYPED OPERANDS: e-runs vs i-runs
+co-occurrence: neither=17095 i-only=6471 e-only=13710 BOTH=567 (expected both=2655)
+odds ratio=0.109  chi2=3240 p=0.0e+00 V=0.293
+words with BOTH: 567 tokens; top: [('chedaiin', 32), ('chedain', 19), ('shedaiin', 15), ('cheodaiin', 11), ('shedain', 11)]
+final unit, e-only words: y:71%  l:9%  r:7%  s:5%  o:3%  d:2%
+final unit, i-only words: n:84%  r:9%  y:3%  m:1%  l:1%  s:1%
+closer-set overlap coefficient: 0.141 (0 = fully disjoint closers, 1 = identical)
+
+------------------------------------------------------------------------
+R4  CONFIG HEADER: is page line 1 seed-like or metadata-like?
+pages used: 196
+ line   sim-to-page (norm)  perm-null
+    1        -0.0137±0.0051    +0.0039
+    2        +0.0081±0.0049    -0.0013
+    3        -0.0003±0.0049    +0.0004
+    4        +0.0082±0.0053    +0.0016
+    5        +0.0005±0.0053    -0.0053
+    6        -0.0028±0.0057    +0.0008
+line-1 z-score vs its own spread: -2.7
+line-1 p/f-word rate 0.282 vs rest 0.043 (form atypicality, page-level)
+
+========================================================================
+PRE-REGISTERED READINGS (see header). Numbers above decide:
+  R1 shift if between-family JSD >> within-family, persisting
+  R2 null if low-info glyph deletion shrinks inventory + raises conc.
+  R3 typed operands if OR<<1 and closer overlap ~ 0
+  R4 seed-header if line-1 similarity elevated; metadata if depressed
+========================================================================

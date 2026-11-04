@@ -1,0 +1,50 @@
+# run capture — voynich-suffix-radius
+# date: 2026-08-07T06:49:37Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz + ../voynich-ring-geometry/coords/
+# command: python3 calculations/voynich-suffix-radius/suffix_radius.py
+
+========================================================================
+voynich-suffix-radius: stratified test of the radial lead
+========================================================================
+[GT] anchors exact: PASS; strata: 12 pages, 362 labels
+[GT] detectors: planted radial d(y)=+1.00 d(r)=-1.00; iid L1=0.144 PASS
+
+------------------------------------------------------------------------
+S1  STRATIFIED SUFFIX x HALF (within-page median split)
+   pooled L1 statistic: obs=0.2204  null=0.1735±0.0601  p_perm=0.2144
+   per-suffix (outer share - inner share), permutation z:
+      y: +0.0671  z=+1.3
+      r: -0.0007  z=-0.0
+      m: -0.0455  z=-1.5
+      l: -0.0545  z=-1.4
+      n: +0.0431  z=+1.4
+      s: -0.0095  z=-0.4
+
+------------------------------------------------------------------------
+S2  CROSS-PAGE CONSISTENCY (direction of the y-effect)
+   pages with both halves: 12; outer-y-richer on 6 (binomial one-sided p=0.613)
+   per-page y (outer-inner): +0.00  +0.36  -0.04  +0.18  -0.33  +0.25  -0.05  +0.10  +0.00  -0.06  +0.10  +0.22
+
+------------------------------------------------------------------------
+S3  DOSE-RESPONSE (mean radius percentile per suffix)
+   y: n=157  mean pct=0.525  z=+1.6
+   r: n= 47  mean pct=0.499  z=-0.1
+   m: n= 27  mean pct=0.436  z=-1.3
+   l: n= 48  mean pct=0.448  z=-1.3
+   n: n= 32  mean pct=0.533  z=+0.7
+   s: n= 25  mean pct=0.476  z=-0.5
+
+------------------------------------------------------------------------
+S4  VALUE TYPE x RADIUS (E vs I vs none)
+       E: (outer-inner)=+0.0934  z=+2.1
+       I: (outer-inner)=-0.0541  z=-1.2
+    none: (outer-inner)=-0.0393  z=-0.8
+
+========================================================================
+PRE-REGISTERED: lead REAL if S1 p<0.01 AND S2 majority-
+consistent; S4 positive ties label morphology to the E/I type
+system along the radial/iconographic axis.
+========================================================================

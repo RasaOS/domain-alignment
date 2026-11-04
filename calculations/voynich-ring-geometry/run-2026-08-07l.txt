@@ -1,0 +1,54 @@
+# run capture — voynich-ring-geometry
+# date: 2026-08-07T06:45:19Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6 | scipy 1.17.1
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz + coords/ (voynichese project via YaleDHLab/voynich @ c4d36f4, Apache-2.0)
+# command: python3 calculations/voynich-ring-geometry/ring_geometry.py
+
+========================================================================
+voynich-ring-geometry: zodiac tests in TRUE angular order
+========================================================================
+[GT] anchors + angle identities: PASS
+label match rate: 362/364 = 99%  (voynichese vs Takahashi transcriptions)
+ring bands (>=8 labels): 21 across 12 pages; sizes: [8, 8, 9, 9, 10, 10, 11, 12, 12, 13, 16, 16, 16, 16, 17, 18, 19, 19, 21, 25, 39]
+[GT] cyclic lag detector on planted 7-cycle: PASS
+
+------------------------------------------------------------------------
+R1  ORDER AUDIT: transcription order vs angular order
+   bands audited: 19; best-rotation |rho|: mean 0.945  min 0.539  max 1.000
+   (1.0 = transcription followed the ring exactly; low values ->
+    the sign-structure nulls were genuinely blurred)
+
+------------------------------------------------------------------------
+R2  SAME-SUFFIX ANGULAR CLUSTERING (rotation-invariant)
+   mean angdist(same-suffix) - (diff-suffix): obs=+0.0484 rad  null=+0.0086±0.0312  z=+1.3
+   (blocks/decans -> same-suffix pairs closer -> z << 0)
+
+------------------------------------------------------------------------
+R3  CYCLIC LAG AGREEMENT in angular order
+   lag  1: obs=0.2809  null=0.2594±0.0188  z=+1.1
+   lag  2: obs=0.2130  null=0.2600±0.0189  z=-2.5
+   lag  3: obs=0.2623  null=0.2604±0.0173  z=+0.1
+   lag  4: obs=0.2407  null=0.2614±0.0171  z=-1.2
+   lag  5: obs=0.2531  null=0.2613±0.0183  z=-0.4
+   lag  6: obs=0.3025  null=0.2599±0.0179  z=+2.4
+   lag  7: obs=0.2469  null=0.2582±0.0175  z=-0.6  <- pre-registered
+   lag  8: obs=0.2994  null=0.2969±0.0195  z=+0.1
+   lag  9: obs=0.3457  null=0.3071±0.0175  z=+2.2
+   lag 10: obs=0.3148  null=0.3067±0.0181  z=+0.4
+
+------------------------------------------------------------------------
+R4  CROSS-RING ABSOLUTE-ANGLE ALIGNMENT of recurring names
+   cross-page occurrence pairs: 75  mean angular distance 1.429 rad (uniform expectation 1.571)
+   null=1.571±0.102  z=-1.4  (aligned roster -> z << 0; caveat: page orientation)
+
+------------------------------------------------------------------------
+R5  SUFFIX x RADIUS BAND (inner vs outer)
+   band0: n=135  y:36%  r:18%  l:13%  m:10%  n:9%
+   band1: n=189  y:48%  l:13%  n:10%  s:9%  r:8%
+
+========================================================================
+PRE-REGISTERED READINGS: R2/R3/R4 any |z|>3 -> positional
+astrology in true geometry; R1 low -> prior nulls superseded.
+========================================================================

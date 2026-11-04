@@ -1,0 +1,50 @@
+# run capture — voynich-f57v-alignment
+# date: 2026-08-07T09:20:59Z
+# corpus: rasa.domain.alignment v0.24.0
+# branch: claude/voyage-cipher-wheel-9j46zh
+# python: Python 3.11.15 | numpy 2.4.6
+# data: ../voynich-minim-contingency/LSI_ivtff_0d.txt.gz (sha256 ab6f89c1…9267f21)
+# command: python3 calculations/voynich-f57v-alignment/f57v_alignment.py
+
+========================================================================
+voynich-f57v-alignment: the wheel page vs the measured machine
+========================================================================
+[GT] anchors exact: PASS
+
+------------------------------------------------------------------------
+F1  RING STRUCTURE (re-derived from the transliteration)
+   quadrants found: 4  lengths: [17, 17, 17, 18]
+   Q1: o l d r v x k k f UNK169 t r UNK170 UNK171 y c UNK172
+   Q2: o l d r v x k m f UNK169 t r UNK170 UNK171 y c UNK172
+   Q3: o l d r v x k k p UNK169 t r UNK170 UNK171 y c UNK172
+   Q4: o l d r v x k k p UNK169 t r UNK169 UNK171 y c r n
+   positions identical across all 4 quadrants: 13/17
+[GT] ring parse: PASS (4 quadrants, ~17 cells, repeating)
+
+------------------------------------------------------------------------
+F2  CORRESPONDENCE AUDIT (descriptive)
+   f57v circular/radial loci: 8 (locus types: ['+Cc', '@Cc', '@L0', '@Ro'])
+   wheel side: 4 rings drawn; key ring = 4 x ~17 = 69 cells
+   text side:  4 material mode classes (none/B/G/GB; B+G composite)
+               2 registers (I: 4 slots, E: 3 slots) + valueless
+               address inventory: 78 seen, 49 with >=10 tokens,
+               26 carrying 95% of traffic (voynich-index-structure)
+   numeric coincidences are NOT scored; only F3 is a test.
+
+------------------------------------------------------------------------
+F3  THE INVENTORY TEST
+   ring glyphs: 14 readable distinct ['c', 'd', 'f', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 't', 'v', 'x', 'y'] + 4 unreadable unique forms
+   ring ∩ VALUE MACHINERY ['a', 'e', 'i', 'q']: EMPTY
+   gallows coverage: ['f', 'k', 'p', 't'] (4/4)
+   closer coverage:  ['d', 'l', 'm', 'n', 'r', 'y'] (6/7)
+[GT] null-sampler sanity: P(e in draw)=0.983 > P(i)=0.923 > P(v)=0.002: PASS
+   value-machinery glyphs carry 27% of all corpus glyph mass
+   P(a frequency-weighted 14-glyph draw avoids ALL of ['a', 'e', 'i', 'q']) = < 5.0e-06 (0/200000 draws)
+   observed X = 0
+
+========================================================================
+PRE-REGISTERED READING: X=0 with small P(X=0) -> the ring
+systematically excludes the value machinery (key-page reading
+supported: the wheel lists OPERATORS; values point, they are
+not listed). X>0 or P large -> no case.
+========================================================================

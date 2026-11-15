@@ -8,8 +8,8 @@ session: crew/test-the-dark-sector-d0d1 (calc-b, item #6)
 authors: [CKR (direction), calc-b (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [sp_soliton.py]
-runs: [run-2026-11-15.txt]
+scripts: [sp_soliton.py, validate_sp_scf.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["virial 2K+W=0 (residual 5.8e-7 relative)", "node-free ground state", "scale symmetry (r_h,rho_c,M,E)->(1/l,l^4,l,l^3) to ~1e-8", "Schive+2014 arXiv:1407.7762 Eq.3 constants (1.9, 0.091, exponent 8; half-mass ~1.45 r_c; 95% within 3 r_c)"]
 verdict: "No: at fixed core mass the S-P soliton radius scales as 1/(m^2 M_c) (slope -2.000000), not 1/(m M_c); 1/m holds only at fixed core velocity/de Broglie wavelength (r_c m v_c/hbar = 0.7958 constant)."
@@ -68,6 +68,12 @@ At M_c(<r_c) = 1e8 Msun: r_c = 5.41e4 pc at 1e-23 eV, 5.41e2 pc at 1e-22 eV, 5.4
 Shown: (1) the S-P soliton scale symmetry fixes r_c M_c m^2 = constant, so at fixed core mass r_c is proportional to 1/m^2, and the hypothesis 1/(m M_c) is refuted as written. (2) The 1/m scaling holds at fixed core virial velocity, where r_c is a fixed multiple of the de Broglie wavelength h/(m v_c). (3) The Compton frequency enters only through lambdabar_C^2: r_c r_g = 0.633 lambdabar_C^2, so the smear is set by the Compton wavelength squared over the gravitational radius, not by f_C alone.
 
 Not shown: that CKR's model contains this scalar field or sets its mass; that any value of m is preferred (the table is a scan, not a fit); anything about observation. The 1e-23..1e-20 eV window against Lyman-alpha and pulsar-timing bounds is not tested here. The DM-5 vs DM-8 mass-scale tension (GeV-scale asymmetric ratio against ~1e-22 eV smear) is untouched. The 6.3% fit deviation is a discrepancy with the paper's quoted 2%, unresolved.
+
+## Independent reproduction
+
+Validator, 2026-11-15. `validate_sp_scf.py` solves the same S-P ground state by a different algorithm: a self-consistent-field loop on a finite-difference radial grid (tridiagonal eigensolve for u = r f, Poisson from cumulative trapezoid, density mixing 0.5), at fixed total mass M = 1 rather than fixed central amplitude, and compares scale-invariant combinations. Run: `run-2026-11-15-validate.txt`. Finest grid (R = 400, n = 16000) against the shooting values: M(<r_h) r_h = 7.95799 (rel. 3.6e-7), r_h M = 33.6704 (3.2e-7), M(<r_h)/M = 0.23635 (4e-8), r_half-mass/r_h = 1.4649 (1e-5), E/M² = -1.03074e-3 (1.3e-5), virial (2K+W)/|W| = 9e-6 (falls as h², 3.5e-5 → 9e-6 over the grids). Tolerance 1e-4 relative: set by the finite-difference error O(h²) and the 6-digit calculator values. Core scaling: at M = 0.5, 1, 2, 4 the half-density radius gives r_h M = 33.67041 to all printed digits, slope -1.00000 in r_h vs M, i.e. r_c M_c m² = const once the m scaling (L ∝ 1/(m² M)) is applied. Units restored with independently typed CODATA 2018 constants: r_c = 5.4118e4 / 5.4118e2 / 5.4118e0 pc at 1e-23/-22/-21 eV (M_c = 1e8 Msun), r_c r_g/λ̄_C² = 0.633277, ρ_c r_c⁴ m² = 1.9379 Msun/pc³ kpc⁴: all match. The headline (slope -2 in m at fixed M_c) is reproduced; the m-dependence enters only through the same hbar²/(4πG m²) factor, so that part is analytic, not a separate numerical test.
+
+Finding (does not change the headline): in the calculator's capture section 2 the column `E/l^3` is not constant (-1.384, -0.692, -0.346, -0.231 for λ = 0.5, 1, 2, 3); E/λ² is (-0.69223 in each). The listed expectation "E → l³" and the Ground-truth line "(r_h,rho_c,M,E)->(1/l,l^4,l,l^3)" should read l². The README's "E/l^3 is constant to the printed digits" is therefore wrong as written; the past capture is not edited. Not reproduced here: Schive's 2% fit accuracy (this check did not test it).
 
 ## Canon disposition
 

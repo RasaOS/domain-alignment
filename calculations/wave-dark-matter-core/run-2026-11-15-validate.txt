@@ -1,0 +1,32 @@
+# calculations run capture - topic: wave-dark-matter-core (validator, independent route)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/wave-dark-matter-core/validate_sp_scf.py
+
+## 1. SCF grid convergence at M=1 (invariants vs calculator's shooting values)
+calculator: E/M^2=-1.030749e-03 r_h*M=33.67039 M_h*r_h=7.95799 M_h/M=0.23635 r_hm/r_h=1.4649
+R=300 n=6000 iters=100 err=9.3e-14: E/M^2=-1.030706e-03 r_h*M=33.67037 M_h*r_h=7.95801 M_h/M=0.23635 r_hm/r_h=1.4649 (2K+W)/|W|=3.53e-05
+R=400 n=8000 iters=100 err=8.6e-14: E/M^2=-1.030724e-03 r_h*M=33.67041 M_h*r_h=7.95801 M_h/M=0.23635 r_hm/r_h=1.4649 (2K+W)/|W|=1.85e-05
+R=400 n=16000 iters=100 err=8.3e-14: E/M^2=-1.030736e-03 r_h*M=33.67040 M_h*r_h=7.95799 M_h/M=0.23635 r_hm/r_h=1.4649 (2K+W)/|W|=9.16e-06
+
+## 2. comparison, finest grid (rel. diff)
+E_M2    mine=-1.030736e-03 calc=-1.030749e-03 reldiff=1.30e-05
+rhM     mine=3.367040e+01 calc=3.367039e+01 reldiff=3.17e-07
+MhRh    mine=7.957988e+00 calc=7.957986e+00 reldiff=3.55e-07
+MhM     mine=2.363497e-01 calc=2.363497e-01 reldiff=3.81e-08
+rhmrh   mine=1.464915e+00 calc=1.464900e+00 reldiff=1.01e-05
+
+## 3. core scaling: r_h*M and r_c-mass-slope
+M=0.5: r_h=67.340825 r_h*M=33.67041 E/M^2=-1.030724e-03
+M=1.0: r_h=33.670412 r_h*M=33.67041 E/M^2=-1.030724e-03
+M=2.0: r_h=16.835206 r_h*M=33.67041 E/M^2=-1.030724e-03
+M=4.0: r_h=8.417603 r_h*M=33.67041 E/M^2=-1.030724e-03
+log-log slope of r_h vs M = -1.00000  (expect -1, i.e. r_c M_c = const)
+
+## 4. units (CODATA 2018 typed in, not scipy.constants)
+invariant M_h*r_h = 7.95799 (calc 7.957985)
+m=1e-23 eV: r_c(M_c=1e8 Msun) = 5.4118e+04 pc  (calc: 5.4118e4, 5.4118e2, 5.4118e0)
+m=1e-22 eV: r_c(M_c=1e8 Msun) = 5.4118e+02 pc  (calc: 5.4118e4, 5.4118e2, 5.4118e0)
+m=1e-21 eV: r_c(M_c=1e8 Msun) = 5.4118e+00 pc  (calc: 5.4118e4, 5.4118e2, 5.4118e0)
+r_c*r_g/lamC^2 = 0.633277 (calc 0.633276 = I/(4 pi) = 0.633277)
+rho_c r_c^4 m^2 at 1e-23 eV = 1.9379 Msun/pc^3 kpc^4 (calc 1.9379; Schive 1.9)

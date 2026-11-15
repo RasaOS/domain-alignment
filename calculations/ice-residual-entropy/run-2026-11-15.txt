@@ -1,0 +1,91 @@
+# calculations run capture — topic: ice-residual-entropy
+# date: 2026-11-15 | corpus: v0.27.1 | session branch: claude/ice-rules-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/ice-residual-entropy/ice_residual_entropy.py
+
+
+==============================================================================
+0. Pauling's estimate and the literature anchors (inputs, not outputs)
+==============================================================================
+Pauling W = 4 * 6/16                  = 1.500000
+Lieb exact square ice (4/3)^(3/2)     = 1.539600717839002
+Nagle 1966 series, ice I (+-0.00015)  = 1.50685
+R = 8.314462618 J/(mol K);  1 cal = 4.184 J
+S_Pauling = R ln(3/2)                 = 3.3712 J/(mol K) = 0.8057 cal/(mol K)
+S_Nagle   = R ln 1.50685             = 3.4091 J/(mol K) = 0.8148 cal/(mol K)
+Giauque & Stout 1936 calorimetry      = 0.82 +- 0.05 cal/(mol K) = 3.431 +- 0.209 J/(mol K)
+
+==============================================================================
+1. Square ice: transfer matrix vs brute force on L x L tori (exact integers)
+==============================================================================
+  L    brute force            Tr(T^L)  match   W per vertex
+  2             18                 18   True       2.059767
+  3            148                148   True       1.742369
+  4           2970               2970   True       1.648342
+  5         143224             143224   True       1.607832
+
+==============================================================================
+2. Square ice: infinite strips of width L, W_L = Lambda_max^(1/L)
+==============================================================================
+  L             Lambda_max                W_L     W_L - Lieb
+  4           6.3722813233     1.588816477433      4.922e-02
+  6          14.5064314940     1.561684974782      2.208e-02
+  8          33.6767869577     1.552087964347      1.249e-02
+ 10          78.8188645918     1.547615310195      8.015e-03
+ 12         185.2398578066     1.545175700926      5.575e-03
+ 14         436.3995711847     1.543700928476      4.100e-03
+ 16        1029.6591497906     1.542742140906      3.141e-03
+ 18        2431.8947840742     1.542084043559      2.483e-03
+fit ln W_L = ln W + a/L^2 + b/L^4 over   L=8..18: W = 1.5396027592  (Lieb 1.5396007178, rel err 1.33e-06);  a = 0.52299, b = -0.3895
+fit ln W_L = ln W + a/L^2 + b/L^4 over  L=10..18: W = 1.5396016318  (Lieb 1.5396007178, rel err 5.94e-07);  a = 0.52326, b = -0.4110
+fit ln W_L = ln W + a/L^2 + b/L^4 over  L=12..18: W = 1.5396012019  (Lieb 1.5396007178, rel err 3.14e-07);  a = 0.52339, b = -0.4236
+a/(pi/6) = 0.9994  (central charge c times sound velocity, expected O(1) for a c=1 critical model)
+
+==============================================================================
+3. Cubic ice Ic (diamond): geometry check of the bond graph
+==============================================================================
+cross-section (p,q,s)=(2,2,0) N_c=4, nz=1: 32 bonds, all degree 4: True, rule == geometry: True
+cross-section (p,q,s)=(2,2,0) N_c=4, nz=2: 64 bonds, all degree 4: True, rule == geometry: True
+cross-section (p,q,s)=(3,2,1) N_c=6, nz=1: 48 bonds, all degree 4: True, rule == geometry: True
+cross-section (p,q,s)=(3,2,1) N_c=6, nz=2: 96 bonds, all degree 4: True, rule == geometry: True
+cross-section (p,q,s)=(3,3,1) N_c=9, nz=1: 72 bonds, all degree 4: True, rule == geometry: True
+cross-section (p,q,s)=(3,3,1) N_c=9, nz=2: 144 bonds, all degree 4: True, rule == geometry: True
+
+==============================================================================
+4. Cubic ice Ic: transfer matrix vs brute force on periodic boxes (exact integers)
+==============================================================================
+  (p,q,s)  N_c  nz molecules    brute force       Tr(T^nz)  match
+(2, 2, 0)    4   1        16           2970           2970   True
+(2, 2, 1)    4   1        16           2898           2898   True
+(3, 2, 1)    6   1        24          92394          92394   True
+(2, 2, 0)    4   2        32        2616162        2616162   True
+(2, 2, 1)    4   2        32        2460354        2460354   True
+
+==============================================================================
+5. Cubic ice Ic: infinite columns, W = Lambda_max^(1/(4 N_c))
+==============================================================================
+For each N_c the valid cross-section with the longest in-plane wrap vector is used
+(short wraps create artificial short loops; equal-wrap cells gave equal W in a survey).
+ N_c     (p,q,s)  wrap/a            W    W - 3/2   W - Nagle  S J/(mol K)    sec
+   4   (2, 2, 0)   1.414     1.564698    0.06470     0.05785       3.7223    0.0
+   5   (5, 1, 2)   1.581     1.542473    0.04247     0.03562       3.6034    0.0
+   6   (3, 2, 1)   1.581     1.534506    0.03451     0.02766       3.5603    0.0
+   7   (7, 1, 2)   1.581     1.529520    0.02952     0.02267       3.5333    0.0
+   8   (4, 2, 2)   2.000     1.524418    0.02442     0.01757       3.5055    0.1
+   9   (3, 3, 0)   2.121     1.522222    0.02222     0.01537       3.4935    0.4
+  10  (10, 1, 3)   2.236     1.519720    0.01972     0.01287       3.4798    2.1
+  11  (11, 1, 3)   2.236     1.518044    0.01804     0.01119       3.4706   16.8
+  12   (4, 3, 2)   2.550     1.516588    0.01659     0.00974       3.4627   84.1
+extrapolation W_inf + c/N            over N_c=8..12: W_inf = 1.50070  (max resid 3.0e-04)
+extrapolation W_inf + c/N + d/N^2    over N_c=8..12: W_inf = 1.49589  (max resid 2.2e-04)
+
+==============================================================================
+6. Summary
+==============================================================================
+Square ice: W = 1.5396016318 vs Lieb 1.5396007178; Pauling 1.5 is 2.57% low in 2D
+Ice Ic: column W falls monotonically with N_c: True; largest (N_c=12) W = 1.51659, 0.65% above Nagle 1.50685
+   naive extrapolations give 1.49589..1.50070, near or below Pauling's 1.5 and below Nagle -- the finite-size form of these columns is not established, so the
+   3D numbers are an approach from above (consistency), not a determination of W
+Pauling 1.5 is 0.45% below Nagle in 3D
+Residual entropy J/(mol K): Pauling 3.371, Nagle 3.409, largest column 3.463, measured 3.43 +- 0.21
+total runtime 144.8 s

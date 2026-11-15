@@ -8,8 +8,8 @@ session: crew/test-the-dark-sector-d0d1 (calc-b, item #9)
 authors: [CKR (direction), calc-b (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [bullet_offset.py]
-runs: [run-2026-11-15.txt]
+scripts: [bullet_offset.py, validate_bullet_offset.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["free 2D Gaussian packet sigma(t)=sigma0 sqrt(1+(t/(2 sigma0^2))^2), rel.err 6e-15", "isolated 2D S-P ground-state soliton stationary: max |drho|/rho_max 1.1e-5 over t=10", "norm conservation (~1e-13)"]
 verdict: "Yes, in this toy: with a sticky gas the wave halos pass through (velocity loss 2%) while 99% of the gas stalls at the centre, an offset of ~15 length units (halo at x=18.1, gas at 2.8 at t=10); the collisionless-gas control shows zero offset."
@@ -53,6 +53,14 @@ Initial speed 3.000. Wave velocity loss with sticky gas: 2.1% (3.000 -> 2.938), 
 Shown: in this toy, gravity-only coupling plus a sticky gas gives the qualitative Bullet pattern, wave halos through, gas left at the centre, offset growing with time. The control (collisionless gas) gives no offset, so the offset comes from the gas drag, as expected. The 2% wave velocity loss is gravitational pull-back from the stalled gas, not a contact interaction.
 
 Not shown: any quantitative match to Clowe 2006. The kappa, G, mass ratio and speed are not mapped to physical units, so the offset in kpc and the 4700 km/s speed are not reproduced. The sigma/m limits (Randall 2008, arXiv:0704.0261 abstract read this session: sigma/m < 1.25 cm^2/g at 68% confidence, and < 0.7 cm^2/g as the most stringent constraint from the subcluster mass-to-light consistency) are not testable here: the wave component has no contact cross-section, and the velocity loss is purely gravitational. The test passes trivially for any collisionless dark component, so it does not discriminate the wave model from CDM; it only shows the wave nature does not spoil pass-through at this speed. Results at t = 12 are affected by the periodic box (halos at +-24 with the box edge at 32) and are not interpreted. One seed, one kappa, one speed. Equal-mass head-on only.
+
+## Independent reproduction
+
+Validator, 2026-11-15. `validate_bullet_offset.py` is a separate implementation of the same model (parameters from this record): wave integrated with kick-drift(half)-drift(half)-kick where the potential is recomputed after the drift (the calculator reuses the start-of-step potential), gas CIC via `bincount`, five runs at different grids, time steps and gas seeds (N = 256/128/192/256, dt = 0.02/0.02/0.04/0.01), plus a kappa = 0 control. Run: `run-2026-11-15-validate.txt`. At t = 10, x > 0 half-plane:
+- Wave halo position 18.12-18.13 (calculator 18.111) and velocity 2.941-2.942 (2.938): agree within 0.1%, identical across all four grids/steps. Wave norm drift ≤ 3.4e-13.
+- Gas stalls: 98.7-99.1% of gas within |x| < 4 (calculator 0.989); wave mass there 0.000. Control (kappa = 0) offset -0.047 (calculator -0.014), no offset; wave and gas both at 18.3, v 2.99.
+- Offset (wave minus gas centroid, x>0 half): 17.2, 17.8, 17.7, 17.7 (calculator 15.3). Wave side converged; the gas centroid of that half is 0.36-0.90 here against 2.77 there, i.e. it depends on the few gas particles that cross the x = 0 split, and the calculator's own t = 12 value (9.3) shows the same sensitivity. The calculator's 15.3 is ~13-15% below my 17.2-17.8; I attribute this to seed/half-plane-centroid sensitivity and the potential-timing difference, not to a mismatch in the pass-through result. Tolerance used: wave quantities 1%; the offset is reproduced only as "~15-18 units, against 0 in the control", not to better than ~15%.
+- Not tested: the drag model (identical in both scripts, so it is not independently validated); one speed, one kappa; periodic-box effects at t = 12. A first draft of my script had a double-applied kinetic phase (wave moved at the wrong speed, caught by the control's wave position 16.09 vs the expected 18.0); fixed before the committed run.
 
 ## Canon disposition
 

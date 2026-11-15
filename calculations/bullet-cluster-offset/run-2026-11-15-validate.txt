@@ -1,0 +1,11 @@
+# calculations run capture - topic: bullet-cluster-offset (validator, independent re-implementation)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/bullet-cluster-offset/validate_bullet_offset.py
+# calculator at t=10 (x>0): sticky wave 18.111, gas 2.765, offset 15.346, wave v 2.938, gas v 0.399, gas frac|x|<4 0.989; control offset -0.014
+   N     dt  seed  kappa |   wave x    gas x   offset |  wave v   gas v | gas|x|<4 wave|x|<4 | norm drift
+ 256  0.020     1   3000 |   18.122    0.903   17.219 |   2.941   0.134 |    0.991     0.000 | 1.5e-13
+ 128  0.020     2   3000 |   18.127    0.361   17.766 |   2.942   0.022 |    0.989     0.000 | 2.0e-13
+ 192  0.040     3   3000 |   18.126    0.401   17.724 |   2.941   0.066 |    0.987     0.000 | 1.3e-14
+ 256  0.010     4   3000 |   18.127    0.390   17.737 |   2.941   0.067 |    0.987     0.000 | 3.4e-13
+ 256  0.020     5      0 |   18.285   18.332   -0.047 |   2.993   2.988 |    0.000     0.000 | 1.5e-13

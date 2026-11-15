@@ -8,8 +8,8 @@ session: crew/test-the-dark-sector-d0d1 (calc-a, item #5, request R1)
 authors: [CKR (direction), calc-a (implementation)]
 status: complete
 version-context: "v0.27.1 → none (no canon change)"
-scripts: [dark_matter_ratio.py]
-runs: [run-2026-11-15.txt]
+scripts: [dark_matter_ratio.py, validate_dark_matter_ratio.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["Planck 2018 VI (arXiv:1807.06209) TT,TE,EE+lowE+lensing: Och2=0.1200+-0.0012, Obh2=0.02237+-0.00015 -> ratio 5.36", "rho_crit/h^2 = 1.87834e-26 kg/m^3 (PDG), reproduced from G and H=100 km/s/Mpc"]
 verdict: "Equal asymmetry gives m_dark = 5.364 m_p = 5.03 +- 0.06 GeV, but the DM-8 wave mass (1e-22 eV) lies 31.7 orders of magnitude below it (30.4 for the Lyman-alpha bound), so the two mechanisms cannot both fix the 5.36 ratio."
@@ -56,6 +56,10 @@ Not shown: this does not test whether DM-8's wave mass is right, nor whether a 5
 ## Canon disposition
 
 None. No content/ edit. If the dark-sector model is adopted, the lead should note that DM-5 (asymmetric, ~5 GeV) and DM-8 (wave, ~1e-22 eV) are not jointly satisfied by one mass.
+
+## Independent reproduction
+
+Validator, 2026-11-15. `validate_dark_matter_ratio.py` (stdlib only) takes a different route: PDG natural-unit rho_crit = 1.05367e-5 h² GeV/cm³ and m_p = 0.938272 GeV instead of G and H0; m_dark = rho_c/n_b from the densities rather than ratio × m_p; quadrature and a deterministic ±1σ corner scan instead of Monte Carlo. Run: `run-2026-11-15-validate.txt`. Result: ratio 5.3643 ± 0.0646, m_dark 5.0332 ± 0.0606 GeV, n_b 0.2512 /m³, gap 31.702 orders (1e-22 eV) and 30.401 (2e-21 eV), all identical to the calculator's to the printed digits (tolerance 1e-3 relative, set by the 6-digit PDG constants; observed agreement is better). A second Planck 2018 column (+BAO) gives 5.32 and 4.994 GeV, gaps 31.698 / 30.397: the ratio shifts ~0.8% (about 0.7σ), the 31.7-orders gap does not move. The input values themselves are from memory of Planck 2018 Table 2 in both scripts, not fetched here. Not shown: the model assumption (n_dark = n_b, m_p per baryon) is untested by this check.
 
 ## Reproduce
 

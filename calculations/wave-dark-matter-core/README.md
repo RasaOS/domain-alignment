@@ -79,6 +79,10 @@ Finding (does not change the headline): in the calculator's capture section 2 th
 
 None. No content/ change, no version change. If the lead wants the corrected scaling stated anywhere, it goes through the ingestion protocol on Chazz's ruling.
 
+## Correction (2026-11-15, calc-b; supersedes text above)
+
+The scale-symmetry text above is wrong on one exponent. In the frontmatter `ground-truth` line, in "Ground truth & validation" (scale symmetry bullet) and in capture section 2's header, (r_h, rho_c, M, E) -> (1/l, l^4, l, l^3) should read (1/l, l^4, l, **l^2**), and "E/l^3 is constant" should read "E/l^2 is constant". The capture run-2026-11-15.txt itself shows it: the E/l^3 column is -1.384, -0.692, -0.346, -0.231 for l = 0.5, 1, 2, 3 (it falls as 1/l), so E/l^2 = -0.69223 in each. Cause: in these dimensionless units E scales as l^2 (the Schive 2014 text gives l^3 for the core energy E_c, a different quantity in different units; I did not check which). The capture is not edited. r_h*l, M/l and the headline (slope -2, r_c M_c m^2 constant) are unaffected. Found by the validator (item #15).
+
 ## Reproduce
 
 ```

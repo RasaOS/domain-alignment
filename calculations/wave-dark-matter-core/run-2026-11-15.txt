@@ -1,0 +1,45 @@
+# calculations run capture - topic: wave-dark-matter-core
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/wave-dark-matter-core/sp_soliton.py
+
+## 1. GROUND TRUTH (dimensionless, hbar=m=4piG=1, rho=f^2)
+f(0)=1  s0=-0.6495339857  cut r=10.430 (f/f0 there=1.00e-04)
+node count = 0   min f = 9.997e-05  (node-free if >0)
+E (eigenvalue) = -0.692229   M = 25.914833
+K = 5.979661  W = -11.959329  2K+W = -6.937e-06   (2K+W)/|W| = -5.801e-07
+E*M - (K+2W) = 7.507e-06   (eigenvalue-energy consistency)
+r_half-density = 1.299271  M(<r_h) = 6.124962  M(<r_h)/M = 0.2363  r_half-mass/r_h = 1.4649
+
+## 2. scale symmetry (psi,r,phi)->(l^2 psi, r/l, l^2 phi...)  ; expect (r_h, rho_c, M, E) -> (1/l, l^4, l, l^3)
+ lambda        r_h*l    rho_c/l^4          M/l        E/l^3    2K+W/|W|
+   0.50   1.29927095   1.00000000*   25.91483344  -1.38445727   -5.80e-07
+   1.00   1.29927099   1.00000000*   25.91483343  -0.69222864   -5.80e-07
+   2.00   1.29927097   1.00000000*   25.91483344  -0.34611432   -5.79e-07
+   3.00   1.29927096   1.00000000*   25.91483344  -0.23074288   -5.80e-07
+(* rho_c/l^4 = f0^2/l^4 = 1 by construction)
+
+## 3. profile vs Schive+2014 (arXiv:1407.7762 Eq.3, read from the paper): rho/rho_c = [1+0.091 (r/r_c)^2]^-8, r_c = half-density radius, fit 'accurate to 2% for 0<=x<~3 x_c'
+max |rho/fit - 1| over 0<=r<=3 r_c = 0.0629  at r/r_c=2.682
+M(<3 r_c)/M_total = 0.9568   (paper: ~95%)
+half-mass radius / r_c = 1.4649   (paper: ~1.45)
+
+## 4. restore units
+rho_c r_c^4 m^2 constant: this work = 1.9379 Msun/pc^3 kpc^4 at m=1e-23 eV  (Schive Eq.3 coefficient: 1.9)
+M_c(<r_c) r_c m^2 = hbar^2 mu_h x_h/(4 pi G)  =>  r_c = hbar^2 mu_h x_h /(4 pi G m^2 M_c)  [r_c ~ 1/(m^2 M_c), NOT 1/(m M_c)]
+mu_h x_h = 7.957985 ; rho_c r_c^4 constant x_h^4 = 2.849699
+
+fixed M_c(<r_c) = 1e8 Msun ; lambda_dB = h/(m v), v = 200 km/s
+   m [eV]     r_c [pc]       r_c/lamC   lamdB [pc]  r_c/lamdB  v_c[km/s]    f_C [Hz]  r_c*r_g/lamC^2
+  1.0e-23   5.4118e+04     8.4627e+04   6.0229e+03     8.9854       2.82  2.4180e-09      0.63327631
+  3.0e-23   6.0132e+03     2.8209e+04   2.0076e+03     2.9951       8.46  7.2540e-09      0.63327631
+  1.0e-22   5.4118e+02     8.4627e+03   6.0229e+02     0.8985      28.19  2.4180e-08      0.63327631
+  3.0e-22   6.0132e+01     2.8209e+03   2.0076e+02     0.2995      84.57  7.2540e-08      0.63327631
+  1.0e-21   5.4118e+00     8.4627e+02   6.0229e+01     0.0899     281.91  2.4180e-07      0.63327631
+  3.0e-21   6.0132e-01     2.8209e+02   2.0076e+01     0.0300     845.72  7.2540e-07      0.63327631
+  1.0e-20   5.4118e-02     8.4627e+01   6.0229e+00     0.0090    2819.08  2.4180e-06      0.63327631
+log-log slope r_c vs m at fixed M_c = -2.000000   (m^-2 => -2 ; hypothesis 1/m => -1)
+invariant r_c*r_g/lamC^2 (r_g=GM_c/c^2, lamC=hbar/mc) = 0.63327631 = mu_h x_h/(4 pi)
+virial speed v_c = sqrt(G M_c/r_c); dimensionless r_c m v_c/hbar is mass-independent:
+m=1e-23: r_c m v_c/hbar = 0.795787   ( = 2 pi r_c/lambda_dB(v_c) )
+m=1e-21: r_c m v_c/hbar = 0.795787   ( = 2 pi r_c/lambda_dB(v_c) )

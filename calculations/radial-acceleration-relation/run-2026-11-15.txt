@@ -1,0 +1,31 @@
+# calculations run capture - topic: radial-acceleration-relation
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/radial-acceleration-relation/rar_wave.py
+
+## 0. data (downloaded at run time, not committed)
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip  bytes=110737  sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt  bytes=28259  sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+  rotmod files = 175; table rows = 175
+
+## 1. GROUND TRUTH: McGaugh+2016 baryonic RAR (Upsilon_disk=0.5, Upsilon_bulge=0.7; Q<=2, i>=30 deg, V error <=10%)
+  galaxies = 149 (paper 153), points = 2700 (paper 2693)
+  fitted g_dagger = 1.1603e-10 m/s^2   (paper 1.20 +-0.02 (rand) +-0.24 (sys) e-10)
+  rms scatter = 0.1327 dex (paper 0.13); mean resid = 0.0014; MAD-sigma = 0.1159 (paper Gaussian width 0.11)
+  (points with g_bar<=0 dropped: 0)
+
+## 2. wave model: soliton (global m, Schive+2014 eq.7 core size from halo mass) + NFW (c=10 fixed), per-galaxy free: M_h (1 parameter/galaxy), Upsilon fixed
+  soliton shape: exact S-P ground state of topic wave-dark-matter-core (x_h=1.299271, rho0 r_c^4 m^2 constant); transition: soliton inside the last radius where rho_sol>=rho_NFW
+        NFW only: chi2/N =    14.565  rms[log gobs/gmodel] = 0.0851 dex  rms[log gmodel/RAR(gbar)] = 0.1142 dex  median logMh = 11.25  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=1e-23 eV: chi2/N =    14.917  rms[log gobs/gmodel] = 0.0876 dex  rms[log gmodel/RAR(gbar)] = 0.1200 dex  median logMh = 11.30  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=3e-23 eV: chi2/N =    17.426  rms[log gobs/gmodel] = 0.0929 dex  rms[log gmodel/RAR(gbar)] = 0.1256 dex  median logMh = 11.15  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=1e-22 eV: chi2/N =    18.520  rms[log gobs/gmodel] = 0.1032 dex  rms[log gmodel/RAR(gbar)] = 0.1333 dex  median logMh = 11.15  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=3e-22 eV: chi2/N =    17.446  rms[log gobs/gmodel] = 0.1010 dex  rms[log gmodel/RAR(gbar)] = 0.1302 dex  median logMh = 11.20  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=1e-21 eV: chi2/N =    15.631  rms[log gobs/gmodel] = 0.0914 dex  rms[log gmodel/RAR(gbar)] = 0.1211 dex  median logMh = 11.25  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=3e-21 eV: chi2/N =    14.935  rms[log gobs/gmodel] = 0.0870 dex  rms[log gmodel/RAR(gbar)] = 0.1165 dex  median logMh = 11.25  frac at M_h grid floor 0.00 / ceiling 0.00
+      m=1e-20 eV: chi2/N =    14.678  rms[log gobs/gmodel] = 0.0857 dex  rms[log gmodel/RAR(gbar)] = 0.1147 dex  median logMh = 11.25  frac at M_h grid floor 0.00 / ceiling 0.00
+
+  note: rms[log gobs/gmodel] is the per-galaxy fit residual (1 free parameter per galaxy); rms[log gmodel/RAR(gbar)] is the spread of the fitted model about the McGaugh RAR curve (g_dagger=1.20e-10).
+
+## 3. fitted M_h vs baryonic mass (best-chi2 wave m)
+  best global m = 1e-20 eV: corr(log Mh, log Mbar(Rmax)) = 0.806; slope 0.631; residual scatter of log Mh about the line = 0.441 dex

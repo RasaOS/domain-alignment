@@ -1,0 +1,44 @@
+# calculations run capture - topic: sector-passthrough (validator, independent routes)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/sector-passthrough/validate_passthrough.py
+
+## (a) closure counts: closed form vs brute force (record: Z_12 m=4: 27, 0, 162)
+Z_12 m=2: closed {'in,in,in->in': 216, 'in,in,in->out': 0, 'out,out,out->in': 0} | brute {'in,in,in->in': 216, 'in,in,in->out': 0, 'out,out,out->in': 0} | equal: True
+Z_12 m=3: closed {'in,in,in->in': 64, 'in,in,in->out': 0, 'out,out,out->in': 128} | brute {'in,in,in->in': 64, 'in,in,in->out': 0, 'out,out,out->in': 128} | equal: True
+Z_12 m=4: closed {'in,in,in->in': 27, 'in,in,in->out': 0, 'out,out,out->in': 162} | brute {'in,in,in->in': 27, 'in,in,in->out': 0, 'out,out,out->in': 162} | equal: True
+Z_12 m=6: closed {'in,in,in->in': 8, 'in,in,in->out': 0, 'out,out,out->in': 160} | brute {'in,in,in->in': 8, 'in,in,in->out': 0, 'out,out,out->in': 160} | equal: True
+Z_24 m=4: closed {'in,in,in->in': 216, 'in,in,in->out': 0, 'out,out,out->in': 1296} | brute {'in,in,in->in': 216, 'in,in,in->out': 0, 'out,out,out->in': 1296} | equal: True
+Z_360 m=4 closed form (in,in,in->in, ->out, out,out,out->in): {'in,in,in->in': 729000, 'in,in,in->out': 0, 'out,out,out->in': 4374000}
+Z_360 m=9: {'in,in,in->in': 64000, 'in,in,in->out': 0, 'out,out,out->in': 3584000}
+
+## (b) probe kick dp_y: record (split-step) vs (i) analytic extended-source impulse vs (ii) RK4
+case        record  analytic(spread)     rel  analytic(no spread)
+base      -0.61996          -0.64779  +0.045             -0.64486
+m1=12     -1.23821          -1.29150  +0.043             -1.28972
+m2=25     -0.62196          -0.64847  +0.043             -0.64486
+m2=100    -0.61915          -0.64762  +0.046             -0.64486
+v=3       -0.40803          -0.43077  +0.056             -0.42991
+b=6       -0.95018          -0.95836  +0.009             -0.94978
+b=12      -0.29747          -0.35970  +0.209             -0.35895
+GM=2      -1.26156          -1.29558  +0.027             -1.28972
+
+-- same impulse summed over periodic images (record box L=40; RK4 box L=48), images |n|<=25 per axis
+case        record  periodic L=40  rel to record  periodic L=48
+base      -0.61996       -0.60958        -0.0167       -0.62542
+m1=12     -1.23821       -1.21511        -0.0187       -1.24678
+m2=25     -0.62196       -0.61026        -0.0188       -0.62611
+m2=100    -0.61915       -0.60941        -0.0157       -0.62525
+v=3       -0.40803       -0.40530        -0.0067       -0.41586
+b=6       -0.95018       -0.93097        -0.0202       -0.94208
+b=12      -0.29747       -0.29505        -0.0081       -0.32325
+GM=2      -1.26156       -1.21916        -0.0336       -1.25084
+(sign: record dp_y<0 is toward the lump at y=0 from y=b; analytic magnitudes shown with that sign)
+
+-- RK4, N=384 L=48 dt=0.01 (PDE, independent integrator and grid)
+base   : dp_y = -0.63593 | periodic-image analytic at L=48 -0.62542 (rel +0.0168) | record(L=40) -0.61996 | dN1/N1 = -5.5e-05 dN2/N2 = +1.7e-08 | cx -12.000->12.164
+m2=25  : dp_y = -0.63790 | periodic-image analytic at L=48 -0.62611 (rel +0.0188) | record(L=40) -0.62196 | dN1/N1 = -5.5e-05 dN2/N2 = +1.7e-08 | cx -12.000->12.163
+m2=100 : dp_y = -0.63514 | periodic-image analytic at L=48 -0.62525 (rel +0.0158) | record(L=40) -0.61915 | dN1/N1 = -5.5e-05 dN2/N2 = +1.7e-08 | cx -12.000->12.165
+b=12   : dp_y = -0.32629 | periodic-image analytic at L=48 -0.32325 (rel +0.0094) | record(L=40) -0.29747 | dN1/N1 = -5.7e-05 dN2/N2 = +1.3e-09 | cx -12.000->12.077
+GM=2   : dp_y = -1.29285 | periodic-image analytic at L=48 -1.25084 (rel +0.0336) | record(L=40) -1.26156 | dN1/N1 = -5.6e-05 dN2/N2 = +7.4e-08 | cx -12.000->12.308
+control GM=1e-12: dp_y = -6.27e-13

@@ -8,8 +8,8 @@ session: crew/test-the-dark-sector-d0d1 (calc-a, item #10, request R1)
 authors: [CKR (direction), calc-a (implementation)]
 status: complete
 version-context: "v0.27.1 → none (no canon change)"
-scripts: [sector_passthrough.py]
-runs: [run-2026-11-15.txt]
+scripts: [sector_passthrough.py, validate_passthrough.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["two-mode Rabi P=(4c^2/Om^2) sin^2(Om t/2) vs ODE (6e-13) and vs the split-step exchange term", "XPM/SPM = 2 at equal power for g12=2 g11, measured not inserted", "sinc^2(Delta T/2) four-wave efficiency on Z_360 vs the full nonlinear ring evolution", "separate N1,N2 conservation at round-off; energy error ~dt^2 (ratio 4.00)", "point-mass impulse dp_y = m1 (GM/(v b)) [x/sqrt(x^2+b^2)] (alpha = 2GM/(b v^2) for full passage)"]
 verdict: "Not refuted: with no mixing vertex both norms stay conserved to ~1e-13 while a lump deflects the probe to within 1-2% of the point-mass impulse at b=8 (0.84-1.06 across b=12..6, a finite-width effect), independent of probe and lump frequency to 0.3%; on Z_N the sector closure is exact but one-way (out,out,out -> in is index-allowed), so a toy 'no exchange' needs the absent mixing vertex as an input."
@@ -81,6 +81,22 @@ The ground truth passes. Two script bugs were fixed before the final run: a phas
 - Frequency-blindness here is built in: Phi depends on psi2 only through |psi2|^2, so deflection is independent of its phase content by construction. The tests with m1, m2 and v confirm the integrator keeps this and show the equivalence-principle scaling.
 - Nothing tests whether CKR's sectors are separate fields (reading b) or complementary modes of one field (reading a), the open gap G1 of the setup note; nor G2 (what forbids out,out,out -> in), G3, G4. The 2D thin-disk kernel, g12=2 g11, and the absence of self-gravity are chosen inputs.
 - Only a single probe velocity range, lumps without self-gravity, no cosmological setting.
+
+## Independent reproduction
+
+Validator, 2026-11-15. `validate_passthrough.py`, run `run-2026-11-15-validate.txt`.
+
+**(a) counts.** A closed form (in,in,in -> in = (N/m)^3; in,in,in -> out = 0; out,out,out -> in = (m-1)(m-2)(N/m)^3) and a pure-Python brute-force enumeration agree with each other on Z_12 (m = 2, 3, 4, 6) and Z_24 (m = 4), and with the record's counts (Z_12, m = 4: 27, 0, 162; m = 3: 64, 0, 128; m = 6: 8, 0, 160; m = 2: 216, 0, 0). The closure is one-way as the record states. Z_360 counts are from the closed form only.
+
+**(b) deflection, two independent routes.**
+- (i) Analytic extended-source impulse: freely spreading Gaussian probe (1.2) and lump (0.5), straight path, exact 2D 1/r interaction energy through a Bessel integral, dp_y = -∫F_y dt. No grid, no PDE. In an open plane it gives -0.6478 for the base case against the record's -0.61996 (+4.5%). Summed over the periodic images of the record's own box (L = 40, as the FFT kernel implies) it gives -0.6096, within 1.7% of the record; across all eight cases the periodic estimate is within 0.7-3.4% of the record (b = 12: -0.2951 vs -0.29747, 0.8%; GM = 2: 3.4%).
+- (ii) Different PDE integrator and grid: RK4 in time, pseudo-spectral with 2/3 dealiasing, N = 384, L = 48, dt = 0.01. Against the periodic-image analytic at the same L = 48 it agrees to 0.9-3.4% (base +1.7%, m2 = 25 +1.9%, m2 = 100 +1.6%, b = 12 +0.9%, GM = 2 +3.4%). RK4 is not norm-conserving: dN1/N1 = -5.5e-5 (integrator dissipation), dN2/N2 ≤ 7e-8. Lump removed (GM = 1e-12): dp_y = -6.3e-13.
+- The frequency tests reproduce: base, m2 = 25 and m2 = 100 (same GM) give -0.63593, -0.63790, -0.63514 in RK4 (spread 0.4%), and the analytic estimate is independent of m2 to 0.1%; m1 = 12 doubles dp_y (analytic -1.2151 vs -0.6096, ratio 1.993; RK4 with m1 = 12 was not run because its carrier 24 exceeds the 2/3-dealiased band at this grid).
+Tolerance: 5% for the impulse comparisons (set by the neglected distortion of the packets and the lump's recoil, which the analytic route leaves out); met in every case.
+
+Finding that changes a statement in this record: the "Key results" ratio 0.84 at b = 12 is described in the verdict as a finite-width effect. The open-plane extended-source analytic gives -0.3597 at b = 12 (ratio to the record 1.21, i.e. finite width does not reduce the kick), while the periodic-image sum for L = 40 gives -0.2951, within 0.8% of the record. The shortfall at larger b is the periodic box (images at distance L), not the source width; the record's "0.84-1.06 across b = 12..6" is mostly the box. The reading (b) conclusion (no exchange, frequency-independent lensing) is not affected.
+
+Not reproduced independently: reading (a) dynamics (ring evolution, sinc^2 tests) and the 1D ground-truth rows (Rabi, XPM/SPM, energy scaling); only the vertex counts were re-derived. The exchange bound for (b) from my route is 5.5e-5 (RK4 dissipation), weaker than the record's 3e-13.
 
 ## Canon disposition
 

@@ -1,0 +1,34 @@
+# calculations run capture - topic: double-copy-check
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/double-copy-check/klt_four_point.py
+
+## 1. GROUND TRUTH: kinematics
+max |sum_i k_i| over 2000 points = 1.59e-14   (exact momentum conservation)
+s12/(<12>[21]) over points: min -1.000000000000 max -1.000000000000 (imag max 1.2e-14)  -> convention s_ij = <ij>[ji] holds with these brackets
+max |s12-s34|,|s13-s24|,|s14-s23| = 3.93e-13
+max |s12+s13+s14| / |s12| = 2.19e-13
+
+## 2. GROUND TRUTH: Parke-Taylor A4 (gluons)
+(i) s13 A(1,2,4,3) / (s23 A(1,2,3,4)) - 1: max |.| = 5.49e-14   (BCJ-type relation, exact)
+(ii) reflection A(4,3,2,1)/A(1,2,3,4) - 1: max |.| = 2.56e-15  ((-1)^n, n=4)
+(iii) cyclic A(2,3,4,1) uses the same numerator <12>^4: max |ratio-1| = 7.77e-16
+(iv) A4 s12 s23 / (i <12>^2 [34]^2): mean = -1.0000000000+0.0000000000j, max|dev from mean| = 6.44e-14   (the s12/s23 form: A4 = i<12>^2[34]^2/(s12 s23) up to this constant)
+
+## 3. little group scaling (lambda_i -> t lambda_i, lambdatilde_i -> lambdatilde_i / t; amplitude ~ t^(-2h_i))
+  gluon A4(1,2,3,4)   : |ratio/t^(-2h) - 1| per leg (1,2,3,4) = ['6.2e-16', '3.9e-16', '4.4e-16', '2.0e-17']  (h = -1,-1,+1,+1 gluon; -2,-2,+2,+2 graviton)
+  graviton M_KLT      : |ratio/t^(-2h) - 1| per leg (1,2,3,4) = ['1.4e-15', '7.6e-16', '2.4e-16', '6.1e-17']  (h = -1,-1,+1,+1 gluon; -2,-2,+2,+2 graviton)
+  graviton M_BGK      : |ratio/t^(-2h) - 1| per leg (1,2,3,4) = ['1.5e-15', '1.1e-15', '1.1e-16', '2.2e-16']  (h = -1,-1,+1,+1 gluon; -2,-2,+2,+2 graviton)
+
+## 4. RESULT: M4_KLT vs independent closed form M4_BGK, over random complex kinematics
+points = 2000
+ratio M_KLT/M_BGK: mean = -1.000000000000+0.000000000000j
+  max |ratio - mean| = 1.197e-14   max ||ratio|-1| = 6.439e-15
+  nearest constant in {+1,-1,+i,-i}: (np.float64(6.473002955321061e-18), -1)
+  Bose 3<->4: max |M(perm)/M - 1|: KLT 4.71e-16, BGK 5.02e-15
+  Bose 1<->2: max |M(perm)/M - 1|: KLT 8.77e-15, BGK 1.03e-14
+  M_KLT / (s12^3/(s13 s14)) is NOT a bare number at complex kinematics (carries the helicity phase); its modulus is not tested here.
+
+## 5. hand case: real CM kinematics, 90 degrees, outgoing all, s=1 (magnitudes)
+  momentum conservation residual 2.2e-16; s12=1.000000+0.000000j, s13=-0.500000+0.000000j, s23=-0.500000+0.000000j
+  |A4(1234)| = 2.000000  |A4(1243)| = 2.000000  |M_KLT| = 4.000000  |M_BGK| = 4.000000   (expected 2, 2, 4, 4 in units s=1)

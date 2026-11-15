@@ -8,8 +8,8 @@ session: crew/test-the-dark-sector-d0d1 (calc-b, item #11)
 authors: [CKR (direction), calc-b (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [klt_four_point.py]
-runs: [run-2026-11-15.txt]
+scripts: [klt_four_point.py, validate_hodges.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["exact momentum conservation (1.6e-14) and s_ij = <ij>[ji]", "Parke-Taylor: s13 A(1,2,4,3) = s23 A(1,2,3,4) to 5e-14; A4 = -i <12>^2[34]^2/(s12 s23)", "little-group weights of gluon and graviton amplitudes", "hand case 90 degrees: |A4| = 2, |M4| = 4s"]
 verdict: "Yes, as standard GR/YM algebra: M4_KLT = -i s12 A4(1234) A4(1243) equals the closed form i<12>^8[12]/(<34>N(4)) times the constant -1 at all 2000 random complex points (max deviation 1.2e-14); the -1 is a convention fact of the quoted phases."
@@ -47,6 +47,15 @@ Capture sections 1-3, all passing at rounding level (2000 points): momentum cons
 Shown: with these quoted phases the KLT product and the independent closed form agree in magnitude and kinematic dependence at every point, and differ by the single constant -1. That sign is a statement about the phase conventions as quoted (the -i in the KLT prefactor against the i in the closed form), not about the physics; I report it and did not tune it. The magnitude agreement is also an algebraic identity (|M| = s12^3/(s13 s14)), so the numerical check mainly confirms that the code and the quoted formulas are mutually consistent.
 
 Not shown: that the two quoted formulas are the literature's (neither source was opened; the Parke-Taylor and BGK forms and the KLT prefactor are from memory via the theory file); coupling normalizations (gap G6) are stripped; only the 4-point MHV helicity configuration (--++) was tested; no loop-level or higher-point statement. Whether an Alignment-framework reading of gravity as the square of the gauge sector exists is not tested and not claimed.
+
+## Independent reproduction
+
+Validator, 2026-11-15. `validate_hodges.py` takes a different route on three counts: (1) kinematics from CM-frame 4-vectors with complex angle, energy and azimuth (1000 points), spinors by column/row factorization of the momentum matrix, instead of random spinors with solved lambdatilde; (2) both bracket sign conventions for [ij]; (3) a third graviton formula, Hodges' reduced determinant `<12>^8 Phi_44/(<12><23><31>)^2` with random reference spinors. KLT prefactor/phase and the BGK form are still the quoted ones (neither source opened by me either). Run: `run-2026-11-15-validate.txt`. Results (1000 points):
+- M_KLT/M_BGK = -1.0000000000 with the record's [ij] convention, **+1.0000000000** with the opposite sign (s_ij = <ij>[ji]); spread 1e-15. This reproduces the record's constant -1 and confirms it is a bracket-sign convention, not physics.
+- M_KLT/M_Hodges is a constant of modulus 1 (+i with the record's convention, -i with the other; spread 2e-12 at worst); M_BGK/M_Hodges = -i in both. The Hodges phase is my normalization (I took M_H = <12>^8 det' without the overall i or (-1)^(n+1) factors), so only the constant modulus-1 ratio is claimed, not the phase.
+- Hodges is independent of the reference spinors to 1.1e-15; Bose/kinematic checks hold (momentum conservation 2.5e-14, s12 = s34 to 9e-14).
+- Real physical angles (theta = 0.2 ... 3.0): |M_KLT| = |M_H| = |s^3/(t u)| to the printed 6 digits, and |M| = 4 at 90 degrees as the record's hand case.
+Tolerance 1e-9 relative for the constant-ratio statements (observed 1e-12). Not shown: the same limits as the record - only the --++ 4-point configuration; the quoted phases remain unverified against the literature; coupling normalization is stripped.
 
 ## Canon disposition
 

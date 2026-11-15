@@ -12,16 +12,16 @@ scripts: [klt_four_point.py, validate_hodges.py]
 runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["exact momentum conservation (1.6e-14) and s_ij = <ij>[ji]", "Parke-Taylor: s13 A(1,2,4,3) = s23 A(1,2,3,4) to 5e-14; A4 = -i <12>^2[34]^2/(s12 s23)", "little-group weights of gluon and graviton amplitudes", "hand case 90 degrees: |A4| = 2, |M4| = 4s"]
-verdict: "Yes, as standard GR/YM algebra: M4_KLT = -i s12 A4(1234) A4(1243) equals the closed form i<12>^8[12]/(<34>N(4)) times the constant -1 at all 2000 random complex points (max deviation 1.2e-14); the -1 is a convention fact of the quoted phases."
+verdict: "A library check of standard GR/YM algebra, formulas unverified against source: for the (1-,2-,3+,4+) graviton component only, the recalled KLT product -i s12 A4(1234) A4(1243) and the recalled closed form i<12>^8[12]/(<34>N(4)) agree in magnitude (the identity |M| = s^3/(t u)) and kinematic dependence at all 2000 random complex points (max deviation 1.2e-14), and differ by the constant -1, a phase-convention fact (+1 with the opposite [ij] sign); an independent Hodges-determinant route agrees in functional form with a free phase. No statement about the Alignment model."
 canon: [none - the double copy has no corpus content; no Alignment reading of graviton = gluon^2 is stated in content/]
-register: rigorous (standard GR/YM amplitude algebra, numerically checked); the 'strong <-> gravity two sides of a coin' reading is interpretive and untested
+register: "rigorous for the algebra (textbook GR/YM amplitudes, numerically checked, formulas recalled not source-verified); the link to the dark-sector model ('strong <-> gravity, two sides of a coin') is interpretive and untested"
 ---
 
 # DM-1 double copy: graviton = gluon^2 at tree level
 
 ## Question
 
-Does the stripped 4-graviton tree amplitude equal the KLT product of two colour-ordered gluon amplitudes? Written before the run. Refutation: a ratio not constant across kinematic points, or a violated little-group weight or Bose symmetry. Conventions are the theorist's (files/R1-theory-DM7-DM1.md section 3.3): all momenta outgoing, helicities (1-,2-,3+,4+), couplings and colour stripped. This is standard Yang-Mills/GR algebra; no projector, ring Z_N or dark-sector model enters. CKR's framework makes no statement here (gap G5 in the theory file).
+(Revised 2026-11-15: this is a library check of the double copy, not a test of the Alignment model.) Does the stripped 4-graviton tree amplitude (the graviton component of gluon x gluon = graviton + dilaton + axion) the KLT product of two colour-ordered gluon amplitudes? Written before the run. Refutation: a ratio not constant across kinematic points, or a violated little-group weight or Bose symmetry. Conventions are the theorist's (files/R1-theory-DM7-DM1.md section 3.3): all momenta outgoing, helicities (1-,2-,3+,4+), couplings and colour stripped. This is standard Yang-Mills/GR algebra; no projector, ring Z_N or dark-sector model enters. CKR's framework makes no statement here (gap G5 in the theory file).
 
 ## Method
 
@@ -47,6 +47,15 @@ Capture sections 1-3, all passing at rounding level (2000 points): momentum cons
 Shown: with these quoted phases the KLT product and the independent closed form agree in magnitude and kinematic dependence at every point, and differ by the single constant -1. That sign is a statement about the phase conventions as quoted (the -i in the KLT prefactor against the i in the closed form), not about the physics; I report it and did not tune it. The magnitude agreement is also an algebraic identity (|M| = s12^3/(s13 s14)), so the numerical check mainly confirms that the code and the quoted formulas are mutually consistent.
 
 Not shown: that the two quoted formulas are the literature's (neither source was opened; the Parke-Taylor and BGK forms and the KLT prefactor are from memory via the theory file); coupling normalizations (gap G6) are stripped; only the 4-point MHV helicity configuration (--++) was tested; no loop-level or higher-point statement. Whether an Alignment-framework reading of gravity as the square of the gauge sector exists is not tested and not claimed.
+
+## Response to challenge (2026-11-15, R1-challenge-double-copy-check.md)
+
+1. Formulas from memory, no literature ground truth: stands, labelled. The verdict now says "formulas unverified against source". Elvang and Huang (arXiv:1308.1697) and Bern's review were not opened in this revision (no equation quoted). The strongest check available is the validator's independent Hodges-determinant route: the gravity amplitude's functional form follows from a determinant of a different construction, and agrees up to a constant of modulus 1; the magnitude |M| = s^3/(t u) is an identity, rigorous. It does not check the recalled phases.
+2. "Yes" with a ratio of -1: accepted. The verdict no longer begins "Yes". The -1 is a convention fact: it becomes +1 with the opposite [ij] sign convention (validator), and the phases of both recalled formulas are unverified, so the sign is not pinned here and not a physical statement. A relative sign between channels can matter in higher-point sums; none is tested.
+3. One helicity configuration: scope stated. Only (1-,2-,3+,4+) was tested; at four points it is the single non-vanishing MHV class up to relabelling. The (-)(+) gluon product also gives dilaton and axion; the graviton-versus-dilaton/axion split and any mixed-helicity configuration were not tested. The claim is limited to the graviton component, tree level, 4 points.
+4. Textbook, unrelated to the model: accepted. KLT (1986), BCJ and Hodges are standard; this record is a library check. Open point G5 (does DM-1 concern GR/YM or the Alignment tensor of Law 5) was never put to Chazz; it remains a question for him and nothing here answers it.
+5. Hodges phase self-chosen: stands. M_Hodges was taken as <12>^8 det' without the overall i or (-1)^(n+1) factors, so that route confirms functional form and the modulus-1 constant only, not the double-copy phase. Coupling normalisation (G6) is stripped and unchecked.
+6. Register: separated in the frontmatter (algebra rigorous, model link interpretive). The interpretive reading is not carried into the done note.
 
 ## Independent reproduction
 

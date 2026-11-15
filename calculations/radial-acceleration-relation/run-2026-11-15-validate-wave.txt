@@ -1,0 +1,38 @@
+# calculations run capture - topic: radial-acceleration-relation (validator, independent wave-model fit)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/radial-acceleration-relation/validate_wave_fit.py   (needs curl + unzip, ~minutes)
+
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+galaxies = 149, points = 2700 (calculator 149, 2700)
+SCF soliton (A=1 units): x_h = 1.299272 (calculator 1.299271), M(<x_h)x_h = 7.95801 (7.957985), profile end x = 10.43
+
+## A. reference rows (record: baryons only 721.24 / 0.5145 / 0.5049; empirical RAR 58.98 / 0.1328 / 0)
+  baryons only: chi2/N = 721.24  rms gobs/gmod = 0.5145  rms gmod/RAR = 0.5049
+  empirical RAR 1.20e-10: chi2/N = 58.98  rms gobs/gmod = 0.1328  rms gmod/RAR = 0.0000
+
+## B. per-galaxy free M_h: grid-only chi2/N (like-for-like with the record) and refined (Brent) chi2/N
+  c = 10
+     NFW only: grid chi2/N =   14.565 (record 14.565, rel +2.7e-05) rms gobs/gmod 0.0851 (0.0851) rms gmod/RAR 0.1142 (0.1142) | refined chi2/N = 14.476
+      m=1e-22: grid chi2/N =   18.520 (record 18.520, rel -8.5e-06) rms gobs/gmod 0.1032 (0.1032) rms gmod/RAR 0.1333 (0.1333) | refined chi2/N = 18.365
+      m=3e-22: grid chi2/N =   17.446 (record 17.446, rel +2.6e-05) rms gobs/gmod 0.1010 (0.1010) rms gmod/RAR 0.1302 (0.1302) | refined chi2/N = 17.326
+      m=1e-21: grid chi2/N =   15.631 (record 15.631, rel -1.5e-05) rms gobs/gmod 0.0914 (0.0914) rms gmod/RAR 0.1211 (0.1211) | refined chi2/N = 15.547
+      m=1e-20: grid chi2/N =   14.678 (record 14.678, rel -2.8e-05) rms gobs/gmod 0.0857 (0.0857) rms gmod/RAR 0.1147 (0.1147) | refined chi2/N = 14.586
+    ranking (best first): ['1e-20', '1e-21', '3e-22', '1e-22']; any wave m beating NFW-only: []
+  c = 5
+     NFW only: grid chi2/N =   20.906 (record 20.906, rel -9.9e-06) rms gobs/gmod 0.0893 (0.0893) rms gmod/RAR 0.1090 (0.1090) | refined chi2/N = 20.803
+      m=1e-22: grid chi2/N =   32.293 (record 32.293, rel -1.0e-05) rms gobs/gmod 0.1283 (0.1283) rms gmod/RAR 0.1503 (0.1503) | refined chi2/N = 32.224
+      m=1e-20: grid chi2/N =   20.956 (record 20.956, rel +1.6e-06) rms gobs/gmod 0.0896 (0.0896) rms gmod/RAR 0.1095 (0.1095) | refined chi2/N = 20.853
+    ranking (best first): ['1e-20', '1e-22']; any wave m beating NFW-only: []
+  c = 15
+     NFW only: grid chi2/N =   19.035 (record 19.035, rel +1.9e-05) rms gobs/gmod 0.0982 (0.0982) rms gmod/RAR 0.1315 (0.1315) | refined chi2/N = 18.863
+      m=1e-22: grid chi2/N =   21.332 (record 21.332, rel -9.2e-06) rms gobs/gmod 0.1049 (0.1049) rms gmod/RAR 0.1398 (0.1398) | refined chi2/N = 21.195
+      m=1e-20: grid chi2/N =   19.157 (record 19.157, rel -5.3e-06) rms gobs/gmod 0.0988 (0.0988) rms gmod/RAR 0.1317 (0.1317) | refined chi2/N = 18.989
+    ranking (best first): ['1e-20', '1e-22']; any wave m beating NFW-only: []
+
+## C. controls (c = 10; record: NFW fixed 275.78/0.2314/0.1881, shuffled 441.72+-93.15/0.2882/0.2566; m=1e-22 fixed 331.72/0.2580/0.2212, shuffled 503.47+-97.07/0.3175/0.2890)
+  NFW only fixed global M_h (best log M_h = 11.4): chi2/N = 275.78  0.2314  0.1881
+  NFW only shuffled best-fit M_h (20): chi2/N = 501.80 +- 120.24  0.2952  0.2658 +- 0.0166
+   m=1e-22 fixed global M_h (best log M_h = 11.2): chi2/N = 331.72  0.2580  0.2212
+   m=1e-22 shuffled best-fit M_h (20): chi2/N = 591.58 +- 150.76  0.3264  0.3003 +- 0.0172

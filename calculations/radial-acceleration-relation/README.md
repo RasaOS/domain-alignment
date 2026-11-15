@@ -8,8 +8,8 @@ session: crew/test-the-dark-sector-d0d1 (calc-b, item #12)
 authors: [CKR (direction), calc-b (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [rar_wave.py, validate_rar.py, rar_controls.py]
-runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt, run-2026-11-15-b.txt]
+scripts: [rar_wave.py, validate_rar.py, rar_controls.py, validate_wave_fit.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt, run-2026-11-15-b.txt, run-2026-11-15-validate-wave.txt]
 requires: [python3, numpy, scipy, curl (data download)]
 ground-truth: ["McGaugh+2016 arXiv:1609.05917 baryonic RAR: g_dagger = 1.20 +-0.02 e-10, rms 0.13 dex, 153 galaxies / 2693 points (reproduced to 1.16e-10, 0.1327 dex, 149 / 2700 - partial)", "exact S-P soliton profile from topic wave-dark-matter-core"]
 verdict: "No global m improves on NFW alone in any of four concentrations (c = 5, 10, 15, 20; m = 1e-22 eV is always worst); the RAR-like spread of the fitted model comes from the per-galaxy halo-mass freedom (fixed global M_h gives 0.188 dex, shuffled M_h 0.257 dex, per-galaxy fit 0.114 dex about the RAR). This is a per-galaxy-freedom fit, not a prediction of the RAR."
@@ -66,6 +66,16 @@ Validator, 2026-11-15. `validate_rar.py` re-does the baryonic-RAR ground truth w
 Localising the gap to the paper's 1.20e-10 (exploratory, one-at-a-time variants, same fit): g_dagger moves by +1% without the inclination cut (1.173), by +7% for Q<=1 (1.245), +4% for eV/V<=5% (1.205), and by -14%/+13% for Upsilon_disk/bulge ±10% (1.036/1.311). The 1.16 vs 1.20 gap is 0.5 bootstrap sigma and 0.04 of the Upsilon sensitivity, so it is well inside the sample- and Upsilon-choice spread; the calculator's "about 2 random sigma" compares against the paper's quoted fit error, not the sample variance. No cut set tested lands on 153 galaxies / 2693 points together with 1.20 (dropping the velocity-error cut gives 153 galaxies but 3166 points and g_dagger 0.999e-10), so the cause of the paper's exact numbers stays unidentified.
 
 Not reproduced here: the wave-model section (soliton + NFW, per-galaxy M_h grid, chi2/N table) - no independent check of it was made, so those numbers remain single-route. The M_h grid minimisation still has no known-answer validation.
+
+## Independent reproduction of the wave-model table (challenge objection 1)
+
+Validator, 2026-11-15. `validate_wave_fit.py`, run `run-2026-11-15-validate-wave.txt` (same SPARC files, hashes asserted equal; 149 galaxies, 2700 points). Written from the stated method and independent of `rar_wave.py` / `rar_controls.py` in: the soliton profile (self-consistent-field eigensolve from `wave-dark-matter-core/validate_sp_scf.py` instead of shooting; x_h = 1.299272 vs 1.299271, M(<x_h) x_h = 7.95801 vs 7.957985), the model and cut code, hand-typed CODATA constants, and the optimizer (vectorized chi2 on the record's 0.05-dex grid, plus a bounded Brent refinement). Results:
+- Grid-only chi2/N equals the record for every row compared, to ≤ 3e-5 relative, and the two rms columns match to the printed 4 digits: c = 10: NFW 14.565, m = 1e-22 18.520, 3e-22 17.446, 1e-21 15.631, 1e-20 14.678; c = 5: 20.906 / 32.293 / 20.956 (NFW / 1e-22 / 1e-20); c = 15: 19.035 / 21.332 / 19.157. The ranking (1e-20 best, 1e-22 worst, no wave m beating NFW-only) reproduces at all three concentrations. Tolerance 1e-3 relative on chi2/N; observed 3e-5.
+- Refining M_h off the grid lowers every chi2/N by 0.1-0.9% (e.g. NFW c = 10: 14.565 → 14.476; m = 1e-22: 18.520 → 18.365) and does not reorder the rows or change which m beat NFW-only (none). The 0.05-dex grid is therefore not what drives the table.
+- Reference rows: baryons only 721.24 / 0.5145 / 0.5049 and empirical RAR 58.98 / 0.1328 / 0 reproduce exactly.
+- Controls (c = 10): one global M_h gives 275.78 (NFW, log M_h = 11.4) and 331.72 (m = 1e-22, log M_h = 11.2), identical to the record with rms 0.2314 / 0.2580 and 0.1881 / 0.2212. Shuffled M_h (20 permutations, my seed 99; the calculator used seed 7): chi2/N 501.8 ± 120.2 (NFW) and 591.6 ± 150.8 (m = 1e-22), rms gmod/RAR 0.2658 ± 0.0166 and 0.3003 ± 0.0172, against the record's 441.72 ± 93.15, 0.2566 and 503.47 ± 97.07, 0.2890: consistent within about 0.6 σ; shuffle values depend on the seed and are not expected to coincide.
+
+What this does and does not establish: the model implementation, the Schive Eq.7 scaling as written in the record, the transition rule and the fitting are now two-route. Both routes share the model's inputs (c, H0 = 70, Schive Eq.7, Upsilon fixed, the transition rule, and the 1e-8 profile cut), which are assumptions of the record, not checked here; the H0 and transition-rule variations the challenge also asked for were not run.
 
 ## Revision, run b (2026-11-15, calc-b): controls and concentration scan
 

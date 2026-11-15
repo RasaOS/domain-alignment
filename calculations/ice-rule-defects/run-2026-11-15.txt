@@ -1,0 +1,94 @@
+# calculations run capture — topic: ice-rule-defects
+# date: 2026-11-15 | corpus: v0.27.1 | session branch: claude/ice-rules-lab
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/ice-rule-defects/ice_rule_defects.py
+
+
+==============================================================================
+1-2. Charge identities on arbitrary (non-ice) arrow configurations
+==============================================================================
+   square L=12: 500 random configs, random regions -> max |sum Q| = 0, max |2 sum_R Q - (in - out)| = 0
+ diamond 3x3x3: 500 random configs, random regions -> max |sum Q| = 0, max |2 sum_R Q - (in - out)| = 0
+
+==============================================================================
+3. Pair creation: one bond flip in an ice state
+==============================================================================
+   square L=12: ordered ice state has all Q = 0: True; 1000 single flips (from equilibrated ice) give exactly one +1 and one -1 on the bond's ends: 1000/1000
+ diamond 3x3x3: ordered ice state has all Q = 0: True; 1000 single flips (from equilibrated ice) give exactly one +1 and one -1 on the bond's ends: 1000/1000
+
+==============================================================================
+4. Worm sampler vs exact enumeration (small periodic lattices)
+==============================================================================
+square 4x4 torus: N=16, ice states W0=2970, pair configs sum W(t,h)=363456
+   worm: 174408 worms, 2000002 head visits; head-tail distribution vs exact: total-variation 0.0082, max rel dev per pair 0.078
+   closed states vs exact ice ensemble (observable: # o=1 on even edges): total-variation 0.0017 over 5 values
+   (two defects exactly, at head and tail, asserted every 97 steps in the first 50 worms)
+diamond 2x1x1 box: N=16, ice states W0=3618, pair configs sum W(t,h)=395200
+   worm: 195271 worms, 2000059 head visits; head-tail distribution vs exact: total-variation 0.0084, max rel dev per pair 0.068
+   closed states vs exact ice ensemble (observable: # o=1 on even edges): total-variation 0.0032 over 9 values
+   (two defects exactly, at head and tail, asserted every 97 steps in the first 50 worms)
+
+==============================================================================
+5. Gauss surfaces around the head of an open worm (diamond 6x6x6)
+==============================================================================
+open pair: tail Q=-1, head Q=1, separation 4.43 nn; other vertices with Q != 0: 0
+sphere radius (nn)  encloses tail  sum Q inside  (in-out)/2 on surface
+              0.50          False             1                    1.0
+              1.50          False             1                    1.0
+              2.50          False             1                    1.0
+              3.50          False             1                    1.0
+              3.93          False             1                    1.0
+              4.93           True             0                    0.0
+              6.43           True             0                    0.0
+
+==============================================================================
+6. Deconfinement: defect-pair weight G(r) vs separation
+==============================================================================
+square ice 2D, 48x48 torus: 28635 worms, 24001727 head visits, mean worm length 838, 8 s; final state obeys the ice rule: True
+     r (nn)  G(r)/G(nn)    pairs
+      1.000      1.0000     9216
+      1.414      0.8948     9216
+      2.000      0.7976     9216
+      2.236      0.7728    18432
+      2.828      0.7216     9216
+      3.162      0.6957    18432
+      4.123      0.6385    18432
+      5.099      0.5969    18432
+      6.083      0.5680    18432
+      7.616      0.5272    18432
+      9.220      0.4942    36864
+     11.045      0.4611    18432
+     13.454      0.4416    18432
+     16.279      0.4255    36864
+     19.723      0.4069    18432
+     23.707      0.4010    18432
+   fit over 2 <= r <= 19.20 nn:
+     Coulomb 3D form  ln G = ln G_inf + A/r : G_inf/G(nn) = 0.3890, A = 1.8688, rms resid 0.0408
+     power law form   ln G = c - eta ln r  : eta = 0.2913, rms resid 0.0136
+     mean G/G(nn) at 0.6-1.0 of half-box: 0.4129
+cubic ice Ic 3D, diamond 8x8x8 (4096 sites): 9738 worms, 24008070 head visits, mean worm length 2465, 9 s; final state obeys the ice rule: True
+     r (nn)  G(r)/G(nn)    pairs
+      1.000      1.0000    16384
+      1.633      0.8592    49152
+      1.915      0.8230    49152
+      2.309      0.8003    24576
+      2.828      0.7817    98304
+      3.000      0.7773    65536
+      3.651      0.7615    98304
+      4.123      0.7567    98304
+      4.726      0.7486    49152
+      5.508      0.7419    98304
+      6.532      0.7350    49152
+      7.483      0.7312   196608
+      8.641      0.7319   196608
+   fit over 2 <= r <= 7.39 nn:
+     Coulomb 3D form  ln G = ln G_inf + A/r : G_inf/G(nn) = 0.7028, A = 0.3043, rms resid 0.0036
+     power law form   ln G = c - eta ln r  : eta = 0.0671, rms resid 0.0047
+     mean G/G(nn) at 0.6-1.0 of half-box: 0.7314
+
+==============================================================================
+7. Summary
+==============================================================================
+ 3D cubic ice: rms Coulomb-1/r 0.0036 vs power-law 0.0047 -> better: Coulomb 1/r (levels off); G_inf/G(nn) = 0.703, eta = 0.067
+2D square ice: rms Coulomb-1/r 0.0408 vs power-law 0.0136 -> better: power law (keeps falling); G_inf/G(nn) = 0.389, eta = 0.291
+total runtime 22 s

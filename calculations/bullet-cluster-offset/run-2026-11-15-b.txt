@@ -1,0 +1,19 @@
+# calculations run capture - topic: bullet-cluster-offset
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/bullet-cluster-offset/bullet_total_mass.py
+
+## regime (units hbar = m = 1, 2D)
+de Broglie wavelength 2pi/v = 2.0944; halo packet sigma = 3.0: lambda/sigma = 0.6981; relaxed soliton sigma_x = 1.7947: lambda/sigma_soliton = 1.1670
+units are dimensionless; no sigma/m (cm^2/g) or kpc comparison is possible.
+
+## total-mass (wave + gas) vs gas at t = 10, x>0 half; seeds 12345, 1, 2; kappa = 3000 and control kappa = 0
+columns: total-density centroid, total-density peak (argmax cell), wave centroid, gas centroid (mean), gas centroid (median), offsets total-gas(mean), total-gas(median), gas mass fraction |x|<4, wave+gas mass share of gas in x>0 half
+-- sticky kappa=3000
+   seed 12345: total centroid  14.671 | total peak   0.250 | wave  18.108 | gas mean   0.285 median   0.177 | offset total-gas(mean)  14.387, (median)  14.495 | gas |x|<4: 0.991 | wave share of total mass in x>0: 0.806
+   seed     1: total centroid  17.770 | total peak  18.000 | wave  18.104 | gas mean   0.903 median   0.102 | offset total-gas(mean)  16.867, (median)  17.668 | gas |x|<4: 0.991 | wave share of total mass in x>0: 0.980
+   seed     2: total centroid  16.155 | total peak   0.250 | wave  18.108 | gas mean   0.248 median   0.111 | offset total-gas(mean)  15.907, (median)  16.044 | gas |x|<4: 0.987 | wave share of total mass in x>0: 0.889
+-- control kappa=0
+   seed 12345: total centroid  18.265 | total peak  18.250 | wave  18.262 | gas mean  18.276 median  18.273 | offset total-gas(mean)  -0.011, (median)  -0.008 | gas |x|<4: 0.000 | wave share of total mass in x>0: 0.833
+   seed     1: total centroid  18.256 | total peak  18.000 | wave  18.257 | gas mean  18.249 median  18.220 | offset total-gas(mean)   0.007, (median)   0.035 | gas |x|<4: 0.000 | wave share of total mass in x>0: 0.833
+   seed     2: total centroid  18.270 | total peak  18.250 | wave  18.263 | gas mean  18.305 median  18.268 | offset total-gas(mean)  -0.036, (median)   0.002 | gas |x|<4: 0.000 | wave share of total mass in x>0: 0.833

@@ -1,18 +1,18 @@
 ---
 topic: bullet-cluster-offset
 title: "DM-4 bullet-cluster offset: do wave halos pass through while sticky gas stalls in a 2D Schrodinger-Poisson collision?"
-question: "In a 2D Schrodinger-Poisson collision of two self-gravitating wave halos plus a sticky gas component, does the total-mass peak separate from the gas as in Clowe 2006 while the wave halos pass through each other?"
+question: "In a 2D Schrodinger-Poisson collision of two self-gravitating wave halos plus a sticky gas component, do the wave halos pass through each other (the non-trivial part), and does the total-mass (wave + gas) distribution separate from the gas? (Revised 2026-11-15: the gas stall is imposed by the drag, not found.)"
 date: 2026-11-15
 logged: 2026-11-15
 session: crew/test-the-dark-sector-d0d1 (calc-b, item #9)
 authors: [CKR (direction), calc-b (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [bullet_offset.py, validate_bullet_offset.py]
-runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
+scripts: [bullet_offset.py, validate_bullet_offset.py, bullet_total_mass.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt, run-2026-11-15-b.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["free 2D Gaussian packet sigma(t)=sigma0 sqrt(1+(t/(2 sigma0^2))^2), rel.err 6e-15", "isolated 2D S-P ground-state soliton stationary: max |drho|/rho_max 1.1e-5 over t=10", "norm conservation (~1e-13)"]
-verdict: "Yes, in this toy: with a sticky gas the wave halos pass through (velocity loss 2%) while 99% of the gas stalls at the centre, an offset of ~15 length units (halo at x=18.1, gas at 2.8 at t=10); the collisionless-gas control shows zero offset."
+verdict: "Does not discriminate from collisionless CDM: in this toy the self-gravitating wave halos pass through each other with ~2% velocity loss (gravitational) and 99% of the drag-imposed sticky gas stalls at the centre (the stall is built in by the drag); the total-mass centroid separates from the gas by ~14-17 length units (3 seeds), but the argmax of total density sits on the stalled gas in 2 of 3 seeds, so a peak-based offset is not robust; dimensionless units, strongly quantum regime, no sigma/m comparison possible."
 canon: [none - dark-sector model is interpretive, not canon; Law 5 (gravity couples to intensity) is the only premise drawn on]
 register: exploratory (qualitative toy model; ground truth validates the solver, not the astrophysics)
 ---
@@ -62,6 +62,29 @@ Validator, 2026-11-15. `validate_bullet_offset.py` is a separate implementation 
 - Offset (wave minus gas centroid, x>0 half): 17.2, 17.8, 17.7, 17.7 (calculator 15.3). Wave side converged; the gas centroid of that half is 0.36-0.90 here against 2.77 there, i.e. it depends on the few gas particles that cross the x = 0 split, and the calculator's own t = 12 value (9.3) shows the same sensitivity. The calculator's 15.3 is ~13-15% below my 17.2-17.8; I attribute this to seed/half-plane-centroid sensitivity and the potential-timing difference, not to a mismatch in the pass-through result. Tolerance used: wave quantities 1%; the offset is reproduced only as "~15-18 units, against 0 in the control", not to better than ~15%.
 - Not tested: the drag model (identical in both scripts, so it is not independently validated); one speed, one kappa; periodic-box effects at t = 12. A first draft of my script had a double-applied kinetic phase (wave moved at the wrong speed, caught by the control's wave position 16.09 vs the expected 18.0); fixed before the committed run.
 
+## Revision after the challenge (run-2026-11-15-b.txt, `bullet_total_mass.py`)
+
+Same model and parameters (imports `bullet_offset.py`), t = 10, x>0 half, gas seeds 12345, 1, 2, sticky kappa = 3000 and control kappa = 0:
+
+| seed | total centroid | total-density peak | wave centroid | gas mean | total - gas (mean) | gas in \|x\|<4 | wave share of total mass (x>0) |
+|---|---|---|---|---|---|---|---|
+| 12345 | 14.671 | 0.250 | 18.108 | 0.285 | 14.387 | 0.991 | 0.806 |
+| 1 | 17.770 | 18.000 | 18.104 | 0.903 | 16.867 | 0.991 | 0.980 |
+| 2 | 16.155 | 0.250 | 18.108 | 0.248 | 15.907 | 0.987 | 0.889 |
+
+Control (kappa = 0): total - gas = -0.011, 0.007, -0.036; total peak 18.0-18.25 in all seeds. Regime: de Broglie wavelength 2 pi/v = 2.0944, so lambda/sigma = 0.6981 for the packet (sigma = 3) and 1.1670 for the relaxed soliton (sigma_x = 1.7947): the halos are strongly quantum, unlike a cluster-scale ULDM halo with lambda much smaller than the system. Units are dimensionless, so no kpc or sigma/m (cm^2/g) comparison exists.
+
+What this adds: the total-mass centroid does separate from the gas (about 14-17 units), but its value moves by about 3 units across seeds because the wave share of the total mass in the x>0 half differs (0.806-0.980; the gas centroid sets the half-plane split). The argmax of total density lies on the stalled gas (x = 0.25) in two of three seeds, since 99% of 0.4 gas mass piles into a small core; no smoothing or lensing map was applied, so the "peak" offset is not robust and is not quoted as a result. The column header in the capture for the last column is mis-worded; it is the wave share of total mass in the x>0 half.
+
+## Response to challenge (2026-11-15, R1-challenge-bullet-cluster-offset.md)
+
+1. Yes built in: accepted. The verdict now leads with "does not discriminate", and the non-trivial finding is only the wave pass-through with ~2% velocity loss; the gas stall is imposed by the drag.
+2. Total mass vs wave centroid: fixed by the table above (new run file). A convergence map was not computed.
+3. Regime and units: stated above (lambda/sigma 0.70 and 1.17, 2D, dimensionless, periodic box, one speed, one kappa); interference was not examined, and t = 12 remains uninterpreted.
+4. Offset fragility: accepted. The verdict no longer quotes a single offset; the validator's 17.2-17.8 against the calculator's 15.3, and the seed spread above (14.4-16.9), are the stated range. The cause was not isolated beyond gas-centroid sensitivity.
+5. Drag unvalidated: stands. The gas is a cell-wise drag, not hydrodynamics; no shocks, pressure or heating; "sticky gas stalls" is a parameter choice.
+6. sigma/m untestable, prior art: stands as stated (wave has no contact cross-section). Prior self-gravitating-wave merger and soliton-collision simulations exist (for example Schwabe, Niemeyer and Engels 2016, recalled from memory and **not verified here**); this record does not claim to add to them.
+
 ## Canon disposition
 
 None. No content/ change, no version change.
@@ -71,5 +94,6 @@ None. No content/ change, no version change.
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/bullet-cluster-offset/bullet_offset.py
+python3 calculations/bullet-cluster-offset/bullet_total_mass.py
 ```
 (about a minute or two)

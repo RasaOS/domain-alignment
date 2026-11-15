@@ -1,0 +1,36 @@
+# calculations run capture - topic: bullet-cluster-offset
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/bullet-cluster-offset/bullet_offset.py
+
+## 1. GROUND TRUTH
+(a) free Gaussian (G=0), sigma0=3.0: t, sigma_num, sigma_exact, rel.err
+    t= 5.00  3.11359028  3.11359028  4.00e-15
+    t=10.00  3.43187671  3.43187671  6.11e-15
+    norm drift (G=0, 500 steps) = 7.62e-14
+(b) soliton (2D ground state, G=2.0, imaginary-time): sigma_x=1.794705, rho_max=0.054877
+    after t=10 real time: rho_max=0.054877  max|drho|/rho_max=1.06e-05  sigma_x=1.794711
+    norm drift = 9.10e-14
+    control: unrelaxed Gaussian under same G changes sigma_x 3.0000 -> 2.2261
+
+## 2. COLLISION: two wave halos (mass 1.0 each, sigma=3.0, v=+-3.0, start x=+-12.0), gas 0.2 each (6000 particles), G=2.0, box 64.0, 256^2 cells
+-- collisionless gas (kappa=0, control); initial wave overlap |<psi1|psi2>| = 1.89e-21; norm drift = 1.04e-13
+       t | wave x(x>0) gas x(x>0) offset | wave v(x>0)  gas v(x>0) | wave x(x<0) gas x(x<0) offset | wave v(x<0) gas v(x<0) | gas frac |x|<4 | wave frac |x|<4
+     0.0 |    12.000    12.056  -0.056 |    -3.000    -2.998 |   -12.000   -11.992  -0.009 |     3.000     3.000 |    0.004 |    0.003
+     2.0 |     6.078     6.086  -0.008 |    -2.922    -2.865 |    -6.078    -6.037  -0.040 |     2.923     2.874 |    0.247 |    0.234
+     4.0 |     2.417     2.369   0.048 |     0.063     0.098 |    -2.419    -2.385  -0.033 |    -0.062    -0.103 |    0.819 |    0.812
+     6.0 |     6.336     6.345  -0.009 |     2.959     2.900 |    -6.333    -6.272  -0.061 |    -2.958    -2.898 |    0.209 |    0.161
+     8.0 |    12.287    12.294  -0.007 |     2.992     2.992 |   -12.281   -12.246  -0.035 |    -2.990    -2.998 |    0.006 |    0.002
+    10.0 |    18.262    18.276  -0.014 |     2.988     2.987 |   -18.254   -18.232  -0.022 |    -2.986    -2.995 |    0.000 |    0.000
+    12.0 |    24.244    24.235   0.009 |     3.000     2.938 |   -24.241   -24.199  -0.042 |    -2.995    -2.949 |    0.000 |    0.000
+
+-- sticky gas kappa=3000; initial wave overlap |<psi1|psi2>| = 1.89e-21; norm drift = 1.03e-13
+       t | wave x(x>0) gas x(x>0) offset | wave v(x>0)  gas v(x>0) | wave x(x<0) gas x(x<0) offset | wave v(x<0) gas v(x<0) | gas frac |x|<4 | wave frac |x|<4
+     0.0 |    12.000    12.008  -0.007 |    -3.000    -2.992 |   -12.000   -11.960  -0.040 |     3.000     2.996 |    0.003 |    0.003
+     2.0 |     6.078     6.067   0.011 |    -2.923    -2.939 |    -6.078    -5.963  -0.115 |     2.923     2.913 |    0.259 |    0.234
+     4.0 |     2.418     1.523   0.894 |     0.064    -2.046 |    -2.418    -0.869  -1.548 |    -0.064     1.105 |    0.933 |    0.812
+     6.0 |     6.325     0.439   5.885 |     2.942    -0.228 |    -6.323    -0.200  -6.124 |    -2.942    -0.069 |    0.995 |    0.161
+     8.0 |    12.222     1.629  10.593 |     2.955     0.336 |   -12.219    -0.379 -11.840 |    -2.954    -0.106 |    0.990 |    0.002
+    10.0 |    18.111     2.765  15.346 |     2.938     0.399 |   -18.104    -0.590 -17.514 |    -2.936    -0.108 |    0.989 |    0.000
+    12.0 |    23.982     9.298  14.684 |     2.939     1.155 |   -23.978    -0.798 -23.181 |    -2.932    -0.111 |    0.988 |    0.000
+

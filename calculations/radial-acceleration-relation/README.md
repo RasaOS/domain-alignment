@@ -1,20 +1,20 @@
 ---
 topic: radial-acceleration-relation
 title: "DM-3 radial acceleration relation: do SPARC baryons plus a single-mass wave dark component (soliton + NFW) reproduce the RAR?"
-question: "Can SPARC baryons plus a single-mass wave dark component (soliton core + outer halo) reproduce the radial acceleration relation (g_dagger ~ 1.20e-10 m/s^2, scatter 0.13 dex), with one global m?"
+question: "With one free halo mass per galaxy, does any global wave mass m (soliton core + NFW halo, Schive core-halo relation as input) improve the fit to SPARC rotation curves over the same halo without a soliton?"
 date: 2026-11-15
 logged: 2026-11-15
 session: crew/test-the-dark-sector-d0d1 (calc-b, item #12)
 authors: [CKR (direction), calc-b (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [rar_wave.py, validate_rar.py]
-runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
+scripts: [rar_wave.py, validate_rar.py, rar_controls.py]
+runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt, run-2026-11-15-b.txt]
 requires: [python3, numpy, scipy, curl (data download)]
 ground-truth: ["McGaugh+2016 arXiv:1609.05917 baryonic RAR: g_dagger = 1.20 +-0.02 e-10, rms 0.13 dex, 153 galaxies / 2693 points (reproduced to 1.16e-10, 0.1327 dex, 149 / 2700 - partial)", "exact S-P soliton profile from topic wave-dark-matter-core"]
-verdict: "No preference for a finite m: with one free halo mass per galaxy every global m fits at or worse than NFW alone (chi2/N 14.6 NFW; 18.5 at m=1e-22 eV, the worst; falling back to NFW as m rises to 1e-20), and the RAR-like scatter of the fitted model (0.114-0.133 dex) comes from the per-galaxy freedom, not from m."
+verdict: "No global m improves on NFW alone in any of four concentrations (c = 5, 10, 15, 20; m = 1e-22 eV is always worst); the RAR-like spread of the fitted model comes from the per-galaxy halo-mass freedom (fixed global M_h gives 0.188 dex, shuffled M_h 0.257 dex, per-galaxy fit 0.114 dex about the RAR). This is a per-galaxy-freedom fit, not a prediction of the RAR."
 canon: [none - dark-sector model is interpretive, not canon]
-register: exploratory (ground truth reproduced only partially; model has fixed assumptions listed below)
+register: "exploratory (baryonic-RAR ground truth reproduced only partially; model assumptions fixed as listed; model-class result, not a test of CKR's model)"
 ---
 
 # DM-3 radial acceleration relation with a single-mass wave dark component
@@ -35,7 +35,7 @@ Wave model per galaxy: NFW halo (c = 10 fixed, M200 about rho_crit with H0 = 70 
 
 Section 1 of the capture. The baryonic-RAR reproduction is partial:
 - galaxies 149 vs the paper's 153, points 2700 vs 2693: the cut set differs somewhat (the paper's rejected 12 asymmetric galaxies are not identified in the data files; I used Q <= 2).
-- g_dagger = 1.1603e-10 vs 1.20 +-0.02 (random) +-0.24 (systematic) e-10: inside the systematic band, but about 2 random sigma off. I did not find the cause.
+- g_dagger = 1.1603e-10 vs 1.20 +-0.02 (random) +-0.24 (systematic) e-10: inside the systematic band. Against the paper's random error it is about 2 sigma, but the validator's galaxy bootstrap gives +-0.074e-10 (1.1568 +- 0.0744), which puts the paper's 1.20 at about 0.6 bootstrap sigma. Cause not isolated (see validator section).
 - rms scatter 0.1327 dex (paper 0.13); robust width 0.1159 (paper Gaussian 0.11).
 
 The S-P soliton solver is validated in its own topic. The fit-grid minimization is not validated against a known answer; the NFW-only row is the control.
@@ -67,6 +67,34 @@ Localising the gap to the paper's 1.20e-10 (exploratory, one-at-a-time variants,
 
 Not reproduced here: the wave-model section (soliton + NFW, per-galaxy M_h grid, chi2/N table) - no independent check of it was made, so those numbers remain single-route. The M_h grid minimisation still has no known-answer validation.
 
+## Revision, run b (2026-11-15, calc-b): controls and concentration scan
+
+New capture run-2026-11-15-b.txt (rar_controls.py, reuses rar_wave.py). Same 149 galaxies, 2700 points.
+
+| row | chi2/N | rms log(gobs/gmodel) | rms log(gmodel/RAR) |
+|---|---|---|---|
+| baryons only | 721.24 | 0.5145 | 0.5049 |
+| empirical RAR, g_dagger 1.20e-10 | 58.98 | 0.1328 | 0 (by definition) |
+| NFW, c=10, per-galaxy M_h | 14.565 | 0.0851 | 0.1142 |
+| NFW c=5 / 15 / 20, per-galaxy M_h | 20.906 / 19.035 / 27.015 | 0.0893 / 0.0982 / 0.1146 | 0.1090 / 0.1315 / 0.1488 |
+| wave m=1e-22, c=5 / 10 / 15 / 20 | 32.293 / 18.520 / 21.332 / 28.411 | 0.1283 / 0.1032 / 0.1049 / 0.1175 | 0.1503 / 0.1333 / 0.1398 / 0.1513 |
+| NFW c=10, one global M_h (log 11.4) | 275.78 | 0.2314 | 0.1881 |
+| NFW c=10, shuffled per-galaxy M_h (20) | 441.72 +- 93.15 | 0.2882 | 0.2566 +- 0.0110 |
+| wave m=1e-22, one global M_h (log 11.2) | 331.72 | 0.2580 | 0.2212 |
+| wave m=1e-22, shuffled M_h (20) | 503.47 +- 97.07 | 0.3175 | 0.2890 +- 0.0110 |
+
+Read: the m-ranking (1e-20 best, 1e-22 worst, no wave m beating NFW-only) is the same at every concentration; concentration moves chi2/N by more than the spread across m at c = 15 and 20 (NFW 19.0, 27.0), as the challenge said, but does not reorder m. The RAR-like spread is not a property of the wave component: removing the per-galaxy fit raises it from 0.114 to 0.188 dex (global M_h) or 0.257 dex (shuffled), against 0.13 observed. The fitted M_h tracks the baryons, which is where the tightness comes from. Per-galaxy-freedom fits do not predict the RAR; the empirical RAR formula with one parameter has chi2/N 59 against 14.6 with one parameter per galaxy.
+
+## Response to challenge (2026-11-15; files/R1-challenge-radial-acceleration-relation.md)
+
+1. Wave-model code unchecked: stands. The single-route caveat remains; the validator reproduced only the baryonic ground truth. Not changed in this revision.
+2. c, H0, transition rule never varied: c now varied (5, 10, 15, 20) in run b; ranking of m survives. H0 and the transition rule are still fixed and untested.
+3. No control for the scatter claim: fixed global M_h and shuffled M_h added (table above); the 0.114 dex is not a wave-model property.
+4. Question not what ran: restated as the frontmatter question (does any global m improve on the same halo with per-galaxy freedom). Baryons-only and empirical-RAR rows added. The model does not predict the RAR and the record no longer implies it.
+5. Prior work: Bar, Blas, Blum and Sibiryakov (arXiv:1805.00122; only the abstract was read) analyse the soliton-host-halo relation against rotation curves and find tension for m ~ 1e-22 to 1e-21 eV. This topic is a weaker re-run on SPARC with an NFW c = const halo: it differs in the sample, the per-galaxy halo fit, and no peak-velocity relation test. It adds no new evidence beyond agreeing in direction.
+6. Schive core-halo relation is an input: stated. The m-ranking tests that relation (Eq.7, z=0) together with the NFW parameters, not the soliton alone. This topic scans m at fixed halo mass per galaxy; wave-dark-matter-core (fixed core mass, and the fixed-halo scan in its run b) uses different axes.
+7. g_dagger sigma text: corrected above (about 0.6 bootstrap sigma); the capture is untouched.
+
 ## Canon disposition
 
 None. No content/ change, no version change.
@@ -76,4 +104,5 @@ None. No content/ change, no version change.
 ```
 pip install -r calculations/requirements.txt
 python3 calculations/radial-acceleration-relation/rar_wave.py     # needs network + curl
+python3 calculations/radial-acceleration-relation/rar_controls.py # run b, same requirement
 ```

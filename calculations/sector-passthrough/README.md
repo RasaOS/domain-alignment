@@ -12,7 +12,7 @@ scripts: [sector_passthrough.py, validate_passthrough.py]
 runs: [run-2026-11-15.txt, run-2026-11-15-validate.txt]
 requires: [python3, numpy, scipy]
 ground-truth: ["two-mode Rabi P=(4c^2/Om^2) sin^2(Om t/2) vs ODE (6e-13) and vs the split-step exchange term", "XPM/SPM = 2 at equal power for g12=2 g11, measured not inserted", "sinc^2(Delta T/2) four-wave efficiency on Z_360 vs the full nonlinear ring evolution", "separate N1,N2 conservation at round-off; energy error ~dt^2 (ratio 4.00)", "point-mass impulse dp_y = m1 (GM/(v b)) [x/sqrt(x^2+b^2)] (alpha = 2GM/(b v^2) for full passage)"]
-verdict: "Not refuted: with no mixing vertex both norms stay conserved to ~1e-13 while a lump deflects the probe to within 1-2% of the point-mass impulse at b=8 (0.84-1.06 across b=12..6, a finite-width effect), independent of probe and lump frequency to 0.3%; on Z_N the sector closure is exact but one-way (out,out,out -> in is index-allowed), so a toy 'no exchange' needs the absent mixing vertex as an input."
+verdict: "Reading (a), one field on Z_N: the claim 'no exchange without matching' is REFUTED as stated: closure is one-way (in,in,in -> out = 0, but out,out,out -> in and one-in-two-out -> in vertices exist and populate in-sector modes), so the sector structure alone does not forbid exchange (gap G2, a question for CKR). Reading (b), two fields: zero exchange holds by construction (no mixing term); the run shows the integrator conserves each norm (1e-13 single-route, <= 5.5e-5 independent RK4 bound) and that intensity coupling alone gives Newtonian deflection of a slow packet within ~3% of the periodic-box analytic estimate, frequency-blind to 0.3%; the b-scaling shortfall is the periodic box, not finite width. Not light lensing (no relativistic factor 2)."
 canon: ["none changed; draws on content/framework/selection-rule.md §3 (V_m closure), alignment-laws.md Law 5 (intensity-sourced gravity); proposals only in the Canon disposition"]
 register: exploratory
 ---
@@ -77,10 +77,12 @@ The ground truth passes. Two script bugs were fixed before the final run: a phas
 - On Z_N the sector closure is one-way: in-sector inputs never generate out-of-sector modes, but out-of-sector inputs can generate in-sector ones (e.g. Z_360 m=4: pumps 1, 3, 4 populate n=0). Index matching alone does not keep sectors apart.
 
 **Not shown.**
-- The b-scaling (b=6 1.06, b=12 0.84) departs from the point-mass impulse because the packet has finite width and travels a finite segment; this was not removed. The base-case 1% is the best case.
-- Frequency-blindness here is built in: Phi depends on psi2 only through |psi2|^2, so deflection is independent of its phase content by construction. The tests with m1, m2 and v confirm the integrator keeps this and show the equivalence-principle scaling.
-- Nothing tests whether CKR's sectors are separate fields (reading b) or complementary modes of one field (reading a), the open gap G1 of the setup note; nor G2 (what forbids out,out,out -> in), G3, G4. The 2D thin-disk kernel, g12=2 g11, and the absence of self-gravity are chosen inputs.
-- Only a single probe velocity range, lumps without self-gravity, no cosmological setting.
+- Correction (2026-11-15, validator #19): the b-scaling shortfall (b=6 1.06, b=12 0.84) was first attributed to finite width. The validator's open-plane analytic gives 1.21x the record at b=12 and the L=40 periodic-image sum reproduces the record to 0.8%, so the shortfall is the periodic box. The base-case agreement (0.9915) is partly fortuitous: the open-plane extended-source value is +4.5% over the record and the box removes part; quote agreement as about 3% (validator range 0.7-3.4%), not 1%.
+- Reading (b)'s zero exchange is true by construction (no exchange term), and frequency-blindness is built in (the potential depends on psi2 only through |psi2|^2). The run is a consistency check of the code and of the scaling (alpha independent of m1, m2 at fixed GM), not a test of the model. Whether the model forbids a mixing term is gap G2.
+- The deflection is Newtonian deflection of a massive non-relativistic wave packet (alpha = 2GM/(b v^2)), not light lensing, which is 4GM/(b c^2), twice that, and needs a relativistic probe. The 2D thin-disk 1/r kernel is a chosen input.
+- Single-route: the reading (a) dynamics (ring evolution, sinc^2 versus the first-order formula the script itself builds in) and the 1D ground-truth rows were not independently reproduced; only the vertex counts were. The (b) exchange bound is 1e-13 from one code; the independent RK4 route gives only 5.5e-5 because RK4 is not norm-conserving.
+- Nothing tests whether CKR's sectors are separate fields (b) or complementary modes of one field (a) (G1), nor G2, G3, G4. Chosen inputs: thin-disk kernel, g12 = 2 g11, no self-gravity.
+- One probe velocity range, lumps without self-gravity, no cosmological setting.
 
 ## Independent reproduction
 
@@ -97,6 +99,16 @@ Tolerance: 5% for the impulse comparisons (set by the neglected distortion of th
 Finding that changes a statement in this record: the "Key results" ratio 0.84 at b = 12 is described in the verdict as a finite-width effect. The open-plane extended-source analytic gives -0.3597 at b = 12 (ratio to the record 1.21, i.e. finite width does not reduce the kick), while the periodic-image sum for L = 40 gives -0.2951, within 0.8% of the record. The shortfall at larger b is the periodic box (images at distance L), not the source width; the record's "0.84-1.06 across b = 12..6" is mostly the box. The reading (b) conclusion (no exchange, frequency-independent lensing) is not affected.
 
 Not reproduced independently: reading (a) dynamics (ring evolution, sinc^2 tests) and the 1D ground-truth rows (Rabi, XPM/SPM, energy scaling); only the vertex counts were re-derived. The exchange bound for (b) from my route is 5.5e-5 (RK4 dissipation), weaker than the record's 3e-13.
+
+## Response to challenge (2026-11-15, R1-challenge-sector-passthrough.md and validator #19)
+
+1. Reading (a) versus "Not refuted": accepted. Verdict split per reading; (a) is refuted as stated, with one-way closure only. The Z_12 m=4 counts (162 and 243) and the Z_360 pump 1, 3, 4 run stand.
+2. (b) true by construction: accepted; stated in Not shown and the verdict. The mixing-on control exists only in the 1D ground truth. Whether the model forbids the mixing term goes back to CKR (G2).
+3. Finite-width explanation: corrected (dated correction above); the base-case 1% is replaced by about 3%.
+4. "Lensing": relabelled gravitational deflection; the factor 2 for light is noted.
+5. sinc^2 validates its own first-order theory: stands; (a) dynamics labelled single-route.
+6. Validator independence: stated; the exchange claim is 1e-13 (one code) and at most 5.5e-5 (independent RK4, non-conserving). Both use the same 1/r kernel and widths.
+7. Prior art: XPM in optical fibres (Agrawal, Nonlinear Fiber Optics), analog gravity in fibres (Philbin et al., Science 2008) and Newton-Schrodinger / Schrodinger-Poisson wave dark matter (Schive, Chiueh, Broadhurst, arXiv:1406.6586, abstract read earlier) are established; two-component and multi-field fuzzy-DM papers were not searched here and are not cited. The new content is only the mapping to Z_N sectors, which is interpretive. Textbook and Philbin citations are unverified in this revision.
 
 ## Canon disposition
 

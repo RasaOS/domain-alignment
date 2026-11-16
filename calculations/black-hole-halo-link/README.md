@@ -8,8 +8,8 @@ session: crew/test-whether-scale-is-3305 (crew member calc-c, item #14, request 
 authors: [CKR (direction), calc-c (implementation)]
 status: complete
 version-context: "v0.27.1 → none (calculation only; no version bump)"
-scripts: [bh_halo_link.py]
-runs: [run-2026-11-16.txt]
+scripts: [bh_halo_link.py, validate-bh-halo-link.py]
+runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
 requires: [python3, numpy, scipy, curl (data fetch)]
 ground-truth: ["M–σ slope ≈ 4 (Tremaine+2002: 4.02±0.32; Kormendy & Ho 2013: 4.38±0.29)"]
 verdict: "Yes against stellar mass, not decisively against σ: halo mass beats M_* by 0.17 dex (95% CI [−0.29,−0.05]) in the 55-galaxy Marasco sample, but vs σ the halo gap is 0.10 dex with CI spanning 0; σ beats L_K by 0.21 dex in 222 galaxies."
@@ -81,6 +81,10 @@ Paired rms differences (95% CI): σ − L_K = −0.212 [−0.292, −0.131];
 σ − σ²R_e = −0.126 [−0.195, −0.060]; M_halo − M_* = −0.171 [−0.289, −0.042]
 (N=55; −0.168 [−0.290, −0.047] on the common 43); M_halo − σ (common 43) =
 −0.096 [−0.228, +0.025]; M_halo − L_K (common 43) = −0.227 [−0.365, −0.095].
+
+## Independent reproduction
+
+Validator (item #15), `validate-bh-halo-link.py`, capture `run-2026-11-16-validate.txt`. Different route: own parsers (csv module for the VizieR TSV, split-on-& for the Marasco table), a profile-likelihood fit (closed-form weighted least squares at fixed intrinsic scatter, eps by bounded 1-D minimisation) instead of three-parameter Nelder-Mead, plain OLS as a second scatter measure, and a bootstrap with another seed (4000 paired resamples, percentile CI). Same two public data sets and cuts, so the data are not independently sourced. Agreement: N = 222 (245 numeric rows before the cuts); M-sigma slope 3.975, eps 0.531, rms 0.556 (OLS 3.970 / 0.556), bootstrap slope CI [3.55, 4.46] (record [3.52, 4.43] and [3.56, 4.46]); L_K slope 1.391, eps 0.736, rms 0.767; sigma^2 R_e slope 1.223, eps 0.656, rms 0.681; Marasco 55 rows: M_halo slope 1.249, eps 0.536, rms 0.547, M_* slope 1.779, eps 0.698, rms 0.724 (all identical to the digits shown); paired differences sigma - L_K -0.211 [-0.296, -0.126] (record -0.212 [-0.292, -0.131]), sigma - sigma^2 R_e -0.126 [-0.195, -0.059] (record -0.126 [-0.195, -0.060]), M_halo - M_* -0.171 [-0.297, -0.053] (record -0.171 [-0.289, -0.042]). Tolerance: point values to the three digits printed (deterministic given the data); CI ends within about 0.01 dex, which is the Monte-Carlo error of a bootstrap with 2000 to 4000 resamples (different seed). The same sign, size and CI-excludes-zero conclusions hold. Observation: the VizieR response has the same length (36498 bytes) but a different SHA-256 from the record's (10048f... against eda975...); the parsed table is identical (245 / 222 rows, identical fits), so the difference is presumably a response header or timestamp, but the committed hash cannot be used to verify the download. Not reproduced: the 43-galaxy common-subset comparisons (stage 4; the validator only confirmed that 43 galaxies match by normalised name), the x-error-included fit, and the Spearman values.
 
 ## Interpretation
 

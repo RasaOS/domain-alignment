@@ -1,0 +1,27 @@
+# calculations run capture - topic: black-hole-halo-link (validator)
+# 2026-11-16 | corpus: 0.27.1 | crew/test-whether-scale-is-3305
+# cmd: python3 calculations/black-hole-halo-link/validate-bh-halo-link.py
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# fetched https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/831/134/table2&-out.max=unlimited
+#   bytes=36498 sha256=10048fcbe98c6e79e947dd1e73ef098866896e4150643df90042f321e4cf4b3e
+vdB rows with numeric M_BH: 245; selected with sigma: 222 (record 222)
+
+## 1 ground truth: M-sigma, N=222: slope 3.975 (record 3.975), eps 0.531 (record 0.531), rms 0.556 (record 0.556); OLS slope/rms 3.970/0.556; Tremaine 4.02+-0.32, K&H13 4.38+-0.29
+   slope 95% bootstrap [3.55, 4.46] (record [3.52, 4.43] at 500 / [3.56,4.46] in stage 2)
+
+## 2 vdB sample (N=222): sigma vs L_K vs sigma^2 R_e   (record rms 0.556 / 0.767 / 0.681; eps 0.531 / 0.736 / 0.656; slopes 3.975 / 1.391 / 1.223)
+   N with all of sigma, L_K, R_e: 222
+   sigma     slope 3.975  eps 0.531  rms 0.556  OLS rms 0.556
+   L_K       slope 1.391  eps 0.736  rms 0.767  OLS rms 0.766
+   sigma2Re  slope 1.223  eps 0.656  rms 0.681  OLS rms 0.680
+   rms[sigma]-rms[L_K] = -0.211  95% [-0.296, -0.126]   (record -0.212 [-0.292,-0.131]; -0.126 [-0.195,-0.060])
+   rms[sigma]-rms[sigma2Re] = -0.126  95% [-0.195, -0.059]   (record -0.212 [-0.292,-0.131]; -0.126 [-0.195,-0.060])
+
+## 3 Marasco+2021 (N=55): M_halo vs M_*   (record rms 0.547 / 0.724; eps 0.536 / 0.698; slopes 1.249 / 1.779; diff -0.171 [-0.289,-0.042])
+# fetched https://arxiv.org/e-print/2105.10508
+#   bytes=3250201 sha256=7a24272d973e132acfcc73df9bc595c94f69f1a01231974adff6458fe5f0dc31
+   rows parsed 55 (expect 55)
+   M_halo  slope 1.249  eps 0.536  rms 0.547  OLS rms 0.547
+   M_star  slope 1.779  eps 0.698  rms 0.724  OLS rms 0.724
+   rms[M_halo]-rms[M_star] = -0.171  95% [-0.297, -0.053]
+   name-matched subset (exact normalised names, no MW alias): 43 (record 43 with MW<->MilkyWay alias)

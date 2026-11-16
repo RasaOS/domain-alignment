@@ -9,10 +9,10 @@ authors: [CKR (direction), Claude calc-b (implementation)]
 status: complete
 version-context: "v0.27.1 (run) -> no version fed (calculations alone do not bump)"
 scripts: [scale_as_dimension.py, validate-scale-as-dimension.py]
-runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
+runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt, run-2026-11-16-r2.txt]
 requires: [python3, numpy, scipy, curl]
-ground-truth: ["Gauss law F ~ 1/r^(D-1) (slopes -2,-3,-4)", "ADD landmarks M_*=1 TeV: N=1 196.6 AU, N=2 2.409 mm; N=2 52 um -> M_*=6.807 TeV (repo 6.8)", "N=1 image sum = (pi/(rL)) coth(pi r/L), rel <=1e-6", "AdS metric invariance under (z,x)->lam(z,x), 4e-16", "bulk-to-boundary kernel weight lam^-Delta and massless wave equation (resid 7e-7)", "RS1 k r_c = 11.3 for a TeV brane; KK masses from J1 zeros (3.8317, 7.0156)", "RS2 coefficient 2l^2/(3r^2): recovered from the computed mode spectrum at r=100 l to 0.2% (the literature value is quoted from memory, abstract page did not show it)"]
-verdict: "Holographic reading: a scale direction z does act as a dimension - the AdS scaling is an exact isometry and a source at depth z has boundary width exactly proportional to z (fitted exponent 1.0000000000, d=1,2,3). Literal reading: a flat dimension (ADD) at the hierarchy-solving size is excluded for N=1,2 at M_*=1 TeV, survives for N=3; a warped one (RS) survives the 52 um test trivially (KK Yukawa ranges ~1e-19 m, with m_1 >= 2.66 TeV) and RS2 leaves only a power-law tail 2l^2/(3r^2). The two readings are different statements and are not the same test."
+ground-truth: ["Gauss law F ~ 1/r^(D-1) (slopes -2,-3,-4)", "ADD landmarks M_*=1 TeV: N=1 196.6 AU, N=2 2.409 mm; N=2 52 um -> M_*=6.807 TeV (repo 6.8)", "N=1 image sum = (pi/(rL)) coth(pi r/L), rel <=1e-6", "AdS metric invariance under (z,x)->lam(z,x), 4e-16", "bulk-to-boundary kernel weight lam^-Delta and massless wave equation (resid 7e-7)", "RS1 k r_c = 11.3 for a TeV brane; KK masses from J1 zeros (3.8317, 7.0156)", "RS2 coefficient 2l^2/(3r^2): recovered from the computed mode spectrum at r=100 l to 0.2%; published value confirmed in the Garriga-Tanaka full text eq. (23) h00=(2GM/r)(1+2l^2/(3r^2)), fetched in run-2026-11-16-r2.txt (sha256 e8864f81...)"]
+verdict: "Holographic reading: the AdS rescaling is an exact isometry and a source at depth z has boundary width exactly proportional to z - an identity of the AdS metric (a consistency check that cannot fail, true of any dilation-invariant system), not a test that scale is a dimension. Literal reading: a flat dimension (ADD) fails the 52 um criterion for N=1 unless M_* > 8.3e5 TeV and for N=2 unless M_* > 6.8 TeV, and passes it for N>=3 at M_* >= 1 TeV (52 um criterion only; collider limits not applied); a warped one (RS) survives the 52 um test trivially (KK Yukawa ranges ~1e-19 m, with m_1 >= 2.66 TeV) and RS2 leaves only a power-law tail 2l^2/(3r^2) (coefficient matches Garriga-Tanaka eq. 23). Neither reading bears on galaxy-scale dark matter (sub-mm to TeV scales only). The two readings are different statements and are not the same test."
 canon: ["none changed; draws on content/framework/absolute-relativity.md §1,§3,§4 (interpretive: scale is relative) as the idea under test", "calculations/extra-dimensional-gravity (ADD formula reused; landmarks reproduced)", "calculations/kk-tower-selection (NULL: selection rule cannot fix R or N)"]
 register: rigorous (standard-physics checks, ground truth reproduced) for what is computed; the identification of CKR's "scale is dimensionality" with either reading is interpretive and untested here
 ---
@@ -48,7 +48,7 @@ massless-scalar (Delta=d) bulk-to-boundary kernel
 P(x)=z0^Delta/(z0^2+x^2)^Delta, FWHM found by root-finding (not from the
 analytic formula) over four decades of z0, d=1,2,3.
 (ii-a) ADD N=1: exact image sum gives V/V_Newton = coth(pi r/L); local
-effective dimension D_eff = 2 - dlnV/dlnr. (ii-b) ADD size R=(1/M_*)(M_Pl/M_*)^(2/N)
+effective dimension D_eff = 2 - dlnV/dlnr with V the full potential = (V/V_N)/r, i.e. D_eff = 3 - dln(V/V_N)/dlnr (the form the tabulated values use). (ii-b) ADD size R=(1/M_*)(M_Pl/M_*)^(2/N)
 vs 52 um (formula as in `extra-dimensional-gravity`, re-typed in three lines,
 not imported). (ii-c) RS2: graviton Schrodinger problem with volcano potential,
 Bessel mode functions with the brane boundary condition, delta-normalised
@@ -71,27 +71,12 @@ M_*=6.807 TeV (repo 6.8); image sum vs coth closed form rel <= 9.5e-07 (truncati
 of the sum); AdS isometry 4.05e-16; kernel weight exact; wave equation residual 6.8e-07;
 RS1 k r_c = 11.277 (1 TeV), J1 zeros 3.8317/7.0156; RS2 small-m spectrum
 rho -> m l/2 (0.99999 at ml=1e-3) and the large-r tail (V/V_N-1)/(2l^2/3r^2) = 0.9976 at r=100 l.
-**Caveat on the last gate:** the 2/3 is the Garriga-Tanaka coefficient as I
-remember it; the abstract page fetched (hep-th/9911055) confirms the paper
-computes "the leading Kaluza-Klein corrections" but does not show the
-coefficient, so this is a self-consistency check of the mode computation,
-not a match to a verified published number. Same for the 4/3 factor (textbook
-massive-graviton vDVZ factor, not fetched).
-
-## Key results
-
-| quantity | value (capture) |
-|---|---|
-| AdS FWHM / z0 | d=1: 2.000000; d=2: 1.287189; d=3: 1.019649, constant over z0=0.01..100 |
-| fitted width exponent in z0 | 1.0000000000 (d=1,2,3) |
-| footprint integral | independent of z0 (pi for d=1,2; 2.4674 for d=3) |
-| ADD N=1 V/V_N at r/L=0.1, 1 | 3.287, 1.0037; D_eff 3.937, 3.023 (4 at short range, 3 at long) |
-| ADD M_*=1 TeV vs 52 um | N=1: R/52um = 5.7e17 NO; N=2: 46 NO; N=3: 2.0e-4 yes |
-| ADD N=2 M_* for R = 52 um | 6.807 TeV |
-| RS2 V/V_N, r/l = 1, 10, 100 | 1.2606, 1.00607, 1.0000665; D_eff 3.28, 3.011, 3.0001; 3.92 at r=0.05 l |
-| RS2 l_max at 52 um for delta = 1, 0.1, 0.01 | 151.0, 26.7, 6.8 um (stated thresholds, not the published fit) |
-| RS1 range of lightest KK mode, m_1=2.66 TeV | 7.4e-20 m; log10 exp(-m_1 r) at 52 um = -3.0e14 vs coupling cap 30.8 |
-| external text found | ATLAS: "lower limit of 2.66 (1.41) TeV ... lightest graviton"; Eot-Wash title "down to 52 um" |
+**RS2 coefficient (updated 2026-11-16, run-2026-11-16-r2.txt):** the first run
+had the 2/3 only from memory. The r2 run fetches the Garriga-Tanaka full text
+(PDF, sha256 e8864f81...) and finds eq. (23): h00 = (2GM/r)(1 + 2l^2/(3r^2)),
+with h00/2 the Newtonian potential, matching the tail the mode computation
+recovers. The 4/3 massive-spin-2 factor is textbook and was not fetched; it
+enters the mode calculation and is checked only through this agreement.
 
 ## Independent reproduction
 
@@ -111,7 +96,7 @@ What the numbers show.
   dimension*: D_eff runs 4 -> 3 across r ~ L (ADD N=1) and 4 -> 3 as a power
   tail across r ~ l (RS2). In that sense "dimensionality depends on scale" is
   concrete, and the crossover size is the model's one free scale. ADD
-  at M_*=1 TeV is excluded for N=1,2; RS1 hides its tower behind a range of
+  fails the 52 um criterion for N=1,2 at M_*=1 TeV (boundary M_* per N below); RS1 hides its tower behind a range of
   ~1e-19 m so it cannot be seen at 52 um at all - its test is the LHC graviton
   limit, which the capture found stated on the fetched abstract (2.66 TeV).
   RS2 is constrained at 52 um only through the stated-threshold l_max.
@@ -131,6 +116,28 @@ What they do not show.
   are different physics and agreement of one does not support the other.
 - RS1 coupling coefficients were not computed; only the exponential suppression
   versus a generous cap.
+
+## Response to challenge (2026-11-16, `files/R1-challenge-scale-as-dimension.md`)
+
+1. **Holographic pass is an identity.** Accepted. The exponent 1.0 follows from the metric
+   form; the verdict now says so and does not present it as evidence that scale is a dimension.
+   The Interpretation bullet on the holographic reading should be read as a statement of the
+   standard AdS/CFT equivalence, not a test result.
+2. **RS2 coefficient from memory.** Fixed: the Garriga-Tanaka full text was fetched in
+   `run-2026-11-16-r2.txt` and eq. (23) gives the same 2l^2/(3r^2). A shared-boundary-condition
+   error in the calculator and validator is therefore ruled out for the tail coefficient. The
+   4/3 factor remains textbook, not fetched.
+3. **ADD exclusion depends on M_*.** Fixed: `run-2026-11-16-r2.txt` section (ii-e) tabulates R(N, M_*)
+   for M_* = 1..100 TeV and N = 1,2,3,4,6, and gives the M_* at which R = 52 um: N=1 8.27e8 GeV,
+   N=2 6.807 TeV, N=3 6.06 GeV; N=4,6 are below 52 um at all M_* >= 0.1 GeV. The criterion is the
+   repo's R <= 52 um, not a published fit, and no collider M_* limit is applied; the ATLAS 2.66 TeV
+   text concerns RS1 only and is an 8 TeV result from an abstract page.
+4. **D_eff label.** Fixed in Method: V is the full potential, D_eff = 3 - dln(V/V_N)/dlnr. The
+   numbers were right; the validator's note (see Independent reproduction) agrees.
+5. **Readings not tested against each other / no galactic bearing.** Accepted: neither reading
+   computes a kpc-scale force law, and the extra-dimension limits probed (sub-mm to TeV) are
+   20+ orders from galaxy scales, so DM-12 does not bear on galaxy-scale dark matter. The open
+   item is CKR's reading (R1-literature §6).
 
 ## Canon disposition
 

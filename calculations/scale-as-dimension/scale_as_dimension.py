@@ -251,6 +251,23 @@ lg1 = -m1_limit_GeV * GEV_TO_INV_M * r_ew / math.log(10)
 gate("RS1 Yukawa at 52um negligible", lg1 + cap < -100, f"log10[exp(-m_1 r)] = {lg1:.3e} dwarfs the cap {cap:.1f}: any finite coefficient is killed")
 print()
 
+# ================================================ (ii-e) ADD M_*-N scan (response to challenge #3)
+banner("(ii-e) ADD exclusion boundary in (M_*, N): R(N, M_*) vs 52 um, not one point")
+print("  Criterion (repo's, an assumption): R = (1/M*)(M_Pl/M*)^(2/N) <= 52 um survives. No collider M_* bound is applied here.")
+print(f"  {'M_* [TeV]':>10s}" + "".join(f"  R(N={N}) [m]" .rjust(15) for N in (1, 2, 3, 4, 6)))
+for Mt in (1, 3, 10, 30, 100):
+    print(f"  {Mt:>10g}" + "".join(f"{R_ADD(N, Mt*1e3):>15.3e}" for N in (1, 2, 3, 4, 6)))
+print("  M_* at which R = 52 um (survive for M_* above this), per N:")
+for N in (1, 2, 3, 4, 6):
+    f = lambda m: math.log(R_ADD(N, m) / r_ew)
+    if f(1e-1) * f(1e12) > 0:
+        print(f"    N={N}: R < 52 um already at M_* = 0.1 GeV (no boundary above it)")
+        continue
+    Mn = optimize.brentq(f, 1e-1, 1e12)
+    print(f"    N={N}: M_* = {Mn:.4g} GeV = {Mn/1e3:.4g} TeV")
+print("  (Passing the 52 um criterion alone does not make an (N, M_*) allowed: collider/astro limits are not applied here.)")
+print()
+
 # ================================================ external limits (run-time fetch)
 banner("External limits: text fetched at run time (URL + SHA-256; nothing committed)")
 def fetch(url):
@@ -272,6 +289,23 @@ for name, url, toks, what in checks:
             print(f"    token '{tok}' {'FOUND' if i >= 0 else 'MISSING'}: ...{ctx}...")
     except Exception as e:
         print(f"  {name}: fetch failed ({e}) - limit NOT verified this run")
+# Garriga-Tanaka full text: check eq. (23), the RS2 coefficient (response to challenge #2)
+print("  Garriga-Tanaka full text (PDF) -> pdftotext; look for eq. (23) h00 = (2GM/r)(1 + 2 l^2/(3 r^2))")
+try:
+    pdf, h = fetch("https://arxiv.org/pdf/hep-th/9911055")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        fp = os.path.join(td, "gt.pdf"); open(fp, "wb").write(pdf)
+        txt = subprocess.run(["pdftotext", "-raw", fp, "-"], capture_output=True, text=True, timeout=60).stdout
+    print(f"    bytes {len(pdf)}  sha256 {h}")
+    j = txt.find("2GM")
+    k = txt.find("2\u2113", j)
+    seg = " ".join(txt[j - 20: j + 120].split())
+    print(f"    eq.(23) text: ...{seg}...")
+    ok = ("2GM" in seg) and ("2\u21132" in seg) and ("3r2" in seg)
+    print(f"    contains 2GM, 2l^2 and 3r^2 in the h00 line: {ok}")
+except Exception as e:
+    print(f"    full-text fetch failed ({e}) - coefficient NOT verified this run")
 print()
 
 banner("SUMMARY OF GATES")

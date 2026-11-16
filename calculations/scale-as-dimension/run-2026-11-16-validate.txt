@@ -1,0 +1,46 @@
+# calculations run capture - topic: scale-as-dimension (validator)
+# 2026-11-16 | corpus: 0.27.1 | crew/test-whether-scale-is-3305
+# cmd: python3 calculations/scale-as-dimension/validate-scale-as-dimension.py
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+## (i) AdS footprint, closed form  (record: FWHM/z0 2.000000 / 1.287189 / 1.019649; integral 3.14159265 / 3.14159265 / 2.46740110)
+  d=1: FWHM/z0 = 2.000000; integral = 3.14159265; width exponent in z0 = 1 exactly (FWHM is z0 times a d-only constant)
+  d=2: FWHM/z0 = 1.287189; integral = 3.14159265; width exponent in z0 = 1 exactly (FWHM is z0 times a d-only constant)
+  d=3: FWHM/z0 = 1.019649; integral = 2.46740110; width exponent in z0 = 1 exactly (FWHM is z0 times a d-only constant)
+
+## (ii-a) ADD N=1, V/V_N = coth(u), u = pi r/L; D_eff = 3 + 2u/sinh(2u)   (record: V 3.28714, 1.00374; D_eff 3.937112, 3.023467, 3.585915, 3.999342)
+  r/L= 0.01: V/V_N = 31.84146  D_eff = 3.999342
+  r/L= 0.03: V/V_N = 10.64173  D_eff = 3.994103
+  r/L=  0.1: V/V_N = 3.28714  D_eff = 3.937112
+  r/L=  0.3: V/V_N = 1.35803  D_eff = 3.585915
+  r/L=    1: V/V_N = 1.00374  D_eff = 3.023467
+  r/L=    3: V/V_N = 1.00000  D_eff = 3.000000
+
+## (ii-b) ADD sizes R = (1/M*)(M_Pl/M*)^(2/N), M_Pl = 1.2209e19 GeV, hbar c = 1.973269804e-16 GeV m   (record: N=1 2.9413e13 m, N=2 2.4092e-3 m, N=3 1.0463e-8 m; N=2 M* = 6.807 TeV for 52 um)
+  N=1: R = 2.9413e+13 m (5.656e+17 x 52 um)  = 196.6 AU
+  N=2: R = 2.4092e-03 m (4.633e+01 x 52 um)
+  N=3: R = 1.0463e-08 m (2.012e-04 x 52 um)
+  N=2: M* for R = 52 um: 6.8066 TeV
+
+## (ii-c) RS2 via closed-form rho(m) = 2/(pi^2 m l (J1^2+Y1^2)), l = 1; V/V_N = 1 + (4/3) int rho e^{-m r} dm
+  small m: rho/(m/2) at m=1e-3: 0.999992; 1e-2: 0.999478; 0.1: 0.971427; 1: 0.504124   (record 0.999992, 0.999478, 0.971427, 0.504124)
+  r/l     V/V_N        D_eff       (V-1)/(2/(3 r^2))     record V/V_N
+   0.05  9.1835271  3.9220   0.03069   9.1835271
+    0.2  2.8620932  3.7256   0.11173   2.8620932
+      1  1.2605803  3.2816   0.39087   1.2605803
+      3  1.0506080  3.0784   0.68321   1.050608
+     10  1.0060744  3.0113   0.91115   1.0060744
+     30  1.0007275  3.0014   0.98215   1.0007275
+    100  1.0000665  3.0001   0.99763   1.0000665
+  RS2 l_max at 52 um for delta = V/V_N - 1 = thr (record: 150.988, 26.725, 6.805 um):
+   thr 1: r/l = 0.34440 -> l = 150.988 um
+   thr 0.1: r/l = 1.94571 -> l = 26.725 um
+   thr 0.01: r/l = 7.64100 -> l = 6.805 um
+
+## (ii-d) RS1 KK tower, x_n = zeros of J1 (record: 3.8317, 7.0156; range 7.418e-20 m, 4.052e-20, 2.794e-20 for m_1 = 2660 GeV; 1.973e-19 for 1000 GeV)
+  J1 zeros: [ 3.8317  7.0156 10.1735]
+  m_1 = 2660: n=1: m_n = 2660.0 GeV, range = 7.418e-20 m, log10 exp(-m_n 52um) = -3.0443e+14
+  m_1 = 2660: n=2: m_n = 4870.3 GeV, range = 4.052e-20 m, log10 exp(-m_n 52um) = -5.5738e+14
+  m_1 = 2660: n=3: m_n = 7062.5 GeV, range = 2.794e-20 m, log10 exp(-m_n 52um) = -8.0828e+14
+  m_1 = 1000: n=1: m_n = 1000.0 GeV, range = 1.973e-19 m, log10 exp(-m_n 52um) = -1.1445e+14
+  m_1 = 1000: n=2: m_n = 1830.9 GeV, range = 1.078e-19 m, log10 exp(-m_n 52um) = -2.0954e+14
+  m_1 = 1000: n=3: m_n = 2655.1 GeV, range = 7.432e-20 m, log10 exp(-m_n 52um) = -3.0386e+14

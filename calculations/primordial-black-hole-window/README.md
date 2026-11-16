@@ -8,8 +8,8 @@ session: crew/test-whether-scale-is-3305
 authors: [CKR (direction), Claude calc-b (implementation)]
 status: complete
 version-context: "v0.27.1 (run) -> no version fed (calculations alone do not bump)"
-scripts: [primordial_black_hole_window.py]
-runs: [run-2026-11-16.txt]
+scripts: [primordial_black_hole_window.py, validate-primordial-black-hole-window.py]
+runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
 requires: [python3, numpy, scipy, curl]
 ground-truth: ["Hawking T of 1 Msun = 6.1703e-8 K (textbook 6.17e-8)", "Hawking lifetime of 1 Msun = 2.095e67 yr (textbook 2.1e67)", "evaporation floor, t_evap = 13.8 Gyr: 1.730e14 g (photon-only formula; order 1e14-1e15 g)", "envelope code reproduces the repository's own Accretion and Dynamical envelope tables exactly (95th pct 0.0000 dex); Evaporation table NOT reproduced above log10 M/Msun = -16.4 (reported, not hidden)"]
 verdict: "In these tables f_PBH = 1 survives only in the asteroid-mass interval 5.05e17 - 9.74e21 g (lower edge Xrayevap, upper edge HSC microlensing; 1.0e18-2.5e19 g inside it is covered by no curve), plus two regions above/below the data (1.7-3.1e14 g and above 3.4e41 g) that no curve covers; every other mass range, including the stellar 10-1000 Msun range, is excluded to f_max <~ 1e-2 or lower."
@@ -76,6 +76,10 @@ current numbers there. This matters for the lower edge, so the record gives both
 
 Edge sensitivity: lower edge 2.4e17 / 3.7e17 / 5.1e17 g depending on threshold (0.1 vs 1)
 and which evaporation tables are used, i.e. a factor ~2 spread from table choice alone.
+
+## Independent reproduction
+
+Validator (item #12), `validate-primordial-black-hole-window.py`, capture `run-2026-11-16-validate.txt`. Different algorithm: no mass grid. Each table is a log-log polyline; the masses where it excludes f = 1 (or 0.1) are found exactly from the segment crossings, and the window is the covered range minus the union of excluded intervals (interval arithmetic); the merged view adds the uncovered gaps. Hawking quantities use separately typed constants. Same 37 tables, same scales and columns (column 2; LIGO-subsolar /100), so the data selection is not independently checked; five SHA-256 values spot-checked equal the record's. Agreement: T(1 Msun) 6.1703e-8 K, t_evap 2.095e67 yr, floor 1.730e14 g (identical). f = 1 merged window 4.999e17 .. 9.800e21 g against the record's 5.052e17 .. 9.739e21 g; f = 0.1 window 2.400e17 .. 5.131e22 against 2.418e17 .. 5.111e22; covered pieces 5.0e17-1.0e18 and 2.5e19-9.8e21; uncovered gaps 1.73e14-3.13e14, 1.0e18-2.5e19, 3.40e41-1.99e43 (all as in the record); the 1e39-1e41 g f = 0.1 piece 2.905e39 .. 3.402e41 (record 2.907e39 ... 3.377e41). Leave-one-family-out pieces agree (without evaporation only 2.5e19-9.8e21 remains; without lensing 5.0e17-1.0e18 plus 6.29e30-6.99e30 against the record's 6.36e30-6.97e30; without dynamical adds 2.94e40-3.13e40; without GW or accretion unchanged). f_max at 1e16 ... 1e40 g agrees within 3.5% (2.88e-6, 1.27e-3, 0.971, 5.90e-3, 2.91e-3, 1.29e-3, 3.06e-3, 4.11e-3, 6.50e-3, 3.80e-7, 3.50e-3, 0.103) with the same binding curves. Tolerance: edges and f_max within the record's grid spacing (0.005 dex, 1.2% in mass; 3.5% in f where the curve is steep), because the record snaps edges to a 6401-point grid and the validator does not; the validator's exact edges are the better numbers, and the record's quoted edges are 1.1% and 0.6% inside them. Evaporation-table finding: point evaluation shows the repository's Evaporation.txt and the minimum of its twelve listed members agree for log10 M/Msun <= -16.6 and part at -16.4 (table 3.0e-3 against 2.8e-3), then diverge, at -16.0 (0.105 against 0.052), -15.8 (0.58 against 0.25) and -15.6 (231 against 0.92), the members being lower (set by Xrayevap), so the discrepancy the record reports is in the data, not in its envelope code. Not reproduced: the Accretion and Dynamical envelope-table gates (GT4), and the repository-table variant window 3.7e17 g.
 
 ## Interpretation
 

@@ -277,6 +277,27 @@ for gm in (1e15, 1e16, 5e16, 1e17, 1e18, 1e20, 1e22, 1e24, 1e26, 1e28, 1e30, 1e3
         print(f"  {gm:>10.0e} {10**lm:>11.3e} {'(none)':>10s}  no curve covers this mass")
 print()
 
+banner("TRACE: the Carr-Kuhnel 1e16-1e17 g window (response to challenge #4)")
+ck_url = "https://arxiv.org/abs/2006.02838"
+try:
+    out = subprocess.run(["curl", "-sL", "--max-time", "45", ck_url], capture_output=True, timeout=60).stdout
+    t = out.decode("utf8", "ignore")
+    i = t.find("mass windows")
+    print(f"  {ck_url}  bytes {len(out)}  sha256 {hashlib.sha256(out).hexdigest()}")
+    print("  abstract text: ..." + " ".join(t[max(0, i - 80): i + 160].split()) + "...")
+except Exception as e:
+    print(f"  fetch failed ({e})")
+print("  f_lim of every evaporation curve at three masses inside 1e16-1e17 g (blank = curve does not cover):")
+print(f"  {'curve':32s}" + "".join(f"{gm:>12.0e}" for gm in (1e16, 3e16, 1e17)))
+for n in [n for n, _, f, _ in CURVES if f == "evaporation"]:
+    row = ""
+    for gm in (1e16, 3e16, 1e17):
+        k = int(np.argmin(np.abs(logM - np.log10(gm / Msun_g)))); v = G_[n][k]
+        row += f"{(10**v if np.isfinite(v) else float('nan')):>12.3g}"
+    print(f"  {n:32s}{row}")
+print("  Curves with f_lim < 1 at 1e17 g close the Carr-Kuhnel window's upper half in these tables.")
+print()
+
 banner("PROVENANCE: every file used (URL, bytes, SHA-256); first comment lines kept for the record")
 for name in sorted(CACHE):
     raw, h = CACHE[name]

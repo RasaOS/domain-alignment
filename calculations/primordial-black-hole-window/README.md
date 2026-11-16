@@ -9,10 +9,10 @@ authors: [CKR (direction), Claude calc-b (implementation)]
 status: complete
 version-context: "v0.27.1 (run) -> no version fed (calculations alone do not bump)"
 scripts: [primordial_black_hole_window.py, validate-primordial-black-hole-window.py]
-runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
+runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt, run-2026-11-16-r2.txt]
 requires: [python3, numpy, scipy, curl]
 ground-truth: ["Hawking T of 1 Msun = 6.1703e-8 K (textbook 6.17e-8)", "Hawking lifetime of 1 Msun = 2.095e67 yr (textbook 2.1e67)", "evaporation floor, t_evap = 13.8 Gyr: 1.730e14 g (photon-only formula; order 1e14-1e15 g)", "envelope code reproduces the repository's own Accretion and Dynamical envelope tables exactly (95th pct 0.0000 dex); Evaporation table NOT reproduced above log10 M/Msun = -16.4 (reported, not hidden)"]
-verdict: "In these tables f_PBH = 1 survives only in the asteroid-mass interval 5.05e17 - 9.74e21 g (lower edge Xrayevap, upper edge HSC microlensing; 1.0e18-2.5e19 g inside it is covered by no curve), plus two regions above/below the data (1.7-3.1e14 g and above 3.4e41 g) that no curve covers; every other mass range, including the stellar 10-1000 Msun range, is excluded to f_max <~ 1e-2 or lower."
+verdict: "In these tables (monochromatic mass function, envelope of curves with differing assumptions) no limit excludes f_PBH = 1 in roughly 3.7e17-5.05e17 g (lower edge, depending on which evaporation tables are used) up to 9.74e21 g (upper edge, HSC microlensing); of that, 1.0e18-2.5e19 g is covered by NO curve, so it is UNCONSTRAINED in these tables, not shown allowed. Further ranges no curve covers (1.7-3.1e14 g, above 3.4e41 g) are likewise unconstrained, not allowed. Every other covered mass range, including stellar 10-1000 Msun, has f_max <~ 1e-2 or lower. This is a table-envelope reading, not a measurement."
 canon: ["none changed; context for the interpretive idea 'galactic black holes connected to quantum black holes' (content/framework/absolute-relativity.md §3-4)"]
 register: rigorous for the envelope arithmetic and the textbook checks; exploratory for the physical reading (tables are digitised published figures, monochromatic mass function)
 ---
@@ -94,12 +94,30 @@ Does not show: (a) that PBHs in the window *are* dark matter, or that they exist
 by now unless relics, which no table here covers); (c) robustness to non-monochromatic
 mass functions, to the model assumptions inside each limit, or to the digitisation
 of figures (edges are good to the table spacing, not to better); (d) the 1.0e18-2.5e19 g
-interior is "not excluded by these tables", not "allowed by observation" - the tables
-have no curve there, and the original papers were not re-read; (e) the survey's Carr-Kuhnel
-window (1e16-1e17 g, from `files/R1-literature.md`, unverified) is *not* open in
-these tables: f_max there is 1e-6..1e-3, because of the 2024 evaporation updates; this
-disagreement was not traced to a source.
+interior is UNCONSTRAINED in these tables (no curve), not "allowed by observation"; the same holds for 1.7-3.1e14 g and above 3.4e41 g; the original papers were not re-read; (e) the Carr-Kuhnel 2020 window 1e16-1e17 g (abstract text fetched in `run-2026-11-16-r2.txt`,
+arXiv 2006.02838) is NOT open in these tables. Trace (r2 run): at 1e16 g every evaporation curve covering it
+gives f_lim well below 1 (3.8e-6 511keV-2024, 8.1e-6 AMS, 2.85e-6 EDGES-evap, 7e-5 Comptel, 1e-3 EGRB); at 1e17 g
+Xrayevap 4.6e-3, 511keV-2024 1.2e-3, EDGES-evap 1.1e-2, Lya 4.1e-2 (Voyager-2024 and Xrayevap-2024 reach ~1). Several of these
+curves (EDGES-evap 2021, AMS 2024, 511keV/Voyager/X-ray 2024, Lya 2025) postdate that review; whether its older
+window rested on weaker or differently-assumed limits was not checked (full text not read), so the contradiction is
+traced to curves in the tables but not resolved against the review's own argument. Treat the two as disagreeing.
+(f) PBHs are an ordinary-4D dark-matter candidate here; nothing in this topic links PBH abundance limits to CKR's scale-as-dimension idea.
 This is DM-11 only; the "larger-scale gravity" reading is not tested by PBH abundance limits.
+
+## Response to challenge (2026-11-16, `files/R1-challenge-primordial-black-hole-window.md`)
+
+1. **Headline is a gridded envelope; Evaporation criterion failed.** Accepted. Verdict now quotes the lower edge as
+   3.7e17-5.05e17 g by table choice (Key results has both); the failed Evaporation check stays reported, not gated.
+2. **No-curve gaps counted as surviving.** Fixed: verdict and Interpretation (d) call 1.0e18-2.5e19 g, 1.7-3.1e14 g and
+   >3.4e41 g UNCONSTRAINED in these tables, not allowed.
+3. **Combined envelope of differing assumptions.** Accepted: Method states monochromatic mass function and digitised curves;
+   the verdict now says "table-envelope reading, not a measurement". Extended mass functions, clustering and accretion-model
+   dependence were not varied.
+4. **Carr-Kuhnel discrepancy untraced.** Traced to the curves in `run-2026-11-16-r2.txt` (new "TRACE" section; Interpretation (e));
+   not resolved against the review's own argument (full text not read).
+5. **Validator used same tables, edges snapped.** Accepted; the validator checks arithmetic on the same inputs, not the inputs,
+   and edges are good to the grid/table spacing only (see Independent reproduction).
+6. **No link to scale-as-dimension.** Accepted; stated in Interpretation (f).
 
 ## Canon disposition
 

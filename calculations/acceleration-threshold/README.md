@@ -8,8 +8,8 @@ session: crew/test-whether-scale-is-3305 (calc-a, item #2, request R1)
 authors: [CKR (direction), calc-a (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [acceleration_threshold.py]
-runs: [run-2026-11-16.txt]
+scripts: [acceleration_threshold.py, validate-acceleration-threshold.py]
+runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
 requires: [python3, numpy, scipy, curl (data download)]
 ground-truth: ["McGaugh+2016 arXiv:1609.05917 baryonic RAR: g_dagger = 1.20 +-0.02 +-0.24 e-10, rms 0.13 dex, 153 galaxies / 2693 points (reproduced as 1.1603e-10, 0.1327 dex, 149 / 2700 - partial; equals the prior battery's value in topic radial-acceleration-relation on branch crew/test-the-dark-sector-d0d1)", "null mocks with one common g_dagger (part 4b) as the control for the per-galaxy scatter"]
 verdict: "Point by point g_bar carries the discrepancy (R^2 0.77 in 10 bins, against 0.09 for R, 0.25 for M_bar(<R)) and R or M_bar add nothing once g_bar is fixed (residual slopes consistent with zero, 2-D gain 0.006 adj R^2); the per-galaxy crossing test does not separate g_bar from R/R_disk; with fixed Upsilon and stat-only errors per-galaxy g_dagger scatters 0.29 dex (a common value is rejected) against 0.11 dex in common-value mocks, but mocks with 0.15 dex galaxy-level offsets reach 0.25 dex, so this does not decide it; g_dagger is 1.03-1.12 times cH0/2pi, inside the Upsilon band."
@@ -66,6 +66,10 @@ All from run-2026-11-16.txt.
 | c H0/2pi at H0 = 67 / 70 / 73 | 1.0360 / 1.0824 / 1.1288 e-10 m/s^2 |
 | g_dagger / (c H0/2pi) | 1.120 / 1.072 / 1.028 (+1.5 / +0.95 / +0.4 bootstrap sd) |
 | g_dagger for Upsilon -10% / +10% | 1.3195e-10 / 1.0304e-10 (covers all three cH0/2pi values) |
+
+## Independent reproduction
+
+Validator (item #3), `validate-acceleration-threshold.py`, capture `run-2026-11-16-validate.txt`. Written from the stated method: own parser, SI constants built from first principles, RAR fit by Nelder-Mead (not least_squares), fixed-width 0.25 dex bins (not equal-count), per-galaxy g_dagger by bounded Brent with a curvature error (not a grid), cH0/2pi in closed form. Same SPARC files (same SHA-256) and same cuts, so the data and cut choices are not independently checked. Agreement: g_dagger 1.1603e-10 and rms 0.1327 dex, 149 galaxies / 2700 points (identical to the digits shown); free-exponent fit 1.2717e-10, beta 0.4789, rms 0.1324 (record 1.272e-10, 0.479, 0.1324); per-galaxy ML mean 1.081e-10, scatter 0.291 dex, 132 galaxies (record 1.08e-10, 0.291, 132); median error 0.021 vs 0.020 dex; cH0/2pi ratios 1.120 / 1.072 / 1.028 (identical). Ordering with different binning: R^2 g_bar 0.769, R 0.094, M_bar(<R) 0.260, R/R_disk 0.361 against 0.765 / 0.092 / 0.257 / 0.358, within 0.004; residual slopes vs log R and log M_bar +0.0002 and +0.0054 (record +0.0002, +0.005). Tolerance: 3 significant figures for fit values (same data, deterministic), 0.005 in R^2 for the binning change. The galaxy-bootstrap parts, the crossing test (2d), the null mocks and the permutation null were not reproduced. The validator's point-level residual-slope errors (0.006, 0.003) are smaller than the record's galaxy-bootstrap errors because they ignore within-galaxy correlation; the record's are the ones to use.
 
 ## Interpretation
 

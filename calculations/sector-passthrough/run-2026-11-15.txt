@@ -1,0 +1,80 @@
+# calculations run capture - topic: sector-passthrough
+# 2026-11-15 | corpus: v0.27.1 | session branch: crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/sector-passthrough/sector_passthrough.py
+=== G1: two-mode Rabi, ODE vs (4c^2/Om^2) sin^2(Om t/2) ===
+max |P_ode - P_formula| = 6.09e-13  (peak P = 0.2641)
+
+=== G1b: split-step exchange term c reproduces Rabi (g=0) ===
+N2(T)/N = 0.0323233490 ; Rabi formula 0.0323236772 ; diff 3.28e-07
+(delta and c are split, so agreement is to O(dt^2) Trotter error)
+c=0: N2(T)/N = 0.000e+00 (null)
+
+=== G3: XPM/SPM at equal power, g12 = 2 g11 set as input, ratio MEASURED (plane waves, distinct carriers) ===
+SPM phase = -0.75000000 (expected -g11|A1|^2 T = -0.75000000)
+XPM phase = -1.50000000 ; XPM/SPM measured = 2.00000000 (target 2)
+unequal power |A2|=0.25: XPM/SPM = 0.50000000 (expected g12|A2|^2/(g11|A1|^2) = 0.50000000)
+
+=== G4: conservation of N1, N2 separately; energy error ~ dt^2 (non-uniform 1D, g12=2 g11, c=0) ===
+dt=0.040: dN1/N1=+1.04e-14 dN2/N2=+2.16e-14  dE=+2.819e-04
+dt=0.020: dN1/N1=+1.47e-14 dN2/N2=+4.23e-14  dE=+7.041e-05
+dt=0.010: dN1/N1=+1.63e-14 dN2/N2=+7.29e-14  dE=+1.760e-05
+energy error ratios dt->dt/2: 4.00, 4.00 (second order -> ~4)
+
+=== (a) vertex enumeration on Z_N, in = V_m = m Z_N, out = complement ===
+Z_12, m=2: in,in,in -> in: 216; in,in,in -> out: 0; two in+one out -> in: 0; two in+one out -> out: 648; one in+two out -> in: 648; one in+two out -> out: 0; out,out,out -> in: 0; out,out,out -> out: 216
+Z_12, m=3: in,in,in -> in: 64; in,in,in -> out: 0; two in+one out -> in: 0; two in+one out -> out: 384; one in+two out -> in: 384; one in+two out -> out: 384; out,out,out -> in: 128; out,out,out -> out: 384
+Z_12, m=4: in,in,in -> in: 27; in,in,in -> out: 0; two in+one out -> in: 0; two in+one out -> out: 243; one in+two out -> in: 243; one in+two out -> out: 486; out,out,out -> in: 162; out,out,out -> out: 567
+Z_12, m=6: in,in,in -> in: 8; in,in,in -> out: 0; two in+one out -> in: 0; two in+one out -> out: 120; one in+two out -> in: 120; one in+two out -> out: 480; out,out,out -> in: 160; out,out,out -> out: 840
+Z_360, m=4: in,in,in -> in: 729000; in,in,in -> out: 0; two in+one out -> in: 0; two in+one out -> out: 6561000; one in+two out -> in: 6561000; one in+two out -> out: 13122000; out,out,out -> in: 4374000; out,out,out -> out: 15309000
+Z_360, m=9: in,in,in -> in: 64000; in,in,in -> out: 0; two in+one out -> in: 0; two in+one out -> out: 1536000; one in+two out -> in: 1536000; one in+two out -> out: 10752000; out,out,out -> in: 3584000; out,out,out -> out: 29184000
+closure (in,in,in -> out = 0) holds in every case; nonzero 'out,out,out -> in' / 'one in+two out -> in' = the one-way leak (G2).
+
+=== (a) closure dynamics: strongly nonlinear, all pump modes in V_4 of Z_360 ===
+N_total(0)=0.112500; max N_out(t)=1.503e-29; max |N_in-N_in(0)|=6.903e-14
+
+=== (a) one-way leak + sinc^2: pumps n=1,3 (out of V_4) and n=4 (in V_4), target n=0 in V_4 (Z_360) ===
+ordered pump triples that land on n=0: C = 2
+kappa=0.0: Delta omega = -0.000; max|num-pred|/max(pred) = 4.018e-03; peak |a_0|^2: num 1.0199e-07 pred 1.0240e-07
+kappa=1.0: Delta omega = -3.000; max|num-pred|/max(pred) = 5.940e-03; peak |a_0|^2: num 1.1368e-10 pred 1.1368e-10
+   nearest grid to first sinc^2 zero T=2pi/|Delta|=2.0944 -> grid T=2.0950: |a_0|^2 = 1.678e-17; unsuppressed scale (amp*T)^2 = 1.123e-09; ratio 1.494e-08
+kappa=2.0: Delta omega = -6.000; max|num-pred|/max(pred) = 4.752e-03; peak |a_0|^2: num 2.8382e-11 pred 2.8439e-11
+   nearest grid to first sinc^2 zero T=2pi/|Delta|=1.0472 -> grid T=1.0450: |a_0|^2 = 1.336e-15; unsuppressed scale (amp*T)^2 = 2.807e-10; ratio 4.758e-06
+
+=== (a) all pumps in V_4 (n=4,8,12) of Z_360, kappa=1: generation into out ===
+max N_out over t in [0,20]: 1.847e-31 ; max single |a_n|^2 in out: 2.211e-32
+
+=== (b) two fields, intensity coupling only, 2D thin-disk lensing (no mixing term anywhere) ===
+predicted dp_y = -m1 (GM/(v b)) [x/sqrt(x^2+b^2)] from x0 to x1 (point-mass impulse over the travelled segment; alpha = 2GM/(b v^2) for full passage)
+base m1=6 m2=50 v=2 b=8: v_meas=2.0000 b_meas=8.0000 x:-12.000->12.157
+   dp_y meas=-0.61996 pred=-0.62528 ratio=0.9915 | dN1/N1=+2.96e-13 dN2/N2=+1.68e-13 dPx=+3.50e-12 dPy=-1.12e-13 dE/E=+1.14e-09
+m1=12 (probe frequency x2): v_meas=2.0000 b_meas=8.0000 x:-12.000->12.156
+   dp_y meas=-1.23821 pred=-1.25054 ratio=0.9901 | dN1/N1=+2.28e-13 dN2/N2=+1.63e-13 dPx=+4.00e-12 dPy=-9.74e-14 dE/E=+1.18e-09
+m2=25, same GM (lump frequency /2): v_meas=2.0000 b_meas=8.0000 x:-12.000->12.156
+   dp_y meas=-0.62196 pred=-0.62527 ratio=0.9947 | dN1/N1=+2.98e-13 dN2/N2=+1.63e-13 dPx=+3.51e-12 dPy=-1.17e-13 dE/E=+1.28e-09
+m2=100, same GM (lump frequency x2): v_meas=2.0000 b_meas=8.0000 x:-12.000->12.157
+   dp_y meas=-0.61915 pred=-0.62528 ratio=0.9902 | dN1/N1=+2.98e-13 dN2/N2=+1.71e-13 dPx=+3.52e-12 dPy=-1.08e-13 dE/E=+1.08e-09
+v=3 (probe carrier x1.5): v_meas=3.0000 b_meas=8.0000 x:-12.000->12.072
+   dp_y meas=-0.40803 pred=-0.41641 ratio=0.9799 | dN1/N1=+1.65e-13 dN2/N2=+1.14e-13 dPx=+2.83e-12 dPy=-5.53e-14 dE/E=+5.11e-10
+b=6: v_meas=2.0000 b_meas=6.0000 x:-12.000->12.233
+   dp_y meas=-0.95018 pred=-0.89613 ratio=1.0603 | dN1/N1=+2.82e-13 dN2/N2=+1.65e-13 dPx=+3.29e-12 dPy=-1.19e-13 dE/E=+1.86e-09
+b=12: v_meas=2.0000 b_meas=12.0000 x:-12.000->12.072
+   dp_y meas=-0.29747 pred=-0.35408 ratio=0.8401 | dN1/N1=+2.12e-13 dN2/N2=+1.71e-13 dPx=+2.50e-12 dPy=-1.13e-13 dE/E=+1.07e-10
+GM=2: v_meas=2.0000 b_meas=8.0000 x:-12.000->12.294
+   dp_y meas=-1.26156 pred=-1.25267 ratio=1.0071 | dN1/N1=+2.98e-13 dN2/N2=+1.62e-13 dPx=+3.45e-12 dPy=-1.46e-13 dE/E=+4.23e-09
+
+--- frequency-blindness (same GM) ---
+m1=12 (probe frequency x2): dp_y/(m1 pred) vs base: alpha ratio = 0.99862
+m2=25, same GM (lump frequency /2): dp_y/(m1 pred) vs base: alpha ratio = 1.00321
+m2=100, same GM (lump frequency x2): dp_y/(m1 pred) vs base: alpha ratio = 0.99869
+v=3: (dp_y*v)/(dp_y(base)*v_base) = 0.9872
+b scaling: dp_y(b=6)*6/(dp_y(b=8)*8) = 1.1495; b=12: 0.7197
+GM scaling: dp_y(GM=2)/dp_y(GM=1) = 2.0349
+
+--- dt scaling of the lens run (base case) ---
+dt=0.04: dN1/N1=+1.52e-13 dN2/N2=+8.10e-14 dE/|E|=+4.556e-09 dp_y=-0.619963
+dt=0.02: dN1/N1=+2.96e-13 dN2/N2=+1.68e-13 dE/|E|=+1.139e-09 dp_y=-0.619964
+dt=0.01: dN1/N1=+6.12e-13 dN2/N2=+3.43e-13 dE/|E|=+2.853e-10 dp_y=-0.619964
+
+--- control: lump removed (GM=1e-12): no deflection ---
+GM~0: dp_y = -6.300e-13, dN1/N1 = +2.65e-13

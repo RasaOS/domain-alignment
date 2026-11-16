@@ -1,0 +1,31 @@
+# calculations run capture - topic: double-copy-check (validator, independent route: Hodges determinant + CM-frame kinematics)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/double-copy-check/validate_hodges.py
+
+## 1. kinematics (1000 complex CM-frame points: complex angle, energy, azimuth)
+max |sum_i p_i| = 2.47e-14
+max |s12-s34| = 8.70e-14;  max |s12 + s13 + s14|/|s12| = 8.47e-15
+  s12/(<12>[21]) with record's [ij]: mean -1.000000000000 spread 4.6e-16
+  s12/(<12>[21]) with opposite-sign [ij]: mean +1.000000000000 spread 4.6e-16
+
+## 2. graviton MHV three ways; ratios (mean, max deviation of ratio from its mean, over the 1000 points)
+-- bracket convention: [ij] = +<..> form on lambdatilde (record's)
+   M_KLT/M_BGK     mean = -1.0000000000-0.0000000000j  max|R-mean| = 9.58e-16  max||R|-1| = 8.88e-16
+   M_KLT/M_Hodges  mean = -0.0000000000+1.0000000000j  max|R-mean| = 4.24e-13  max||R|-1| = 2.65e-13
+   M_BGK/M_Hodges  mean = -0.0000000000-1.0000000000j  max|R-mean| = 8.29e-14  max||R|-1| = 8.30e-14
+-- bracket convention: [ij] = -(..) (so s_ij=<ij>[ji])
+   M_KLT/M_BGK     mean = +1.0000000000+0.0000000000j  max|R-mean| = 9.58e-16  max||R|-1| = 8.88e-16
+   M_KLT/M_Hodges  mean = -0.0000000000-1.0000000000j  max|R-mean| = 1.97e-12  max||R|-1| = 1.38e-12
+   M_BGK/M_Hodges  mean = -0.0000000000-1.0000000000j  max|R-mean| = 3.52e-14  max||R|-1| = 3.31e-14
+
+## 3. Hodges reference-spinor independence (same point, 5 random (x,y)): spread of M_H
+   max |M_H/M_H[0] - 1| = 1.11e-15
+
+## 4. real physical CM scan, theta = 0.2..3.0 (E=0.5, s=1): |M| against closed form 4 s^... = |s12^3/(s13 s14)|... (see below) 
+  theta      |M_KLT|        |M_H|    s^3/(t u)
+  0.200   101.344068   101.344068   101.344068
+  0.700     9.638173     9.638173     9.638173
+  1.571     4.000000     4.000000     4.000000
+  2.000     4.837802     4.837802     4.837802
+  3.000   200.855073   200.855073   200.855073

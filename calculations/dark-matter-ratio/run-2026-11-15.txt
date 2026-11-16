@@ -1,0 +1,31 @@
+# calculations run capture - topic: dark-matter-ratio
+# 2026-11-15 | corpus: v0.27.1 | session branch: crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/dark-matter-ratio/dark_matter_ratio.py
+=== Stage 1: ground truth ===
+rho_crit/h^2 computed = 1.87834e-26 kg/m^3 ; known (PDG) = 1.87834e-26
+relative difference   = 8.61e-07
+Omega_c/Omega_b = Och2/Obh2 = 5.3643 +- 0.0646 (linear propagation)
+Monte Carlo (N=1000000, seed 0): mean 5.3646, std 0.0646
+cross-check with Planck summary values 0.120/0.0224 = 5.3571
+ground truth: ratio reproduces 5.36 -> PASS
+
+=== Stage 2: asymmetric mass, n_dark = n_b ===
+m_p = 9.382721e+08 eV
+m_dark = ratio*m_p = 5.033199e+09 eV = 5.0332 +- 0.0606 GeV
+(m_dark/m_p = 5.3643)
+
+=== Stage 3: gap to the DM-8 wave mass ===
+rho_b = 4.2019e-28 kg/m^3, rho_c = 2.2540e-27 kg/m^3 (cosmic mean today)
+n_b = rho_b/m_p = 0.2512 /m^3
+asymmetric: n_dark = rho_c/m_dark = 0.2512 /m^3 ; n_dark/n_b = 1.0000
+-- DM-8 smear mass 1e-22 eV
+   gap log10(m_dark/m_wave) = 31.702 orders
+   n_wave = rho_c/m = 1.2644e+31 /m^3 ; n_wave/n_b = 5.0332e+31 (log10 31.702)
+   equal-asymmetry ratio would be m/m_p = 1.0658e-31, vs observed 5.3643: off by 31.702 orders
+   de Broglie wavelength at v=200 km/s: 0.6023 kpc ; occupation n*lam^3 (local 0.4 GeV/cm^3) = 2.5676e+94
+-- Lyman-alpha bound 2e-21 eV
+   gap log10(m_dark/m_wave) = 30.401 orders
+   n_wave = rho_c/m = 6.3220e+29 /m^3 ; n_wave/n_b = 2.5166e+30 (log10 30.401)
+   equal-asymmetry ratio would be m/m_p = 2.1316e-30, vs observed 5.3643: off by 30.401 orders
+   de Broglie wavelength at v=200 km/s: 0.0301 kpc ; occupation n*lam^3 (local 0.4 GeV/cm^3) = 1.6048e+89

@@ -1,0 +1,18 @@
+# calculations run capture - topic: dark-matter-ratio (validator, independent route)
+# 2026-11-15 | corpus: v0.27.1 | session branch: crew/test-the-dark-sector-d0d1
+# python 3.11.9 (stdlib only: math, itertools)
+# cmd: python3 calculations/dark-matter-ratio/validate_dark_matter_ratio.py
+=== TT,TE,EE+lowE+lensing ===
+rho_b = 2.35706e-07 GeV/cm^3, rho_c = 1.26440e-06 GeV/cm^3
+n_b = 0.2512 /m^3
+ratio = 5.3643 +- 0.0646 (quadrature); corner half-range 0.0896
+m_dark = rho_c/n_b = 5.03320 GeV +- 0.06060
+  1e-22 eV: gap = 31.702 orders; n_wave/n_b = 5.0332e+31; log10 = 31.702
+  2e-21 eV: gap = 30.401 orders; n_wave/n_b = 2.5166e+30; log10 = 30.401
+=== TT,TE,EE+lowE+lensing+BAO ===
+rho_b = 2.36233e-07 GeV/cm^3, rho_c = 1.25734e-06 GeV/cm^3
+n_b = 0.2518 /m^3
+ratio = 5.3225 +- 0.0525 (quadrature); corner half-range 0.0738
+m_dark = rho_c/n_b = 4.99393 GeV +- 0.04922
+  1e-22 eV: gap = 31.698 orders; n_wave/n_b = 4.9939e+31; log10 = 31.698
+  2e-21 eV: gap = 30.397 orders; n_wave/n_b = 2.4970e+30; log10 = 30.397

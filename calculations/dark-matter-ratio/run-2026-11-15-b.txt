@@ -1,0 +1,14 @@
+# calculations run capture - topic: dark-matter-ratio
+# 2026-11-15 | corpus: v0.27.1 | session branch: crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/dark-matter-ratio/mirror_case.py
+inputs (recalled, uncorrelated errors assumed): Och2 = 0.1200+-0.0012, Obh2 = 0.02237+-0.00015
+observed rho_c/rho_b = 5.3643 +- 0.0646 (statistical only, uncorrelated)
+mirror, m_dark/m_p = 1.0, equal asymmetry n_dark/n_b = 1: predicted ratio = 1.0000; observed/predicted = 5.3643
+n_dark/n_b needed at m_dark = m_p: 5.3643 +- 0.0646
+  n_dark/n_b = 1.0: m_dark/m_p needed = 5.3643
+  n_dark/n_b = 2.0: m_dark/m_p needed = 2.6822
+  n_dark/n_b = 5.0: m_dark/m_p needed = 1.0729
+  error correlation rho=-0.5: sigma(ratio) = 0.0781
+  error correlation rho=+0.0: sigma(ratio) = 0.0646
+  error correlation rho=+0.5: sigma(ratio) = 0.0473

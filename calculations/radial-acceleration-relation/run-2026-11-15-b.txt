@@ -1,0 +1,49 @@
+# calculations run capture - topic: radial-acceleration-relation (controls, revision)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/radial-acceleration-relation/rar_controls.py
+
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip  bytes=110737  sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt  bytes=28259  sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+galaxies = 149, points = 2700
+
+## A. reference rows (no halo free parameters)
+  baryons only (Upsilon 0.5/0.7)            : chi2/N =    721.24  rms log(gobs/gmod) = 0.5145  rms log(gmod/RAR) = 0.5049
+  empirical RAR g_dagger=1.2000e-10          : chi2/N =     58.98  rms log(gobs/gmod) = 0.1328  rms log(gmod/RAR) = 0.0000
+  empirical RAR g_dagger=1.1603e-10          : chi2/N =     59.24  rms log(gobs/gmod) = 0.1327  rms log(gmod/RAR) = 0.0000
+
+## B. per-galaxy free M_h (grid 7..14, 0.05 dex): concentration scan; does the m-ranking survive?
+  c = 5
+     NFW only     : chi2/N =   20.906  rms log(gobs/gmod) = 0.0893  rms log(gmod/RAR) = 0.1090  median log M_h = 11.90
+        m=1e-22 eV: chi2/N =   32.293  rms log(gobs/gmod) = 0.1283  rms log(gmod/RAR) = 0.1503  median log M_h = 11.70
+        m=3e-22 eV: chi2/N =   26.066  rms log(gobs/gmod) = 0.1142  rms log(gmod/RAR) = 0.1366  median log M_h = 11.75
+        m=1e-21 eV: chi2/N =   22.131  rms log(gobs/gmod) = 0.0962  rms log(gmod/RAR) = 0.1174  median log M_h = 11.80
+        m=1e-20 eV: chi2/N =   20.956  rms log(gobs/gmod) = 0.0896  rms log(gmod/RAR) = 0.1095  median log M_h = 11.90
+    wave ranking by chi2/N (best first): ['1e-20', '1e-21', '3e-22', '1e-22'];  any wave m beating NFW-only: []
+  c = 10
+     NFW only     : chi2/N =   14.565  rms log(gobs/gmod) = 0.0851  rms log(gmod/RAR) = 0.1142  median log M_h = 11.25
+        m=1e-22 eV: chi2/N =   18.520  rms log(gobs/gmod) = 0.1032  rms log(gmod/RAR) = 0.1333  median log M_h = 11.15
+        m=3e-22 eV: chi2/N =   17.446  rms log(gobs/gmod) = 0.1010  rms log(gmod/RAR) = 0.1302  median log M_h = 11.20
+        m=1e-21 eV: chi2/N =   15.631  rms log(gobs/gmod) = 0.0914  rms log(gmod/RAR) = 0.1211  median log M_h = 11.25
+        m=1e-20 eV: chi2/N =   14.678  rms log(gobs/gmod) = 0.0857  rms log(gmod/RAR) = 0.1147  median log M_h = 11.25
+    wave ranking by chi2/N (best first): ['1e-20', '1e-21', '3e-22', '1e-22'];  any wave m beating NFW-only: []
+  c = 15
+     NFW only     : chi2/N =   19.035  rms log(gobs/gmod) = 0.0982  rms log(gmod/RAR) = 0.1315  median log M_h = 11.00
+        m=1e-22 eV: chi2/N =   21.332  rms log(gobs/gmod) = 0.1049  rms log(gmod/RAR) = 0.1398  median log M_h = 10.95
+        m=3e-22 eV: chi2/N =   20.762  rms log(gobs/gmod) = 0.1065  rms log(gmod/RAR) = 0.1391  median log M_h = 10.95
+        m=1e-21 eV: chi2/N =   19.917  rms log(gobs/gmod) = 0.1027  rms log(gmod/RAR) = 0.1360  median log M_h = 10.95
+        m=1e-20 eV: chi2/N =   19.157  rms log(gobs/gmod) = 0.0988  rms log(gmod/RAR) = 0.1317  median log M_h = 10.95
+    wave ranking by chi2/N (best first): ['1e-20', '1e-21', '3e-22', '1e-22'];  any wave m beating NFW-only: []
+  c = 20
+     NFW only     : chi2/N =   27.015  rms log(gobs/gmod) = 0.1146  rms log(gmod/RAR) = 0.1488  median log M_h = 10.85
+        m=1e-22 eV: chi2/N =   28.411  rms log(gobs/gmod) = 0.1175  rms log(gmod/RAR) = 0.1513  median log M_h = 10.80
+        m=3e-22 eV: chi2/N =   28.395  rms log(gobs/gmod) = 0.1187  rms log(gmod/RAR) = 0.1531  median log M_h = 10.80
+        m=1e-21 eV: chi2/N =   27.735  rms log(gobs/gmod) = 0.1177  rms log(gmod/RAR) = 0.1519  median log M_h = 10.80
+        m=1e-20 eV: chi2/N =   27.139  rms log(gobs/gmod) = 0.1150  rms log(gmod/RAR) = 0.1494  median log M_h = 10.85
+    wave ranking by chi2/N (best first): ['1e-20', '1e-21', '3e-22', '1e-22'];  any wave m beating NFW-only: []
+
+## C. controls on the scatter claim (c = 10)
+   NFW only fixed global M_h (best log M_h = 11.4): chi2/N =    275.78  rms log(gobs/gmod) = 0.2314  rms log(gmod/RAR) = 0.1881
+   NFW only shuffled best-fit M_h (20 shuffles): chi2/N =    441.72 +- 93.15  rms log(gobs/gmod) = 0.2882  rms log(gmod/RAR) = 0.2566 +- 0.0110
+    m=1e-22 fixed global M_h (best log M_h = 11.2): chi2/N =    331.72  rms log(gobs/gmod) = 0.2580  rms log(gmod/RAR) = 0.2212
+    m=1e-22 shuffled best-fit M_h (20 shuffles): chi2/N =    503.47 +- 97.07  rms log(gobs/gmod) = 0.3175  rms log(gmod/RAR) = 0.2890 +- 0.0110

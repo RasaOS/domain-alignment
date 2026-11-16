@@ -1,0 +1,29 @@
+# calculations run capture - topic: radial-acceleration-relation (validator, independent fit)
+# 2026-11-15 | corpus: v0.27.1 | crew/test-the-dark-sector-d0d1
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/radial-acceleration-relation/validate_rar.py   (needs curl + unzip)
+
+## 0. data
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+  hashes equal the calculator's (same files)
+
+## 1. record cuts (Q<=2, i>=30, eV/V<=10%), Upsilon 0.5/0.7
+  galaxies = 149, points = 2700, dropped g_bar<=0: 0   (calculator: 149, 2700; paper 153, 2693)
+  least_squares g_dagger = 1.1603e-10 m/s^2 ; rms = 0.1326 dex (mean 0.0014) ; MAD-sigma = 0.1159   (calculator 1.1603e-10, 0.1327, 0.1159)
+  grid-scan g_dagger     = 1.1603e-10
+  fit to 20 binned medians g_dagger = 1.1573e-10
+  galaxy bootstrap (400): g_dagger = 1.1568e-10 +- 7.44e-12
+  cost at g*0.97, g, g*1.03 = 47.574, 47.510, 47.571  (minimum check)
+
+## 2. cut variants (to localise the 1.16 vs 1.20 gap; exploratory)
+  Q<=2, i>=30, no velocity-error cut     N_gal=153 N=3166 g_dagger = 9.9922e-11 rms = 0.1768
+  Q<=2, i>=30, eV/V<=10%                 N_gal=149 N=2700 g_dagger = 1.1603e-10 rms = 0.1326
+  Q<=2, no inclination cut               N_gal=157 N=2736 g_dagger = 1.1727e-10 rms = 0.1336
+  Q<=1, i>=30                            N_gal= 93 N=1807 g_dagger = 1.2445e-10 rms = 0.1269
+  Q<=2, i>=30, eV/V<=5%                  N_gal=121 N=1941 g_dagger = 1.2053e-10 rms = 0.1172
+  Upsilon_disk 0.45 / bulge 0.65         N_gal=149 N=2700 g_dagger = 1.3111e-10 rms = 0.1347
+  Upsilon_disk 0.55 / bulge 0.75         N_gal=149 N=2700 g_dagger = 1.0355e-10 rms = 0.1319
+
+## 3. check at calculator's g_dagger=1.20e-10 (paper): rms about that curve
+  rms = 0.1327, mean = -0.0038

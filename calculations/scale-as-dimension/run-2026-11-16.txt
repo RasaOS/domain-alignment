@@ -1,0 +1,169 @@
+# calculations run capture - topic: scale-as-dimension
+# date: 2026-11-16 | corpus: v0.27.1 | session branch: crew/test-whether-scale-is-3305
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/scale-as-dimension/scale_as_dimension.py
+
+==========================================================================
+ GROUND TRUTH
+==========================================================================
+  [PASS] GT1 Gauss D=3: slope -2.000000, expected -2
+  [PASS] GT1 Gauss D=4: slope -3.000000, expected -3
+  [PASS] GT1 Gauss D=5: slope -4.000000, expected -4
+  [PASS] GT2 ADD N=1: R=2.9413e+13 m = 196.6 AU (expect ~197)
+  [PASS] GT2 ADD N=2: R=2.409 mm (expect ~2.4)
+  [PASS] GT3 image sum r/L=0.05: sum=403.28446820 closed=403.28446920 rel=2.5e-09
+  [PASS] GT3 image sum r/L=0.3: sum=14.22129759 closed=14.22129859 rel=7.0e-08
+  [PASS] GT3 image sum r/L=1.0: sum=3.15334709 closed=3.15334809 rel=3.2e-07
+  [PASS] GT3 image sum r/L=3.0: sum=1.04719656 closed=1.04719756 rel=9.5e-07
+  [PASS] GT4 AdS isometry: max rel |J^T g(lam z) J - g(z)| = 4.05e-16 (150 random (d,z,lam))
+  [PASS] GT5 scaling weight: K(lam z,lam x)/K(z,x)=0.0821895291, lam^-Delta=0.0821895291
+  [PASS] GT5 wave equation: max |residual|/K = 6.82e-07 (finite-difference, h=1e-4)
+  RS1: Lambda_pi=1000 GeV -> k r_c = 11.277
+  RS1: Lambda_pi=3000 GeV -> k r_c = 10.928
+  [PASS] GT6 RS1 k r_c: k r_c in the known 11-12 range for a TeV brane
+  [PASS] GT6 J1 zeros: x_n = [3.8317, 7.0156, 10.1735, 13.3237, 16.4706]
+
+==========================================================================
+ (i) HOLOGRAPHIC: static source at depth z0 -> boundary profile
+==========================================================================
+  Poincare AdS_{d+1}, massless bulk scalar (Delta=d). Source at (z0, x=0);
+  boundary profile P(x) = z0^Delta/(z0^2+x^2)^Delta.  Width = FWHM.
+   d       z0         FWHM    FWHM/z0  FWHM/z0 analytic  integral P d^dx
+   1     0.01         0.02   2.000000          2.000000       3.14159265
+   1      0.1          0.2   2.000000          2.000000       3.14159265
+   1        1            2   2.000000          2.000000       3.14159265
+   1       10           20   2.000000          2.000000       3.14159265
+   1      100          200   2.000000          2.000000       3.14159265
+   2     0.01    0.0128719   1.287189          1.287189       3.14159265
+   2      0.1     0.128719   1.287189          1.287189       3.14159265
+   2        1      1.28719   1.287189          1.287189       3.14159265
+   2       10      12.8719   1.287189          1.287189       3.14159265
+   2      100      128.719   1.287189          1.287189       3.14159265
+   3     0.01    0.0101965   1.019649          1.019649       2.46740110
+   3      0.1     0.101965   1.019649          1.019649       2.46740110
+   3        1      1.01965   1.019649          1.019649       2.46740110
+   3       10      10.1965   1.019649          1.019649       2.46740110
+   3      100      101.965   1.019649          1.019649       2.46740110
+  [PASS] width ~ z0^p, d=1: fitted p = 1.0000000000 over 4 decades of z0
+  [PASS] width ~ z0^p, d=2: fitted p = 1.0000000000 over 4 decades of z0
+  [PASS] width ~ z0^p, d=3: fitted p = 1.0000000000 over 4 decades of z0
+  (integral of the footprint is independent of z0: the source's charge is conserved along the scale direction)
+
+==========================================================================
+ (ii-a) LITERAL, FLAT: ADD N=1 (one circle of circumference L), exact image sum
+==========================================================================
+  V/V_Newton = coth(pi r/L) (normalised to 1 for r>>L).  D_eff(r) = 2 - dlnV/dlnr.
+       r/L        V/V_N      D_eff
+      0.01      31.8415   3.999342
+      0.03      10.6417   3.994103
+       0.1      3.28714   3.937112
+       0.3      1.35803   3.585915
+         1      1.00374   3.023467
+         3            1   3.000000
+  [PASS] N=1 short range D_eff -> 4: D_eff(r/L=1e-3)=3.999993
+  [PASS] N=1 long range D_eff -> 3: D_eff(r/L=3)=3.000000
+
+==========================================================================
+ (ii-b) LITERAL, FLAT: ADD vs the 52 um test (M_*=1 TeV unless stated)
+==========================================================================
+  Convention: R = (1/M*)(M_Pl/M*)^(2/N) as in extra-dimensional-gravity; for the
+  N=1 comparison the circumference is L = 2 pi R. Pass criterion: R <= 52 um (the repo's)
+   N         R [m]      R/52um   survives 52um?
+   1    2.9413e+13   5.656e+17               NO
+   2    2.4092e-03   4.633e+01               NO
+   3    1.0463e-08   2.012e-04              yes
+  N=2: R = 52 um at M_* = 6.807 TeV   (repo record quotes 6.8 TeV)
+  [PASS] 52um -> M_* matches repo: M_*=6.807 TeV
+  N=1, M_*=1 TeV: L=2piR=1.848e+14 m, r/L at 52 um = 2.81e-19, V/V_N = 1.131e+18  (huge: strongly 5D)
+
+==========================================================================
+ (ii-c) LITERAL, WARPED: RS2 (one brane, infinite warped dimension, AdS radius l)
+==========================================================================
+  Conformal z-coordinate; modes psi'' = [15/(4(|z|+l)^2) - 3 delta(z)/l - m^2] psi.
+  Zero mode psi0(0)^2 = 1/l. Continuum: psi_m = sqrt(zt)[A J2(m zt) + B Y2(m zt)],
+  zt=|z|+l, brane BC => A J1(ml) + B Y1(ml) = 0; normalised to (1/sqrt(pi)) cos(...) at large z.
+  V/V_N = 1 + (4/3) int_0^inf dm rho(m) exp(-m r), rho = psi_m(0)^2/psi_0(0)^2
+  (4/3 = massive-vs-massless spin-2 static exchange: (1-1/3)/(1-1/2))
+       m*l    rho(m)*? (m l/2 target)  rho/(m l/2)
+     0.001             4.99996238e-04     0.999992
+      0.01             4.99739048e-03     0.999478
+       0.1             4.85713638e-02     0.971427
+         1             2.52062186e-01     0.504124
+  [PASS] GT7 small-m spectrum rho ~ m l / 2: rho/(ml/2) at ml=1e-3: 0.99999
+       r/l          V/V_N      (V/V_N-1)  2 l^2/(3 r^2)      ratio    D_eff
+      0.05      9.1835271   8.183527e+00   2.666667e+02    0.03069   3.9220
+       0.2      2.8620932   1.862093e+00   1.666667e+01    0.11173   3.7256
+         1      1.2605803   2.605803e-01   6.666667e-01    0.39087   3.2816
+         3       1.050608   5.060800e-02   7.407407e-02    0.68321   3.0784
+        10      1.0060744   6.074362e-03   6.666667e-03    0.91115   3.0113
+        30      1.0007275   7.275203e-04   7.407407e-04    0.98215   3.0014
+       100      1.0000665   6.650881e-05   6.666667e-05    0.99763   3.0001
+  [PASS] GT7 Garriga-Tanaka 2/3 coefficient: (V/V_N-1)/(2l^2/3r^2) = 0.9822 at r=30l, 0.9976 at r=100l
+  [PASS] RS2 short range D_eff -> 4: D_eff(r=0.02 l) = 3.9684 (5D flat limit is 4)
+
+  Eot-Wash 52 um applied to RS2: deviation delta(r)=V/V_N-1 at r=52 um.
+  The bound's exact form is NOT used; instead the l at which delta(52um) hits a stated
+  threshold (ASSUMPTION: threshold, not the published fit).  l [um]:
+   threshold delta   l_max [um]
+                 1      150.988
+               0.1       26.725
+              0.01        6.805
+
+==========================================================================
+ (ii-d) LITERAL, WARPED: RS1 two-brane KK tower and the graviton mass limit
+==========================================================================
+  m_n = x_n * (m_1/x_1), x_n = zeros of J1.  Yukawa range 1/m_n.  Eot-Wash tests r>=52 um.
+         m_1  n    m_n [GeV]  range 1/m_n [m]   log10 exp(-m_n*52um)
+        2660  1       2660.0        7.418e-20            -3.0443e+14
+        2660  2       4870.3        4.052e-20            -5.5738e+14
+        2660  3       7062.5        2.794e-20            -8.0828e+14
+        1000  1       1000.0        1.973e-19            -1.1445e+14
+        1000  2       1830.9        1.078e-19            -2.0954e+14
+        1000  3       2655.1        7.432e-20            -3.0386e+14
+  Generous coupling cap (Mbar_Pl/Lambda_pi)^2 for Lambda_pi=1 TeV: log10 = 30.8
+  [PASS] RS1 Yukawa at 52um negligible: log10[exp(-m_1 r)] = -3.044e+14 dwarfs the cap 30.8: any finite coefficient is killed
+
+==========================================================================
+ External limits: text fetched at run time (URL + SHA-256; nothing committed)
+==========================================================================
+  ATLAS 8 TeV RS graviton
+    url   https://arxiv.org/abs/1504.05511
+    bytes 42196  sha256 41384a106110ef3c0650ce4e782c7efc1bf2cb9f379b374c04a3a8d991a8614f
+    token '2.66' FOUND: ..., the lightest of which could be observed at the Large Hadron Collider. A lower limit of $2.66$ ($1.41$) TeV at 95% confidence level is set on the mass of the lightest graviton for...
+  Eot-Wash 52 um (Lee 2020)
+    url   https://arxiv.org/abs/2002.11761
+    bytes 40470  sha256 5f37baa7c7fdd6ca0794cc681740d506bc2414b084883a8dcf55f94040e76bee
+    token '52' FOUND: ...pt> <title>[2002.11761] New Test of the Gravitational $1/r^2$ Law at Separations down to 52 $μ$m</title> <meta name="viewport" content="width=device-width, initial-scale=1"> <...
+  Garriga-Tanaka RS2
+    url   https://arxiv.org/abs/hep-th/9911055
+    bytes 45241  sha256 ffdebb3372c0d59a18704272fb34e86619f5db3c8bf04f9e8cce41417c696ccd
+    token 'Kaluza-Klein corrections' FOUND: ...he source is stationary the field stays localized near the wall. We calculate the leading Kaluza-Klein corrections to the linearized gravitational field of a non-relativistic spher...
+
+==========================================================================
+ SUMMARY OF GATES
+==========================================================================
+  PASS  GT1 Gauss D=3
+  PASS  GT1 Gauss D=4
+  PASS  GT1 Gauss D=5
+  PASS  GT2 ADD N=1
+  PASS  GT2 ADD N=2
+  PASS  GT3 image sum r/L=0.05
+  PASS  GT3 image sum r/L=0.3
+  PASS  GT3 image sum r/L=1.0
+  PASS  GT3 image sum r/L=3.0
+  PASS  GT4 AdS isometry
+  PASS  GT5 scaling weight
+  PASS  GT5 wave equation
+  PASS  GT6 RS1 k r_c
+  PASS  GT6 J1 zeros
+  PASS  width ~ z0^p, d=1
+  PASS  width ~ z0^p, d=2
+  PASS  width ~ z0^p, d=3
+  PASS  N=1 short range D_eff -> 4
+  PASS  N=1 long range D_eff -> 3
+  PASS  52um -> M_* matches repo
+  PASS  GT7 small-m spectrum rho ~ m l / 2
+  PASS  GT7 Garriga-Tanaka 2/3 coefficient
+  PASS  RS2 short range D_eff -> 4
+  PASS  RS1 Yukawa at 52um negligible
+  ALL GATES PASS: True

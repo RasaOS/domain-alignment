@@ -8,8 +8,8 @@ session: crew/test-whether-scale-is-3305 (calc-a, item #5, request R1)
 authors: [CKR (direction), calc-a (Claude Sonnet 5.5)]
 status: complete
 version-context: "v0.27.1 -> none (no canon change)"
-scripts: [mass_size_plane.py]
-runs: [run-2026-11-16.txt]
+scripts: [mass_size_plane.py, validate-mass-size-plane.py]
+runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
 requires: [python3, numpy, scipy, curl (data download)]
 ground-truth: ["refresh-rate-ladder (run-2026-07-25.txt): at m_P, hbar/(m_P c) = l_P and r_s = 2 l_P; hbar/(Mc) = r_s at m_P/sqrt2 = 1.5390e-08 kg - reproduced to 1e-12 (ratios) and exactly (crossing mass, by root-finding)", "closed forms for the other two crossings, matched to 1e-14", "SPARC baryonic-RAR counts as in topic acceleration-threshold (2700 points)"]
 verdict: "The three pair crossings are at 6.1e-29 kg (a0 x quantum, r 5.8e-15 m), 1.54e-08 kg (quantum x BH, the ladder's m_P/sqrt2) and 2.5e+53 kg (a0 x BH, r_s = c^2/2a0 = 3.7e+26 m = 2.7-3.0 c/H0); on SPARC points g_bar separates DM-dominated from baryon-dominated points with AUC 0.96 (R 0.71, M_bar 0.64) and the fixed a0 line gets 0.85 accuracy, while for single systems only the magnitude of g_bar (not a sharp edge) can be read, because the typed inputs are not accurate to the factor that matters near a0."
@@ -53,6 +53,10 @@ From run-2026-11-16.txt.
 | AUC separating them: g_bar / R / M_bar(<R) / galaxy M_bar | 0.957 / 0.708 / 0.644 / 0.741 |
 | best single-threshold accuracy: g_bar / R / M_bar(<R) / galaxy M_bar | 0.896 (at 5.2e-11) / 0.676 / 0.643 / 0.706 |
 | fixed a0 line (1.20e-10), no fit, label 2 / 1.5 / 3 | accuracy 0.849 / 0.899 / 0.674; 1700 of 1736 DM-dominated points below it, 591 of 964 baryon-dominated above it |
+
+## Independent reproduction
+
+Validator (item #6), `validate-mass-size-plane.py`, capture `run-2026-11-16-validate.txt`. Different route: CODATA-2018 constants typed as literals (not scipy.constants), crossings by brentq on log-differences with closed forms checked beside them, AUC by rank-sum (Mann-Whitney U) and the best threshold by a sort and cumulative scan (the record's method is a direct threshold search). Same SPARC files (same SHA-256), same cuts and label. Agreement: m_P, l_P and the two ladder ratios exact (1.000000000000, 2.000000000000); quantum x BH crossing 1.538971e-08 kg equals m_P/sqrt2 to 1.6e-15; a0 x BH and a0 x quantum masses and radii at a0 = 1.20e-10 and 1.1603e-10 equal the record to the 5 digits printed; r_s/(c/H0) = 2.712 / 2.834 / 2.955, and pi at a0 = cH0/2pi; Earth and Sun g/a0 8.184e10 and 2.285e12 (record 8.18e10, 2.28e12); proton R/lambda_C 4.001. SPARC: 2700 / 1736 / 964 points; AUC 0.957 / 0.708 / 0.644 / 0.741 and best-threshold accuracy 0.896 / 0.676 / 0.643 / 0.708 (record 0.706 for galaxy M_bar: the only difference, 0.002, most likely from thresholds placed between tied values, because galaxy M_bar is constant within a galaxy; not chased); fixed a0 line accuracy 0.849 / 0.899 / 0.674 and counts 1700 of 1736, 591 of 964 identical. Tolerance: exact to the digits printed for closed-form and counting quantities, 0.003 for the threshold accuracy. Not reproduced: the typed system rows (47 Tuc, Milky Way, Coma, compact objects, SPARC last-point rows) and the x3 robustness table; those inputs were typed in the record and remain order-of-magnitude, so only Earth, Sun and proton were spot-checked here, with the same inputs the record fetched or typed.
 
 ## Interpretation
 

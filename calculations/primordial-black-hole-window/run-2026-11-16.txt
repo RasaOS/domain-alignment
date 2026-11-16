@@ -1,0 +1,204 @@
+# calculations run capture - topic: primordial-black-hole-window
+# date: 2026-11-16 | corpus: v0.27.1 | session branch: crew/test-whether-scale-is-3305
+# python 3.11.9 | numpy 2.4.6 | scipy 1.17.1
+# cmd: python3 calculations/primordial-black-hole-window/primordial_black_hole_window.py
+
+==============================================================================
+ GROUND TRUTH
+==============================================================================
+  [PASS] GT1 T_Hawking(1 Msun): 6.1703e-08 K (textbook 6.17e-8 K)
+  [PASS] GT2 t_evap(1 Msun): 2.095e+67 yr (textbook 2.1e67 yr)
+  [PASS] GT3 evaporation-floor mass: t_evap = 13.8 Gyr at M = 1.730e+14 g = 8.700e-20 Msun (photon-only formula; full particle emission raises it by a factor of a few)
+
+==============================================================================
+ GT4: our envelope vs the repository's precomputed envelope tables
+==============================================================================
+  Evaporation:   480 grid points compared (both envelope < 1e3), median |dlog10 f| = 0.0000, 95th pct = 0.4134, max = 2.3990
+    Evaporation disagreement (> 0.1 dex) spans log10(M/Msun) -16.38 .. -15.60; the member curve giving our lower value there: Xrayevap
+    -> NOT a gate: criterion (95th pct < 0.1 dex) was set before the run and FAILS; reported as a finding.
+  Accretion  :   852 grid points compared (both envelope < 1e3), median |dlog10 f| = 0.0000, 95th pct = 0.0000, max = 2.8862
+  [PASS] GT4 Accretion: 95th-percentile |dlog10 f| = 0.0000 dex (criterion < 0.1, set before the run)
+  Dynamical  :   913 grid points compared (both envelope < 1e3), median |dlog10 f| = 0.0000, 95th pct = 0.0000, max = 0.6124
+  [PASS] GT4 Dynamical: 95th-percentile |dlog10 f| = 0.0000 dex (criterion < 0.1, set before the run)
+
+==============================================================================
+ WINDOWS: grid log10(M/Msun) in [-22.0, 10.0], 6401 points, 37 curves
+==============================================================================
+  ALL curves in the list  (f_PBH = 1 allowed where every curve covering that mass has f_lim >= 1)
+     -15.595 ..  -15.300 log10(Msun) = 5.052e+17 .. 9.966e+17 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.00
+         lower edge set by (curve below it excluding): Xrayevap
+         upper edge set by (curve above it excluding): (none)
+     -13.900 ..  -11.310 log10(Msun) = 2.503e+19 .. 9.739e+21 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.11
+         lower edge set by (curve below it excluding): (none)
+         upper edge set by (curve above it excluding): HSC
+
+  ALL curves, threshold 10% (PBHs >= 10% of DM still allowed)  (f_PBH = 0.1 allowed where every curve covering that mass has f_lim >= 0.1)
+     -15.915 ..  -15.300 log10(Msun) = 2.418e+17 .. 9.966e+17 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.52
+         lower edge set by (curve below it excluding): Xrayevap
+         upper edge set by (curve above it excluding): (none)
+     -13.900 ..  -10.590 log10(Msun) = 2.503e+19 .. 5.111e+22 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.09
+         lower edge set by (curve below it excluding): (none)
+         upper edge set by (curve above it excluding): HSC
+       6.165 ..    8.230 log10(Msun) = 2.907e+39 .. 3.377e+41 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.50
+         lower edge set by (curve below it excluding): LeoT
+         upper edge set by (curve above it excluding): (none)
+
+  MERGED view: masses (>= evaporation floor) NOT EXCLUDED by any curve, uncovered gaps included (fraction uncovered shown)
+    f=1: 1.732e+14 .. 3.115e+14 g  (-19.06 .. -18.80 log10 Msun), uncovered fraction of the interval 1.00
+    f=1: 5.052e+17 .. 9.739e+21 g  (-15.59 .. -11.31 log10 Msun), uncovered fraction of the interval 0.33
+    f=1: 3.416e+41 .. 1.988e+43 g  (8.23 .. 10.00 log10 Msun), uncovered fraction of the interval 1.00
+    f=0.1: 1.732e+14 .. 3.115e+14 g  (-19.06 .. -18.80 log10 Msun), uncovered fraction of the interval 1.00
+    f=0.1: 2.418e+17 .. 5.111e+22 g  (-15.91 .. -10.59 log10 Msun), uncovered fraction of the interval 0.26
+    f=0.1: 2.907e+39 .. 1.988e+43 g  (6.16 .. 10.00 log10 Msun), uncovered fraction of the interval 0.46
+
+==============================================================================
+ SENSITIVITY: leave-one-family-out, and which single curve closes each window
+==============================================================================
+  without family 'GW':
+    5.052e+17 .. 9.966e+17 g  (-15.59 .. -15.30 log10 Msun)
+    2.503e+19 .. 9.739e+21 g  (-13.90 .. -11.31 log10 Msun)
+  without family 'accretion':
+    5.052e+17 .. 9.966e+17 g  (-15.59 .. -15.30 log10 Msun)
+    2.503e+19 .. 9.739e+21 g  (-13.90 .. -11.31 log10 Msun)
+  without family 'dynamical':
+    5.052e+17 .. 9.966e+17 g  (-15.59 .. -15.30 log10 Msun)
+    2.503e+19 .. 9.739e+21 g  (-13.90 .. -11.31 log10 Msun)
+    2.941e+40 .. 3.115e+40 g  (7.17 .. 7.20 log10 Msun)
+  without family 'evaporation':
+    2.503e+19 .. 9.739e+21 g  (-13.90 .. -11.31 log10 Msun)
+  without family 'lensing':
+    5.052e+17 .. 9.966e+17 g  (-15.59 .. -15.30 log10 Msun)
+    6.361e+30 .. 6.974e+30 g  (-2.50 .. -2.45 log10 Msun)
+
+  Evaporation-only vs everything else: where does the lower window start?
+    evaporation-only allowed: 5.052e+17 .. 9.966e+17 g
+
+  Variant: replace the old evaporation member files by the repository's own Evaporation envelope table
+  variant (EvapTable + 2024 evaporation updates + all non-evaporation curves)  (f_PBH = 1 allowed where every curve covering that mass has f_lim >= 1)
+     -15.730 ..  -15.000 log10(Msun) = 3.703e+17 .. 1.988e+18 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.18
+         lower edge set by (curve below it excluding): EvapTable
+         upper edge set by (curve above it excluding): (none)
+     -13.900 ..  -11.310 log10(Msun) = 2.503e+19 .. 9.739e+21 g   [constrained edge to edge]  curves covering: min 1, fraction of window with >=2 curves 0.11
+         lower edge set by (curve below it excluding): (none)
+         upper edge set by (curve above it excluding): HSC
+
+  Mass ranges between the evaporation floor and 1e10 Msun that NO curve covers (not claimed allowed or excluded):
+    1.732e+14 .. 3.115e+14 g  (-19.06 .. -18.80 log10 Msun)
+    1.008e+18 .. 2.475e+19 g  (-15.29 .. -13.90 log10 Msun)
+    3.416e+41 .. 1.988e+43 g  (8.23 .. 10.00 log10 Msun)
+
+==============================================================================
+ MAXIMUM ALLOWED f_PBH at selected masses (min over covering curves)
+==============================================================================
+       M [g]    M [Msun]      f_max  binding curve
+       1e+15   5.029e-19   1.88e-10  EDGESevap-Mittal2021
+       1e+16   5.029e-18   2.85e-06  EDGESevap-Mittal2021
+       5e+16   2.515e-17   0.000136  511keV-DeLaTorreLuque2024
+       1e+17   5.029e-17    0.00123  511keV-DeLaTorreLuque2024
+       1e+18   5.029e-16   2.26e+27  Comptel
+       1e+20   5.029e-14       43.7  Xraylensing-NICER
+       1e+22   5.029e-12      0.976  HSC
+       1e+24   5.029e-10    0.00591  HSC
+       1e+26   5.029e-08    0.00292  OGLE-highcadence
+       1e+28   5.029e-06    0.00129  OGLE-highcadence
+       1e+30   5.029e-04    0.00305  OGLE-highcadence
+       1e+33   5.029e-01    0.00413  LIGO-subsolar-O1-O2-O3-O4a
+       1e+34   5.029e+00    0.00651  LIGO
+       1e+36   5.029e+02   3.84e-07  CMB
+       1e+38   5.029e+04    0.00348  LeoT
+       1e+40   5.029e+06      0.103  WideBinaries
+
+==============================================================================
+ PROVENANCE: every file used (URL, bytes, SHA-256); first comment lines kept for the record
+==============================================================================
+  511keV                               736 B  9450e19dd5c1752f204d971d911eb600bcea2697c678125f0a40e9b5f4f32a3f
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/511keV.txt   | Fig. 1 of https://arxiv.org/abs/1906.09994 (Iso 1.5 kpc)
+  511keV-DeLaTorreLuque2024            661 B  e55e5c44f803b6aab0b1353f66502c01f2b6e642c5db0859df51fb22f010611c
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/511keV-DeLaTorreLuque2024.txt   | Limits from https://arxiv.org/abs/2406.11949 / Updated to match Erratum (limits from Fig. S4)
+  AMS                                 7830 B  797993a0ab6a8b8e8d258faecb1dbbe51e0500057d214ab4d7f8339e0245fbff
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/AMS.txt   | Constraints from AMS-02, due to electron + positron production through evaporation. / Solid black line in Fig. 2a of https://arxiv.org/abs/2403.04988
+  Accretion                          50111 B  459af92a9b3a328e00107b013d49a5ac3cc0dfacde377dc0259ae937eb9b837a
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Accretion.txt   | Envelope of accretion bounds: Radio, CMB, EDGES, X-ray, LeoT / Columns: PBH mass [Muns], PBH fraction f_PBH
+  CMB                                  406 B  69e41a41e0b8347694517b2b5c616d91385fd952fde8efc8ce24fb7e435d96b3
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/CMB.txt   | Limit from Fig. 6 of https://arxiv.org/pdf/2002.10771.pdf (Spherical accretion, w/ DM halo)
+  CMB-Agius2024                        394 B  16e0f14b91caeee0d23ce8985982005aa354381a28fea2ac09ab42690cbc2116
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/CMB-Agius2024.txt   | Benchmark CMB accretion bound using the Park-Ricotti Model in the presence of dark matter mini-halos. Shown as the dashed red line from figure 6 of ht
+  CMBevap                              572 B  870797d099918f88a01c3157d4092b5f86508fd70a0ce451dbd808ba8027fd37
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/CMBevap.txt   | Fig. 4 of https://arxiv.org/abs/1612.07738
+  Comptel                             3193 B  62efb9bbaa1d3e42838a2a9ea77f38d79661e06c3ffe3c90f0ec98647fa631fa
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Comptel.txt   | PBH constraints from COMPTEL observations of the galactic center. / From https://arxiv.org/abs/2010.04797.
+  Dynamical                          50103 B  aa89782d8d2cce8f3b4904e8c1c46d12a910f2f756f8c6e4cda34f00d5906ca7
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Dynamical.txt   | Envelope of dynamical bounds: WideBinaries, UFdwarfs / Columns: PBH mass [Muns], PBH fraction f_PBH
+  EDGES                                326 B  257fad253a72c9263a6083a654a880a8714cbd573884cc010f0546dd58e5cf39
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/EDGES.txt   | Conservative bound (lambda = 0.001, beta = 1) from Fig. 5 of https://arxiv.org/abs/1803.09697
+  EDGESevap-Mittal2021                1384 B  7bfb42975b7ebbd0a148fb2c6802a391d4c80102cfa4998e75e0164eed2c845c
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/EDGESevap-Mittal2021.txt   | Inferred constraints on the fraction of dark matter in the form of / primordial black holes (PBHs) in the mass range 10^15--10^17 g from
+  EGRB                                 550 B  628ac3cecdeaf5c09d663432b72a8e5ebc90e6f76ad552301c85318675b1cc3b
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/EGRB.txt   | Extragalactic Gamma Ray Background / From https://arxiv.org/abs/0912.5297, extracted from https://arxiv.org/abs/1801.00808
+  EROS                                2126 B  be337b5e8405ee29b052da939c23a30436ec0916b4791e1c4bcf62df8c101484
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/EROS.txt   | Solid line in the lower panel of Fig. 15 in https://arxiv.org/abs/astro-ph/0607207
+  Evaporation                        50204 B  3892d51ac79bf1f7eb2d5c67e6a1f7840af0bd1bbde146d7e98bd884f194997e
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Evaporation.txt   | Envelope of evaporation bounds: EGRB, 511keV, CMBevap, EDGESevap-Mittal2021, Voyager, INTEGRAL, LeoTevap, SuperK, Comptel, AMS, Xrayevap, LyaEvap-Khan
+  FRB-Leung2022                       1230 B  18fd6851aee4266ef9c6032e9c69680dd857df44daeb0fdd8d7cb2a703d224ff
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/FRB-Leung2022.txt   | 95.0% confidence interval from FRB microlensing (Fig. 5 of https://arxiv.org/abs/2204.06001 with 1pc screen) / Columns: PBH mass [Msun], f_PBH
+  HSC                                 2238 B  ca4e14989e7dd3ac0a5769197565d42653a131e184ce690c2eaa06f6818d97bb
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/HSC.txt   | Updated HSC constraint from R90=0 curve in the lower panel of Fig. 4 of https://arxiv.org/abs/2007.12697
+  INTEGRAL                            1759 B  abbf3ff2267138c2aff7d7c66e3b9c431f3b10d0abbe0f51b1ad579a20c34db1
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/INTEGRAL.txt   | Fig. 5 of https://arxiv.org/abs/2004.00627
+  Icarus                               290 B  b132f872a7068050bc527345b2a522302b92a441eb9ffa95bff8913604da7c18
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Icarus.txt   | Red region (fiducial transverse velocity) in Fig. 8 of https://arxiv.org/pdf/1710.00148.pdf
+  K                                    997 B  ddc12c7779f180c8fc055413b5ada7b05816222592e2c7c99aff1bde1cdb75f6
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/K.txt   | Kepler / Solid line from Fig. 6 of https://arxiv.org/abs/1307.5798
+  LIGO                                 942 B  ed12230c10703bec3007de6081dc67e3441ce9b74e51da057683c7583abf5136
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/LIGO.txt   | Below 1 M_sun, use LIGO's subsolar mass search: Fig. 2 in https://arxiv.org/abs/1904.08976 / Above 1 M_sun, use the bound from Fig. 11 of https://arxi
+  LIGO-SGWB-O3                         944 B  297906e1128de8195d81382880b5db365881a652d4ee31b4263f8da4808603b0
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/LIGO-SGWB-O3.txt   | Blue solid curve from Fig 3 left panel of https://arxiv.org/abs/2202.11024, extending to supersolas mass / This result is from stochastic gravitationa
+  LIGO-subsolar-O1-O2-O3-O4a           288 B  8e4400601b8e1ef5e52258e8155dd91268da6ea5378d9ed5b26d98b77b4aaf61
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/LIGO-subsolar-O1-O2-O3-O4a.txt   | This is data from a direct search for GWs in the LIGO-Virgo-Kagra O1+O2+O3+O4a runs (arXiv:2602.12115) / Data from https://github.com/gwastro/O4a_subs
+  Leo-I                                266 B  a1eecd279f0104b596fd758864244e1030293e12a16b6fd0c72d89119643566a
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Leo-I.txt   | Solid blue curve in Fig. 4 of https://arxiv.org/abs/1906.10463
+  LeoT                                 207 B  b8d266c916d75d30f13ddb6030a8e7fb387fdfc884523e7011669bcf80278339
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/LeoT.txt   | Envelope of constraints from left panel of Fig. 1 of https://arxiv.org/pdf/2007.02213.pdf
+  LeoTevap                             763 B  d3dc5b356750c7af0abd70850f124311fe5d499d82117089303e8adf6d245937
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/LeoTevap.txt   | LeoTevap - blue bounds from Fig. 1 of https://arxiv.org/abs/2007.07739
+  LyaEvap-Khan2025                     790 B  dad52522217280a798ef027e72e86835d031a167dc5b88182c70553b584316df
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/LyaEvap-Khan2025.txt   | Constraint from Figure 4 of arXiv:2503.15595 (red curve)
+  M                                    642 B  3e0ec59c283fe27375e9ac9b4a26e9f949ed96bee0426bd451f8b2f224056522
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/M.txt   | MACHO / Solid line in Fig. 3 of https://arxiv.org/abs/astro-ph/0011506
+  Microlensing-LongDuration           1793 B  e2ef8349f464ec8edcb1b4f740923b212ef7ca0031e8e3c6a8ab7e9c1c09e381
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Microlensing-LongDuration.txt   | Fig. 4 of https://arxiv.org/abs/2202.13819 (t_E> 100 days)
+  OGLE                                5437 B  8cb428e6cb2b29b66e208c999ec8bd7aee3ef5ea52ae4855b4e60a5e7418996d
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/OGLE.txt   | Gravitational microlensing limits on primordial black holes as constituents / of dark matter based on 20 years of OGLE observations
+  OGLE-highcadence                    5601 B  ff42f0655a1c74382621743d353378e45c80922a82032181d903d144d1225ad0
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/OGLE-highcadence.txt   | Limits on planetary-mass primordial black holes from the OGLE high-cadence / survey of the Magellanic Clouds
+  Radio                                553 B  b543d8719ad30c27a696d39eb0536b336b6eb5ce7d3274087ba935450d85866a
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Radio.txt   | 2-sigma radio constraint, Fig. 5 of https://arxiv.org/pdf/1812.07967.pdf
+  SuperK                               735 B  7c2f737ff0a56abec80f9ef25f11392a7ad0595ea32e4caa714674781042ba13
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/SuperK.txt   | SuperK - dotted red line in the left panel of Fig. 2 (for non-spinning, monochromatic PBHs) in https://arxiv.org/abs/1912.01014
+  UFdwarfs                             455 B  ad15eb2731e3e0b2980007078418fa9d5a9c7bd070870db48366f97109e6dac1
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/UFdwarfs.txt   | Right-most curve in Fig. 3 of https://arxiv.org/abs/1605.03665
+  Voyager                              581 B  08c1449e1fbd15eef95fe6b2cbdd2facb699caba838bca7158ca0d8d225edbb9
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Voyager.txt   | Left panel Fig. 2 of https://arxiv.org/abs/1807.03075 (Propagation model A, w/o BG subtraction)
+  Voyager-DeLaTorreLuque2024           665 B  962c2aaff23d401d169d3f80d5f96d55ba1d83825f6bc1b95b6cabbeef728abc
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Voyager-DeLaTorreLuque2024.txt   | Limits from https://arxiv.org/abs/2406.11949 / Updated to match Erratum (limits from Fig. S4)
+  WideBinaries                         413 B  fdec2632ef66d00a2a82329227182759495086fc5f5a1420ad75151130e0f16f
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/WideBinaries.txt   | Figure 9 of https://arxiv.org/abs/1406.5169 (25 most halo-like binaries)
+  X-ray                                755 B  23b1021a3ecf5fde33df3a3a4df958c9117ad4e713318e45258244e091175e2e
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/X-ray.txt   | 2-sigma X-ray constraint from Fig. 5 of https://arxiv.org/pdf/1812.07967.pdf
+  Xrayevap                             723 B  f6fa52df341f1efe971a08e3e3acdcaca63047774275604884d70a2d255ae387
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Xrayevap.txt   | Black and Blue lines from Fig. 4 of https://arxiv.org/abs/2404.17119. / Columns 2 - 5 give f_PBH constraint for various assumptions
+  Xrayevap-DeLaTorreLuque2024          750 B  e1f665b1ce24badf92e6fcd3f1a3a2947ac4a369341a93f9ed345b47d8cbc86c
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Xrayevap-DeLaTorreLuque2024.txt   | Limits from https://arxiv.org/abs/2406.11949 / Updated to match Erratum (limits from Fig. S4)
+  Xraylensing-NICER                  14567 B  e7e6f226cec3f2452dff7309d448ba61ae23f25baf88bf4af0b89a01ad4ee043
+      https://raw.githubusercontent.com/bradkav/PBHbounds/main/bounds/Xraylensing-NICER.txt   | X-ray microlensing constraints from Fig. 1 of https://arxiv.org/abs/2405.20365 (NICER, 1.74d) / Columns: M_PBH [Msun], f_PBH (Einasto Profile), f_PBH 
+
+==============================================================================
+ SUMMARY OF GATES
+==============================================================================
+  PASS  GT1 T_Hawking(1 Msun)
+  PASS  GT2 t_evap(1 Msun)
+  PASS  GT3 evaporation-floor mass
+  INFO (not a gate)  GT4 Evaporation (informational, criterion failed)
+  PASS  GT4 Accretion
+  PASS  GT4 Dynamical
+  ALL GATING CHECKS PASS: True

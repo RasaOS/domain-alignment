@@ -1,0 +1,30 @@
+# calculations run capture - topic: acceleration-threshold (validator)
+# 2026-11-16 | corpus: 0.27.1 | crew/test-whether-scale-is-3305
+# cmd: python3 calculations/acceleration-threshold/validate-acceleration-threshold.py
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip bytes=110737 sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt bytes=28259 sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+
+## 1 ground truth: galaxies 149, points 2700   (record: 149 / 2700; paper 153 / 2693)
+  g_dagger = 1.1603e-10 m/s^2 (record 1.1603e-10); rms = 0.1327 dex (record 0.1327; paper 0.13)
+  paper g_dagger 1.20 +-0.24 (syst) e-10 -> inside band: True
+
+## 2 ordering, FIXED-WIDTH log bins (0.25 dex), R^2 of y by bin means; record used equal-count bins (g_bar .765, R .092, M_bar(<R) .257)
+       g_bar: R^2 = 0.7687  (17 occupied bins)
+           R: R^2 = 0.0938  (12 occupied bins)
+   M_bar(<R): R^2 = 0.2595  (22 occupied bins)
+    R/R_disk: R^2 = 0.3612  (14 occupied bins)
+  RAR residual vs log10 R and log10 M_bar(<R): OLS slope +- se, Pearson r
+       log R: slope +0.0002 +- 0.0056 (point se; record gives galaxy-bootstrap se 0.013-0.017), r = +0.001
+   log M_bar: slope +0.0054 +- 0.0027 (point se; record gives galaxy-bootstrap se 0.013-0.017), r = +0.039
+
+## 3 free exponent: y = -log10(1-exp(-(g/gd)^beta)), Nelder-Mead; record beta 0.479 +-0.021, gd 1.272e-10, rms 0.1324
+  gd = 1.2717e-10, beta = 0.4789, rms = 0.1324
+
+## 4 per-galaxy g_dagger, bounded Brent per galaxy, >=5 pts, errors s from V errors; ML common mean + intrinsic scatter
+  galaxies = 132 (record 132); ML mean g_dagger = 1.081e-10 (record 1.08e-10); intrinsic scatter = 0.291 dex (record 0.291); median err = 0.021 dex (record 0.020)
+
+## 5 c H0/(2 pi), closed form, c = 299792458 m/s, Mpc = 3.0856775814913673e22 m
+  H0 = 67: c H0/2pi = 1.0360e-10  ratio g_dagger/(cH0/2pi) = 1.120
+  H0 = 70: c H0/2pi = 1.0824e-10  ratio g_dagger/(cH0/2pi) = 1.072
+  H0 = 73: c H0/2pi = 1.1288e-10  ratio g_dagger/(cH0/2pi) = 1.028

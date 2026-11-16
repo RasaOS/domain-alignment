@@ -1,0 +1,31 @@
+# calculations run capture - topic: mass-size-plane (validator)
+# 2026-11-16 | corpus: 0.27.1 | crew/test-whether-scale-is-3305
+# cmd: python3 calculations/mass-size-plane/validate-mass-size-plane.py
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+## 1 ground truth (refresh-rate-ladder: l_P = 1.616255e-35, m_P = 2.1764e-08, crossing m_P/sqrt2 = 1.5390e-08)
+  m_P = 2.1764e-08 kg, l_P = 1.616255e-35 m; hbar/(m_P c)/l_P = 1.000000000000; 2 G m_P/c^2 / l_P = 2.000000000000
+  brentq quantum x BH: M = 1.538971e-08 kg; m_P/sqrt2 = 1.538971e-08; rel diff 1.6e-15
+  a0 = 1.2000e-10: a0xBH M = 2.5214e+53 kg, r = 3.7448e+26 m; a0xquantum M = 6.0594e-29 kg, r = 5.8053e-15 m
+      closed-form check: c^4/(4Ga0) = 2.5214e+53, (hb^2 a0/(c^2 G))^(1/3) = 6.0594e-29
+  a0 = 1.1603e-10: a0xBH M = 2.6076e+53 kg, r = 3.8729e+26 m; a0xquantum M = 5.9918e-29 kg, r = 5.8708e-15 m
+      closed-form check: c^4/(4Ga0) = 2.6076e+53, (hb^2 a0/(c^2 G))^(1/3) = 5.9918e-29
+  a0 x BH r_s in units of c/H0: H0=67: 2.712, H0=70: 2.834, H0=73: 2.955   (record 2.712 / 2.834 / 2.955)
+  a0 = cH0/2pi at H0=70 -> r_s/(c/H0) = 3.141593  (pi = 3.141593)
+
+## 3 system table spot check (g = GM/R^2, g/a0), fetched-free: Earth, Sun from standard values; record: Earth 8.18e10, Sun 2.28e12
+  Earth: g/a0 = 8.184e+10
+  Sun: g/a0 = 2.285e+12
+  proton R/lambda_C with lambda_C = hbar/(m c): 4.001 (record 4.001)
+
+## 4 SPARC separator, rank-sum AUC
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip bytes=110737 sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt bytes=28259 sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+  points 2700, DM-dominated 1736, baryon-dominated 964 (record 2700 / 1736 / 964)
+          g_bar: AUC 0.957  best single-threshold accuracy 0.896
+              R: AUC 0.708  best single-threshold accuracy 0.676
+      M_bar(<R): AUC 0.644  best single-threshold accuracy 0.643
+   galaxy M_bar: AUC 0.741  best single-threshold accuracy 0.708
+  record: AUC 0.957 / 0.708 / 0.644 / 0.741; accuracy 0.896 / 0.676 / 0.643 / 0.706
+  fixed a0 line, label 2: accuracy 0.849 (record 0.849); DM below line 1700 of 1736, baryon above 591 of 964
+  fixed a0 line, label 1.5: accuracy 0.899 (record 0.899); DM below line 1976 of 2151
+  fixed a0 line, label 3: accuracy 0.674 (record 0.674); DM below line 1195 of 1196

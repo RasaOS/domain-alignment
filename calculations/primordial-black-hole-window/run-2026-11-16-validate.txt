@@ -1,0 +1,66 @@
+# calculations run capture - topic: primordial-black-hole-window (validator)
+# 2026-11-16 | corpus: 0.27.1 | crew/test-whether-scale-is-3305
+# cmd: python3 calculations/primordial-black-hole-window/validate-primordial-black-hole-window.py
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+## Hawking GT: T(1 Msun) = 6.1703e-08 K (record 6.1703e-08); t_evap(1 Msun) = 2.095e+67 yr (record 2.095e+67); floor at 13.8 Gyr = 1.730e+14 g (record 1.730e+14)
+## 37 tables fetched; sha256 of the 5 first/last for spot comparison with the record's PROVENANCE:
+  511keV                   736 B  9450e19dd5c1752f204d971d911eb600bcea2697c678125f0a40e9b5f4f32a3f
+  HSC                      2238 B  ca4e14989e7dd3ac0a5769197565d42653a131e184ce690c2eaa06f6818d97bb
+  Xrayevap                 723 B  f6fa52df341f1efe971a08e3e3acdcaca63047774275604884d70a2d255ae387
+  OGLE-highcadence         5601 B  ff42f0655a1c74382621743d353378e45c80922a82032181d903d144d1225ad0
+  LIGO                     942 B  ed12230c10703bec3007de6081dc67e3441ce9b74e51da057683c7583abf5136
+
+## exact interval arithmetic, f=1: covered-and-not-excluded windows (g)
+   4.9987e+17 .. 1.0002e+18 g   (log10 Msun -15.600 .. -15.298)
+   2.4999e+19 .. 9.7998e+21 g   (log10 Msun -13.901 .. -11.307)
+   merged with uncovered gaps (floor 1.730e+14 g to 1e10 Msun):
+   1.7300e+14 .. 3.1325e+14 g
+   4.9987e+17 .. 9.7998e+21 g
+   3.4018e+41 .. 1.9884e+43 g
+   uncovered gaps (no curve): 1.730e+14..3.132e+14; 1.000e+18..2.500e+19; 3.402e+41..1.988e+43
+
+## exact interval arithmetic, f=0.1: covered-and-not-excluded windows (g)
+   2.3999e+17 .. 1.0002e+18 g   (log10 Msun -15.918 .. -15.298)
+   2.4999e+19 .. 5.1312e+22 g   (log10 Msun -13.901 .. -10.588)
+   2.9051e+39 .. 3.4018e+41 g   (log10 Msun 6.165 .. 8.233)
+   merged with uncovered gaps (floor 1.730e+14 g to 1e10 Msun):
+   1.7300e+14 .. 3.1325e+14 g
+   2.3999e+17 .. 5.1312e+22 g
+   2.9051e+39 .. 1.9884e+43 g
+
+## Record: f=1 5.052e17..9.739e21 g (grid 0.005 dex = 1.2%); covered windows 5.052e17-9.966e17 and 2.503e19-9.739e21; f=0.1 2.418e17..5.111e22; gaps 1.732e14-3.115e14, 1.008e18-2.475e19, 3.416e41-1.988e43
+
+## edge-setting curves: where each curve crosses f=1 near the lower and upper edges
+  Xrayevap: excluded intervals (g): 8.9977e+15..9.9974e+15; 9.9974e+15..2.9992e+16; 2.9992e+16..4.9987e+16; 4.9987e+16..6.9982e+16; 6.9982e+16..8.9977e+16; 8.9977e+16..2.9992e+17; 2.9992e+17..4.9987e+17
+  HSC: excluded intervals (g): 9.7998e+21..1.0058e+22; 1.0058e+22..1.4273e+22; 1.4273e+22..2.0254e+22; 2.0254e+22..2.8741e+22; 2.8741e+22..4.0786e+22; 4.0786e+22..5.7877e+22; 5.7877e+22..8.2131e+22; 8.2131e+22..1.1655e+23; 1.1655e+23..1.6539e+23; 1.6539e+23..2.3470e+23; 2.3470e+23..3.3305e+23; 3.3305e+23..4.7261e+23; 4.7261e+23..6.7067e+23; 6.7067e+23..9.5171e+23; 9.5171e+23..1.3505e+24; 1.3505e+24..1.9165e+24; 1.9165e+24..2.7196e+24; 2.7196e+24..3.8593e+24; 3.8593e+24..5.4765e+24; 5.4765e+24..7.7715e+24; 7.7715e+24..1.1028e+25; 1.1028e+25..1.5650e+25; 1.5650e+25..2.2208e+25; 2.2208e+25..3.1514e+25; 3.1514e+25..4.4720e+25; 4.4720e+25..6.3461e+25; 6.3461e+25..9.0055e+25; 9.0055e+25..1.2779e+26; 1.2779e+26..1.8135e+26; 1.8135e+26..2.5734e+26; 2.5734e+26..3.6518e+26; 3.6518e+26..5.1821e+26; 5.1821e+26..7.3537e+26; 7.3537e+26..1.0435e+27; 1.0435e+27..1.4808e+27; 1.4808e+27..2.1014e+27; 2.1014e+27..2.9820e+27; 2.9820e+27..4.2316e+27; 4.2316e+27..6.0049e+27; 6.0049e+27..8.5213e+27; 8.5213e+27..1.2092e+28; 1.2092e+28..1.7160e+28; 1.7160e+28..2.4350e+28; 2.4350e+28..3.4555e+28; 3.4555e+28..4.9035e+28; 4.9035e+28..5.0855e+28
+
+## leave-one-family-out (covered-and-allowed windows, f=1); record: no-evap -> only 2.5e19-9.7e21; no-lensing -> 5.1e17-1.0e18 + 6.4e30-7.0e30; no GW/accretion unchanged; no dynamical adds 2.94e40-3.12e40
+  without evaporation : 2.500e+19..9.800e+21
+  without lensing     : 4.999e+17..1.000e+18; 6.288e+30..6.985e+30
+  without accretion   : 4.999e+17..1.000e+18; 2.500e+19..9.800e+21
+  without dynamical   : 4.999e+17..1.000e+18; 2.500e+19..9.800e+21; 2.937e+40..3.133e+40
+  without GW          : 4.999e+17..1.000e+18; 2.500e+19..9.800e+21
+
+## f_max at selected masses: min over covering curves, point evaluation (np.interp on log-log)  [record: 1e16 g 2.85e-6; 1e17 1.23e-3; 1e22 0.976; 1e24 5.91e-3; 1e26 2.92e-3; 1e33 4.13e-3; 1e34 6.51e-3; 1e36 3.84e-7; 1e38 3.48e-3; 1e40 0.103]
+  1e+16 g: f_max = 2.882e-06  (EDGESevap-Mittal2021)
+  1e+17 g: f_max = 1.273e-03  (511keV-DeLaTorreLuque2024)
+  1e+22 g: f_max = 9.711e-01  (HSC)
+  1e+24 g: f_max = 5.904e-03  (HSC)
+  1e+26 g: f_max = 2.913e-03  (OGLE-highcadence)
+  1e+28 g: f_max = 1.286e-03  (OGLE-highcadence)
+  1e+30 g: f_max = 3.058e-03  (OGLE-highcadence)
+  1e+33 g: f_max = 4.112e-03  (LIGO-subsolar-O1-O2-O3-O4a)
+  1e+34 g: f_max = 6.497e-03  (LIGO)
+  1e+36 g: f_max = 3.796e-07  (CMB)
+  1e+38 g: f_max = 3.497e-03  (LeoT)
+  1e+40 g: f_max = 1.033e-01  (WideBinaries)
+
+## Evaporation-table discrepancy probe: repository's own Evaporation.txt vs min of its 12 listed members
+  log10 M/Msun = -17.00: members' min f = 2.590e-05 (EDGESevap-Mittal2021); table f = 2.590e-05
+  log10 M/Msun = -16.60: members' min f = 5.628e-04 (EDGESevap-Mittal2021); table f = 5.628e-04
+  log10 M/Msun = -16.40: members' min f = 2.781e-03 (Xrayevap); table f = 3.027e-03
+  log10 M/Msun = -16.20: members' min f = 1.023e-02 (Xrayevap); table f = 1.887e-02
+  log10 M/Msun = -16.00: members' min f = 5.162e-02 (Xrayevap); table f = 1.050e-01
+  log10 M/Msun = -15.80: members' min f = 2.518e-01 (Xrayevap); table f = 5.776e-01
+  log10 M/Msun = -15.60: members' min f = 9.229e-01 (Xrayevap); table f = 2.313e+02
+  log10 M/Msun = -15.40: members' min f = 1.607e+21 (Comptel); table f = 1.000e+10

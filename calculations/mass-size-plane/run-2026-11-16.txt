@@ -1,0 +1,78 @@
+# calculations run capture - topic: mass-size-plane
+# 2026-11-16 | corpus: v0.27.1 | crew/test-whether-scale-is-3305
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/mass-size-plane/mass_size_plane.py
+
+## 1. GROUND TRUTH: refresh-rate-ladder (run-2026-07-25.txt): at m_P, lambda_C = l_P and r_s = 2 l_P; lambda_C = r_s at m_P/sqrt2
+  constants: scipy.constants G = 6.67430e-11, hbar = 1.054572e-34 (ladder used CODATA-2018 G = 6.67430e-11, same)
+  m_P = 2.1764e-08 kg (ladder 2.1764e-08), l_P = 1.616255e-35 m (ladder 1.616255e-35)
+  hbar/(m_P c) / l_P = 1.000000000000;  r_s(m_P) / l_P = 2.000000000000
+  root-found crossing r_s = hbar/(Mc): M = 1.538971e-08 kg  vs m_P/sqrt2 = 1.538971e-08 kg (ladder 1.5390e-08); rel diff 0.00e+00; number of crossings found: 1
+  ground truth PASSES (asserted: crossing to 1e-9, ratios to 1e-12)
+
+## 2. crossings of the three lines (a0 = 1.200e-10 m/s^2; also a0 = c H0/2pi variants)
+  a0 = 1.20e-10
+    quantum x BH   : M = 1.5390e-08 kg (7.740e-39 Msun), r = 2.2857e-35 m
+    a0 x BH        : M = 2.5214e+53 kg (1.268e+23 Msun), r = 3.7448e+26 m = 1.2136e+04 Mpc; closed form c^4/(4 G a0) = 2.5214e+53 kg (rel 1.0e-14), r = c^2/(2 a0) = 3.7448e+26 m
+    a0 x quantum   : M = 6.0594e-29 kg, r = 5.8053e-15 m; closed form (hbar^2 a0/(c^2 G))^(1/3) = 6.0594e-29 kg (rel 7.0e-15)
+    crossings found: a0xBH 1, a0xquantum 1; the three lines do not meet at one point (the three pair crossings are at different M)
+  a0 = 1.1603e-10 (acceleration-threshold fit)
+    quantum x BH   : M = 1.5390e-08 kg (7.740e-39 Msun), r = 2.2857e-35 m
+    a0 x BH        : M = 2.6076e+53 kg (1.311e+23 Msun), r = 3.8729e+26 m = 1.2551e+04 Mpc; closed form c^4/(4 G a0) = 2.6076e+53 kg (rel 5.8e-15), r = c^2/(2 a0) = 3.8729e+26 m
+    a0 x quantum   : M = 5.9918e-29 kg, r = 5.8708e-15 m; closed form (hbar^2 a0/(c^2 G))^(1/3) = 5.9918e-29 kg (rel 5.7e-15)
+    crossings found: a0xBH 1, a0xquantum 1; the three lines do not meet at one point (the three pair crossings are at different M)
+  ordering of the pair crossings in M: a0 x quantum 6.06e-29 kg < quantum x BH 1.54e-08 kg < a0 x BH 2.52e+53 kg: True
+
+## 3. where real systems sit (mass M, size R; acceleration g = G M/R^2; R/r_s; R/lambda_C; R/r_a, r_a = sqrt(GM/a0))
+  inputs: FETCHED (hash above) or TYPED = typed from the cited paper, not re-fetched in this run, order-of-magnitude trust only
+  fetching NASA fact sheets and SPARC ...
+  https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html  bytes=7232  sha256=bcc186a518298636340e7975bf5a32da660cd656b90081f2e7c8aa7ec2b6561a
+  NASA Sun fact sheet: Sun M = 1.9884e+30 kg, R = 6.9570e+08 m; Earth M = 5.9722e+24 kg, R = 6.3710e+06 m
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip  bytes=110737  sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt  bytes=28259  sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+  system                                   M [kg]      R [m]   g [m/s2]      g/a0      R/r_s    R/lam_C    R/r_a  side of a0 line | expected
+  electron                              9.109e-31  3.862e-13  4.077e-16  3.40e-06  2.854e+44  1.000e+00 5.43e+02  g < a0 (low-acceleration side) | -
+  proton                                1.673e-27  8.414e-16  1.577e-07  1.31e+03  3.387e+38  4.001e+00 2.76e-02  g > a0 (Newtonian side) | -
+  208Pb nucleus                         3.454e-25  5.501e-15  7.616e-07  6.35e+03  1.073e+37  5.401e+03 1.26e-02  g > a0 (Newtonian side) | -
+  Earth                                 5.972e+24  6.371e+06  9.820e+00  8.18e+10  7.183e+08  1.082e+74 3.50e-06  g > a0 (Newtonian side) | B
+  Sun                                   1.988e+30  6.957e+08  2.742e+02  2.28e+12  2.356e+05  3.933e+81 6.62e-07  g > a0 (Newtonian side) | B
+  white dwarf (Sirius B)                2.024e+30  5.844e+06  3.956e+06  3.30e+16  1.944e+03  3.363e+79 5.51e-09  g > a0 (Newtonian side) | B
+  neutron star (PSR J0030+0451)         2.863e+30  1.302e+04  1.127e+12  9.39e+21  3.062e+00  1.060e+77 1.03e-11  g > a0 (Newtonian side) | B
+  globular cluster (47 Tuc)             1.790e+36  1.944e+17  3.161e-09  2.63e+01  7.314e+07  9.890e+95 1.95e-01  g > a0 (Newtonian side) | B
+  Milky Way at the Sun                  1.193e+41  2.530e+20  1.244e-10  1.04e+00  1.428e+06 8.582e+103 9.82e-01  g > a0 (Newtonian side) | ?
+  galaxy cluster (Coma baryons)         2.983e+44  6.171e+22  5.227e-12  4.36e-02  1.393e+05 5.233e+109 4.79e+00  g < a0 (low-acceleration side) | D
+  Sgr A*                                8.152e+36  1.211e+10  3.711e+06  3.09e+16  1.000e+00  2.806e+89 5.69e-09  g > a0 (Newtonian side) [BH line] | -
+  M87*                                  1.292e+40  1.920e+13  2.341e+03  1.95e+13  1.000e+00  7.053e+95 2.26e-07  g > a0 (Newtonian side) [BH line] | -
+  SPARC NGC6789 at last point           7.810e+37  1.574e+19  2.105e-11  1.75e-01  1.357e+08  3.494e+99 2.39e+00  g < a0 (low-acceleration side) | D
+  SPARC UGC12732 at last point          1.526e+40  4.752e+20  4.509e-12  3.76e-02  2.097e+07 2.061e+103 5.16e+00  g < a0 (low-acceleration side) | D
+  SPARC UGC02885 at last point          7.234e+41  2.286e+21  9.242e-12  7.70e-02  2.127e+06 4.700e+105 3.60e+00  g < a0 (low-acceleration side) | D
+  expected column: B = baryon-dominated, D = dark-matter-dominated, ? = contested/mixed, - = not applicable. For the SPARC rows it is computed from the data (D if V_obs^2/V_bar^2 > 2 at the last point), for the others it is a literature classification typed here.
+  robustness: does a factor-3 error in M or in R (typed rows) change the side of the a0 line?
+    Earth                                g/a0 =  8.18e+10; range under x3 in M and R = [3.0e+09, 2.2e+12]  side could change: False
+    Sun                                  g/a0 =  2.28e+12; range under x3 in M and R = [8.5e+10, 6.2e+13]  side could change: False
+    white dwarf (Sirius B)               g/a0 =  3.30e+16; range under x3 in M and R = [1.2e+15, 8.9e+17]  side could change: False
+    neutron star (PSR J0030+0451)        g/a0 =  9.39e+21; range under x3 in M and R = [3.5e+20, 2.5e+23]  side could change: False
+    globular cluster (47 Tuc)            g/a0 =  2.63e+01; range under x3 in M and R = [9.8e-01, 7.1e+02]  side could change: True
+    Milky Way at the Sun                 g/a0 =  1.04e+00; range under x3 in M and R = [3.8e-02, 2.8e+01]  side could change: True
+    galaxy cluster (Coma baryons)        g/a0 =  4.36e-02; range under x3 in M and R = [1.6e-03, 1.2e+00]  side could change: True
+    SPARC NGC6789 at last point          g/a0 =  1.75e-01; range under x3 in M and R = [6.5e-03, 4.7e+00]  side could change: True
+    SPARC UGC12732 at last point         g/a0 =  3.76e-02; range under x3 in M and R = [1.4e-03, 1.0e+00]  side could change: True
+    SPARC UGC02885 at last point         g/a0 =  7.70e-02; range under x3 in M and R = [2.9e-03, 2.1e+00]  side could change: True
+
+## 4. does a variable separate dark-matter-dominated from baryon-dominated points? SPARC, every accepted point
+  label: DM-dominated if V_obs^2 > 2 V_bar^2 (V_bar^2 = V_gas|V_gas| + 0.5 V_disk|V_disk| + 0.7 V_bul|V_bul|). AUC = P(score of a DM-dominated point > score of a baryon-dominated point), 0.5 = no separation, 1 = perfect, sign chosen so AUC >= 0.5
+  points 2700, DM-dominated 1736, baryon-dominated 964
+             g_bar: AUC 0.957; best single threshold accuracy 0.896 (at g_bar = 5.208e-11)
+                 R: AUC 0.708; best single threshold accuracy 0.676 (at R = 3.300e+00)
+         M_bar(<R): AUC 0.644; best single threshold accuracy 0.643 (at M_bar(<R) = 1.840e+06)
+      galaxy M_bar: AUC 0.741; best single threshold accuracy 0.706 (at galaxy M_bar = 4.879e+10)
+    fixed a0 line (no fit): g_bar < 1.20e-10 predicts DM-dominated: accuracy 0.849; of 1736 DM-dominated points 1700 below the line; of 964 baryon-dominated 591 above
+    with label V_obs^2 > 1.5 V_bar^2: accuracy of the fixed a0 line 0.899 (2151 DM-dominated points)
+    with label V_obs^2 > 3.0 V_bar^2: accuracy of the fixed a0 line 0.674 (1196 DM-dominated points)
+
+## 5. the a0 x black-hole crossing against the Hubble scale (this is a numerical comparison; a0 = c H0/2pi is the DM-9 coincidence)
+  H0 = 67: c/H0 = 1.3807e+26 m; Hubble-radius black-hole mass c^3/(2 G H0) = 9.296e+52 kg; a0 x BH mass 2.521e+53 kg (ratio 2.712); r_s there 3.745e+26 m = 2.712 c/H0; c H0/2pi = 1.0360e-10, a0/that = 1.158
+  H0 = 70: c/H0 = 1.3215e+26 m; Hubble-radius black-hole mass c^3/(2 G H0) = 8.898e+52 kg; a0 x BH mass 2.521e+53 kg (ratio 2.834); r_s there 3.745e+26 m = 2.834 c/H0; c H0/2pi = 1.0824e-10, a0/that = 1.109
+  H0 = 73: c/H0 = 1.2672e+26 m; Hubble-radius black-hole mass c^3/(2 G H0) = 8.532e+52 kg; a0 x BH mass 2.521e+53 kg (ratio 2.955); r_s there 3.745e+26 m = 2.955 c/H0; c H0/2pi = 1.1288e-10, a0/that = 1.063
+  closed form check: with a0 = c H0/(2 pi) the a0 x BH mass is pi times the Hubble-radius black-hole mass, r_s = pi c/H0.
+  at H0 = 70 with a0 = c H0/2pi exactly: M_ab/M_h = 3.141593 (pi = 3.141593)

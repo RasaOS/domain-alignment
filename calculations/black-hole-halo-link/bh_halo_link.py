@@ -52,14 +52,15 @@ def load_marasco():
     out = []
     pm = r"\$(-?[\d.]+)\\pm([\d.]+)\$"
     for l in blk.splitlines():
-        m = re.match(r"\s*([A-Za-z0-9\\, ]+?)\s*&\s*(-?[\d.]+)\s*&\s*" + pm + r"\s*&\s*" + pm + r"\s*&\s*" + pm, l)
+        m = re.match(r"\s*([A-Za-z0-9\\, ]+?)\s*&\s*(-?[\d.]+)\s*&\s*" + pm + r"\s*&\s*" + pm + r"\s*&\s*" + pm + r"\s*&\s*[^&]+?\s*&\s*([^&]+?)\s*&", l)
         if not m:
             continue
         g = m.groups()
         name = re.sub(r"\\,|\s", "", g[0])
         mbh, emb, mh, emh, fs, efs = map(float, g[2:8])
+        meth = re.sub(r"\$.*|\\\\.*|\s+", "", g[8])
         out.append(dict(name=name, mbh=mbh, emb=emb, mh=mh, emh=emh, ms=mh + fs,
-                        ems=float(np.sqrt(max(efs**2 - emh**2, 0.0)))))
+                        ems=float(np.sqrt(max(efs**2 - emh**2, 0.0))), meth=meth))
     return out
 
 
@@ -119,6 +120,29 @@ def compare(label, y, ey, preds, nb=NBOOT):
             print(f"  rms[{ks[i]}] - rms[{ks[j]}] = {np.mean(d):+.3f} dex  95% [{lo:+.3f},{hi:+.3f}]  -> {verdict} (A={ks[i]})")
 
 
+def stage5(mar, vmap, com):
+    """Response to challenge (R1 #16): common rows only, sigma matched; x-errors; M_BH source; halo-method split."""
+    print("\n== STAGE 5 (r2): common rows only, sigma matched to the Marasco rows ==")
+    y = np.array([a["mbh"] for a, b in com]); ey = np.array([a["emb"] for a, b in com])
+    mh = np.array([a["mh"] for a, b in com]); ms = np.array([a["ms"] for a, b in com])
+    emh = np.array([a["emh"] for a, b in com]); ems = np.array([a["ems"] for a, b in com])
+    sg = np.array([b["s"] for a, b in com])
+    compare("5a common 43, x-errors in ML eps", y, ey, {"M_halo": (mh, emh), "M_*": (ms, ems), "sigma": (sg, None)})
+    yv = np.array([b["m"] for a, b in com]); eyv = np.array([b["em"] for a, b in com])
+    compare("5b common 43, M_BH taken from vdB instead of Marasco", yv, eyv,
+            {"M_halo": (mh, None), "M_*": (ms, None), "sigma": (sg, None)})
+    meths = np.array([a["meth"] for a, b in com])
+    print("halo-mass methods in common rows:", {m: int((meths == m).sum()) for m in sorted(set(meths))})
+    for lab, sel in (("5c halo from dynamics (RC/Schw/X-ray; not GCs)", ~np.char.startswith(meths, "GCs")),
+                     ("5d halo from globular clusters", np.char.startswith(meths, "GCs"))):
+        if sel.sum() >= 10:
+            compare(lab, y[sel], ey[sel], {"M_halo": (mh[sel], None), "M_*": (ms[sel], None), "sigma": (sg[sel], None)})
+        else:
+            print(lab, "N too small:", int(sel.sum()))
+    # f_* and M_halo share M_*: partial relation check
+    print("\ncorr(M_halo, M_*) on common rows (shared-information check): spearman=%.3f" % spearmanr(mh, ms)[0])
+
+
 def main():
     print("== STAGE 0: data ==")
     vdb = load_vdb(); mar = load_marasco()
@@ -171,6 +195,8 @@ def main():
         else:
             print("non-finite values in common subset")
         # MW sigma flag fine; also M_BH used from Marasco table (not vdB) -- note in record
+    if "r2" in sys.argv[1:]:
+        stage5(mar, vmap, com)
     print("\n== done ==")
 
 

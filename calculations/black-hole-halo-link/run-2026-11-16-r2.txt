@@ -1,0 +1,92 @@
+# calculations run capture - topic: black-hole-halo-link (r2: response to challenge)
+# 2026-11-16 | corpus: v0.27.1 | session branch: crew/test-whether-scale-is-3305
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/black-hole-halo-link/bh_halo_link.py r2
+== STAGE 0: data ==
+# fetched https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/831/134/table2&-out.max=unlimited
+#   bytes=36498 sha256=a7dce8034ba29eec8c21ebc711a4be3006db2dc6e8187ae5f503be24e3d98abd
+# fetched https://arxiv.org/e-print/2105.10508
+#   bytes=3250201 sha256=7a24272d973e132acfcc73df9bc595c94f69f1a01231974adff6458fe5f0dc31
+vdB table2 rows parsed: 245;  Marasco rows parsed: 55 (expect 55)
+
+== STAGE 1: GROUND TRUTH M-sigma (pre-registered pass: slope in [3.5,5.5], eps in [0.2,0.7] dex) ==
+detections (unflagged, logM>0 i.e. not an upper limit, E_logM<1) with M_BH & sigma: N=222
+log M = 8.330 + 3.975 log(sigma/200)  eps=0.531 dex  rms=0.556  slope 95% boot [3.52,4.43]
+refs: Tremaine+2002 slope 4.02+-0.32; Kormendy&Ho 2013 4.38+-0.29 (ellipticals+classical bulges); vdB 2016 ~5.3 (full sample)
+GROUND-TRUTH GATE: PASS
+
+== STAGE 2: van den Bosch sample, stellar (L_K) vs dynamical (sigma, sigma^2 Re) proxies ==
+
+## vdB: sigma (v_c proxy) vs L_K (stellar-mass proxy) vs sigma^2 Re (dynamical-mass proxy)  (N=222, common rows)
+  sigma                  slope=3.975 [3.56,4.46]  rms=0.556 dex [0.485,0.620]  eps=0.531 [0.452,0.598]  spearman=0.876
+  L_K(stellar)           slope=1.391 [1.18,1.63]  rms=0.767 dex [0.694,0.829]  eps=0.736 [0.659,0.798]  spearman=0.683
+  sigma2*Re(dyn)         slope=1.223 [1.08,1.38]  rms=0.681 dex [0.616,0.737]  eps=0.656 [0.587,0.718]  spearman=0.763
+  rms[sigma] - rms[L_K(stellar)] = -0.212 dex  95% [-0.292,-0.131]  -> A tighter (A=sigma)
+  rms[sigma] - rms[sigma2*Re(dyn)] = -0.126 dex  95% [-0.195,-0.060]  -> A tighter (A=sigma)
+  rms[L_K(stellar)] - rms[sigma2*Re(dyn)] = +0.085 dex  95% [+0.049,+0.120]  -> B tighter (A=L_K(stellar))
+
+== STAGE 3: Marasco+2021 sample, halo mass vs stellar mass ==
+
+## Marasco 55: M_halo vs M_* -- x-errors ignored (rms is the measure)  (N=55, common rows)
+  M_halo                 slope=1.249 [1.05,1.44]  rms=0.547 dex [0.460,0.612]  eps=0.536 [0.438,0.605]  spearman=0.827
+  M_*                    slope=1.779 [1.28,2.32]  rms=0.724 dex [0.586,0.824]  eps=0.698 [0.556,0.795]  spearman=0.699
+  rms[M_halo] - rms[M_*] = -0.171 dex  95% [-0.289,-0.042]  -> A tighter (A=M_halo)
+
+## Marasco 55: M_halo vs M_* -- x-errors included in ML eps  (N=55, common rows)
+  M_halo                 slope=1.235 [0.99,1.47]  rms=0.549 dex [0.454,0.620]  eps=0.460 [0.303,0.556]  spearman=0.827
+  M_*                    slope=1.776 [1.28,2.30]  rms=0.724 dex [0.585,0.833]  eps=0.646 [0.469,0.775]  spearman=0.699
+  rms[M_halo] - rms[M_*] = -0.174 dex  95% [-0.296,-0.054]  -> A tighter (A=M_halo)
+
+== STAGE 4: cross-match (names normalised: spaces/commas removed, MW<->MilkyWay) ==
+matched with sigma+L_K+Re in vdB: 43 of 55
+
+## common subset: halo, stellar, sigma, L_K  (N=43, common rows)
+  M_halo                 slope=1.259 [1.04,1.49]  rms=0.525 dex [0.433,0.589]  eps=0.512 [0.413,0.579]  spearman=0.863
+  M_*(Marasco)           slope=1.731 [1.27,2.30]  rms=0.700 dex [0.552,0.805]  eps=0.666 [0.512,0.764]  spearman=0.754
+  sigma                  slope=5.038 [4.09,6.51]  rms=0.625 dex [0.464,0.745]  eps=0.617 [0.448,0.739]  spearman=0.846
+  L_K                    slope=1.678 [1.19,2.21]  rms=0.758 dex [0.600,0.876]  eps=0.717 [0.559,0.824]  spearman=0.661
+  rms[M_halo] - rms[M_*(Marasco)] = -0.168 dex  95% [-0.290,-0.047]  -> A tighter (A=M_halo)
+  rms[M_halo] - rms[sigma] = -0.096 dex  95% [-0.228,+0.025]  -> indistinguishable (A=M_halo)
+  rms[M_halo] - rms[L_K] = -0.227 dex  95% [-0.365,-0.095]  -> A tighter (A=M_halo)
+  rms[M_*(Marasco)] - rms[sigma] = +0.072 dex  95% [-0.114,+0.244]  -> indistinguishable (A=M_*(Marasco))
+  rms[M_*(Marasco)] - rms[L_K] = -0.059 dex  95% [-0.136,+0.013]  -> indistinguishable (A=M_*(Marasco))
+  rms[sigma] - rms[L_K] = -0.131 dex  95% [-0.301,+0.042]  -> indistinguishable (A=sigma)
+
+== STAGE 5 (r2): common rows only, sigma matched to the Marasco rows ==
+
+## 5a common 43, x-errors in ML eps  (N=43, common rows)
+  M_halo                 slope=1.240 [1.00,1.51]  rms=0.528 dex [0.438,0.592]  eps=0.418 [0.210,0.508]  spearman=0.863
+  M_*                    slope=1.729 [1.27,2.25]  rms=0.700 dex [0.550,0.804]  eps=0.615 [0.420,0.730]  spearman=0.754
+  sigma                  slope=5.038 [4.00,6.46]  rms=0.625 dex [0.470,0.748]  eps=0.617 [0.454,0.742]  spearman=0.846
+  rms[M_halo] - rms[M_*] = -0.165 dex  95% [-0.290,-0.045]  -> A tighter (A=M_halo)
+  rms[M_halo] - rms[sigma] = -0.092 dex  95% [-0.223,+0.032]  -> indistinguishable (A=M_halo)
+  rms[M_*] - rms[sigma] = +0.072 dex  95% [-0.103,+0.238]  -> indistinguishable (A=M_*)
+
+## 5b common 43, M_BH taken from vdB instead of Marasco  (N=43, common rows)
+  M_halo                 slope=1.248 [1.02,1.48]  rms=0.521 dex [0.424,0.585]  eps=0.506 [0.401,0.574]  spearman=0.863
+  M_*                    slope=1.711 [1.21,2.23]  rms=0.697 dex [0.543,0.803]  eps=0.663 [0.509,0.766]  spearman=0.749
+  sigma                  slope=5.015 [4.04,6.48]  rms=0.618 dex [0.451,0.741]  eps=0.608 [0.433,0.734]  spearman=0.846
+  rms[M_halo] - rms[M_*] = -0.172 dex  95% [-0.293,-0.052]  -> A tighter (A=M_halo)
+  rms[M_halo] - rms[sigma] = -0.093 dex  95% [-0.228,+0.035]  -> indistinguishable (A=M_halo)
+  rms[M_*] - rms[sigma] = +0.079 dex  95% [-0.107,+0.248]  -> indistinguishable (A=M_*)
+halo-mass methods in common rows: {np.str_('GCs'): 20, np.str_('RC(CO)'): 1, np.str_('RC(H'): 1, np.str_('RC(\\hi)'): 15, np.str_('RC(stars)'): 1, np.str_('Schw'): 3, np.str_('X-ray'): 2}
+
+## 5c halo from dynamics (RC/Schw/X-ray; not GCs)  (N=23, common rows)
+  M_halo                 slope=1.449 [1.13,1.98]  rms=0.578 dex [0.429,0.662]  eps=0.572 [0.417,0.654]  spearman=0.744
+  M_*                    slope=1.646 [0.74,2.64]  rms=0.838 dex [0.594,0.974]  eps=0.805 [0.549,0.939]  spearman=0.577
+  sigma                  slope=4.777 [3.04,6.66]  rms=0.672 dex [0.440,0.821]  eps=0.670 [0.430,0.821]  spearman=0.707
+  rms[M_halo] - rms[M_*] = -0.241 dex  95% [-0.431,-0.036]  -> A tighter (A=M_halo)
+  rms[M_halo] - rms[sigma] = -0.087 dex  95% [-0.243,+0.065]  -> indistinguishable (A=M_halo)
+  rms[M_*] - rms[sigma] = +0.154 dex  95% [-0.113,+0.412]  -> indistinguishable (A=M_*)
+
+## 5d halo from globular clusters  (N=20, common rows)
+  M_halo                 slope=1.233 [0.86,1.71]  rms=0.423 dex [0.299,0.485]  eps=0.394 [0.269,0.462]  spearman=0.829
+  M_*                    slope=1.558 [1.05,2.05]  rms=0.452 dex [0.304,0.542]  eps=0.436 [0.274,0.530]  spearman=0.777
+  sigma                  slope=4.598 [3.40,7.16]  rms=0.440 dex [0.311,0.500]  eps=0.410 [0.265,0.474]  spearman=0.810
+  rms[M_halo] - rms[M_*] = -0.031 dex  95% [-0.143,+0.071]  -> indistinguishable (A=M_halo)
+  rms[M_halo] - rms[sigma] = -0.018 dex  95% [-0.130,+0.089]  -> indistinguishable (A=M_halo)
+  rms[M_*] - rms[sigma] = +0.013 dex  95% [-0.117,+0.133]  -> indistinguishable (A=M_*)
+
+corr(M_halo, M_*) on common rows (shared-information check): spearman=0.844
+
+== done ==

@@ -12,7 +12,7 @@ scripts: [bh_halo_link.py, validate-bh-halo-link.py]
 runs: [run-2026-11-16.txt, run-2026-11-16-validate.txt]
 requires: [python3, numpy, scipy, curl (data fetch)]
 ground-truth: ["M–σ slope ≈ 4 (Tremaine+2002: 4.02±0.32; Kormendy & Ho 2013: 4.38±0.29)"]
-verdict: "Yes against stellar mass, not decisively against σ: halo mass beats M_* by 0.17 dex (95% CI [−0.29,−0.05]) in the 55-galaxy Marasco sample, but vs σ the halo gap is 0.10 dex with CI spanning 0; σ beats L_K by 0.21 dex in 222 galaxies."
+verdict: "Weak and partly undecided: measured M_halo beats M_* by 0.17 dex (95% CI [-0.29,-0.05], N=55, edge of significance; M_halo and M_* are not independent), the gap vanishes in the globular-cluster-halo half, and halo vs sigma is indistinguishable; sigma beating L_K (0.21 dex, N=222) is the known M-sigma result, not new, and says nothing about halos."
 canon: [none read or changed; CKR's 'scale is dimensionality' idea is interpretive, not canon]
 register: rigorous (numerical validation of a ground-truth slope; the astrophysical comparison itself is empirical)
 ---
@@ -108,6 +108,42 @@ the Kormendy & Ho 2013 counter-view (halo correlation too weak to imply
 coevolution) is not tested here. (5) The vdB response header carries a
 request timestamp, so its SHA-256 changes between downloads (the trial and
 committed run differ); the tab data is the same.
+
+## Response to challenge (2026-11-16, item #16 → #21)
+
+Run capture `run-2026-11-16-r2.txt` (`python3 bh_halo_link.py r2`) adds Stage 5;
+Stages 0–4 repeat run 1 (same numbers; VizieR SHA differs, see 6).
+
+1. **Edge of significance; M_halo and M_* not independent.** Agreed; the
+   headline is reworded above. On the 43 common rows the gap is −0.165 dex
+   [−0.290, −0.045] with x-errors in ε (5a), −0.172 [−0.293, −0.052] with M_BH
+   from vdB (5b). Spearman(M_halo, M_*) = 0.844 on those rows. Split by
+   halo method: dynamical halos (RC/Schw/X-ray, N=23) −0.241 [−0.431, −0.036];
+   **globular-cluster halos (N=20) −0.031 [−0.143, +0.071] — no difference**.
+   The M_halo advantage is carried by the dynamically measured halos. N=55
+   rms differences ignoring x-errors are the primary measure; ε with x-errors
+   is given in the capture. The shared-information concern is not removed,
+   only measured.
+2. **Halo vs σ indistinguishable; σ > L_K is the old M–σ result.** Accepted.
+   Common rows: −0.092 [−0.223, +0.032] (5a), −0.093 [−0.228, +0.035] (5b),
+   −0.087 [−0.243, +0.065] (dynamical halos), −0.018 [−0.130, +0.089] (GC halos).
+   The σ-beats-L_K comparison reproduces known results (Kormendy & Ho 2013;
+   van den Bosch 2016) and is the ground-truth family, not a finding.
+3. **σ is not a halo mass.** Agreed; the N=222 result answers only
+   "σ (a proxy that may track v_c) vs L_K". The halo-vs-stellar question rests
+   on the Marasco rows alone (N=55; 43 with σ matched).
+4. **Selection / matched σ.** Stage 5 is restricted to the 43 matched rows,
+   σ matched to the same galaxies. vdB errors still symmetrised (upper error
+   only); the two samples' different selection is not removable by matching.
+5. **Reproducibility.** See 6; the CfA mirror is a third-party copy of the CDS table.
+6. **SHA drift.** The vdB response is a VizieR text with a request-timestamp
+   header, so its SHA-256 differs per download (three seen:
+   …8681d trial, …c2958b run 1, …d658c4e run 2); byte count (36498) is constant
+   and the parsed rows give the same results. Rerun reproducibility is therefore
+   by numbers, not byte hash.
+7. **No link to scale-as-dimension.** Correct: nothing here tests, supports or
+   refutes CKR's scale-as-dimension idea or the Kormendy & Ho 2013 coevolution
+   counter-view; it is an M_BH-scatter comparison only.
 
 ## Canon disposition
 

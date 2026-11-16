@@ -1,0 +1,108 @@
+# calculations run capture - topic: acceleration-threshold
+# 2026-11-16 | corpus: v0.27.1 | crew/test-whether-scale-is-3305
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/acceleration-threshold/acceleration_threshold.py
+
+## 0. data (downloaded at run time, not committed)
+  https://astroweb.case.edu/SPARC/Rotmod_LTG.zip  bytes=110737  sha256=0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+  https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt  bytes=28259  sha256=5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+  rotmod files = 175; table rows = 175
+  cuts: Q<=2, i>=30 deg, eV/V<=10%, g_bar>0; Upsilon_disk 0.5, Upsilon_bulge 0.7
+
+## 1. GROUND TRUTH: McGaugh+2016 baryonic RAR (paper: g_dagger 1.20 +-0.02 +-0.24 e-10, 0.13 dex, 153 gal / 2693 pts)
+  galaxies = 149, points = 2700
+  pooled g_dagger = 1.1603e-10 m/s^2; rms = 0.1327 dex
+  (the prior battery's reproduction on the same data: g_dagger 1.1603e-10, rms 0.1327, 149 gal, 2700 pts)
+
+## 2. what orders the discrepancy y = log10(g_obs/g_bar)?
+### 2a. equal-count binning: variance of y explained by bins of each variable (same bin number)
+  nbins = 10
+                     g_bar: R^2 = 0.7654  adj R^2 = 0.7647 (galaxy-bootstrap sd 0.0235)  within-bin rms = 0.1360 dex
+                   R (kpc): R^2 = 0.0916  adj R^2 = 0.0886 (galaxy-bootstrap sd 0.0352)  within-bin rms = 0.2676 dex
+                 M_bar(<R): R^2 = 0.2565  adj R^2 = 0.2540 (galaxy-bootstrap sd 0.0509)  within-bin rms = 0.2421 dex
+                  R/R_disk: R^2 = 0.3579  adj R^2 = 0.3557 (galaxy-bootstrap sd 0.0524)  within-bin rms = 0.2250 dex
+      M_bar,galaxy (label): R^2 = 0.3713  adj R^2 = 0.3692 (galaxy-bootstrap sd 0.0502)  within-bin rms = 0.2226 dex
+  nbins = 20
+                     g_bar: R^2 = 0.7755  adj R^2 = 0.7739 (galaxy-bootstrap sd 0.0267)  within-bin rms = 0.1330 dex
+                   R (kpc): R^2 = 0.0964  adj R^2 = 0.0900 (galaxy-bootstrap sd 0.0320)  within-bin rms = 0.2669 dex
+                 M_bar(<R): R^2 = 0.2731  adj R^2 = 0.2679 (galaxy-bootstrap sd 0.0524)  within-bin rms = 0.2394 dex
+                  R/R_disk: R^2 = 0.3680  adj R^2 = 0.3636 (galaxy-bootstrap sd 0.0594)  within-bin rms = 0.2232 dex
+      M_bar,galaxy (label): R^2 = 0.3924  adj R^2 = 0.3881 (galaxy-bootstrap sd 0.0508)  within-bin rms = 0.2189 dex
+  nbins = 40
+                     g_bar: R^2 = 0.7811  adj R^2 = 0.7778 (galaxy-bootstrap sd 0.0239)  within-bin rms = 0.1314 dex
+                   R (kpc): R^2 = 0.1018  adj R^2 = 0.0886 (galaxy-bootstrap sd 0.0332)  within-bin rms = 0.2661 dex
+                 M_bar(<R): R^2 = 0.2798  adj R^2 = 0.2692 (galaxy-bootstrap sd 0.0518)  within-bin rms = 0.2383 dex
+                  R/R_disk: R^2 = 0.3767  adj R^2 = 0.3675 (galaxy-bootstrap sd 0.0548)  within-bin rms = 0.2217 dex
+      M_bar,galaxy (label): R^2 = 0.4414  adj R^2 = 0.4334 (galaxy-bootstrap sd 0.0487)  within-bin rms = 0.2099 dex
+  total sd of y = 0.2808 dex
+### 2b. RAR residual (about the pooled fit) vs R, M_bar: does anything remain once g_bar is fixed?
+    resid vs log                R (kpc): Spearman -0.036 (boot sd 0.062); OLS slope +0.0002 dex/dex (boot sd 0.0168)
+    resid vs log              M_bar(<R): Spearman +0.035 (boot sd 0.092); OLS slope +0.0054 dex/dex (boot sd 0.0126)
+    resid vs log               R/R_disk: Spearman -0.010 (boot sd 0.060); OLS slope +0.0076 dex/dex (boot sd 0.0170)
+    resid vs log   M_bar,galaxy (label): Spearman +0.081 (boot sd 0.092); OLS slope +0.0123 dex/dex (boot sd 0.0141)
+    resid ~ a + b log R + c log M_bar,gal: b = -0.0116, c = +0.0152; rms 0.1322 vs 0.1326 dex before
+### 2c. 2-D cells: does a second variable add information beyond g_bar? (10 g_bar bins x tertiles of the second variable; permutation null within g_bar bins, 500 perms)
+    g_bar only (10 bins): R^2 0.7654 adj 0.7647
+    +                R (kpc) tertiles: R^2 0.7728 adj 0.7704; gain in adj R^2 +0.0057; permutation null +0.0000 +- 0.0006; (points, not galaxies, are exchanged)
+    +              M_bar(<R) tertiles: R^2 0.7727 adj 0.7703; gain in adj R^2 +0.0056; permutation null -0.0000 +- 0.0006; (points, not galaxies, are exchanged)
+    +   M_bar,galaxy (label) tertiles: R^2 0.7737 adj 0.7712; gain in adj R^2 +0.0066; permutation null +0.0000 +- 0.0006; (points, not galaxies, are exchanged)
+### 2d. per-galaxy crossing: radius at which g_obs/g_bar first reaches a ratio, dispersion across galaxies of each coordinate at the crossing
+    ratio 1.5: 44 galaxies; sd(log10) at crossing: g_bar 0.397+-0.058, R 0.351+-0.050, M_bar(<R) 0.831+-0.142, R/R_disk 0.331+-0.045; mean log g_bar -10.025 (9.437e-11 m/s^2); galaxy M_bar spans sd 0.712
+    ratio 2.0: 63 galaxies; sd(log10) at crossing: g_bar 0.366+-0.033, R 0.459+-0.036, M_bar(<R) 1.012+-0.079, R/R_disk 0.329+-0.027; mean log g_bar -10.375 (4.215e-11 m/s^2); galaxy M_bar spans sd 0.758
+    ratio 3.0: 68 galaxies; sd(log10) at crossing: g_bar 0.275+-0.025, R 0.526+-0.037, M_bar(<R) 1.148+-0.077, R/R_disk 0.314+-0.028; mean log g_bar -10.784 (1.643e-11 m/s^2); galaxy M_bar spans sd 0.911
+
+## 3. how sharp is the transition?
+  free-exponent RAR  g_obs = g_bar/(1-exp(-(g_bar/g_dag)^beta)): g_dag = 1.2717e-10, beta = 0.479 (boot sd 0.021; beta 0.5 = McGaugh form); rms 0.1324 vs 0.1327 dex at beta 0.5
+  sharp broken power law (g_obs = g_bar above a, sqrt(a g_bar) below; zero transition width): a = 1.8172e-10, rms 0.1498 dex
+  Newtonian (g_obs = g_bar) rms 0.5145; deep-MOND-only sqrt(a g_bar) at best a: a = 2.2955e-10, rms 0.1893 dex
+  binned medians (20 equal-count g_bar bins): g_bar, median log10(g_obs/g_bar), rms within bin, local slope of log g_obs vs log g_bar between neighbours
+    2.293e-12  +0.853  0.192  0.539
+    3.585e-12  +0.763  0.141  0.634
+    4.605e-12  +0.729  0.153  0.558
+    5.792e-12  +0.674  0.127  0.595
+    7.013e-12  +0.651  0.149  0.740
+    8.700e-12  +0.628  0.128  0.681
+    1.038e-11  +0.599  0.143  0.517
+    1.328e-11  +0.532  0.135  0.480
+    1.688e-11  +0.488  0.120  0.718
+    2.199e-11  +0.474  0.111  0.646
+    2.903e-11  +0.402  0.118  0.666
+    3.886e-11  +0.394  0.138  0.609
+    5.111e-11  +0.311  0.110  0.468
+    6.745e-11  +0.267  0.120  0.755
+    8.885e-11  +0.252  0.132  0.799
+    1.284e-10  +0.204  0.136  0.758
+    1.819e-10  +0.176  0.140  0.820
+    2.883e-10  +0.142  0.130  0.750
+    4.908e-10  +0.063  0.115  0.761
+    1.121e-09  +0.033  0.094  0.918
+
+## 4. one a0 or many? per-galaxy g_dagger fits (profile chi2, stat errors from V errors, Upsilon fixed) vs pooled
+  per-point error floor 0.0 dex: galaxies with >=5 points 132; profile closed (g_dagger bounded both sides) 132; unbounded 0
+    weighted-mean log10 g_dagger = -9.905 (1.245e-10); chi2 about common value = 119599.8 for 131 dof (p = 0.00e+00)
+    ML (common mean + intrinsic scatter): log10 g_dagger = -9.966 (1.080e-10), intrinsic scatter 0.291 dex; median per-galaxy error 0.020 dex; sd of fitted values 0.293
+    chi2 of the points about the pooled RAR with per-galaxy errors: 163981.7 for 2700 points
+    per-galaxy log g_dagger vs log M_bar,gal: Spearman -0.017 (p = 8.43e-01); OLS slope +0.005
+    per-galaxy log g_dagger vs log R_max: Spearman +0.008 (p = 9.31e-01); OLS slope +0.029
+    per-galaxy log g_dagger vs log min g_bar: Spearman -0.079 (p = 3.70e-01); OLS slope -0.040
+    subset whose data reach g_bar < 10^-10.3 (the regime that constrains g_dagger): 126 galaxies; mean -9.967, sd 0.294, median error 0.016
+    subset not reaching it: 6 galaxies; mean -9.984, sd 0.259, median error 0.045
+  per-point error floor 0.05 dex: galaxies with >=5 points 132; profile closed (g_dagger bounded both sides) 132; unbounded 0
+    weighted-mean log10 g_dagger = -9.881 (1.316e-10); chi2 about common value = 9423.5 for 131 dof (p = 0.00e+00)
+    ML (common mean + intrinsic scatter): log10 g_dagger = -9.968 (1.076e-10), intrinsic scatter 0.291 dex; median per-galaxy error 0.039 dex; sd of fitted values 0.296
+    chi2 of the points about the pooled RAR with per-galaxy errors: 11815.7 for 2700 points
+  4b. null mocks: every galaxy has the SAME g_dagger (pooled value); real g_bar kept; g_obs regenerated with noise; same per-galaxy fit + ML. 20 mocks each.
+    mock: point noise 0.13 dex, per-galaxy log g_bar offset sd 0.0 dex -> recovered intrinsic a0 scatter 0.113 +- 0.008 dex (real data: see 4 above)
+    mock: point noise 0.1 dex, per-galaxy log g_bar offset sd 0.1 dex -> recovered intrinsic a0 scatter 0.184 +- 0.012 dex (real data: see 4 above)
+    mock: point noise 0.05 dex, per-galaxy log g_bar offset sd 0.15 dex -> recovered intrinsic a0 scatter 0.246 +- 0.015 dex (real data: see 4 above)
+
+## 5. g_dagger vs c H0 / (2 pi)
+  pooled g_dagger = 1.1603e-10; galaxy-bootstrap sd 7.180e-12 (0.0271 dex)
+  Upsilon -10% / +10% (disk and bulge together): g_dagger = 1.3195e-10 / 1.0304e-10
+  H0 = 67: c H0/2pi = 1.0360e-10 m/s^2; g_dagger / (c H0/2pi) = 1.120; log10 offset = +0.049 dex; in bootstrap sd: +1.73; Upsilon band covers it: True
+          paper g_dagger 1.20e-10 / (c H0/2pi) = 1.158; a_0 = 1.2e-10 vs c H0/2pi: ratio 1.158
+  H0 = 70: c H0/2pi = 1.0824e-10 m/s^2; g_dagger / (c H0/2pi) = 1.072; log10 offset = +0.030 dex; in bootstrap sd: +1.09; Upsilon band covers it: True
+          paper g_dagger 1.20e-10 / (c H0/2pi) = 1.109; a_0 = 1.2e-10 vs c H0/2pi: ratio 1.109
+  H0 = 73: c H0/2pi = 1.1288e-10 m/s^2; g_dagger / (c H0/2pi) = 1.028; log10 offset = +0.012 dex; in bootstrap sd: +0.44; Upsilon band covers it: True
+          paper g_dagger 1.20e-10 / (c H0/2pi) = 1.063; a_0 = 1.2e-10 vs c H0/2pi: ratio 1.063
+  note: g_dagger (McGaugh interpolating function) and Milgrom's a_0 are defined through different interpolating functions; the ratio is a comparison of two numbers, not a derivation.

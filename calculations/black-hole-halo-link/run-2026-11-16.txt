@@ -1,0 +1,55 @@
+# calculations run capture - topic: black-hole-halo-link
+# 2026-11-16 | corpus: v0.27.1 | session branch: crew/test-whether-scale-is-3305
+# python 3.11.9 / numpy 2.4.6 / scipy 1.17.1
+# cmd: python3 calculations/black-hole-halo-link/bh_halo_link.py
+== STAGE 0: data ==
+# fetched https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/831/134/table2&-out.max=unlimited
+#   bytes=36498 sha256=eda9750cb005bd8c253cb2790569e953bfc61c868cbfeef1e97cbda1c1c2958b
+# fetched https://arxiv.org/e-print/2105.10508
+#   bytes=3250201 sha256=7a24272d973e132acfcc73df9bc595c94f69f1a01231974adff6458fe5f0dc31
+vdB table2 rows parsed: 245;  Marasco rows parsed: 55 (expect 55)
+
+== STAGE 1: GROUND TRUTH M-sigma (pre-registered pass: slope in [3.5,5.5], eps in [0.2,0.7] dex) ==
+detections (unflagged, logM>0 i.e. not an upper limit, E_logM<1) with M_BH & sigma: N=222
+log M = 8.330 + 3.975 log(sigma/200)  eps=0.531 dex  rms=0.556  slope 95% boot [3.52,4.43]
+refs: Tremaine+2002 slope 4.02+-0.32; Kormendy&Ho 2013 4.38+-0.29 (ellipticals+classical bulges); vdB 2016 ~5.3 (full sample)
+GROUND-TRUTH GATE: PASS
+
+== STAGE 2: van den Bosch sample, stellar (L_K) vs dynamical (sigma, sigma^2 Re) proxies ==
+
+## vdB: sigma (v_c proxy) vs L_K (stellar-mass proxy) vs sigma^2 Re (dynamical-mass proxy)  (N=222, common rows)
+  sigma                  slope=3.975 [3.56,4.46]  rms=0.556 dex [0.485,0.620]  eps=0.531 [0.452,0.598]  spearman=0.876
+  L_K(stellar)           slope=1.391 [1.18,1.63]  rms=0.767 dex [0.694,0.829]  eps=0.736 [0.659,0.798]  spearman=0.683
+  sigma2*Re(dyn)         slope=1.223 [1.08,1.38]  rms=0.681 dex [0.616,0.737]  eps=0.656 [0.587,0.718]  spearman=0.763
+  rms[sigma] - rms[L_K(stellar)] = -0.212 dex  95% [-0.292,-0.131]  -> A tighter (A=sigma)
+  rms[sigma] - rms[sigma2*Re(dyn)] = -0.126 dex  95% [-0.195,-0.060]  -> A tighter (A=sigma)
+  rms[L_K(stellar)] - rms[sigma2*Re(dyn)] = +0.085 dex  95% [+0.049,+0.120]  -> B tighter (A=L_K(stellar))
+
+== STAGE 3: Marasco+2021 sample, halo mass vs stellar mass ==
+
+## Marasco 55: M_halo vs M_* -- x-errors ignored (rms is the measure)  (N=55, common rows)
+  M_halo                 slope=1.249 [1.05,1.44]  rms=0.547 dex [0.460,0.612]  eps=0.536 [0.438,0.605]  spearman=0.827
+  M_*                    slope=1.779 [1.28,2.32]  rms=0.724 dex [0.586,0.824]  eps=0.698 [0.556,0.795]  spearman=0.699
+  rms[M_halo] - rms[M_*] = -0.171 dex  95% [-0.289,-0.042]  -> A tighter (A=M_halo)
+
+## Marasco 55: M_halo vs M_* -- x-errors included in ML eps  (N=55, common rows)
+  M_halo                 slope=1.235 [0.99,1.47]  rms=0.549 dex [0.454,0.620]  eps=0.460 [0.303,0.556]  spearman=0.827
+  M_*                    slope=1.776 [1.28,2.30]  rms=0.724 dex [0.585,0.833]  eps=0.646 [0.469,0.775]  spearman=0.699
+  rms[M_halo] - rms[M_*] = -0.174 dex  95% [-0.296,-0.054]  -> A tighter (A=M_halo)
+
+== STAGE 4: cross-match (names normalised: spaces/commas removed, MW<->MilkyWay) ==
+matched with sigma+L_K+Re in vdB: 43 of 55
+
+## common subset: halo, stellar, sigma, L_K  (N=43, common rows)
+  M_halo                 slope=1.259 [1.04,1.49]  rms=0.525 dex [0.433,0.589]  eps=0.512 [0.413,0.579]  spearman=0.863
+  M_*(Marasco)           slope=1.731 [1.27,2.30]  rms=0.700 dex [0.552,0.805]  eps=0.666 [0.512,0.764]  spearman=0.754
+  sigma                  slope=5.038 [4.09,6.51]  rms=0.625 dex [0.464,0.745]  eps=0.617 [0.448,0.739]  spearman=0.846
+  L_K                    slope=1.678 [1.19,2.21]  rms=0.758 dex [0.600,0.876]  eps=0.717 [0.559,0.824]  spearman=0.661
+  rms[M_halo] - rms[M_*(Marasco)] = -0.168 dex  95% [-0.290,-0.047]  -> A tighter (A=M_halo)
+  rms[M_halo] - rms[sigma] = -0.096 dex  95% [-0.228,+0.025]  -> indistinguishable (A=M_halo)
+  rms[M_halo] - rms[L_K] = -0.227 dex  95% [-0.365,-0.095]  -> A tighter (A=M_halo)
+  rms[M_*(Marasco)] - rms[sigma] = +0.072 dex  95% [-0.114,+0.244]  -> indistinguishable (A=M_*(Marasco))
+  rms[M_*(Marasco)] - rms[L_K] = -0.059 dex  95% [-0.136,+0.013]  -> indistinguishable (A=M_*(Marasco))
+  rms[sigma] - rms[L_K] = -0.131 dex  95% [-0.301,+0.042]  -> indistinguishable (A=sigma)
+
+== done ==

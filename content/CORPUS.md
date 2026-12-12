@@ -9,7 +9,7 @@ sources: [a360-defs-2026-07-01, a360-outline-2026-07-01]
 
 The Alignment corpus organizes itself into **six tracks** (declared in
 the A360 definitions document). Every ingested document belongs to a
-track; the ledger in `reference/sources/SOURCES.md` records which.
+track; the ledger in the `rasa.corpus.alignment` corpus (`data/sources/SOURCES.md`) records which.
 
 | Track | Name | Scope |
 |---|---|---|
@@ -94,7 +94,7 @@ into the other. **(v0.17.0, the emergence pivot: the σ(H)/contextual
 succession is ruled complete — the allowed set is emergent from the
 context, D₃₆₀ its founding instance. See `harmonic-law.md`'s pivot
 note and `selection-rule.md` §13; ruling
-`reference/sources/emergence-pivot-2026-07-14`.)**
+`corpus:alignment/sources/emergence-pivot-2026-07-14`.)**
 
 ---
 

@@ -90,8 +90,10 @@ will open their own layers when they arrive.
 - `content/tables/` — operational reference tables (Energy Variable
   Index, Base-60 Harmonic Table, Resonance Constants, Universal
   Harmonic Table)
-- `content/reference/sources/` — SOURCES.md ledger + first-party
-  source documents
+- **Sources live in the corpus** `rasa.corpus.alignment`
+  (RasaOS/corpus-alignment, private; canon SA-038): the SOURCES.md ledger
+  + CKR's first-party documents. This repo is the brain distilled from
+  them; cite a source as `corpus:alignment/sources/<key>`
 - `content/skills/` — the toolkit layer: `/whoami`, `/sync`, `/promote`
   (element machinery) + **`/calc`** (the lab-notebook discipline —
   the domain's first own skill); `rules/` and `agents/` still scaffold
@@ -115,11 +117,11 @@ resonance-alphabet is R360-adjacent.
 
 When Chazz brings a new Alignment document:
 
-1. **Register the source.** Add an entry to
-   `content/reference/sources/SOURCES.md` with the next key
-   (`<slug>-YYYY-MM-DD`), commit the normalized-name PDF beside it
-   (first-party — sources ARE redistributable here, unlike
-   third-party-sourced domains).
+1. **Register the source in the corpus.** In RasaOS/corpus-alignment
+   (local clone `~/rAI/rasa-os/elements/corpus-alignment`), add an entry to
+   `data/sources/SOURCES.md` with the next key (`<slug>-YYYY-MM-DD`) and
+   commit the normalized-name file beside it, by PR on that repo. The key
+   is what the domain cites (`corpus:alignment/sources/<key>`).
 2. **Distill into concept files.** Extend existing framework files
    where the document deepens a pillar; add a new concept file only
    when it opens a genuinely new one. Update each touched file's

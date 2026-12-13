@@ -141,7 +141,7 @@ R360 (language). See [CORPUS.md](CORPUS.md) for the track map and the
   vocabulary.
 - The [tables](tables/) carry the operational numbers (constants,
   coefficients, benchmarks — the B360 index).
-- Provenance lives in `reference/sources/SOURCES.md`. This domain is
+- Provenance lives in the `rasa.corpus.alignment` corpus (its `SOURCES.md` ledger). This domain is
   first-party: the source documents are authored by CKR, and the corpus
   grows as new documents are ingested.
 

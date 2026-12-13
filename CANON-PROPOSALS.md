@@ -1,7 +1,7 @@
 # Canon proposals from R1 (θ₂₃ obstruction) — for Chazz's ruling
 
 Status: PROPOSALS ONLY. Nothing here has entered `content/framework/`, `content/EQUATIONS.md` or
-`content/reference/sources/SOURCES.md`. Chazz rules on each item; the scribe lands only what he rules, quoting him.
+the corpus ledger (RasaOS/corpus-alignment `data/sources/SOURCES.md`). Chazz rules on each item; the scribe lands only what he rules, quoting him.
 Finding of R1: every candidate source of the external operator Q fails criterion (b) — none is oriented by data
 other than θ₂₃. Lab trail: `calculations/theta23-*/` on branch `crew/flavor-obstruction-lab`.
 

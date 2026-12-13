@@ -14,7 +14,7 @@ the choice locked — this README replaces it).
 | `vocabulary.md` | The locked lexicon + the Alignment ↔ mainstream translation table. | `.claude/alignment/vocabulary.md` |
 | `framework/` | The twenty-seven concept files carrying the theory (see `framework/README.md`). | `.claude/alignment/framework/` |
 | `tables/` | Operational reference tables — the Energy Variable Index, the Base-60 Harmonic Table, the Resonance Constants, and the Universal Harmonic Table. | `.claude/alignment/tables/` |
-| `reference/` | Provenance: `sources/SOURCES.md` ledger + the first-party source documents. | *(repo-side only, opt-in)* |
+| `reference/` | Pointer: sources and their ledger are in the `rasa.corpus.alignment` corpus (SA-038); `external/` holds third-party claim notes. | *(repo-side only, opt-in)* |
 | `skills/`, `rules/`, `agents/` | Empty toolkit scaffold — a future toolkit layer (e.g. an explain-through-Alignment skill, a document-ingestion skill) sits here. | *(opt-in until populated)* |
 | `output-style-enforcement/` | Inherited domain-core v1.1.0 enforcement pattern (unchanged). | per rasa.json |
 
@@ -24,7 +24,7 @@ This domain is the accumulating brain for the Alignment Framework
 corpus. Concept files are **cumulative** — each newly ingested document
 extends the existing concept files (or adds new ones when it opens a
 genuinely new pillar), and registers in
-`reference/sources/SOURCES.md`. The full ingestion protocol is in the
+the `rasa.corpus.alignment` corpus's `SOURCES.md`. The full ingestion protocol is in the
 repo `CLAUDE.md`.
 
 ## Fidelity rule

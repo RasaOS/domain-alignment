@@ -4,6 +4,32 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## Unreleased — sources move to the `rasa.corpus.alignment` corpus (canon SA-038)
+
+No version bump here: open PRs #8 and #9 already claim 0.27.2 and 0.28.0.
+Whichever lands with or after this PR gives it a number.
+
+- **Split:** CKR's body of work becomes a corpus, apart from the brain
+  foundation (Chazz, 2026-12-11). The 30 first-party source documents and the
+  `SOURCES.md` ledger moved from `content/reference/sources/` to
+  **RasaOS/corpus-alignment** (`rasa.corpus.alignment` 0.1.0, private,
+  `data/sources/`). Ledger keys are unchanged; cite a source as
+  `corpus:alignment/sources/<key>`. The files' history up to the move stays
+  here (last commit holding them: `e094647`).
+- `rasa.json`: `rasa.corpora` declares `alignment`; `sources_policy` and the
+  `content/reference/` note point at the corpus. `nature` will be added once
+  the kernel loader accepts the field.
+- **Ingestion protocol** (CLAUDE.md step 1) and the crew's `scribe` and
+  `literature` members: register a source in the corpus repo, by PR there,
+  then distil it here.
+- Live pointers updated: README, `content/README.md`, `content/CORPUS.md`,
+  `content/PHILOSOPHY.md`, `content/framework/README.md`,
+  `content/reference/README.md`, `CANON-PROPOSALS.md`. Past calculation
+  records and changelog entries keep their old paths (records are never
+  edited).
+- **Next:** `calculations/` (and `analysis/`) move to the corpus as a
+  `calculations` store after PRs #8–#12 land.
+
 ## 0.27.1 — 2026-10-23
 
 ### Doc-sync — the θ₂₃ restatement reaches the vocabulary and the framework index

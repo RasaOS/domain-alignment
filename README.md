@@ -16,8 +16,9 @@ topological defects, symmetry as the source of physical law, time as
 spiral rather than line, scale as forever relative.
 
 This Element is the accumulating brain for the Alignment Framework
-document corpus: each first-party source document is registered in
-`content/reference/sources/SOURCES.md` and distilled into the domain
+document corpus: each first-party source document is registered in the
+`rasa.corpus.alignment` corpus (RasaOS/corpus-alignment `data/sources/SOURCES.md`)
+and distilled into the domain
 core per the ingestion protocol in `CLAUDE.md`.
 
 **Disambiguation:** this is NOT the AI-safety sense of "alignment"
@@ -34,7 +35,7 @@ framework.
 | `content/framework/` | Twenty-seven concept files: the founding eight (measurement, spirals-vortices, symmetry, particles-duality, spin, parity-violation, the-cycle, absolute-relativity) + the corpus layer (harmonic-law, phase-mechanics, resonant-energy, living-substrate, civilization-grid) + the formal layer (selection-rule, sacred-geometry) + the research-math layer (operator-system, spectral-triple, flavor-alignment) + the resonance-physics layer (resonance-equations, resonance-alphabet) + the axiom set (alignment-laws) + the synthesis capstone (resonance-physics) + the S360 system-design layer (beacon-receiver) + the D360 device-design layer (harmonic-resonant-engine, resonant-cavity, quartz-phase-array) + the E360 resonant-energy layer (harmonic-array) | `.claude/alignment/framework/` |
 | `content/tables/` | Operational reference tables — the B360 Energy Variable Index, the Base-60 Harmonic Table, the Resonance Constants, the Universal Harmonic Table | `.claude/alignment/tables/` |
 | `content/vocabulary.md` | Locked lexicon (~194 terms) + the Alignment ↔ mainstream translation table | `.claude/alignment/` |
-| `content/reference/` | Provenance — SOURCES.md ledger + the 28 first-party sources (27 documents + the v0.17.0 emergence-pivot ruling) | repo-side only |
+| `content/reference/` | Pointer to the provenance: the sources and their ledger moved to the `rasa.corpus.alignment` corpus (SA-038); `external/` keeps third-party claim notes | repo-side only |
 | `content/skills/calc/` | The **/calc skill** — enforces the lab-notebook contract: every calculation gets a topic folder (stamped record + exact script + captured run) | `.claude/skills/calc/` |
 | `calculations/` | The **lab notebook** — one topic per question; founding topics: `projected-schrodinger`, `emergence-stress-test` (the v0.17.0 evidence base) | repo-side only |
 

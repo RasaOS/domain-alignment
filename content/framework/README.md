@@ -58,4 +58,4 @@ in the registry [../EQUATIONS.md](../EQUATIONS.md); operational numbers
 at [../tables/](../tables/).
 
 Each file's frontmatter carries `sources: [...]` keys resolving in
-`../reference/sources/SOURCES.md`.
+the `rasa.corpus.alignment` corpus (`SOURCES.md`; cite `corpus:alignment/sources/<key>`).

@@ -11,7 +11,8 @@ Read first: the ingestion protocol in `CLAUDE.md`, the fidelity rules, and the i
 
 The steps, in order:
 1. Register the source if the ruling or a document is a source: the next key in
-   `content/reference/sources/SOURCES.md` (`<slug>-YYYY-MM-DD`), and the normalized-name PDF beside it.
+   RasaOS/corpus-alignment `data/sources/SOURCES.md` (`<slug>-YYYY-MM-DD`) and the normalized-name file beside it,
+   by PR on that repo (local clone `~/rAI/rasa-os/elements/corpus-alignment`). Cite it here as `corpus:alignment/sources/<key>`.
 2. Distill into the existing concept files. Extend the file where the work deepens a pillar. Add a new file only when
    it opens a genuinely new pillar. Update each touched file's `sources:` frontmatter.
 3. Add the `content/EQUATIONS.md` row or re-status the row, in the right register.
